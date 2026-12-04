@@ -1,0 +1,260 @@
+"""Carga de configuración, datos y contenidos, y cálculos derivados."""
+from __future__ import annotations
+
+import datetime as dt
+import re
+from pathlib import Path
+
+from .base import RAIZ, ahora_madrid, euros, iniciales, leer_json, miles, normalizar, porcentaje, slug
+from .md import front_matter
+
+CATEGORIAS = {
+    "noticias": {"nombre": "Noticias", "singular": "Noticia",
+                 "desc": "Aperturas, novedades de las marcas y movimientos del sector de la franquicia."},
+    "entrevistas": {"nombre": "Entrevistas", "singular": "Entrevista",
+                    "desc": "Fundadores y directores de expansión explican su modelo, sus cifras y sus planes."},
+    "reportajes": {"nombre": "Reportajes", "singular": "Reportaje",
+                   "desc": "Análisis de sectores, tendencias y oportunidades de inversión."},
+    "historias": {"nombre": "Historias", "singular": "Historia",
+                  "desc": "Franquiciados que cuentan cómo abrieron su negocio y qué aprendieron por el camino."},
+    "rankings": {"nombre": "Rankings", "singular": "Ranking",
+                 "desc": "Listas elaboradas con los datos del directorio, siempre con el criterio explicado."},
+    "guias": {"nombre": "Guías", "singular": "Guía",
+              "desc": "Conceptos, trámites y consejos prácticos para elegir y abrir una franquicia."},
+}
+
+RANGOS = [
+    {"id": "hasta-60000-euros", "min": 0, "max": 60000, "nombre": "Hasta 60.000 €", "param": "0-60000"},
+    {"id": "60000-a-120000-euros", "min": 60000, "max": 120000, "nombre": "De 60.000 a 120.000 €", "param": "60000-120000"},
+    {"id": "120000-a-250000-euros", "min": 120000, "max": 250000, "nombre": "De 120.000 a 250.000 €", "param": "120000-250000"},
+    {"id": "mas-de-250000-euros", "min": 250000, "max": None, "nombre": "Más de 250.000 €", "param": "250000-"},
+]
+
+PERFILES = {
+    "autoempleo": {"nombre": "Autoempleo", "titulo": "Franquicia para autoempleo",
+                   "texto": "Para quien quiere trabajar en su propio negocio, gestionar el equipo y atender a los clientes cada día."},
+    "inversor": {"nombre": "Inversión", "titulo": "Franquicia para inversores",
+                 "texto": "Para quien aporta el capital y delega la gestión diaria en un gerente, con informes y control remoto."},
+    "multifranquicia": {"nombre": "Multifranquicia", "titulo": "Multifranquicia y máster",
+                        "texto": "Para inversores con estructura que abren varias unidades o la máster de una zona."},
+}
+
+COLECCIONES = [
+    {"id": "condiciones", "ruta": "/franquicias-con-condiciones-publicadas/", "titulo": "Condiciones a la vista", "corto": "Condiciones a la vista",
+     "h1": "Franquicias que publican sus condiciones", "lema": "Inversión, canon y royalty en su web",
+     "intro": "Marcas que publican en su web oficial la inversión, el canon de entrada y el royalty: los tres datos básicos para comparar.",
+     "criterio": "Incluimos las marcas cuya web oficial indica la inversión, el canon de entrada y el royalty, o que dice expresamente que no cobra alguno de ellos. Ordenadas de menor a mayor inversión."},
+    {"id": "sin-canon", "ruta": "/franquicias-sin-canon/", "titulo": "Franquicias sin canon", "corto": "Sin canon",
+     "h1": "Franquicias sin canon de entrada", "lema": "No cobran por entrar en la red",
+     "intro": "Marcas que, según su web oficial, no cobran canon de entrada. Suelen ganar con el suministro de producto o con otras cuotas, así que revísalas.",
+     "criterio": "Incluimos las marcas cuya web oficial indica que no cobran canon de entrada. Las que no publican el dato no aparecen."},
+    {"id": "baratas", "ruta": "/franquicias-baratas/", "titulo": "Franquicias baratas", "corto": "Más baratas",
+     "h1": "Franquicias baratas: hasta 60.000 €", "lema": "Inversión publicada de 60.000 € o menos",
+     "intro": "Franquicias cuya web oficial indica una inversión inicial de 60.000 € o menos.",
+     "criterio": "Incluimos las marcas con una inversión publicada igual o inferior a 60.000 €, ordenadas de menor a mayor. Algunas cifras no incluyen la obra del local: lo indicamos en cada ficha."},
+    {"id": "exito", "ruta": "/franquicias-de-exito/", "titulo": "Franquicias de éxito", "corto": "De éxito",
+     "h1": "Franquicias de éxito con modelo probado", "lema": "Más de 50 locales o 15 años de historia",
+     "intro": "Redes consolidadas: según su web, tienen al menos 50 establecimientos o 15 años de historia.",
+     "criterio": "Incluimos las marcas que publican al menos 50 establecimientos o que se fundaron hace 15 años o más. Ordenadas por el tamaño de red que publican."},
+    {"id": "internacionales", "ruta": "/franquicias-internacionales/", "titulo": "Franquicias internacionales", "corto": "Internacionales",
+     "h1": "Franquicias internacionales", "lema": "Marcas extranjeras o presentes en varios países",
+     "intro": "Marcas de origen extranjero o que, según su web, operan en varios países.",
+     "criterio": "Incluimos las marcas cuyo país de origen no es España o cuya web indica presencia en más de un país."},
+]
+
+PASOS_UNIRSE = [
+    ("Define tu presupuesto y tu perfil", "Calcula cuánto puedes invertir entre ahorros y financiación, y decide si vas a gestionar el negocio o a delegarlo."),
+    ("Compara marcas con los mismos datos", "Inversión, canon, royalty y tamaño de la red. Usa el comparador para enfrentar tus finalistas y pregunta a cada marca por sus aperturas y cierres recientes."),
+    ("Pide información y habla con franquiciados", "Solicita el dossier y llama a franquiciados actuales, también a alguno que haya dejado la red."),
+    ("Revisa la información precontractual", "La marca debe entregártela por escrito al menos 20 días hábiles antes de firmar o pagar. Revísala con un abogado."),
+    ("Valida el local, financia y firma", "Cierra la financiación, consigue el visto bueno del local y la licencia, y firma solo cuando todo esté por escrito."),
+]
+
+
+def en_rango(inversion, rango: dict) -> bool:
+    if inversion is None:
+        return False
+    minimo, maximo = rango["min"], rango["max"]
+    return (inversion > minimo or minimo == 0) and (maximo is None or inversion <= maximo)
+
+
+class Sitio:
+    """Todo lo que necesita una plantilla: configuración, datos, contenidos y rutas."""
+
+    def __init__(self, raiz: Path = RAIZ, hoy: dt.date | None = None):
+        self.raiz = raiz
+        self.cfg = leer_json(raiz / "config.json")
+        self.nombre = self.cfg["nombre"]
+        base = self.cfg.get("ruta_base", "/").strip("/")
+        self.prefijo = f"/{base}" if base else ""
+        self.dominio = self.cfg["url"].rstrip("/")
+        self.ahora = ahora_madrid()
+        self.hoy = hoy or self.ahora.date()
+        self.anio = self.hoy.year
+        self.demo = bool(self.cfg.get("modo_demo"))
+        self.avisos: list[str] = []
+
+        datos = raiz / "datos"
+        self.sectores = leer_json(datos / "sectores.json")
+        self.provincias = leer_json(datos / "provincias.json")
+        self.franquicias = leer_json(datos / "franquicias.json")
+        self.faqs = leer_json(datos / "faqs.json")
+        self.servicios = leer_json(datos / "servicios.json")
+
+        self.sector = {s["id"]: s for s in self.sectores}
+        self.provincia = {p["id"]: p for p in self.provincias}
+        for s in self.sectores:
+            s["slug"] = slug(s["nombre"])
+            s["url"] = f"/franquicias/{s['slug']}/"
+        self._derivar_franquicias()
+        for s in self.sectores:
+            s["subs"] = [{"nombre": n, "slug": slug(n)} for n in s["subsectores"]]
+            s["marcas"] = [f for f in self.franquicias if f["sector"] == s["id"]]
+        self._cargar_posts()
+        self._cargar_paginas()
+
+    # ── Rutas ────────────────────────────────────────────────────────────
+    def url(self, ruta: str) -> str:
+        if ruta.startswith(("http://", "https://", "mailto:", "tel:", "#")):
+            return ruta
+        return self.prefijo + ruta
+
+    def absoluta(self, ruta: str) -> str:
+        if ruta.startswith(("http://", "https://")):
+            return ruta
+        return self.dominio + self.url(ruta)
+
+    # ── Franquicias ──────────────────────────────────────────────────────
+    def _derivar_franquicias(self) -> None:
+        for f in self.franquicias:
+            s = self.sector.get(f["sector"])
+            if not s:
+                raise ValueError(f"La franquicia {f['slug']} usa un sector que no existe: {f['sector']}")
+            if f["subsector"] not in s["subsectores"]:
+                s["subsectores"].append(f["subsector"])
+                self.avisos.append(f"Subsector añadido a {s['id']}: {f['subsector']}")
+            # Los datos salen de la web de cada marca: lo que no publica queda en None
+            for clave in ("inversion", "inversion_txt", "inversion_nota", "canon_entrada", "royalty", "publicidad",
+                          "duracion", "superficie", "poblacion", "establecimientos", "fundacion", "pais", "empresa",
+                          "perfil", "zonas", "web"):
+                f.setdefault(clave, None)
+            f.setdefault("perfiles", [])
+            f.setdefault("destaca", [])
+            f.setdefault("fuentes", [f["web"]] if f["web"] else [])
+            f["_sector"] = s
+            f["_url"] = f"{s['url']}{f['slug']}/"
+            f["_iniciales"] = iniciales(f["nombre"])
+            f["_sub_slug"] = slug(f["subsector"])
+            f["_anios"] = self.anio - f["fundacion"] if f["fundacion"] else None
+            f["_internacional"] = bool(f.get("internacional")) or f["pais"] not in (None, "España")
+            f["_sin_local"] = bool(f.get("sin_local"))
+            canon, inv = f["canon_entrada"], f["inversion"]
+            f["_canon_corto"] = f.get("canon_corto") or ("No hay" if canon == 0 else euros(canon) if canon else None)
+            f["_canon_txt"] = f.get("canon_txt") or f["_canon_corto"]
+            f["_inv_txt"] = f["inversion_txt"] or (f"Desde {euros(inv)}" if inv else None)
+            f["_sin_royalty"] = normalizar(f["royalty"] or "").startswith("no hay")
+            f["_sin_publicidad"] = normalizar(f["publicidad"] or "").startswith("no hay")
+            f["_royalty_num"] = 0 if f["_sin_royalty"] else f.get("royalty_pct")
+            if f.get("royalty_corto"):
+                f["_royalty_corto"] = f["royalty_corto"]
+            elif f["_royalty_num"] is not None:
+                f["_royalty_corto"] = "No hay" if f["_sin_royalty"] else porcentaje(f["_royalty_num"])
+            elif f.get("royalty_fijo"):
+                f["_royalty_corto"] = f"{euros(f['royalty_fijo'])}/mes"
+            else:
+                f["_royalty_corto"] = f["royalty"]
+            f["_red_corta"] = f.get("red_corta") or (miles(f["establecimientos"]) if f["establecimientos"] else None)
+            f["_rango"] = next((r["id"] for r in RANGOS if en_rango(inv, r)), None)
+            f["_zonas_todas"] = f["zonas"] is not None and "*" in f["zonas"]
+            f["_consultado"] = dt.date.fromisoformat(f["consultado"]) if f.get("consultado") else None
+            conocidos = (f["_inv_txt"], f["_canon_txt"], f["royalty"], f["publicidad"], f["duracion"],
+                         f["superficie"], f["poblacion"], f["_red_corta"], f["zonas"])
+            f["_completo"] = sum(1 for x in conocidos if x is not None)
+        self.franquicia = {f["slug"]: f for f in self.franquicias}
+        # Orden por defecto del directorio: primero las marcas que publican más datos
+        self.franquicias.sort(key=lambda x: (-x["_completo"], normalizar(x["nombre"])))
+        fechas = [f["_consultado"] for f in self.franquicias if f["_consultado"]]
+        self.consulta = max(fechas) if fechas else None
+        self.consulta_min = min(fechas) if fechas else None
+
+    def coleccion(self, cid: str) -> list:
+        F = self.franquicias
+        por_nombre = lambda f: normalizar(f["nombre"])  # noqa: E731
+        if cid == "condiciones":
+            return sorted([f for f in F if f["inversion"] is not None and f["canon_entrada"] is not None
+                           and (f["_royalty_num"] is not None or f.get("royalty_fijo"))], key=lambda f: f["inversion"])
+        if cid == "sin-canon":
+            return sorted([f for f in F if f["canon_entrada"] == 0], key=por_nombre)
+        if cid == "baratas":
+            return sorted([f for f in F if f["inversion"] is not None and f["inversion"] <= 60000], key=lambda f: f["inversion"])
+        if cid == "exito":
+            return sorted([f for f in F if (f["establecimientos"] or 0) >= 50 or (f["_anios"] or 0) >= 15],
+                          key=lambda f: (-(f["establecimientos"] or 0), -(f["_anios"] or 0)))
+        if cid == "internacionales":
+            return sorted([f for f in F if f["_internacional"]], key=por_nombre)
+        raise KeyError(cid)
+
+    def en_provincia(self, pid: str) -> list:
+        """Marcas que no excluyen la provincia: la incluyen, buscan en toda España o no publican sus zonas."""
+        lista = [f for f in self.franquicias if f["zonas"] is None or f["_zonas_todas"] or pid in f["zonas"]]
+        return sorted(lista, key=lambda f: (f["zonas"] is None, -f["_completo"], normalizar(f["nombre"])))
+
+    def por_rango(self, rid: str) -> list:
+        rango = next(r for r in RANGOS if r["id"] == rid)
+        return sorted([f for f in self.franquicias if en_rango(f["inversion"], rango)], key=lambda f: f["inversion"])
+
+    def por_perfil(self, perfil: str) -> list:
+        return [f for f in self.franquicias if perfil in f["perfiles"]]
+
+    # ── Contenidos ───────────────────────────────────────────────────────
+    def _cargar_posts(self) -> None:
+        self.posts = []
+        carpeta = self.raiz / "contenido" / "actualidad"
+        for ruta in sorted(carpeta.glob("*.md")):
+            meta, cuerpo = front_matter(ruta.read_text(encoding="utf-8"))
+            try:
+                fecha = dt.date.fromisoformat(str(meta.get("fecha", ""))[:10])
+            except ValueError:
+                self.avisos.append(f"{ruta.name}: falta la fecha o no tiene el formato AAAA-MM-DD; se omite.")
+                continue
+            if not meta.get("titulo"):
+                self.avisos.append(f"{ruta.name}: falta el título; se omite.")
+                continue
+            categoria = meta.get("categoria", "noticias")
+            if categoria not in CATEGORIAS:
+                self.avisos.append(f"{ruta.name}: categoría desconocida '{categoria}', se usa 'noticias'.")
+                categoria = "noticias"
+            sector = meta.get("sector") or None
+            if sector and sector not in self.sector:
+                self.avisos.append(f"{ruta.name}: sector desconocido '{sector}'.")
+                sector = None
+            ident = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", ruta.stem)
+            self.posts.append({
+                "slug": ident,
+                "archivo": ruta.name,
+                "titulo": meta["titulo"],
+                "fecha": fecha,
+                "categoria": categoria,
+                "sector": sector,
+                "resumen": meta.get("resumen", ""),
+                "gancho": meta.get("gancho") or meta.get("resumen", ""),
+                "destacado": meta.get("destacado") or CATEGORIAS[categoria]["singular"],
+                "autor": meta.get("autor") or "Redacción",
+                "patrocinado": str(meta.get("patrocinado", "")).lower() in ("si", "sí", "true", "1"),
+                "cuerpo": cuerpo,
+                "url": f"/actualidad/{ident}/",
+            })
+        vistos = set()
+        for p in self.posts:
+            if p["slug"] in vistos or p["slug"] in CATEGORIAS:
+                raise ValueError(f"Slug de publicación repetido o reservado: {p['slug']}")
+            vistos.add(p["slug"])
+        self.posts.sort(key=lambda p: (p["fecha"], p["slug"]), reverse=True)
+        self.publicadas = [p for p in self.posts if p["fecha"] <= self.hoy]
+        self.programadas = sorted([p for p in self.posts if p["fecha"] > self.hoy], key=lambda p: p["fecha"])
+
+    def _cargar_paginas(self) -> None:
+        self.paginas = {}
+        for ruta in sorted((self.raiz / "contenido" / "paginas").glob("*.md")):
+            meta, cuerpo = front_matter(ruta.read_text(encoding="utf-8"))
+            self.paginas[ruta.stem] = {"meta": meta, "cuerpo": cuerpo}

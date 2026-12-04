@@ -1,0 +1,156 @@
+"""Datos estructurados (schema.org), sitemap, RSS, robots, manifest y llms.txt."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from email.utils import format_datetime
+
+from .base import esc
+from .sitio import CATEGORIAS, COLECCIONES
+
+
+def fecha_hora_madrid(fecha: dt.date, hora: str = "08:00") -> dt.datetime:
+    h, m = (int(x) for x in hora.split(":"))
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime(fecha.year, fecha.month, fecha.day, h, m, tzinfo=ZoneInfo("Europe/Madrid"))
+    except Exception:
+        def ultimo_domingo(mes):
+            d = dt.date(fecha.year, mes, 31)
+            return d - dt.timedelta(days=(d.weekday() + 1) % 7)
+        verano = ultimo_domingo(3) <= fecha < ultimo_domingo(10)
+        return dt.datetime(fecha.year, fecha.month, fecha.day, h, m,
+                           tzinfo=dt.timezone(dt.timedelta(hours=2 if verano else 1)))
+
+
+def _editor(S) -> dict:
+    return {"@type": "Organization", "name": S.nombre, "url": S.absoluta("/"),
+            "logo": {"@type": "ImageObject", "url": S.absoluta("/assets/img/icono-512.png"), "width": 512, "height": 512}}
+
+
+def organizacion(S) -> dict:
+    c = S.cfg["contacto"]
+    d = {"@context": "https://schema.org", "@type": "Organization", "@id": S.absoluta("/#organizacion"),
+         "name": S.nombre, "url": S.absoluta("/"), "logo": S.absoluta("/assets/img/icono-512.png"),
+         "description": S.cfg.get("descripcion", ""), "email": c["email"],
+         "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "email": c["email"],
+                           "telephone": c["telefono"], "areaServed": "ES", "availableLanguage": "es"}]}
+    redes = [u for u in S.cfg.get("redes", {}).values() if u]
+    if redes:
+        d["sameAs"] = redes
+    return d
+
+
+def sitio_web(S) -> dict:
+    return {"@context": "https://schema.org", "@type": "WebSite", "@id": S.absoluta("/#web"),
+            "name": S.nombre, "url": S.absoluta("/"), "inLanguage": "es-ES",
+            "publisher": {"@id": S.absoluta("/#organizacion")},
+            "potentialAction": {"@type": "SearchAction",
+                                "target": {"@type": "EntryPoint", "urlTemplate": S.absoluta("/buscar/") + "?q={search_term_string}"},
+                                "query-input": "required name=search_term_string"}}
+
+
+def migas(S, items) -> dict:
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": S.absoluta(r)}
+                                for i, (n, r) in enumerate(items, 1)]}
+
+
+def lista(S, nombre, franquicias) -> dict:
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": nombre,
+            "numberOfItems": len(franquicias),
+            "itemListElement": [{"@type": "ListItem", "position": i, "url": S.absoluta(f["_url"]), "name": f["nombre"]}
+                                for i, f in enumerate(franquicias, 1)]}
+
+
+def ficha(S, f) -> dict:
+    marca = {"@type": "Organization", "name": f["nombre"]}
+    if f.get("web"):
+        marca["url"] = f["web"]
+    if f.get("fundacion"):
+        marca["foundingDate"] = str(f["fundacion"])
+    if f.get("empresa"):
+        marca["parentOrganization"] = {"@type": "Organization", "name": f["empresa"]}
+    d = {"@context": "https://schema.org", "@type": "WebPage", "name": f"Franquicia {f['nombre']}",
+         "url": S.absoluta(f["_url"]), "inLanguage": "es-ES", "description": f["lema"], "about": marca}
+    if f.get("fuentes"):
+        d["citation"] = f["fuentes"]
+    if f.get("_consultado"):
+        d["dateModified"] = f["_consultado"].isoformat()
+    return d
+
+
+def articulo(S, p, imagen) -> dict:
+    momento = fecha_hora_madrid(p["fecha"], S.cfg.get("publicacion", {}).get("hora", "08:00")).isoformat()
+    return {"@context": "https://schema.org", "@type": "NewsArticle" if p["categoria"] == "noticias" else "Article",
+            "headline": p["titulo"][:110], "description": p["resumen"], "datePublished": momento,
+            "dateModified": momento, "inLanguage": "es-ES", "articleSection": CATEGORIAS[p["categoria"]]["nombre"],
+            "image": [S.absoluta(imagen)],
+            "mainEntityOfPage": S.absoluta(p["url"]),
+            "author": {"@type": "Organization", "name": f"Redacción de {S.nombre}", "url": S.absoluta("/quienes-somos/")},
+            "publisher": _editor(S)}
+
+
+def faq(S, faqs) -> dict:
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": x["p"], "acceptedAnswer": {"@type": "Answer", "text": x["r"]}}
+                           for x in faqs]}
+
+
+def sitemap(S, entradas) -> str:
+    filas = "".join(f"  <url><loc>{esc(S.absoluta(r))}</loc><lastmod>{d.isoformat()}</lastmod></url>\n"
+                    for r, d in entradas)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + filas + "</urlset>\n")
+
+
+def _absolutizar(S, html: str) -> str:
+    return html.replace('href="/', f'href="{S.dominio}/').replace("]]>", "]]]]><![CDATA[>")
+
+
+def rss(S, posts, contenidos) -> str:
+    hora = S.cfg.get("publicacion", {}).get("hora", "08:00")
+    items = []
+    for p in posts[:30]:
+        momento = format_datetime(fecha_hora_madrid(p["fecha"], hora))
+        url = esc(S.absoluta(p["url"]))
+        items.append(
+            f"<item><title>{esc(p['titulo'])}</title><link>{url}</link><guid isPermaLink=\"true\">{url}</guid>"
+            f"<pubDate>{momento}</pubDate><category>{CATEGORIAS[p['categoria']]['nombre']}</category>"
+            f"<description>{esc(p['resumen'])}</description>"
+            f"<content:encoded><![CDATA[{_absolutizar(S, contenidos.get(p['slug'], ''))}]]></content:encoded></item>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
+            "<channel>\n"
+            f"<title>{esc(S.nombre)}</title>\n<link>{esc(S.absoluta('/'))}</link>\n"
+            f"<description>{esc(S.cfg.get('descripcion', ''))}</description>\n<language>es-es</language>\n"
+            f"<lastBuildDate>{format_datetime(S.ahora)}</lastBuildDate>\n"
+            f'<atom:link href="{esc(S.absoluta("/rss.xml"))}" rel="self" type="application/rss+xml"/>\n'
+            + "\n".join(items) + "\n</channel>\n</rss>\n")
+
+
+def robots(S) -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {S.absoluta('/sitemap.xml')}\n"
+
+
+def manifest(S) -> str:
+    return json.dumps({
+        "name": S.nombre, "short_name": "Compara", "lang": "es",
+        "start_url": S.url("/"), "scope": S.url("/"), "display": "standalone",
+        "background_color": "#f3f6f4", "theme_color": "#0b4f42",
+        "icons": [{"src": S.url("/assets/img/icono-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+                  {"src": S.url("/assets/img/icono-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
+    }, ensure_ascii=False, indent=2)
+
+
+def llms(S) -> str:
+    lineas = [f"# {S.nombre}", "", f"> {S.cfg.get('descripcion', '')}", "", "## Secciones principales",
+              f"- [Directorio de franquicias]({S.absoluta('/franquicias/')}): todas las marcas con filtros por sector, inversión y perfil.",
+              f"- [Franquicias por provincias]({S.absoluta('/franquicias-por-provincias/')}): marcas que buscan franquiciado en cada provincia.",
+              f"- [Rankings]({S.absoluta('/rankings/')}): listas con criterio explicado.",
+              f"- [Guía del franquiciado]({S.absoluta('/guia-del-franquiciado/')}): cómo elegir, financiar y abrir una franquicia.",
+              f"- [Preguntas frecuentes]({S.absoluta('/preguntas-frecuentes/')})"]
+    lineas += [f"- [{c['titulo']}]({S.absoluta(c['ruta'])}): {c['intro']}" for c in COLECCIONES]
+    lineas += ["", "## Publicaciones recientes"]
+    lineas += [f"- [{p['titulo']}]({S.absoluta(p['url'])}): {p['resumen']}" for p in S.publicadas[:25]]
+    return "\n".join(lineas) + "\n"

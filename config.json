@@ -1,0 +1,38 @@
+{
+  "nombre": "Compara Franquicias",
+  "lema": "Directorio y actualidad de franquicias en España",
+  "descripcion": "Compara franquicias por sector, inversión y provincia con fichas homogéneas, rankings, guías y herramientas para elegir con datos.",
+  "url": "https://www.comparafranquicias.es",
+  "ruta_base": "/",
+  "idioma": "es-ES",
+  "modo_demo": true,
+  "contacto": {
+    "email": "hola@comparafranquicias.es",
+    "email_marcas": "marcas@comparafranquicias.es",
+    "email_prensa": "prensa@comparafranquicias.es",
+    "telefono": "900 000 000",
+    "direccion": "Calle Ejemplo 1, 28001 Madrid",
+    "horario": "De lunes a viernes, de 9:00 a 18:00"
+  },
+  "redes": {
+    "linkedin": "",
+    "instagram": "",
+    "x": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "formularios": {
+    "endpoint": "",
+    "endpoint_newsletter": ""
+  },
+  "analitica": {
+    "ga4_id": "",
+    "google_site_verification": "",
+    "bing_site_verification": ""
+  },
+  "publicacion": {
+    "hora": "08:00",
+    "aviso_cola_dias": 7,
+    "indexnow_clave": ""
+  }
+}

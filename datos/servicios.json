@@ -1,0 +1,36 @@
+{
+  "_nota": "Precios de ejemplo: cámbialos por tus tarifas reales.",
+  "planes": [
+    {"id": "escaparate", "nombre": "Escaparate", "precio": "99 €", "periodo": "al mes", "nota": "Permanencia mínima de 6 meses",
+     "para": "Marcas que empiezan a franquiciar",
+     "incluye": ["Ficha completa con datos económicos", "Formulario de contacto y reserva de reuniones", "Presencia en su sector, provincias y buscador", "Informe mensual de visitas y solicitudes"]},
+    {"id": "impulso", "nombre": "Impulso", "precio": "249 €", "periodo": "al mes", "nota": "Permanencia mínima de 6 meses", "destacado": true,
+     "para": "Marcas en plena expansión",
+     "incluye": ["Todo lo del plan Escaparate", "Posición destacada en su sector", "Un artículo de marca al trimestre", "Mención mensual en la newsletter", "Una publicación al mes en nuestras redes"]},
+    {"id": "liderazgo", "nombre": "Liderazgo", "precio": "490 €", "periodo": "al mes", "nota": "Permanencia mínima de 12 meses",
+     "para": "Redes que quieren liderar su sector",
+     "incluye": ["Todo lo del plan Impulso", "Presencia en la portada", "Entrevista en vídeo al equipo directivo", "Campaña de email a candidatos del sector", "Precualificación telefónica de candidatos", "Gestor de cuenta dedicado"]}
+  ],
+  "comparativa": [
+    ["Ficha completa con datos económicos", true, true, true],
+    ["Solicitudes de información ilimitadas", true, true, true],
+    ["Reserva de reuniones con candidatos", true, true, true],
+    ["Informe mensual de resultados", true, true, true],
+    ["Posición destacada en su sector", false, true, true],
+    ["Artículo de marca", false, "Trimestral", "Mensual"],
+    ["Menciones en la newsletter", false, "1 al mes", "2 al mes"],
+    ["Publicaciones en redes sociales", false, "1 al mes", "4 al mes"],
+    ["Presencia en la portada", false, false, true],
+    ["Entrevista en vídeo", false, false, true],
+    ["Precualificación de candidatos", false, false, true],
+    ["Gestor de cuenta dedicado", false, false, true]
+  ],
+  "extras": [
+    {"nombre": "Campaña de email a candidatos", "texto": "Envío a personas que han pedido información de tu sector y han aceptado recibir comunicaciones."},
+    {"nombre": "Artículo de marca", "texto": "Reportaje sobre tu modelo de negocio, redactado por nuestro equipo e identificado como contenido patrocinado."},
+    {"nombre": "Entrevista en vídeo", "texto": "Grabación y edición de una entrevista con tu equipo directivo para la ficha y las redes sociales."},
+    {"nombre": "Microsite de marca", "texto": "Página propia dentro del portal con galería, testimonios de franquiciados y formulario a medida."},
+    {"nombre": "Precualificación de candidatos", "texto": "Llamamos a cada candidato para confirmar inversión, zona y plazos antes de pasarte el contacto."},
+    {"nombre": "Difusión de eventos", "texto": "Damos a conocer tu presencia en ferias y jornadas en el portal, la newsletter y las redes."}
+  ]
+}

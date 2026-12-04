@@ -1,0 +1,2135 @@
+[
+  {
+    "slug": "telepizza",
+    "nombre": "Telepizza",
+    "sector": "hosteleria",
+    "subsector": "Pizzerías",
+    "color": "#A8401A",
+    "lema": "Pizzería de reparto y recogida con tres formatos de tienda según el local.",
+    "descripcion": "Telepizza es una cadena española de pizzerías centrada en el reparto a domicilio y la comida para llevar. En España ofrece franquicias en tres formatos: tienda tradicional, tienda Delta para zonas residenciales y local en centro comercial. La marca acompaña al franquiciado en la búsqueda del local, el proyecto de obra y la formación del personal.",
+    "destaca": [
+      "Asesoramiento en la búsqueda del local, el proyecto de obra y la formación del personal",
+      "Tres formatos de tienda según el local y la zona",
+      "La experiencia previa en restauración se valora, pero no es obligatoria"
+    ],
+    "perfil": "La experiencia en restauración es preferible, pero no obligatoria: la marca se encarga de la formación.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 100000,
+    "inversion_txt": "100.000 – 180.000 €",
+    "inversion_nota": "Cifras orientativas según el formato: centro comercial (50–80 m²) de 100.000 a 120.000 €; tienda Delta (80–100 m²) de 130.000 a 140.000 €; tienda tradicional (140–160 m²) de 160.000 a 180.000 €.",
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": "De 50 a 160 m² según el formato",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": 1987,
+    "pais": "España",
+    "empresa": null,
+    "zonas": [
+      "*"
+    ],
+    "contacto": {
+      "email": "franquicias@fooddeliverybrands.com"
+    },
+    "web": "http://franchise.telepizza.com/es/abrir-una-franquicia-requisitos/",
+    "fuentes": [
+      "http://franchise.telepizza.com/es/abrir-una-franquicia-requisitos/",
+      "https://www.telepizza.es/info/franquicias"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "100-montaditos",
+    "nombre": "100 Montaditos",
+    "sector": "hosteleria",
+    "subsector": "Cervecerías",
+    "color": "#A8401A",
+    "lema": "Cervecería de montaditos a precio económico de Grupo Restalia.",
+    "descripcion": "100 Montaditos es la cervecería de Grupo Restalia, conocida por su carta de montaditos y sus precios económicos. Es una de las redes de restauración en franquicia más extendidas de España. Además del formato clásico, la marca permite abrir un 100 Montaditos Tapas en locales de unos 150 m².",
+    "destaca": [
+      "Más de 350 locales en España y más de 50 en otros países",
+      "Formato 100 Montaditos Tapas para locales de unos 150 m²",
+      "Contrato de 5 años prorrogable otros 5",
+      "Formatos de quiosco o foodtruck con una inversión menor"
+    ],
+    "perfil": null,
+    "perfiles": [],
+    "inversion": 200000,
+    "inversion_txt": "Desde 200.000 €",
+    "inversion_nota": "Es la cifra general que Restalia indica para sus marcas en su portal de franquicias; su página en inglés habla de 190.000 €. A ella se suman los costes de obra, que dependen del local.",
+    "canon_entrada": 35000,
+    "canon_txt": "35.000 € + IVA",
+    "royalty": "7,25 %",
+    "royalty_pct": 7.25,
+    "publicidad": null,
+    "duracion": "5 + 5 años",
+    "superficie": "Desde 120 m² más terraza",
+    "poblacion": null,
+    "establecimientos": 350,
+    "red_corta": "Más de 350",
+    "red_txt": "Más de 350 locales en España y más de 50 en otros países",
+    "fundacion": 2000,
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Grupo Restalia",
+    "zonas": null,
+    "web": "https://quieroserfranquiciado.gruporestalia.com/en/100montaditos",
+    "fuentes": [
+      "https://quieroserfranquiciado.gruporestalia.com/en/100montaditos",
+      "https://quieroserfranquiciado.gruporestalia.com/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "the-good-burger",
+    "nombre": "The Good Burger",
+    "sector": "hosteleria",
+    "subsector": "Hamburgueserías",
+    "color": "#A8401A",
+    "lema": "La hamburguesería de Grupo Restalia, con producto de corte artesanal.",
+    "descripcion": "The Good Burger (TGB) es la hamburguesería de Grupo Restalia. La ofrece en franquicia con el mismo esquema de contrato de 5 + 5 años que el resto de marcas del grupo y un royalty del 5 %.",
+    "destaca": [
+      "Más de 160 restaurantes en el mundo",
+      "Contrato de 5 años prorrogable otros 5"
+    ],
+    "perfil": null,
+    "perfiles": [],
+    "inversion": 200000,
+    "inversion_txt": "Desde 200.000 €",
+    "inversion_nota": "Es la cifra general que Restalia indica para sus marcas en su portal de franquicias; su página en inglés habla de 190.000 €. A ella se suman los costes de obra, que dependen del local.",
+    "canon_entrada": 30000,
+    "canon_txt": "30.000 € + IVA",
+    "royalty": "5 %",
+    "royalty_pct": 5,
+    "publicidad": null,
+    "duracion": "5 + 5 años",
+    "superficie": "Desde 150 m²",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_corta": "Más de 160 (mundo)",
+    "red_txt": "Más de 160 restaurantes en el mundo",
+    "fundacion": null,
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Grupo Restalia",
+    "zonas": null,
+    "web": "https://quieroserfranquiciado.gruporestalia.com/en/tgb",
+    "fuentes": [
+      "https://quieroserfranquiciado.gruporestalia.com/en/tgb",
+      "https://quieroserfranquiciado.gruporestalia.com/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "dominos-pizza",
+    "nombre": "Domino's Pizza",
+    "sector": "hosteleria",
+    "subsector": "Pizzerías",
+    "color": "#A8401A",
+    "lema": "Cadena internacional de pizzerías centrada en el reparto a domicilio.",
+    "descripcion": "Domino's Pizza es una cadena internacional de pizzerías especializada en el reparto a domicilio. En España la opera Alsea como máster franquiciado y concede franquicias a terceros. Su equipo inmobiliario ayuda al franquiciado a encontrar el local.",
+    "destaca": [
+      "Ayuda del equipo inmobiliario de la marca para encontrar el local",
+      "Locales a pie de calle; en gasolineras y ubicaciones singulares se admiten superficies menores"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 350000,
+    "inversion_txt": "Desde 350.000 €",
+    "inversion_nota": "Inversión total estimada por la marca.",
+    "canon_entrada": 25000,
+    "royalty": "6 %",
+    "royalty_pct": 6,
+    "publicidad": "4 % (fondo de marketing)",
+    "publicidad_pct": 4,
+    "duracion": "10 años desde la apertura",
+    "superficie": "Desde 120 m² a pie de calle",
+    "poblacion": null,
+    "establecimientos": 330,
+    "red_corta": "Más de 330",
+    "red_txt": "Más de 330 tiendas en España, entre propias y franquiciadas",
+    "fundacion": null,
+    "pais": "Estados Unidos",
+    "empresa": "Alsea",
+    "zonas": null,
+    "contacto": {
+      "email": "abretudominos@alsea.net"
+    },
+    "web": "https://europe.alsea.net/franquicias-alsea/dominos-pizza",
+    "fuentes": [
+      "https://europe.alsea.net/franquicias-alsea/dominos-pizza",
+      "https://apppre.dominospizza.es/empresa/abre-tu-propia-franquicia",
+      "https://empresa.dominospizza.es/abre-tu-propia-franquicia"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "lizarran",
+    "nombre": "Lizarran",
+    "sector": "hosteleria",
+    "subsector": "Tapas y pintxos",
+    "color": "#A8401A",
+    "lema": "Bares de pintxos y tapas de Comess Group.",
+    "descripcion": "Lizarran es una cadena de bares de pintxos y tapas que pertenece a Comess Group. Según el grupo, el canon de entrada cubre el uso de la marca, el saber hacer, los manuales operativos y la formación para la apertura, y tiene acuerdos con entidades bancarias para financiar los restaurantes.",
+    "destaca": [
+      "El canon incluye marca, saber hacer, manuales y formación para la apertura",
+      "Acuerdos con entidades bancarias para financiar la apertura"
+    ],
+    "perfil": null,
+    "perfiles": [],
+    "inversion": 140000,
+    "inversion_txt": "Desde 140.000 €",
+    "inversion_nota": null,
+    "canon_entrada": 16000,
+    "royalty": "5 % de las ventas netas",
+    "royalty_pct": 5,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": "Desde 150 m² más terraza",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": "Comess Group",
+    "zonas": null,
+    "aviso": "Otra página de la marca cita el mismo canon como cifra de 2022: confirma la vigente.",
+    "web": "https://comessgroup.com/unete-a-lizarran/",
+    "fuentes": [
+      "https://comessgroup.com/unete-a-lizarran/",
+      "https://lizarran.es/abre-tu-lizarran/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "cantina-mariachi",
+    "nombre": "Cantina Mariachi",
+    "sector": "hosteleria",
+    "subsector": "Mexicanos",
+    "color": "#A8401A",
+    "lema": "Restaurantes de cocina mexicana con terraza de Comess Group.",
+    "descripcion": "Cantina Mariachi es la marca de cocina mexicana de Comess Group, con restaurantes de ambiente festivo y terraza. El grupo publica su canon de entrada y su royalty, pero no la inversión total, que depende del local.",
+    "destaca": [
+      "Canon de entrada publicado para 2026"
+    ],
+    "perfil": null,
+    "perfiles": [],
+    "inversion": null,
+    "inversion_txt": null,
+    "inversion_nota": "La marca no publica la inversión total.",
+    "canon_entrada": 16000,
+    "canon_txt": "16.000 € (2026)",
+    "royalty": "5 % de las ventas netas",
+    "royalty_pct": 5,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": "Desde 150 m² más terraza",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": "Comess Group",
+    "zonas": null,
+    "web": "https://comessgroup.com/unete-a-cantina-mariachi/",
+    "fuentes": [
+      "https://comessgroup.com/unete-a-cantina-mariachi/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "levaduramadre",
+    "nombre": "Levaduramadre",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panadería-cafetería de elaboración artesana de Comess Group.",
+    "descripcion": "Levaduramadre es la panadería-cafetería de Comess Group, con pan y bollería de elaboración artesana. Es la marca del grupo con menor superficie mínima, a partir de 40 m², y su royalty se sitúa por debajo del de sus restaurantes.",
+    "destaca": [
+      "Locales desde 40 m²",
+      "Canon de entrada publicado para 2026"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 99000,
+    "inversion_txt": "Desde 99.000 €",
+    "inversion_nota": null,
+    "canon_entrada": 12000,
+    "canon_txt": "12.000 € (2026)",
+    "royalty": "2,5 % de las ventas netas",
+    "royalty_pct": 2.5,
+    "publicidad": "1 % (fondo de marketing)",
+    "publicidad_pct": 1,
+    "duracion": null,
+    "superficie": "Desde 40 m²",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": "Comess Group",
+    "zonas": null,
+    "web": "https://comessgroup.com/unete-a-levaduramadre/",
+    "fuentes": [
+      "https://comessgroup.com/unete-a-levaduramadre/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "pomodoro",
+    "nombre": "Pomodoro",
+    "sector": "hosteleria",
+    "subsector": "Italianos",
+    "color": "#A8401A",
+    "lema": "Restaurantes de cocina italiana informal de Comess Group.",
+    "descripcion": "Pomodoro es la marca de cocina italiana de Comess Group, con pastas y pizzas en un formato de restaurante informal. La página de la marca fecha su canon de entrada en 2022, así que conviene confirmar la cifra vigente.",
+    "destaca": [
+      "Inversión de partida publicada por el grupo"
+    ],
+    "perfil": null,
+    "perfiles": [],
+    "inversion": 80000,
+    "inversion_txt": "Desde 80.000 €",
+    "inversion_nota": null,
+    "canon_entrada": 16000,
+    "canon_txt": "16.000 € (cifra de 2022)",
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": "Comess Group",
+    "zonas": null,
+    "aviso": "La página del grupo fecha el canon de entrada en 2022: confirma la cifra vigente.",
+    "web": "https://comessgroup.com/unete-a-pomodoro/",
+    "fuentes": [
+      "https://comessgroup.com/unete-a-pomodoro/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "rodilla",
+    "nombre": "Rodilla",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Sándwiches y cafetería con una operativa sencilla y sin salida de humos.",
+    "descripcion": "Rodilla es una cadena madrileña de sándwiches y cafetería. Su modelo no necesita locales grandes ni salida de humos, y la operativa está estandarizada, por lo que no exige conocimientos culinarios. La marca asesora en la búsqueda y negociación del local y supervisa la obra.",
+    "destaca": [
+      "No necesita salida de humos ni locales grandes",
+      "Operativa estandarizada, sin necesidad de conocimientos culinarios",
+      "Asesoramiento en la búsqueda y negociación del local"
+    ],
+    "perfil": "No se requiere experiencia culinaria: los procesos están estandarizados.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 250000,
+    "inversion_txt": "250.000 – 300.000 €",
+    "inversion_nota": "Incluye el canon de entrada. Parte puede financiarse con bancos, que suelen pedir recursos propios.",
+    "canon_entrada": 24000,
+    "canon_txt": "24.000 € + IVA",
+    "royalty": "5 % de la facturación neta mensual",
+    "royalty_pct": 5,
+    "publicidad": "4 % de la facturación neta mensual",
+    "publicidad_pct": 4,
+    "duracion": "10 años",
+    "superficie": "No necesita un local grande",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": 1939,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://www.rodilla.es/franquicias",
+    "fuentes": [
+      "https://www.rodilla.es/franquicias"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "ginos",
+    "nombre": "Ginos",
+    "sector": "hosteleria",
+    "subsector": "Italianos",
+    "color": "#A8401A",
+    "lema": "Restaurantes italianos con cocina y horno a la vista.",
+    "descripcion": "Ginos es una cadena de restaurantes italianos con cocina artesanal y horno a la vista. Según la marca, tiene más de un centenar de restaurantes en España y Portugal, y su grupo propietario ha negociado condiciones de financiación con tres entidades bancarias.",
+    "destaca": [
+      "Más de un centenar de restaurantes en España y Portugal",
+      "Condiciones de financiación negociadas con tres entidades bancarias"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 432000,
+    "inversion_txt": "Unos 432.000 €",
+    "inversion_nota": null,
+    "canon_entrada": 30000,
+    "royalty": "5 % sobre ventas",
+    "royalty_pct": 5,
+    "publicidad": "2 % más entre un 0,5 % y un 1,5 % para el Club VIPS",
+    "publicidad_pct": 2,
+    "duracion": "10 años desde la apertura",
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": 100,
+    "red_corta": "Más de 100",
+    "red_txt": "Más de 100 restaurantes en España y Portugal",
+    "fundacion": null,
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Alsea",
+    "zonas": null,
+    "web": "https://www.ginos.es/franquicias",
+    "fuentes": [
+      "https://www.ginos.es/franquicias",
+      "https://europe.alsea.net/franquicias-alsea/ginos"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "fosters-hollywood",
+    "nombre": "Foster's Hollywood",
+    "sector": "hosteleria",
+    "subsector": "Hamburgueserías",
+    "color": "#A8401A",
+    "lema": "Restaurantes de cocina americana en calle, centro comercial o edificio aislado.",
+    "descripcion": "Foster's Hollywood es una cadena española de restaurantes de cocina americana que franquicia Alsea. Ofrece dos formatos: una unidad genérica de unos 350 m² en calle o centro comercial y un edificio aislado de unos 450 m² con terraza y aparcamiento. Alsea publica el canon, el royalty y el fondo de marketing, pero no la inversión.",
+    "destaca": [
+      "Asesor de operaciones antes y después de la apertura",
+      "Apoyo de los departamentos de marketing, expansión, inmobiliario y formación",
+      "Facilidades de financiación"
+    ],
+    "perfil": null,
+    "perfiles": [],
+    "inversion": null,
+    "inversion_txt": null,
+    "inversion_nota": null,
+    "canon_entrada": 36000,
+    "royalty": "6 % en la Comunidad de Madrid y 5 % en el resto de España",
+    "royalty_pct": 5,
+    "publicidad": "3,3 % sobre ventas",
+    "publicidad_pct": 3.3,
+    "duracion": "10 años desde la apertura",
+    "superficie": "Unos 350 m² (unidad genérica) o 450 m² (edificio aislado)",
+    "poblacion": null,
+    "establecimientos": 220,
+    "red_corta": "Más de 220",
+    "red_txt": "Más de 220 restaurantes en España",
+    "fundacion": 1971,
+    "pais": "España",
+    "empresa": "Alsea",
+    "zonas": null,
+    "web": "https://fostershollywood.es/franquiciados",
+    "fuentes": [
+      "https://europe.alsea.net/franquicias-alsea/fosters-hollywood",
+      "https://fostershollywood.es/franquiciados"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "smooy",
+    "nombre": "Smöoy",
+    "sector": "hosteleria",
+    "subsector": "Heladerías",
+    "color": "#A8401A",
+    "lema": "Yogur helado en tienda, kiosco, iglú o food truck.",
+    "descripcion": "Smöoy es una cadena española de yogur helado con varios formatos de punto de venta, desde tiendas hasta kioscos, iglús y un food truck. La marca tiene acuerdos con entidades financieras que permiten financiar buena parte de la inversión inicial mediante renting.",
+    "destaca": [
+      "Formatos de tienda, iglú, kiosco, minikiosco y food truck",
+      "Renting llave en mano con entidades financieras"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 45000,
+    "inversion_txt": "Desde 45.000 €",
+    "inversion_nota": "La inversión depende del formato; el food truck ronda los 40.000 €, según la marca.",
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://smooy.com/franquicias-smooy-ventajas/",
+    "fuentes": [
+      "https://smooy.com/franquicias-smooy-ventajas/",
+      "https://smooy.com/expansion-2025/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "tea-shop",
+    "nombre": "Tea Shop",
+    "sector": "tiendas-especializadas",
+    "subsector": "Tés e infusiones",
+    "color": "#A62D73",
+    "lema": "Tiendas de té e infusiones con producto propio en zonas comerciales.",
+    "descripcion": "Tea Shop es una cadena española de tiendas de té e infusiones con producto propio. Busca locales pequeños, de 35 a 40 m², con buen escaparate en zonas comerciales de primer nivel o centros comerciales.",
+    "destaca": [
+      "Locales pequeños, de 35 a 40 m²",
+      "La marca estima un retorno de 2 a 3 años"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 54000,
+    "inversion_txt": "Unos 54.000 € sin obra",
+    "inversion_nota": "Canon de entrada (12.000 €), stock inicial (13.000 €) y mobiliario y rótulo (unos 30.000 €). La obra civil media se estima en 35.000 € aparte.",
+    "canon_entrada": 12000,
+    "royalty": "2 % de las ventas netas",
+    "royalty_pct": 2,
+    "publicidad": "2 % de las ventas netas",
+    "publicidad_pct": 2,
+    "duracion": "5 años, con renovaciones automáticas de 2 años",
+    "superficie": "35 – 40 m²",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://teashop.com/en/pages/franchise",
+    "fuentes": [
+      "https://teashop.com/en/pages/franchise"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "carrefour-express",
+    "nombre": "Carrefour Express",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "Supermercado de proximidad para nuevas aperturas, traspasos o reconversiones.",
+    "descripcion": "Carrefour Express es el formato de supermercado de proximidad de Carrefour en franquicia. Admite tiendas nuevas, traspasos de tiendas en funcionamiento y reconversiones de supermercados de otras enseñas. Busca perfiles con experiencia en gestión, aunque no vengan del sector de la alimentación.",
+    "destaca": [
+      "Tiendas nuevas, traspasos y reconversiones de otras enseñas",
+      "Estudio de viabilidad y supervisión de obras y equipamiento",
+      "Asesoramiento financiero y plan de formación"
+    ],
+    "perfil": "Emprendedores con experiencia en gestión, aunque no tengan experiencia en alimentación, y propietarios de supermercados que quieran reconvertir su tienda.",
+    "perfiles": [
+      "autoempleo",
+      "multifranquicia"
+    ],
+    "inversion": 100000,
+    "inversion_txt": "Unos 1.000 €/m²",
+    "inversion_nota": "Con la superficie mínima de 100 m² de sala de ventas, unos 100.000 €. Otra página de la marca habla de 1.000 a 1.500 €/m²; en las reconversiones depende del estado del local.",
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": "Desde 100 m² de sala de ventas",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "Francia",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://www.carrefour.es/franquicias-carrefour-express/mas-info/",
+    "fuentes": [
+      "https://www.carrefour.es/franquicias-carrefour-express/mas-info/carrefour-express/",
+      "https://www.carrefour.es/franquicias-carrefour-express/mas-info/abre-tu-franquicia/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "dia",
+    "nombre": "Dia",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "Supermercados de proximidad, con tiendas en funcionamiento listas para gestionar.",
+    "descripcion": "Dia ofrece dos vías de franquicia: gestionar una tienda en funcionamiento, que se entrega equipada, o abrir un supermercado en un local propio. El franquiciado paga la mercancía una vez vendida y tiene una zona de exclusividad geográfica.",
+    "destaca": [
+      "La tienda en funcionamiento se entrega equipada y lista para operar",
+      "Pago de la mercancía una vez vendida",
+      "Zona de exclusividad geográfica"
+    ],
+    "perfil": "No exige experiencia previa en supermercados; se valora la atención al cliente.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": null,
+    "inversion_txt": "Según el modelo",
+    "inversion_nota": "En una tienda en funcionamiento no hace falta invertir en equipamiento, pero sí un fondo de maniobra y un aval de 12.000 a 25.000 €. Con local propio, unos 1.000 €/m² de obra y equipamiento.",
+    "canon_entrada": 300,
+    "royalty": "2 % sobre ventas",
+    "royalty_pct": 2,
+    "publicidad": null,
+    "duracion": "1 año, prorrogable automáticamente",
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://franquicia.dia.es/",
+    "fuentes": [
+      "https://franquicia.dia.es/faqs-franquicias-dia/",
+      "https://franquicia.dia.es/abre-franquicia-dia-en-funcionamiento/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "eroski",
+    "nombre": "Eroski",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "Supermercados de proximidad sin derecho de entrada ni canon de publicidad.",
+    "descripcion": "Eroski abre supermercados franquiciados en pueblos y ciudades desde 1.500 habitantes y en zonas turísticas de la península, pero no en Canarias. La marca asume la logística, el marketing, el folleto de ofertas y la informática, y financia el primer llenado de la tienda.",
+    "destaca": [
+      "Sin derecho de entrada ni canon de publicidad",
+      "Eroski asume logística, marketing, folletos e informática",
+      "Financia el primer llenado de la tienda sin intereses"
+    ],
+    "perfil": "No hace falta experiencia previa: la formación corre a cargo de Eroski.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 180000,
+    "inversion_txt": "900 €/m²",
+    "inversion_nota": "Con la superficie mínima de 200 m², unos 180.000 €. El franquiciado aporta al menos un 30 % y el resto se financia.",
+    "canon_entrada": 0,
+    "royalty": null,
+    "publicidad": "No hay",
+    "duracion": "5 años prorrogables",
+    "superficie": "Desde 200 m²",
+    "poblacion": "1.500 habitantes",
+    "establecimientos": null,
+    "expansion_txt": "46 aperturas de franquicias en 2025",
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": [
+      "a-coruna",
+      "alava",
+      "albacete",
+      "alicante",
+      "almeria",
+      "asturias",
+      "avila",
+      "badajoz",
+      "barcelona",
+      "bizkaia",
+      "burgos",
+      "caceres",
+      "cadiz",
+      "cantabria",
+      "castellon",
+      "ciudad-real",
+      "cordoba",
+      "cuenca",
+      "gipuzkoa",
+      "girona",
+      "granada",
+      "guadalajara",
+      "huelva",
+      "huesca",
+      "illes-balears",
+      "jaen",
+      "la-rioja",
+      "leon",
+      "lleida",
+      "lugo",
+      "madrid",
+      "malaga",
+      "murcia",
+      "navarra",
+      "ourense",
+      "palencia",
+      "pontevedra",
+      "salamanca",
+      "segovia",
+      "sevilla",
+      "soria",
+      "tarragona",
+      "teruel",
+      "toledo",
+      "valencia",
+      "valladolid",
+      "zamora",
+      "zaragoza"
+    ],
+    "web": "https://franquicias.eroski.es/abrir-supermercado/",
+    "fuentes": [
+      "https://franquicias.eroski.es/abrir-supermercado/",
+      "https://franquicias.eroski.es/preguntas-frecuentes/",
+      "https://franquicias.eroski.es/eroski-refuerza-su-red-de-franquicias-y-consolida-un-crecimiento-sostenible-con-46-aperturas-en-2025/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "caprabo",
+    "nombre": "Caprabo",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "Supermercados en tres modelos: integral, Rapid y Aliprox.",
+    "descripcion": "Caprabo ofrece tres modelos de franquicia: el supermercado integral, de 350 a 800 m²; Rapid, de unos 150 m² y abierto todos los días de 8 a 23 h; y Aliprox, de 200 a 350 m². La inversión se calcula por metro cuadrado según el modelo.",
+    "destaca": [
+      "Tres modelos según el local y la población",
+      "Rapid abre todos los días de 8 a 23 h"
+    ],
+    "perfil": null,
+    "perfiles": [],
+    "inversion": 100000,
+    "inversion_txt": "Desde 500 – 700 €/m²",
+    "inversion_nota": "Aliprox desde 500 €/m² (unos 100.000 € con 200 m²); Rapid e integral desde 700 €/m².",
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": "5 años",
+    "superficie": "De 150 a 800 m² según el modelo",
+    "poblacion": "Más de 1.500 habitantes (modelo integral)",
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://franquicias.caprabo.com/es/",
+    "fuentes": [
+      "https://franquicias.caprabo.com/es/franquicia-integral/",
+      "https://franquicias.caprabo.com/es/caprabo-rapid/",
+      "https://franquicias.caprabo.com/es/aliprox/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "spar",
+    "nombre": "SPAR",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "Enseña internacional de supermercados de proximidad.",
+    "descripcion": "SPAR es una enseña internacional de supermercados que en España opera a través de distribuidores regionales. Su formato SPAR City, de unos 300 m², está pensado para zonas urbanas de al menos 5.000 habitantes. La marca no publica la inversión ni las cuotas.",
+    "destaca": [
+      "No exige experiencia previa en el sector",
+      "Asesoría contable, laboral, fiscal y legal para franquiciados"
+    ],
+    "perfil": "No exige experiencia previa en el sector.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": null,
+    "inversion_txt": null,
+    "inversion_nota": null,
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": "Unos 300 m² (SPAR City)",
+    "poblacion": "5.000 habitantes (SPAR City)",
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "Países Bajos",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://spar.es/franquicias/",
+    "fuentes": [
+      "https://spar.es/franquicias/",
+      "https://spar.es/las-tiendas-spar/spar-city/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "charter",
+    "nombre": "Charter",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "La franquicia de supermercados familiares de Consum, sin cánones ni royalties.",
+    "descripcion": "Charter es la franquicia de supermercados de Consum, con tiendas familiares de 200 a 500 m² en poblaciones medianas, zonas turísticas y barrios. Según Consum, el franquiciado no paga cánones ni royalties, solo la mercancía que recibe, y la mayoría de las tiendas las gestionan comerciantes que ya tenían otra.",
+    "destaca": [
+      "Sin cánones ni royalties: solo se paga la mercancía",
+      "La mayoría de las tiendas las gestionan comerciantes que ya tenían otra",
+      "25 aperturas en el primer semestre de 2025"
+    ],
+    "perfil": "La mayoría de los franquiciados son comerciantes que ya tienen tienda y siguen invirtiendo.",
+    "perfiles": [
+      "multifranquicia"
+    ],
+    "inversion": null,
+    "inversion_txt": null,
+    "inversion_nota": null,
+    "canon_entrada": 0,
+    "royalty": "No hay",
+    "publicidad": "No hay",
+    "duracion": null,
+    "superficie": "De 200 a 500 m² de sala de ventas",
+    "poblacion": null,
+    "establecimientos": null,
+    "expansion_txt": "25 aperturas en el primer semestre de 2025",
+    "fundacion": null,
+    "pais": "España",
+    "empresa": "Consum",
+    "zonas": null,
+    "web": "https://www.consum.es/en/news/charter-balance-first-semester-2025/",
+    "fuentes": [
+      "https://www.consum.es/en/news/charter-balance-first-semester-2025/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "kumon",
+    "nombre": "Kumon",
+    "sector": "educacion",
+    "subsector": "Refuerzo escolar",
+    "color": "#1B5B99",
+    "lema": "Método japonés de matemáticas y lectura para niños.",
+    "descripcion": "Kumon es un método japonés de aprendizaje de matemáticas y lectura con centros en todo el mundo. En España busca franquiciados con vocación educativa y titulación universitaria, y subvenciona parte del alquiler del local durante los primeros años.",
+    "destaca": [
+      "Ayudas al alquiler del local durante los primeros años",
+      "Proceso con sesión informativa, pruebas, formación y apoyo en la apertura"
+    ],
+    "perfil": "Vocación educativa, titulación universitaria y espíritu emprendedor.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 15000,
+    "inversion_txt": "Desde 15.000 €",
+    "inversion_nota": "Cifra del folleto oficial de franquicia.",
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "Japón",
+    "empresa": null,
+    "zonas": null,
+    "contacto": {
+      "email": "expansion@kumon.es",
+      "telefono": "+34 913 231 053"
+    },
+    "web": "https://franquiciados.kumon.es/interesados/",
+    "fuentes": [
+      "https://franquiciados.kumon.es/wp-content/uploads/2025/08/Folleto-Kumon-Franquicia_ES.pdf",
+      "https://www.kumon.es/blog/unete-a-kumon-la-franquicia-educativa-numero-1-del-mundo"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "kids-and-us",
+    "nombre": "Kids&Us",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Escuelas de inglés para niños con método propio y territorio exclusivo.",
+    "descripcion": "Kids&Us es una red española de escuelas de inglés para niños con un método propio. Cada escuela tiene un territorio exclusivo por contrato y la marca acompaña la apertura con formación en la sede central y un departamento específico para los primeros meses.",
+    "destaca": [
+      "Territorio exclusivo por contrato",
+      "Formación inicial de una semana en la sede central",
+      "Departamento de Aperturas durante los primeros meses"
+    ],
+    "perfil": "Capacidad de inversión, orientación empresarial y compromiso con la marca.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 120000,
+    "inversion_txt": "Más de 120.000 €",
+    "inversion_nota": "Cifra de la página de la franquicia participativa, que reduce la inversión inicial respecto al modelo tradicional. La marca no detalla qué incluye.",
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": "10 años",
+    "superficie": "Desde 150 m², a pie de calle",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://www.kidsandus.es/es/abre-tu-franquicia",
+    "fuentes": [
+      "https://www.kidsandus.es/es/abre-tu-franquicia",
+      "https://www.kidsandus.es/en/open-your-own-kidsandus/faq/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "anytime-fitness",
+    "nombre": "Anytime Fitness",
+    "sector": "gimnasios",
+    "subsector": "Gimnasios 24 horas",
+    "color": "#B9352A",
+    "lema": "Gimnasios abiertos las 24 horas con acceso a toda la red.",
+    "descripcion": "Anytime Fitness es una cadena internacional de gimnasios abiertos las 24 horas. En España contaba con 53 clubes a finales de agosto de 2026, 48 de ellos franquiciados. La inversión depende del tamaño del club y también se puede comprar un club existente.",
+    "destaca": [
+      "La marca estima un retorno de 2 a 3 años",
+      "Financiación de proveedores de equipamiento y tecnología de hasta 200.000 €",
+      "Posibilidad de comprar un club existente"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 400000,
+    "inversion_txt": "400.000 – 700.000 €",
+    "inversion_nota": "El total depende del tamaño del club.",
+    "canon_entrada": 35200,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": 53,
+    "red_corta": "53 clubes",
+    "red_txt": "53 clubes en España (48 franquiciados), a finales de agosto de 2026",
+    "fundacion": null,
+    "pais": "Estados Unidos",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://www.anytimefitness.es/inversion/",
+    "fuentes": [
+      "https://www.anytimefitness.es/inversion/",
+      "https://www.anytimefitness.es/anytime-fitness-expansion-espana-clubes/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "no-mas-vello",
+    "nombre": "No+Vello",
+    "sector": "estetica",
+    "subsector": "Depilación",
+    "color": "#963A66",
+    "lema": "Centros de depilación con presencia internacional.",
+    "descripcion": "No+Vello es una red de centros de depilación con presencia en varios países. En su web anuncia la apertura de un centro desde 6.500 € y apoyo con la financiación y la formación. Conviene pedir el desglose de esa cifra.",
+    "destaca": [
+      "Apoyo con la financiación",
+      "Formación continua desde la central"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 6500,
+    "inversion_txt": "Desde 6.500 €",
+    "inversion_nota": "Cifra de partida que anuncia la marca; pide qué incluye.",
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": null,
+    "red_corta": "Más de 1.000 (mundo)",
+    "red_txt": "Más de 1.000 centros en el mundo, según la marca",
+    "fundacion": null,
+    "pais": null,
+    "internacional": true,
+    "empresa": null,
+    "zonas": null,
+    "web": "https://www.nomasvello.es/franquicias-depilacion-laser/",
+    "fuentes": [
+      "https://www.nomasvello.es/franquicias-depilacion-laser/",
+      "https://franchising.nomasvello.es/nomasvello"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "marco-aldany",
+    "nombre": "Marco Aldany",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías y centros de estética con más de 150 salones.",
+    "descripcion": "Marco Aldany es una cadena española de peluquerías y centros de estética con más de 150 salones. Su royalty es una cuota mensual fija que incluye la aportación a las campañas de marketing, y su modelo admite socios inversores.",
+    "destaca": [
+      "Financiación de hasta el 70 % con entidades colaboradoras",
+      "Apertura en unos 2 meses",
+      "Admite socios inversores"
+    ],
+    "perfil": "Admite estructuras con socios inversores, siempre que se mantenga el modelo operativo de la marca.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 75000,
+    "inversion_txt": "75.000 € más obra",
+    "inversion_nota": "El canon de entrada es de 75.000 €; se suman obra civil, adecuación, fianzas y garantías del local.",
+    "canon_entrada": 75000,
+    "royalty": "Cuota mensual fija que incluye marketing",
+    "royalty_corto": "Cuota fija",
+    "publicidad": "Incluida en la cuota mensual",
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": 150,
+    "red_corta": "Más de 150",
+    "red_txt": "Más de 150 salones",
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "web": "https://marcoaldany.com/franquicias/",
+    "fuentes": [
+      "https://marcoaldany.com/franquicias/",
+      "https://marcoaldany.com/faqs/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "pressto",
+    "nombre": "Pressto",
+    "sector": "lavanderias",
+    "subsector": "Tintorerías",
+    "color": "#1B71A6",
+    "lema": "Tintorerías y lavanderías de servicio rápido, en dos modelos de tienda.",
+    "descripcion": "Pressto es una cadena española de tintorerías y lavanderías de servicio rápido con presencia internacional. Tiene dos modelos de tienda: Pressto y Pressto + Plus, con más servicios para el cliente. Las cifras publicadas proceden de su dossier de 2019.",
+    "destaca": [
+      "Dos modelos de tienda: Pressto y Pressto + Plus",
+      "La inversión incluye canon, maquinaria, decoración, mobiliario y software del primer año"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 93000,
+    "inversion_txt": "Desde unos 93.000 € más obra",
+    "inversion_nota": "Según el dossier de 2019: Pressto desde unos 93.000 € y Pressto + Plus desde unos 131.000 €, más obra civil y licencias. Confirma las cifras vigentes.",
+    "canon_entrada": null,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "internacional": true,
+    "empresa": null,
+    "zonas": null,
+    "aviso": "Las cifras proceden de su dossier de franquicia de 2019: confirma las vigentes.",
+    "web": "https://www.pressto.es/franquicia-tintoreria-lavanderia-pressto/",
+    "fuentes": [
+      "https://www.pressto.com/wp-content/uploads/2019/04/Dossier_es.pdf",
+      "https://www.pressto.es/franquicia-tintoreria-lavanderia-pressto/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "viajes-carrefour",
+    "nombre": "Viajes Carrefour",
+    "sector": "agencias-de-viaje",
+    "subsector": "Agencias de viaje",
+    "color": "#136686",
+    "lema": "Agencias de viaje en oficinas pequeñas, sin canon de publicidad.",
+    "descripcion": "Viajes Carrefour es la red de agencias de viaje del grupo Carrefour en España. Busca oficinas desde 20 m² en primera línea o galerías comerciales, en poblaciones de más de 25.000 habitantes. El canon de entrada está incluido en la inversión, que no publica.",
+    "destaca": [
+      "Sin canon mensual de publicidad",
+      "Adaptación del local a la imagen por unos 3.000 €",
+      "Contrato inicial de un año"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": null,
+    "inversion_txt": null,
+    "inversion_nota": "La marca estima unos 3.000 € para adaptar el local a su imagen. El canon de entrada está incluido en la inversión total, que no publica.",
+    "canon_entrada": null,
+    "canon_txt": "Incluido en la inversión",
+    "canon_corto": "Incluido",
+    "royalty": null,
+    "publicidad": "No hay",
+    "duracion": "1 año (contrato inicial)",
+    "superficie": "Desde 20 m²",
+    "poblacion": "Más de 25.000 habitantes",
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "aviso": "Cobra un canon mensual cuyo importe no publica en su web.",
+    "web": "https://www.viajes.carrefour.es/franquicias",
+    "fuentes": [
+      "https://www.viajes.carrefour.es/franquicias",
+      "https://www.viajes.carrefour.es/franquicias/nuevas-agencias"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "halcon-viajes",
+    "nombre": "Halcón Viajes",
+    "sector": "agencias-de-viaje",
+    "subsector": "Agencias de viaje",
+    "color": "#136686",
+    "lema": "Red de agencias de viaje con más de 50 años de historia.",
+    "descripcion": "Halcón Viajes es una red española de agencias de viaje con unas 450 oficinas. Al franquiciado le pide una cuota de incorporación y un aval bancario, y cobra un fee variable sobre las ventas. Su página de franquicias parece desactualizada, así que conviene confirmar las condiciones.",
+    "destaca": [
+      "Formación previa a la apertura",
+      "Web propia para cada franquicia",
+      "La marca cubre seguros, avales y licencias necesarios para operar como agencia"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": null,
+    "inversion_txt": null,
+    "inversion_nota": "Además de la cuota de incorporación, se exige un aval bancario de 20.000 € durante todo el contrato.",
+    "canon_entrada": 6000,
+    "canon_txt": "6.000 € (cuota de incorporación)",
+    "royalty": "Fee variable sobre ventas",
+    "royalty_corto": "Variable",
+    "publicidad": null,
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": 450,
+    "red_corta": "450 agencias",
+    "red_txt": "450 agencias en toda España",
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "aviso": "Su página de franquicias parece desactualizada: confirma las condiciones vigentes.",
+    "web": "https://www.halconviajes.com/paginas/franquicias",
+    "fuentes": [
+      "https://www.halconviajes.com/paginas/franquicias"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "folder",
+    "nombre": "Folder",
+    "sector": "papeleria",
+    "subsector": "Papelerías",
+    "color": "#9C3535",
+    "lema": "Papelerías con zona exclusiva y cuota mensual según el territorio.",
+    "descripcion": "Folder es una cadena española de papelerías. Para un local tipo de 60 m², la marca estima la inversión desglosada en stock, equipamiento comercial y canon de adhesión, y cobra una cuota mensual que depende del tamaño de la zona exclusiva. Algunas de sus páginas tienen varios años.",
+    "destaca": [
+      "Zona de exclusividad geográfica",
+      "Inversión desglosada para un local tipo de 60 m²"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 59000,
+    "inversion_txt": "Unos 59.000 €",
+    "inversion_nota": "Para un local de 60 m²: stock 24.000 €, equipamiento comercial 18.000 € y canon de adhesión desde 6.000 €. Confirma las cifras vigentes.",
+    "canon_entrada": 6000,
+    "canon_txt": "Desde 6.000 €",
+    "royalty": "Desde 400 € al mes, según el territorio",
+    "royalty_fijo": 400,
+    "publicidad": null,
+    "duracion": "5 años, con prórrogas de 3 años",
+    "superficie": "60 m² (local tipo)",
+    "poblacion": null,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "aviso": "Algunas de sus páginas de franquicia tienen varios años: confirma las cifras vigentes.",
+    "web": "https://folder.es/corporativa/tiendas-folder/preguntas-frecuentes/",
+    "fuentes": [
+      "https://folder.es/corporativa/tiendas-folder/preguntas-frecuentes/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "redpiso",
+    "nombre": "Redpiso",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Agencias inmobiliarias sin canon de entrada, con opción de empezar en remoto.",
+    "descripcion": "Redpiso es una red española de agencias inmobiliarias con un modelo de franquicia sin canon de entrada. El franquiciado dispone de hasta un año para desarrollar su zona exclusiva y puede empezar como oficina virtual mientras tanto.",
+    "destaca": [
+      "Sin canon de entrada",
+      "Hasta un año para desarrollar la zona exclusiva",
+      "CRM propio, formación y soporte central"
+    ],
+    "perfil": null,
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": null,
+    "inversion_txt": null,
+    "inversion_nota": "Según la marca, el franquiciado solo paga notaría, registro mercantil y la adecuación de la oficina.",
+    "canon_entrada": 0,
+    "royalty": null,
+    "publicidad": null,
+    "duracion": null,
+    "superficie": "Oficina; puede empezar como oficina virtual",
+    "poblacion": null,
+    "sin_local": true,
+    "establecimientos": null,
+    "red_txt": null,
+    "fundacion": null,
+    "pais": "España",
+    "empresa": null,
+    "zonas": null,
+    "aviso": "En 2022 su web indicaba una cuota del 15 % de la facturación a partir del segundo año; la página actual no publica cuotas.",
+    "contacto": {
+      "email": "expansion@redpiso.es",
+      "telefono": "919 600 650"
+    },
+    "web": "https://realestate.redpiso.es/expansion/",
+    "fuentes": [
+      "https://realestate.redpiso.es/expansion/"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "tipsa",
+    "nombre": "TIPSA",
+    "sector": "transporte",
+    "subsector": "Mensajería urgente",
+    "color": "#B04E1E",
+    "lema": "Agencias de transporte urgente para empresas, sin canon ni royalties.",
+    "descripcion": "TIPSA es una red de transporte urgente de paquetería ligera y documentación para empresas. Funciona con agencias colaboradoras sin canon ni royalties: solo hace falta la inversión necesaria para la actividad. Su red supera las 330 agencias en España, Portugal y Andorra.",
+    "destaca": [
+      "Sin canon ni royalties",
+      "Red de más de 330 agencias en España, Portugal y Andorra"
+    ],
+    "perfil": null,
+    "perfiles": [],
+    "inversion": null,
+    "inversion_txt": "Según la actividad",
+    "inversion_nota": "TIPSA lo plantea como un modelo de agencia colaboradora, sin los costes de una franquicia.",
+    "canon_entrada": 0,
+    "royalty": "No hay",
+    "publicidad": null,
+    "duracion": null,
+    "superficie": null,
+    "poblacion": null,
+    "establecimientos": 330,
+    "red_corta": "Más de 330",
+    "red_txt": "Más de 330 agencias en España, Portugal y Andorra",
+    "fundacion": null,
+    "pais": "España",
+    "internacional": true,
+    "empresa": null,
+    "zonas": null,
+    "web": "https://aplicaciones.tip-sa.com/pdf/quiero-ser-agencia-tipsa.pdf",
+    "fuentes": [
+      "https://aplicaciones.tip-sa.com/pdf/quiero-ser-agencia-tipsa.pdf"
+    ],
+    "consultado": "2026-12-02"
+  },
+  {
+    "slug": "mcdonalds",
+    "nombre": "McDonald's",
+    "sector": "hosteleria",
+    "subsector": "Hamburgueserías",
+    "color": "#A8401A",
+    "lema": "Restaurantes de comida rápida en los que la marca aporta el local y la obra.",
+    "descripcion": "McDonald's busca franquiciados en España para operar restaurantes de la marca. Según su web, la compañía adquiere el inmueble y hace las inversiones necesarias para adaptarlo a sus estándares, mientras que el franquiciado asume la inversión inicial del negocio y se dedica en exclusiva al restaurante.",
+    "destaca": [
+      "La marca adquiere el local y lo adapta a sus estándares",
+      "Formación previa de unos 12 meses",
+      "Contrato de franquicia de 20 años"
+    ],
+    "perfil": "Dedicación exclusiva al restaurante y disponibilidad para operar en cualquier punto de España. La formación previa, de unos 12 meses, no está remunerada.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 950000,
+    "inversion_txt": "950.000 – 1.050.000 €",
+    "inversion_nota": "De esa cantidad, unos 350.000 € deben ser fondos propios.",
+    "duracion": "20 años",
+    "superficie": "No hace falta aportarlo: la marca adquiere y adapta el local",
+    "establecimientos": 660,
+    "red_corta": "Más de 660",
+    "red_txt": "Más de 660 restaurantes en España",
+    "pais": "Estados Unidos",
+    "web": "https://mcdonalds.es/empresa/franquiciate",
+    "fuentes": [
+      "https://mcdonalds.es/empresa/franquiciate",
+      "https://mcdonalds.es/empresa/sala-de-prensa/mcdonalds-busca-nuevos-franquiciados-tras-superar-ya-los-660-restaurantes-en-espana"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "pepe-taco",
+    "nombre": "Pepe Taco",
+    "sector": "hosteleria",
+    "subsector": "Mexicanos",
+    "color": "#A8401A",
+    "lema": "Taquería informal de Grupo Restalia.",
+    "descripcion": "Pepe Taco es la marca de tacos y cocina mexicana informal de Grupo Restalia, el grupo de 100 Montaditos. Su página de franquicia contempla tres formatos: local independiente, local estándar de 80 a 200 m² y espacio en la zona de restauración de un centro comercial.",
+    "destaca": [
+      "Tres formatos: local independiente, estándar y zona de restauración",
+      "Contrato de 5 años prorrogable otros 5",
+      "Un asesor de la marca acompaña al franquiciado durante todo el contrato"
+    ],
+    "perfiles": [],
+    "inversion": 200000,
+    "inversion_txt": "Desde 200.000 €",
+    "inversion_nota": "Es la cifra general que Restalia indica para sus marcas.",
+    "canon_entrada": 35000,
+    "canon_txt": "35.000 € + IVA",
+    "royalty": "7,25 %",
+    "royalty_pct": 7.25,
+    "duracion": "5 + 5 años",
+    "superficie": "De 80 a 200 m² (formato estándar)",
+    "pais": "España",
+    "empresa": "Grupo Restalia",
+    "aviso": "Su página de franquicia repite las cifras de 100 Montaditos: confirma el canon y el royalty propios de esta marca.",
+    "web": "https://quieroserfranquiciado.gruporestalia.com/es/pepetaco",
+    "fuentes": [
+      "https://quieroserfranquiciado.gruporestalia.com/es/pepetaco",
+      "https://quieroserfranquiciado.gruporestalia.com/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "don-g",
+    "nombre": "Don G",
+    "sector": "hosteleria",
+    "subsector": "Restaurantes",
+    "color": "#A8401A",
+    "lema": "Restaurante de Comess Group nacido en Vitoria.",
+    "descripcion": "Don G es una marca de restauración nacida en Vitoria en 2010 que forma parte de Comess Group desde 2016. El grupo la ofrece en franquicia para locales desde 150 m² con terraza y tiene acuerdos de financiación con Banco Sabadell y BBVA.",
+    "destaca": [
+      "Canon de entrada publicado para 2026",
+      "Acuerdos de financiación con Banco Sabadell y BBVA",
+      "Apoyo de los equipos de marketing, operaciones y formación del grupo"
+    ],
+    "perfiles": [],
+    "inversion": 140000,
+    "inversion_txt": "Desde 140.000 €",
+    "canon_entrada": 16000,
+    "canon_txt": "16.000 € (2026)",
+    "royalty": "5 % de las ventas netas",
+    "royalty_pct": 5,
+    "superficie": "Desde 150 m² más terraza",
+    "fundacion": 2010,
+    "pais": "España",
+    "empresa": "Comess Group",
+    "web": "https://comessgroup.com/unete-a-don-g/",
+    "fuentes": [
+      "https://comessgroup.com/unete-a-don-g/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "vips",
+    "nombre": "VIPS",
+    "sector": "hosteleria",
+    "subsector": "Restaurantes",
+    "color": "#A8401A",
+    "lema": "Restaurantes de cocina variada de Alsea, con canon y cuotas publicados.",
+    "descripcion": "VIPS es una cadena de restaurantes de cocina variada de Alsea, el grupo que en España opera también Ginos, Foster's Hollywood y Domino's Pizza. Alsea publica el canon, el royalty y la aportación al fondo de marketing; la inversión depende de la obra que necesite cada local.",
+    "destaca": [
+      "El canon se paga en dos mitades: al firmar y quince días antes de abrir",
+      "Alsea supervisa el proyecto de obra y decoración",
+      "Acuerdos de financiación con BBVA, Sabadell y Santander"
+    ],
+    "perfiles": [],
+    "inversion_nota": "La inversión depende de las características de cada local.",
+    "canon_entrada": 30000,
+    "royalty": "5 % sobre ventas",
+    "royalty_pct": 5,
+    "publicidad": "2 % más entre un 0,5 % y un 1,5 % para el Club VIPS",
+    "publicidad_pct": 2,
+    "duracion": "10 años desde la apertura",
+    "establecimientos": 100,
+    "red_corta": "Más de 100",
+    "red_txt": "Más de un centenar de establecimientos",
+    "pais": "España",
+    "empresa": "Alsea",
+    "web": "https://europe.alsea.net/franquicias-alsea/vips",
+    "fuentes": [
+      "https://europe.alsea.net/franquicias-alsea/vips"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "vips-smart",
+    "nombre": "VIPS Smart",
+    "sector": "hosteleria",
+    "subsector": "Restaurantes",
+    "color": "#A8401A",
+    "lema": "La versión de servicio rápido de VIPS, con pedido en barra.",
+    "descripcion": "VIPS Smart es el formato de servicio rápido de VIPS, en el que el cliente pide en barra. Alsea lo ofrece en franquicia con un canon menor que el del restaurante VIPS y las mismas cuotas sobre ventas.",
+    "destaca": [
+      "El canon se paga en dos mitades: al firmar y quince días antes de abrir",
+      "Alsea supervisa el proyecto de obra y decoración",
+      "Acuerdos de financiación con BBVA, Sabadell y Santander"
+    ],
+    "perfiles": [],
+    "inversion_nota": "La inversión depende de las características de cada local.",
+    "canon_entrada": 25000,
+    "royalty": "5 % sobre ventas",
+    "royalty_pct": 5,
+    "publicidad": "2 % más entre un 0,5 % y un 1,5 % para el Club VIPS",
+    "publicidad_pct": 2,
+    "duracion": "10 años desde la apertura",
+    "pais": "España",
+    "empresa": "Alsea",
+    "web": "https://europe.alsea.net/franquicias-alsea/vips-smart",
+    "fuentes": [
+      "https://europe.alsea.net/franquicias-alsea/vips-smart"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "starbucks",
+    "nombre": "Starbucks",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Cafeterías de la marca estadounidense, franquiciadas en España por Alsea.",
+    "descripcion": "Alsea opera Starbucks en España y ofrece franquicias de la marca. Publica el canon, el royalty y la aportación al fondo de marketing; la inversión depende de la obra que necesite cada local.",
+    "destaca": [
+      "Más de 140 locales en España, según Alsea",
+      "El canon se paga en dos mitades: al firmar y quince días antes de abrir",
+      "Acuerdos de financiación con BBVA, Sabadell y Santander"
+    ],
+    "perfiles": [],
+    "inversion_nota": "La inversión depende de las características de cada local.",
+    "canon_entrada": 35000,
+    "royalty": "5 % sobre ventas",
+    "royalty_pct": 5,
+    "publicidad": "2 % + 0,5 % sobre ventas netas",
+    "publicidad_pct": 2.5,
+    "establecimientos": 140,
+    "red_corta": "Más de 140",
+    "red_txt": "Más de 140 locales en España",
+    "pais": "Estados Unidos",
+    "empresa": "Alsea",
+    "aviso": "Su página indica un contrato de 15 años en un apartado y de 10 en las preguntas frecuentes: confirma la duración.",
+    "web": "https://europe.alsea.net/franquicias-alsea/starbucks",
+    "fuentes": [
+      "https://europe.alsea.net/franquicias-alsea/starbucks"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "sibuya",
+    "nombre": "Sibuya",
+    "sector": "hosteleria",
+    "subsector": "Asiáticos",
+    "color": "#A8401A",
+    "lema": "Restaurantes de sushi con más de 75 locales.",
+    "descripcion": "Sibuya Urban Sushi Bar es una cadena española de restaurantes de cocina japonesa con locales en España, Andorra y Portugal. Busca franquiciados con capacidad de gestión y solvencia financiera para locales de al menos 180 m² con salida de humos.",
+    "destaca": [
+      "Más de 75 locales en unas 60 ciudades",
+      "La marca estima un retorno de unos 3 años",
+      "Acompañamiento desde la elección del local hasta la apertura"
+    ],
+    "perfil": "Capacidad de gestión y liderazgo, y solvencia financiera.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 400000,
+    "inversion_txt": "Desde 400.000 €",
+    "inversion_nota": "Según el estado del local y su adaptación.",
+    "superficie": "Desde 180 m², con salida de humos",
+    "establecimientos": 75,
+    "red_corta": "Más de 75",
+    "red_txt": "Más de 75 locales en unas 60 ciudades",
+    "pais": "España",
+    "internacional": true,
+    "web": "https://sibuyaurbansushibar.com/franquicias",
+    "fuentes": [
+      "https://sibuyaurbansushibar.com/franquicias"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "la-andaluza-low-cost",
+    "nombre": "La Andaluza Low Cost",
+    "sector": "hosteleria",
+    "subsector": "Tapas y pintxos",
+    "color": "#A8401A",
+    "lema": "Bares de tapas a precios bajos, con una franquicia sin canon de entrada.",
+    "descripcion": "La Andaluza Low Cost es una cadena de bares de tapas a precios bajos que se presenta como franquicia gratuita: no cobra canon de entrada y pide un pago inicial que se invierte en el propio local, más una cuota semanal. También permite reconvertir bares que ya funcionan.",
+    "destaca": [
+      "Sin canon de entrada",
+      "La marca asume la programación del TPV, la formación en el local, el diseño y el posicionamiento web antes de abrir",
+      "Opción de reconvertir un bar que ya funciona"
+    ],
+    "perfiles": [],
+    "inversion_nota": "Pide un pago de 5.000 € para unirse, que se invierte en el nuevo local. No publica la inversión total.",
+    "canon_entrada": 0,
+    "royalty": "Cuota de 90 € a la semana",
+    "royalty_corto": "90 €/semana",
+    "pais": "España",
+    "web": "https://www.laandaluzalowcost.com/franquiciate/",
+    "fuentes": [
+      "https://www.laandaluzalowcost.com/franquiciate/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "taberna-del-volapie",
+    "nombre": "Taberna del Volapié",
+    "sector": "hosteleria",
+    "subsector": "Tapas y pintxos",
+    "color": "#A8401A",
+    "lema": "Tabernas de tapas de inspiración andaluza del grupo Foodbox.",
+    "descripcion": "Taberna del Volapié es una cadena de tabernas de tapas de inspiración andaluza que pertenece al grupo Foodbox. Publica la inversión de partida, el canon de entrada, el royalty y la aportación al fondo de marketing.",
+    "destaca": [
+      "Formación inicial y apoyo continuo",
+      "Contrato de 12 años",
+      "Grupo con varias marcas de restauración"
+    ],
+    "perfiles": [],
+    "inversion": 250000,
+    "inversion_txt": "Desde 250.000 €",
+    "inversion_nota": "Según el estado y el tamaño del local.",
+    "canon_entrada": 20000,
+    "canon_txt": "20.000 € + IVA",
+    "royalty": "5 %",
+    "royalty_pct": 5,
+    "publicidad": "1 % (fondo de marketing)",
+    "publicidad_pct": 1,
+    "duracion": "12 años",
+    "pais": "España",
+    "empresa": "Foodbox",
+    "web": "https://foodbox.es/volapie",
+    "fuentes": [
+      "https://foodbox.es/volapie"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "papizza",
+    "nombre": "Papizza",
+    "sector": "hosteleria",
+    "subsector": "Pizzerías",
+    "color": "#A8401A",
+    "lema": "Pizza al corte de inspiración siciliana del grupo Foodbox.",
+    "descripcion": "Papizza es una marca de pizza al corte de inspiración siciliana del grupo Foodbox, pensada para zonas de mucho paso. Permite abrir varias unidades y publica su canon, su royalty y su aportación al fondo de marketing.",
+    "destaca": [
+      "Permite operar varias unidades",
+      "Formación inicial y apoyo continuo",
+      "Contrato de 12 años"
+    ],
+    "perfiles": [
+      "multifranquicia"
+    ],
+    "inversion": 150000,
+    "inversion_txt": "Desde 150.000 €",
+    "inversion_nota": "Según el estado y el tamaño del local.",
+    "canon_entrada": 20000,
+    "canon_txt": "20.000 € + IVA",
+    "royalty": "5 %",
+    "royalty_pct": 5,
+    "publicidad": "1 % (fondo de marketing)",
+    "publicidad_pct": 1,
+    "duracion": "12 años",
+    "pais": "España",
+    "empresa": "Foodbox",
+    "aviso": "En sus preguntas frecuentes habla de una inversión de unos 100.000 €: pide la cifra vigente.",
+    "web": "https://foodbox.es/papizza",
+    "fuentes": [
+      "https://foodbox.es/papizza",
+      "https://www.papizza.es/abre-tu-papizza"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "pans-and-company",
+    "nombre": "Pans & Company",
+    "sector": "hosteleria",
+    "subsector": "Bocadillerías",
+    "color": "#A8401A",
+    "lema": "Bocadillos y comida rápida del grupo Ibersol.",
+    "descripcion": "Pans & Company es una cadena de bocadillos y comida rápida del grupo Ibersol. Su página de franquicia destaca que la marca busca el local, hace los estudios técnicos y las consultas legales, y ayuda con la financiación y la selección del personal.",
+    "destaca": [
+      "La marca busca el local y hace los estudios técnicos y legales",
+      "Financiación a través de entidades colaboradoras",
+      "Central de compras del grupo"
+    ],
+    "perfiles": [],
+    "red_corta": "Más de 150 (con otros países)",
+    "red_txt": "Más de 150 restaurantes en España y otros países",
+    "internacional": true,
+    "empresa": "Ibersol",
+    "web": "https://www.pansandcompany.com/en/open-your-pans/",
+    "fuentes": [
+      "https://www.pansandcompany.com/en/open-your-pans/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "santagloria",
+    "nombre": "Santagloria",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panaderías y cafeterías del grupo Foodbox, con más de 230 locales.",
+    "descripcion": "Santagloria es una cadena de panaderías y cafeterías que forma parte del grupo Foodbox. En su página de franquicia publica la inversión de partida, las condiciones económicas y la duración del contrato, y no exige experiencia previa.",
+    "destaca": [
+      "Más de 230 locales abiertos, según la marca",
+      "Apertura en unos 4 a 6 meses desde el inicio del proceso",
+      "Formación inicial y ayuda para elegir la ubicación"
+    ],
+    "perfil": "La experiencia previa se valora, pero no es obligatoria.",
+    "perfiles": [],
+    "inversion": 250000,
+    "inversion_txt": "Desde 250.000 €",
+    "inversion_nota": "Según el estado y el tamaño del local.",
+    "canon_entrada": 24000,
+    "canon_txt": "24.000 € + IVA",
+    "royalty": "5 %",
+    "royalty_pct": 5,
+    "duracion": "12 años",
+    "establecimientos": 230,
+    "red_corta": "Más de 230",
+    "red_txt": "Más de 230 locales abiertos",
+    "fundacion": 1963,
+    "pais": "España",
+    "empresa": "Foodbox",
+    "web": "https://www.santagloria.com/abre-tu-santagloria",
+    "fuentes": [
+      "https://www.santagloria.com/abre-tu-santagloria"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "carrefour-market",
+    "nombre": "Carrefour Market",
+    "sector": "alimentacion",
+    "subsector": "Supermercados",
+    "color": "#1C6687",
+    "lema": "Supermercados de 800 a 2.000 m² para empresarios con experiencia en gestión.",
+    "descripcion": "Carrefour Market es el formato de supermercado de tamaño medio que Carrefour ofrece en franquicia. Está pensado para salas de ventas de 800 a 2.000 m² y para empresarios con experiencia en gestión, aunque no vengan de la alimentación.",
+    "destaca": [
+      "Salas de ventas de 800 a 2.000 m²",
+      "No exige experiencia previa en alimentación"
+    ],
+    "perfil": "Empresarios con experiencia en gestión, aunque no la tengan en alimentación.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 480000,
+    "inversion_txt": "600 – 800 €/m²",
+    "inversion_nota": "Inversión total estimada por metro cuadrado de sala de ventas. Con la superficie mínima de 800 m², desde unos 480.000 €.",
+    "superficie": "De 800 a 2.000 m² de sala de ventas",
+    "pais": "Francia",
+    "aviso": "Su página de franquicia parece tener varios años: confirma las cifras vigentes.",
+    "web": "https://www.carrefour.es/franquicias-carrefour-market/mas-info/",
+    "fuentes": [
+      "https://www.carrefour.es/franquicias-carrefour-market/inversion-rentable-y-segura/mas-info/",
+      "https://www.carrefour.es/franquicias-carrefour-market/mas-info/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "suma",
+    "nombre": "Suma Supermercados",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "Supermercados de proximidad sin canon de entrada ni royalties.",
+    "descripcion": "Suma es una enseña de supermercados de proximidad que no cobra canon de entrada ni royalties. Trabaja con salas de ventas de 90 a 700 m², tanto en ciudades como en municipios desde 2.000 habitantes, y ofrece la opción de entregar la tienda llave en mano.",
+    "destaca": [
+      "Sin canon de entrada ni royalties",
+      "Opción de tienda llave en mano",
+      "La marca asume los costes de formación"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 70000,
+    "inversion_txt": "70.000 – 250.000 €",
+    "inversion_nota": "Estimación orientativa de la marca que incluye obra, equipamiento, instalaciones y stock.",
+    "canon_entrada": 0,
+    "royalty": "No hay",
+    "superficie": "De 90 a 700 m² de sala de ventas (de media, 200 a 250 m²)",
+    "poblacion": "2.000 habitantes",
+    "pais": "España",
+    "aviso": "Su página de preguntas frecuentes es de 2022: confirma las cifras vigentes.",
+    "web": "https://www.sumasupermercados.es/hazte-franquiciado/faqs/",
+    "fuentes": [
+      "https://www.sumasupermercados.es/hazte-franquiciado/faqs/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "condis",
+    "nombre": "Condis",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "Supermercados de proximidad con más del 75 % de la red en franquicia.",
+    "descripcion": "Condis es una cadena de supermercados de proximidad en la que más del 75 % de las tiendas funcionan en franquicia. Aporta al franquiciado su forma de gestionar, su política comercial, el suministro desde sus plataformas y el acompañamiento diario, pero no publica la inversión ni las cuotas.",
+    "destaca": [
+      "Más del 75 % de sus supermercados son franquicias",
+      "Suministro desde las plataformas logísticas de la marca",
+      "Acompañamiento en el día a día de la tienda"
+    ],
+    "perfiles": [],
+    "pais": "España",
+    "web": "https://www.condis.es/nuestras-franquicias/",
+    "fuentes": [
+      "https://www.condis.es/nuestras-franquicias/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "claudio",
+    "nombre": "Claudio",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "La franquicia de supermercados de Gadisa, con estudio de viabilidad previo.",
+    "descripcion": "Claudio es la enseña de supermercados en franquicia de Gadisa. Antes de abrir, la marca hace un estudio de mercado y de viabilidad económica que estima la inversión inicial y las ventas posibles; no publica cifras generales.",
+    "destaca": [
+      "Estudio de mercado y de viabilidad antes de abrir",
+      "Modelo pensado también para poblaciones pequeñas"
+    ],
+    "perfil": "Emprendedores comprometidos, preferiblemente con experiencia en gestión o liderazgo y orientación al cliente.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "pais": "España",
+    "empresa": "Gadisa",
+    "web": "https://www.claudio.es/franquiciate-nace",
+    "fuentes": [
+      "https://www.claudio.es/franquiciate-nace",
+      "https://www.claudio.es/supermercados/requisitos-para-abrir-una-franquicia/",
+      "https://www.claudio.es/supermercados/abrir-un-supermercado-franquiciafo-en-poblaciones-pequenas/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "froiz",
+    "nombre": "Froiz",
+    "sector": "alimentacion",
+    "subsector": "Supermercados de proximidad",
+    "color": "#1C6687",
+    "lema": "Tiendas franquiciadas de alimentación con las enseñas MercaMas, MercaExpress y Atlántico.",
+    "descripcion": "Froiz es una cadena de supermercados que tiene unas 80 tiendas franquiciadas con las enseñas MercaMas, MercaExpress y Atlántico. Son tiendas de surtido básico de menos de 300 m², algunas en estaciones de servicio. No publica la inversión ni las cuotas.",
+    "destaca": [
+      "Unas 80 tiendas franquiciadas",
+      "Formatos de menos de 300 m² de sala de ventas",
+      "Tiendas MercaExpress en estaciones de servicio y cascos urbanos"
+    ],
+    "perfiles": [],
+    "superficie": "Menos de 300 m² de sala de ventas",
+    "establecimientos": 80,
+    "red_corta": "Unas 80 franquiciadas",
+    "red_txt": "Unas 80 tiendas franquiciadas",
+    "pais": "España",
+    "web": "https://froiz.es/red-comercial/",
+    "fuentes": [
+      "https://froiz.es/red-comercial/",
+      "https://froiz.es/froiz-abre-una-franquicia-mercaexpress-en-la-estacion-maritima-de-vigo/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "general-optica",
+    "nombre": "General Óptica",
+    "sector": "opticas",
+    "subsector": "Ópticas",
+    "color": "#1F5E8C",
+    "lema": "Ópticas con un modelo de reconversión para establecimientos que ya funcionan.",
+    "descripcion": "General Óptica es una cadena española de ópticas que franquicia desde 2002. Su página de franquicias se dirige sobre todo a ópticas independientes que quieran pasarse a la marca, con una inversión estimada baja para la reconversión, y ofrece asesoramiento antes de abrir y seguimiento trimestral.",
+    "destaca": [
+      "Asesoramiento previo y seguimiento trimestral de la tienda",
+      "Modelo de reconversión para ópticas independientes",
+      "Más de 300 puntos de venta, según su página de franquicias"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion_txt": "Menos de 10.000 € (reconversión)",
+    "inversion_nota": "Es la inversión máxima que estima la marca para reconvertir una óptica que ya funciona. No publica la de una apertura nueva.",
+    "establecimientos": 300,
+    "red_corta": "Más de 300",
+    "red_txt": "Más de 300 puntos de venta",
+    "pais": "España",
+    "web": "https://www.generaloptica.es/ca/franquicies",
+    "fuentes": [
+      "https://www.generaloptica.es/ca/franquicies"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "alain-afflelou",
+    "nombre": "Alain Afflelou",
+    "sector": "opticas",
+    "subsector": "Ópticas",
+    "color": "#1F5E8C",
+    "lema": "Ópticas y centros auditivos de una red francesa que franquicia desde 1978.",
+    "descripcion": "Alain Afflelou es una red francesa de ópticas y centros de audiología. En España tiene más de 360 ópticas, la mayoría franquiciadas. Además de la franquicia tradicional, con su Plan Adelante asume la inversión inicial de los proyectos de los emprendedores que selecciona.",
+    "destaca": [
+      "Plan Adelante: la marca asume la inversión inicial de los proyectos que selecciona",
+      "Formación inicial en Madrid y apoyo en gestión, compras y recursos humanos",
+      "Negociación centralizada con proveedores"
+    ],
+    "perfiles": [],
+    "inversion_nota": "La marca prepara un plan de inversión para cada local después de visitarlo.",
+    "establecimientos": 360,
+    "red_corta": "Más de 360 ópticas",
+    "red_txt": "Más de 360 ópticas en España, la mayoría franquiciadas; 1.500 ópticas y 500 centros auditivos en el mundo",
+    "pais": "Francia",
+    "web": "https://www.afflelou.es/franquicia/",
+    "fuentes": [
+      "https://www.afflelou.es/franquicia/",
+      "https://www.afflelou.es/media/wysiwyg/cms/communiques-de-presse/Espagne/2025/Abril/NP_D_a_mundial_del_emprendimiento_Plan_Adelante_AFFLELOU.pdf",
+      "https://www.afflelou.es/media/wysiwyg/cms/communiques-de-presse/Espagne/2025/Febrero/NP_-_Aperturas_ALAIN_AFFLELOU_2025.pdf"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "feu-vert",
+    "nombre": "Feu Vert",
+    "sector": "automovil",
+    "subsector": "Talleres",
+    "color": "#4A5B6B",
+    "lema": "Autocentros de taller y tienda, sin canon de entrada.",
+    "descripcion": "Feu Vert es una red de autocentros de mantenimiento del automóvil de origen francés que combina taller y tienda. Su franquicia no cobra canon de entrada y pide una inversión mínima para adaptar el taller. También tiene un modelo sin tienda pensado para municipios pequeños y barrios.",
+    "destaca": [
+      "Sin canon de entrada",
+      "Central de compras y marca propia",
+      "Contratos de mantenimiento de flotas, renting y alquiler de vehículos"
+    ],
+    "perfiles": [],
+    "inversion_nota": "La marca habla de una inversión mínima para reacondicionar el taller, sin dar una cifra.",
+    "canon_entrada": 0,
+    "establecimientos": 100,
+    "red_corta": "Más de 100",
+    "red_txt": "Más de 100 autocentros en España",
+    "pais": "Francia",
+    "web": "https://franquicias.feuvert.es/",
+    "fuentes": [
+      "https://franquicias.feuvert.es/",
+      "https://franquicias.feuvert.es/feu-vert-malaga-franquicia-viso/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "phone-house",
+    "nombre": "Phone House",
+    "sector": "telefonia",
+    "subsector": "Tiendas multioperador",
+    "color": "#6B3FA0",
+    "lema": "Tiendas de telefonía, fibra y energía con apertura en menos de 45 días.",
+    "descripcion": "Phone House es una cadena de tiendas de telefonía que también comercializa fibra, televisión, luz y alarmas. Su dossier de franquicias de 2026 sitúa la apertura desde una inversión baja, según el estado y el tamaño del local, con cuatro semanas de formación inicial.",
+    "destaca": [
+      "Formación inicial de 4 semanas",
+      "Apertura en menos de 45 días, según la marca",
+      "Ayuda para encontrar un local acorde con el presupuesto"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 9900,
+    "inversion_txt": "Desde 9.900 €",
+    "inversion_nota": "Según el estado y el tamaño del local. La obra civil parte de 4.000 €.",
+    "web": "https://static.phonehouse.es/res_static/franquicias/DOSSIER%20COMERCIAL%20FRANQUICIAS%202026.pdf",
+    "fuentes": [
+      "https://static.phonehouse.es/res_static/franquicias/DOSSIER%20COMERCIAL%20FRANQUICIAS%202026.pdf"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "beep",
+    "nombre": "Beep",
+    "sector": "informatica",
+    "subsector": "Tiendas de informática",
+    "color": "#3A4C9E",
+    "lema": "Tiendas de informática de proximidad con estudio económico a medida.",
+    "descripcion": "Beep es una cadena española de tiendas de informática de proximidad del grupo Ticnova. No publica una inversión genérica: su departamento de expansión prepara un estudio económico para cada local, con la inversión desglosada, la previsión de ventas y el punto de equilibrio.",
+    "destaca": [
+      "Estudio económico gratuito para cada ubicación",
+      "Contrato con zona de exclusividad",
+      "Financiación negociada por la central con entidades bancarias"
+    ],
+    "perfiles": [],
+    "inversion_nota": "Depende de la ciudad, del local y del surtido inicial: la marca la calcula en un estudio económico para cada caso.",
+    "establecimientos": 175,
+    "red_corta": "Más de 175",
+    "red_txt": "Más de 175 tiendas en España",
+    "pais": "España",
+    "empresa": "Ticnova",
+    "web": "https://www.beep.es/franquicias-informatica",
+    "fuentes": [
+      "https://www.beep.es/franquicias-informatica",
+      "https://www.beep.es/tiendas"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "pcbox",
+    "nombre": "PCBox",
+    "sector": "informatica",
+    "subsector": "Tiendas de informática",
+    "color": "#3A4C9E",
+    "lema": "Tiendas de informática con servicio técnico, del grupo Ticnova.",
+    "descripcion": "PCBox es una cadena española de tiendas de informática con servicio técnico, también del grupo Ticnova. Calcula la inversión en un estudio económico para cada local y ofrece zona de exclusividad y financiación negociada con bancos.",
+    "destaca": [
+      "Más de 100 puntos de venta en 17 comunidades autónomas",
+      "Estudio económico gratuito con la inversión desglosada",
+      "Formación inicial y continua en una plataforma online"
+    ],
+    "perfiles": [],
+    "inversion_nota": "Depende de la ciudad, del local y del surtido inicial: la marca la calcula en un estudio económico para cada caso.",
+    "establecimientos": 100,
+    "red_corta": "Más de 100",
+    "red_txt": "Más de 100 puntos de venta en 17 comunidades autónomas",
+    "pais": "España",
+    "empresa": "Ticnova",
+    "web": "https://www.pcbox.com/franquicias-informatica",
+    "fuentes": [
+      "https://www.pcbox.com/franquicias-informatica"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "yves-rocher",
+    "nombre": "Yves Rocher",
+    "sector": "perfumes",
+    "subsector": "Cosmética natural",
+    "color": "#A0416E",
+    "lema": "Tiendas de cosmética de origen vegetal de una marca francesa.",
+    "descripcion": "Yves Rocher es una marca francesa de cosmética de origen vegetal con tiendas propias y franquiciadas. Para abrir una franquicia en España pide un dossier de candidatura y hace una entrevista y un estudio financiero del proyecto antes de firmar.",
+    "destaca": [
+      "Más de 115 puntos de venta en España y más de 2.000 tiendas en el mundo",
+      "Facturación media orientativa de unos 400.000 € al año por tienda, según la marca",
+      "Formación de integración en la marca al firmar el contrato"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 115,
+    "red_corta": "Más de 115",
+    "red_txt": "Más de 115 puntos de venta en España y más de 2.000 tiendas en el mundo",
+    "pais": "Francia",
+    "web": "https://www.yves-rocher.es/conviertete-en-franquiciada",
+    "fuentes": [
+      "https://www.yves-rocher.es/conviertete-en-franquiciada"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "calzedonia",
+    "nombre": "Calzedonia",
+    "sector": "moda-intima",
+    "subsector": "Baño",
+    "color": "#B0385A",
+    "lema": "Tiendas de medias, calcetines y baño sin royalties.",
+    "descripcion": "Calzedonia es una marca italiana de medias, calcetines y moda de baño. Su franquicia no cobra royalties: el franquiciado asume el acondicionamiento y el mobiliario de la tienda y presenta una garantía bancaria.",
+    "destaca": [
+      "Sin royalties",
+      "Reposición de producto en unos tres días desde el pedido",
+      "Curso de formación teórico y práctico en tienda"
+    ],
+    "perfiles": [],
+    "inversion": 60000,
+    "inversion_txt": "60.000 € + IVA",
+    "inversion_nota": "Corresponde al acondicionamiento y el mobiliario de la tienda. Se pide además una garantía bancaria de 31.000 €.",
+    "royalty": "No hay",
+    "superficie": "Unos 90 m² de sala de ventas",
+    "poblacion": "30.000 habitantes",
+    "pais": "Italia",
+    "aviso": "La página aplica un IVA del 16 %, que dejó de estar vigente en 2010: las cifras pueden estar muy desactualizadas.",
+    "web": "https://www.calzedonia.com/es/franchising-company-page.html",
+    "fuentes": [
+      "https://www.calzedonia.com/es/franchising-company-page.html"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "intimissimi",
+    "nombre": "Intimissimi",
+    "sector": "moda-intima",
+    "subsector": "Lencería",
+    "color": "#B0385A",
+    "lema": "Tiendas de lencería del grupo Calzedonia, sin regalías.",
+    "descripcion": "Intimissimi es la marca de lencería del grupo italiano Calzedonia. Su contrato de franquicia excluye cualquier regalía y busca locales de unos 100 m² en zonas céntricas, peatonales o en centros comerciales de ciudades de al menos 30.000 habitantes.",
+    "destaca": [
+      "Sin regalías",
+      "Asesores de área y de zona para el franquiciado",
+      "Formación en la sede y en tiendas piloto"
+    ],
+    "perfiles": [],
+    "royalty": "No hay",
+    "superficie": "Unos 100 m² de sala de ventas",
+    "poblacion": "30.000 habitantes",
+    "red_corta": "Más de 1.400 (mundo)",
+    "red_txt": "Más de 1.400 tiendas en más de 40 países",
+    "pais": "Italia",
+    "aviso": "Su página de franquicia parece de 2019: confirma las condiciones vigentes.",
+    "web": "https://www.intimissimi.com/es/franchising-company-page.html",
+    "fuentes": [
+      "https://www.intimissimi.com/es/franchising-company-page.html"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "donpiso",
+    "nombre": "Donpiso",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Red inmobiliaria con tres modelos de franquicia, uno de ellos sin royalties.",
+    "descripcion": "Donpiso es una red española de agencias inmobiliarias. Ofrece tres modelos de franquicia: Partner, Franquicia Global y Reconversión, pensada para agencias que ya funcionan. Cada modelo tiene un canon de adhesión único, cuyo importe no publica.",
+    "destaca": [
+      "Modelo Partner sin royalties, con los costes operativos mensuales asumidos por la marca",
+      "Modelo de reconversión para agencias existentes",
+      "En 2024 su red intermedió 998,6 millones de euros en 5.064 operaciones, según la marca"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion_nota": "Cada modelo tiene un canon de adhesión único cuyo importe no se publica.",
+    "royalty": "Sin royalties en el modelo Partner; en los demás, no publicado",
+    "royalty_corto": "Según modelo",
+    "pais": "España",
+    "web": "https://www.donpiso.com/negocio-franquicias-inmobiliarias-donpiso",
+    "fuentes": [
+      "https://www.donpiso.com/negocio-franquicias-inmobiliarias-donpiso",
+      "https://vender.donpiso.com/franquicia-partner/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "engel-volkers",
+    "nombre": "Engel & Völkers",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Licencias inmobiliarias de una red internacional, con zona exclusiva.",
+    "descripcion": "Engel & Völkers es una red inmobiliaria internacional de origen alemán. Su franquicia es una licencia para operar con la marca durante un plazo y en una zona exclusiva, a cambio de un canon de entrada y una cuota periódica cuyos importes no publica.",
+    "destaca": [
+      "Zona geográfica exclusiva por contrato",
+      "Formación inicial y continua",
+      "Herramientas tecnológicas y acceso a una red internacional"
+    ],
+    "perfil": "Empresarios con experiencia, capacidad de liderazgo y orientación comercial para dirigir un equipo de asesores.",
+    "perfiles": [],
+    "pais": "Alemania",
+    "web": "https://www.engelvoelkers.com/es/es/resources/que-es-y-como-funciona-una-franquicia-engel-voelkers",
+    "fuentes": [
+      "https://www.engelvoelkers.com/es/es/resources/que-es-y-como-funciona-una-franquicia-engel-voelkers"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "viajes-eroski",
+    "nombre": "Viajes Eroski",
+    "sector": "agencias-de-viaje",
+    "subsector": "Agencias de viaje",
+    "color": "#136686",
+    "lema": "Agencias de viaje físicas o digitales, con el apoyo comercial de Eroski.",
+    "descripcion": "Viajes Eroski ofrece dos modalidades de franquicia: una agencia física y una franquicia digital para asesores de viajes que trabajan en remoto. En la modalidad digital no pide avales ni desembolso inicial, pero sí experiencia en agencias de viajes.",
+    "destaca": [
+      "Franquicia digital sin avales ni desembolso inicial",
+      "Plan publipromocional anual",
+      "Acceso a los acuerdos con proveedores y a las herramientas de una agencia propia"
+    ],
+    "perfil": "Para la modalidad digital, experiencia mínima en agencias de viajes.",
+    "perfiles": [],
+    "inversion_txt": "Sin desembolso inicial (modalidad digital)",
+    "inversion_nota": "La marca no publica la inversión de la agencia física.",
+    "superficie": "No necesita local en la modalidad digital",
+    "sin_local": true,
+    "pais": "España",
+    "empresa": "Grupo Eroski",
+    "contacto": {
+      "email": "franquicias@viajeseroski.es",
+      "telefono": "+34 605 776 653"
+    },
+    "web": "https://www.viajeseroski.es/franquicias/",
+    "fuentes": [
+      "https://www.viajeseroski.es/franquicias/",
+      "https://www.viajeseroski.es/landing/franquicia-digital/",
+      "https://www.viajeseroski.es/landing/franquicias-fisica-digital/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "nautalia",
+    "nombre": "Nautalia",
+    "sector": "agencias-de-viaje",
+    "subsector": "Agencias de viaje",
+    "color": "#136686",
+    "lema": "Agencias franquiciadas y asociadas en una red de más de 200 oficinas.",
+    "descripcion": "Nautalia es una red española de agencias de viaje que suma oficinas propias, franquicias y agencias asociadas. Ayuda a adaptar la agencia a su imagen corporativa y no publica la inversión ni las cuotas.",
+    "destaca": [
+      "Red de más de 200 oficinas",
+      "Adaptación de la agencia a la imagen de la marca",
+      "Modelos de franquicia y de agencia asociada"
+    ],
+    "perfiles": [],
+    "establecimientos": 200,
+    "red_corta": "Más de 200",
+    "red_txt": "Más de 200 oficinas",
+    "pais": "España",
+    "web": "https://www.nautaliaviajes.com/franquicias-asociadas/",
+    "fuentes": [
+      "https://www.nautaliaviajes.com/franquicias-asociadas/"
+    ],
+    "consultado": "2026-12-03"
+  },
+  {
+    "slug": "merkamueble",
+    "nombre": "Merkamueble",
+    "sector": "decoracion",
+    "subsector": "Muebles",
+    "color": "#7A5A2E",
+    "lema": "Tiendas de muebles con central de compras y producto exclusivo.",
+    "descripcion": "Merkamueble es una red de tiendas de muebles franquiciadas y asociadas cuya central de compras y franquicias es Gestora Coyfam. Se dirige tanto a profesionales del mueble que quieran mejorar su facturación como a emprendedores nuevos en el sector.",
+    "destaca": [
+      "Producto exclusivo y elección de colecciones junto a los franquiciados",
+      "Ventajas de escala en compras y publicidad",
+      "Más de 30 años de experiencia de la central"
+    ],
+    "perfiles": [],
+    "establecimientos": 40,
+    "red_corta": "Más de 40",
+    "red_txt": "Más de 40 establecimientos franquiciados y asociados",
+    "pais": "España",
+    "empresa": "Gestora Coyfam",
+    "contacto": {
+      "email": "franquicias@merkamueble.com"
+    },
+    "web": "https://merkamueble.com/contenido/4-franquicia-merkamueble",
+    "fuentes": [
+      "https://merkamueble.com/contenido/4-franquicia-merkamueble",
+      "https://merkamueble.com/contenido/12-sobre-nosotros"
+    ],
+    "consultado": "2026-12-03"
+  }
+]
