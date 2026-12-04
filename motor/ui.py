@@ -549,7 +549,9 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
     if publicado:
         articulo = (f'<meta property="article:published_time" content="{publicado}">\n'
                     f'<meta property="article:modified_time" content="{publicado}">\n')
-    robots = '<meta name="robots" content="noindex, follow">\n' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">\n'
+    # En modo de prueba (datos legales sin rellenar) ninguna página se indexa
+    robots = ('<meta name="robots" content="noindex, follow">\n' if noindex or S.demo
+              else '<meta name="robots" content="index, follow, max-image-preview:large">\n')
     ld = "".join('<script type="application/ld+json">' + json_seguro(x) + "</script>\n" for x in jsonld if x)
     aviso = ('<div class="aviso-demo"><div class="contenedor">Versión de prueba · Datos tomados de la web oficial de cada marca, sin verificar por ellas</div></div>'
              if S.demo else "")
