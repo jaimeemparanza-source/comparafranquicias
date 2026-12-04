@@ -185,6 +185,19 @@ def tile_sector(S, s) -> str:
             f'<span class="sector-num">{cuenta}</span></a>')
 
 
+def linea_contacto(tipo: str, valor, envoltorio: str = "p") -> str:
+    """Una línea de contacto con su icono; vacía si el dato no está en config.json."""
+    if not valor:
+        return ""
+    if tipo == "correo":
+        dato = f'<a href="mailto:{esc(valor)}">{esc(valor)}</a>'
+    elif tipo == "telefono":
+        dato = f'<a href="tel:{esc(valor.replace(" ", ""))}">{esc(valor)}</a>'
+    else:
+        dato = f"<span>{esc(valor)}</span>"
+    return f"<{envoltorio}>{icono(tipo)}{dato}</{envoltorio}>"
+
+
 def chips(items) -> str:
     return '<ul class="chips">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
@@ -455,9 +468,7 @@ def pie(S) -> str:
       {logo(S, "logo logo--pie")}
       <p>{esc(S.cfg.get("lema", ""))}. Fichas comparables, rankings con criterio y una publicación nueva cada día.</p>
       <ul class="pie-contacto">
-        <li>{icono('correo')}<span>{esc(c['email'])}</span></li>
-        <li>{icono('telefono')}<span>{esc(c['telefono'])}</span></li>
-        <li>{icono('pin')}<span>{esc(c['direccion'])}</span></li>
+        {linea_contacto('correo', c.get('email'), 'li')}{linea_contacto('telefono', c.get('telefono'), 'li')}{linea_contacto('pin', c.get('direccion'), 'li')}
       </ul>
       {redes_html}
     </div>

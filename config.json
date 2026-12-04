@@ -6,13 +6,19 @@
   "ruta_base": "/",
   "idioma": "es-ES",
   "modo_demo": true,
+  "titular": {
+    "_nota": "Datos que la ley obliga a mostrar en el aviso legal y la política de privacidad",
+    "nombre": "",
+    "nif": "",
+    "domicilio": ""
+  },
   "contacto": {
     "email": "hola@comparafranquicias.es",
-    "email_marcas": "marcas@comparafranquicias.es",
-    "email_prensa": "prensa@comparafranquicias.es",
-    "telefono": "900 000 000",
-    "direccion": "Calle Ejemplo 1, 28001 Madrid",
-    "horario": "De lunes a viernes, de 9:00 a 18:00"
+    "email_marcas": "hola@comparafranquicias.es",
+    "email_prensa": "hola@comparafranquicias.es",
+    "telefono": "",
+    "direccion": "",
+    "horario": "Escríbenos y te responderemos lo antes posible"
   },
   "redes": {
     "linkedin": "",

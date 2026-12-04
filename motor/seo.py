@@ -30,11 +30,13 @@ def _editor(S) -> dict:
 
 def organizacion(S) -> dict:
     c = S.cfg["contacto"]
+    punto = {"@type": "ContactPoint", "contactType": "customer support", "email": c["email"],
+             "areaServed": "ES", "availableLanguage": "es"}
+    if c.get("telefono"):
+        punto["telephone"] = c["telefono"]
     d = {"@context": "https://schema.org", "@type": "Organization", "@id": S.absoluta("/#organizacion"),
          "name": S.nombre, "url": S.absoluta("/"), "logo": S.absoluta("/assets/img/icono-512.png"),
-         "description": S.cfg.get("descripcion", ""), "email": c["email"],
-         "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "email": c["email"],
-                           "telephone": c["telefono"], "areaServed": "ES", "availableLanguage": "es"}]}
+         "description": S.cfg.get("descripcion", ""), "email": c["email"], "contactPoint": [punto]}
     redes = [u for u in S.cfg.get("redes", {}).values() if u]
     if redes:
         d["sameAs"] = redes

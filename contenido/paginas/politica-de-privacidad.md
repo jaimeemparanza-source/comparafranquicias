@@ -1,33 +1,39 @@
 ---
 titulo: Política de privacidad
-resumen: Cómo tratamos los datos personales que nos facilitas a través de los formularios.
+resumen: Cómo tratamos los datos personales que nos envías a través de la web.
 ---
-
-> Plantilla orientativa. Completa los datos entre corchetes y revísala con un asesor legal antes de publicar.
 
 ## Responsable del tratamiento
 
-[Razón social], con NIF [NIF] y domicilio en [Dirección]. Contacto: [Email de privacidad].
+%TITULAR%, con NIF %NIF% y domicilio en %DOMICILIO%. Contacto: %EMAIL%.
+
+## Cómo nos llegan tus datos
+
+Esta web no guarda en ningún servidor lo que escribes en sus formularios. Al pulsar el botón de envío se abre tu programa de correo con el mensaje preparado, y eres tú quien decide enviarlo a %EMAIL%.
 
 ## Qué datos tratamos y para qué
 
-- **Solicitudes de información a franquicias:** nombre, email, teléfono, provincia y mensaje, para enviar tu solicitud a la marca o marcas que elijas.
-- **Reserva de reuniones:** los datos anteriores y la fecha y franja elegidas, para organizar la reunión con la marca.
-- **Newsletter:** tu email, para enviarte las publicaciones del portal.
-- **Contacto y registro de marcas:** los datos del formulario, para responder a tu consulta.
+- **Consultas y avisos de franquicias:** tu nombre, tu email, tu provincia y lo que nos cuentes, para responderte o avisarte de marcas que encajen contigo.
+- **Newsletter:** tu email, para enviarte las publicaciones del portal hasta que pidas la baja.
+- **Marcas y anunciantes:** los datos de contacto y de la marca, para responderte y, en su caso, actualizar su ficha o prepararte una propuesta.
+- **Opiniones:** tu nombre y tu texto, para revisarlo y publicarlo si cumple las normas de la web. Tu email no se publica.
 
 ## Base jurídica
 
-El consentimiento que das al enviar cada formulario y, en su caso, la aplicación de medidas precontractuales a petición tuya.
+Tu consentimiento al escribirnos y, en el caso de marcas y anunciantes, la aplicación de medidas precontractuales a petición tuya.
 
 ## Destinatarios
 
-Cuando solicitas información a una franquicia, tus datos se comunican a esa marca para que pueda contactarte. No se ceden a otros terceros salvo obligación legal. Los proveedores tecnológicos que nos prestan servicio actúan como encargados del tratamiento.
+No cedemos tus datos a terceros salvo obligación legal, y no los comunicamos a las franquicias del directorio: si te interesa una marca, contacta con ella desde su web oficial. En el envío de los mensajes intervienen tu proveedor de correo y el nuestro.
+
+## Datos técnicos de la navegación
+
+La web se aloja en GitHub Pages (GitHub, Inc.), que registra datos técnicos de las visitas, como la dirección IP, por motivos de seguridad. Las tipografías se cargan desde Google Fonts, que también recibe la dirección IP de quien visita la web.
 
 ## Conservación
 
-Conservamos los datos mientras sean necesarios para la finalidad para la que se recogieron y durante los plazos legales aplicables.
+Conservamos los mensajes mientras sean necesarios para atender tu consulta y, después, durante los plazos legales aplicables. Los datos de la newsletter, hasta que pidas la baja.
 
 ## Tus derechos
 
-Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a [Email de privacidad]. También puedes reclamar ante la Agencia Española de Protección de Datos en [www.aepd.es](https://www.aepd.es).
+Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a %EMAIL%. También puedes reclamar ante la Agencia Española de Protección de Datos en [www.aepd.es](https://www.aepd.es).

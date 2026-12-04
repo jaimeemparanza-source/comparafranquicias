@@ -3,17 +3,14 @@ titulo: Aviso legal
 resumen: Información sobre el titular de este sitio web y las condiciones de uso.
 ---
 
-> Plantilla orientativa. Completa los datos entre corchetes y revisa el texto con un asesor legal antes de publicar.
-
 ## Titular del sitio web
 
-En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular:
+En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), estos son los datos del titular de %WEB%:
 
-- **Titular:** [Razón social]
-- **NIF:** [NIF]
-- **Domicilio:** [Dirección completa]
-- **Correo electrónico:** [Email de contacto]
-- **Datos registrales:** [Registro Mercantil, tomo, folio y hoja]
+- **Titular:** %TITULAR%
+- **NIF:** %NIF%
+- **Domicilio:** %DOMICILIO%
+- **Correo electrónico:** %EMAIL%
 
 ## Condiciones de uso
 
@@ -21,15 +18,19 @@ El acceso a este sitio web es gratuito y supone la aceptación de estas condicio
 
 ## Información sobre franquicias
 
-Los datos de las fichas proceden de las webs oficiales de las marcas, se indican con su fuente y fecha de consulta, no están verificados por ellas y tienen carácter orientativo. No constituyen una oferta ni asesoramiento financiero o jurídico. Antes de cualquier decisión de inversión, solicita la información precontractual y consulta a profesionales independientes.
+Los datos de las fichas proceden de las webs oficiales de las marcas, y en cada ficha se indican la fuente y la fecha de consulta. Las marcas no los han verificado y tienen carácter orientativo: no constituyen una oferta ni asesoramiento financiero o jurídico. Antes de cualquier decisión de inversión, solicita a la marca la información precontractual y consulta a profesionales independientes.
+
+Este sitio no tiene relación comercial con las marcas del directorio, salvo que se indique expresamente, ni tramita solicitudes en su nombre.
 
 ## Propiedad intelectual e industrial
 
-Los textos, diseños y código de este sitio pertenecen a [Razón social] o a sus licenciantes. Las marcas y logotipos de las franquicias pertenecen a sus respectivos titulares.
+Los textos, el diseño y el código de este sitio pertenecen a su titular. Las marcas, nombres comerciales y logotipos de las franquicias citadas pertenecen a sus respectivos dueños y se mencionan solo para identificarlas.
+
+Si representas a una marca y quieres corregir o completar su ficha, escríbenos a %EMAIL%.
 
 ## Responsabilidad
 
-El titular no se hace responsable de las decisiones tomadas a partir de la información publicada ni de los contenidos de sitios web de terceros enlazados.
+El titular no se hace responsable de las decisiones tomadas a partir de la información publicada ni de los contenidos de los sitios web de terceros enlazados.
 
 ## Legislación aplicable
 

@@ -358,9 +358,9 @@ def inicio(S):
   <div class="contenedor">
     {ui.seccion_cab("Hablemos", c["horario"] + ".")}
     <div class="contactos">
-      <div class="contacto-caja"><p class="contacto-t">Si buscas franquicia</p><p>{icono('correo')}<span>{esc(c['email'])}</span></p><p>{icono('telefono')}<span>{esc(c['telefono'])}</span></p></div>
-      <div class="contacto-caja"><p class="contacto-t">Si eres franquiciador</p><p>{icono('correo')}<span>{esc(c['email_marcas'])}</span></p><p><a class="enlace-flecha" href="{S.url('/anunciate/')}">Ver planes {icono('flecha')}</a></p></div>
-      <div class="contacto-caja"><p class="contacto-t">Prensa y comunicación</p><p>{icono('correo')}<span>{esc(c['email_prensa'])}</span></p><p>{icono('pin')}<span>{esc(c['direccion'])}</span></p></div>
+      <div class="contacto-caja"><p class="contacto-t">Si buscas franquicia</p>{ui.linea_contacto('correo', c['email'])}{ui.linea_contacto('telefono', c.get('telefono'))}</div>
+      <div class="contacto-caja"><p class="contacto-t">Si eres franquiciador</p>{ui.linea_contacto('correo', c['email_marcas'])}<p><a class="enlace-flecha" href="{S.url('/anunciate/')}">Ver planes {icono('flecha')}</a></p></div>
+      <div class="contacto-caja"><p class="contacto-t">Prensa y comunicación</p>{ui.linea_contacto('correo', c['email_prensa'])}{ui.linea_contacto('pin', c.get('direccion'))}</div>
     </div>
   </div>
 </section>'''
@@ -1156,7 +1156,7 @@ def anunciate_pagina(S):
                                   extra=f'<div class="pcab-cta"><a class="btn btn-senal" href="#planes">Ver planes</a><a class="btn btn-claro" href="{S.url("/registra-tu-franquicia/")}">Registrar mi marca</a></div>')}
 <section class="seccion"><div class="contenedor"><div class="valores">{valor_html}</div></div></section>
 <section class="seccion seccion--alt" id="planes"><div class="contenedor">
-  {ui.seccion_cab("Elige el impulso que necesita tu expansión", "Precios sin IVA. Puedes cambiar de plan al terminar la permanencia.")}
+  {ui.seccion_cab("Elige el impulso que necesita tu expansión", "Cuéntanos tus objetivos y te enviaremos una propuesta con el precio de cada plan.")}
   <div class="planes">{"".join(planes)}</div>
   <h3 class="mt">Compara los planes</h3>
   <div class="tabla-scroll"><table class="tabla-planes"><thead><tr><th scope="col">Incluye</th>{cab}</tr></thead><tbody>{filas}</tbody></table></div>
@@ -1225,9 +1225,9 @@ def contacto_pagina(S):
     cuerpo = f'''{ui.cabecera_pagina(S, titulo="Contacto", eyebrow="Hablemos", ruta_migas=m, intro=esc(c["horario"]) + ".")}
 <section class="seccion"><div class="contenedor dos-col dos-col--lead">
   <div class="contactos contactos--columna">
-    <div class="contacto-caja"><p class="contacto-t">Si buscas franquicia</p><p>{icono('correo')}<span>{esc(c['email'])}</span></p><p>{icono('telefono')}<span>{esc(c['telefono'])}</span></p></div>
-    <div class="contacto-caja"><p class="contacto-t">Si eres franquiciador</p><p>{icono('correo')}<span>{esc(c['email_marcas'])}</span></p></div>
-    <div class="contacto-caja"><p class="contacto-t">Prensa</p><p>{icono('correo')}<span>{esc(c['email_prensa'])}</span></p><p>{icono('pin')}<span>{esc(c['direccion'])}</span></p></div>
+    <div class="contacto-caja"><p class="contacto-t">Si buscas franquicia</p>{ui.linea_contacto('correo', c['email'])}{ui.linea_contacto('telefono', c.get('telefono'))}</div>
+    <div class="contacto-caja"><p class="contacto-t">Si eres franquiciador</p>{ui.linea_contacto('correo', c['email_marcas'])}</div>
+    <div class="contacto-caja"><p class="contacto-t">Prensa</p>{ui.linea_contacto('correo', c['email_prensa'])}{ui.linea_contacto('pin', c.get('direccion'))}</div>
   </div>
   <div class="caja-lead"><h2 class="caja-lead-titulo">Escríbenos</h2><form class="form" data-form="contacto" novalidate>
     <input type="hidden" name="tipo" value="contacto">
@@ -1247,11 +1247,29 @@ def contacto_pagina(S):
     return _pg(S, ruta, html)
 
 
+def _rellenar_legales(S, texto: str) -> str:
+    """Pone en las páginas legales los datos del titular guardados en config.json."""
+    t = S.cfg.get("titular", {})
+    valores = {"%TITULAR%": ("titular.nombre", t.get("nombre", "")), "%NIF%": ("titular.nif", t.get("nif", "")),
+               "%DOMICILIO%": ("titular.domicilio", t.get("domicilio", "")),
+               "%EMAIL%": ("contacto.email", S.cfg.get("contacto", {}).get("email", "")),
+               "%WEB%": ("url", S.dominio.split("//", 1)[-1])}
+    faltan = [campo for marca, (campo, valor) in valores.items() if marca in texto and not valor]
+    if faltan and not S.demo:
+        raise ValueError("Para quitar el modo de prueba faltan estos datos en config.json: " + ", ".join(faltan))
+    for marca, (_, valor) in valores.items():
+        texto = texto.replace(marca, valor or "[pendiente]")
+    analitica = ("Medir visitas de forma agregada con Google Analytics, solo si las aceptas"
+                 if S.cfg.get("analitica", {}).get("ga4_id") else
+                 "Ahora no usamos cookies analíticas. Si las activamos, te pediremos permiso antes")
+    return texto.replace("%ANALITICA%", analitica)
+
+
 def pagina_md(S, clave, ruta, *, indexable=True, lateral=""):
     pag = S.paginas[clave]
     titulo = pag["meta"].get("titulo", clave)
     m = [("Inicio", "/"), (titulo, ruta)]
-    html_cuerpo, _ = _md(S, pag["cuerpo"])
+    html_cuerpo, _ = _md(S, _rellenar_legales(S, pag["cuerpo"]))
     cuerpo = (ui.cabecera_pagina(S, titulo=esc(titulo), intro=esc(pag["meta"].get("resumen", "")), ruta_migas=m)
               + f'<section class="seccion"><div class="contenedor contenedor--texto"><div class="prosa">{html_cuerpo}</div>{lateral}</div></section>')
     html = _doc(S, ruta=ruta, titulo=titulo, descripcion=pag["meta"].get("resumen", ""), cuerpo=cuerpo,

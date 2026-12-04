@@ -275,14 +275,49 @@
     if (el.validity.patternMismatch) return "Revisa el teléfono: escribe al menos 9 cifras.";
     return "Revisa el campo «" + etiqueta(el) + "».";
   }
-  function exito(f, tipo, conectado) {
-    var m = MENSAJES[tipo] || MENSAJES.contacto;
+  /* modo: "enviado" (servicio de formularios), "correo" (se abrió el correo del visitante) o "demo" */
+  function exito(f, tipo, modo) {
+    var m = MENSAJES[tipo] || MENSAJES.contacto, email = esc(CFG.email || "");
     var div = document.createElement("div");
     div.className = "form-exito"; div.setAttribute("role", "status"); div.setAttribute("tabindex", "-1");
-    div.innerHTML = "<strong>" + m[0] + "</strong><p>" + m[1] + "</p>" +
-      (conectado ? "" : '<p class="nota">Modo demostración: este formulario aún no está conectado, así que no se ha enviado nada.</p>');
+    if (modo === "correo") {
+      div.innerHTML = "<strong>Tu mensaje está listo en tu correo</strong><p>Hemos abierto tu programa de correo con el mensaje preparado para " +
+        '<a href="mailto:' + email + '">' + email + "</a>. Revísalo y pulsa Enviar para que nos llegue.</p>" +
+        '<p class="nota">Si no se ha abierto ningún programa de correo, escríbenos directamente a esa dirección.</p>';
+    } else {
+      div.innerHTML = "<strong>" + m[0] + "</strong><p>" + m[1] + "</p>" +
+        (modo === "enviado" ? "" : '<p class="nota">Modo demostración: este formulario aún no está conectado, así que no se ha enviado nada.</p>');
+      f.reset();
+    }
     f.hidden = true; f.parentNode.insertBefore(div, f.nextSibling); div.focus();
-    f.reset();
+  }
+
+  /* Sin servicio de formularios: se abre el correo del visitante con el mensaje ya escrito */
+  var ASUNTOS = {
+    newsletter: "Alta en la newsletter", opinion: "Opinión sobre una franquicia", sector: "Quiero información de franquicias",
+    provincia: "Avisadme de franquicias en mi zona", anunciante: "Quiero anunciar mi franquicia",
+    registro: "Ficha de mi franquicia", contacto: "Consulta desde la web"
+  };
+  function abrirCorreo(f, tipo) {
+    var lineas = [], intereses = [];
+    $$("input, select, textarea", f).forEach(function (el) {
+      if (!el.name || el.type === "hidden" || el.name === "privacidad") return;
+      if (el.type === "checkbox" || el.type === "radio") {
+        if (!el.checked) return;
+        if (el.name === "subsectores") intereses.push(el.value); else lineas.push(etiqueta(el));
+        return;
+      }
+      var v = el.tagName === "SELECT" ? (el.value ? el.options[el.selectedIndex].text : "") : el.value.trim();
+      if (v) lineas.push(etiqueta(el) + ": " + v);
+    });
+    if (intereses.length) lineas.push("Me interesa: " + intereses.join(", "));
+    var h1 = $("h1"), titulo = h1 ? h1.textContent.trim() : document.title;
+    var asunto = ASUNTOS[tipo] || ASUNTOS.contacto;
+    if (tipo === "contacto" && f.elements.asunto) asunto = f.elements.asunto.value;
+    else if (tipo === "registro" && f.elements.marca && f.elements.marca.value) asunto += ": " + f.elements.marca.value;
+    else if (tipo === "sector" || tipo === "provincia" || tipo === "opinion") asunto += ": " + titulo;
+    lineas.push("", "Enviado desde: " + location.href.split("?")[0]);
+    location.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(lineas.join("\n"));
   }
   function initForms() {
     document.addEventListener("submit", function (e) {
@@ -305,10 +340,13 @@
       est.textContent = ""; est.className = "form-estado";
       function fin(ok) {
         boton.disabled = false;
-        if (ok) exito(f, tipo, Boolean(url));
+        if (ok) exito(f, tipo, url ? "enviado" : "demo");
         else { est.textContent = "No hemos podido enviar el formulario. Revisa tu conexión y vuelve a intentarlo, o escríbenos a " + (CFG.email || "nuestro correo") + "."; est.className = "form-estado error"; }
       }
-      if (!url) { setTimeout(function () { fin(true); }, 350); return; }
+      if (!url) {
+        if (!CFG.demo && CFG.email) { abrirCorreo(f, tipo); boton.disabled = false; exito(f, tipo, "correo"); return; }
+        setTimeout(function () { fin(true); }, 350); return;
+      }
       fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(datos) })
         .then(function (r) { fin(r.ok); }).catch(function () { fin(false); });
     });
