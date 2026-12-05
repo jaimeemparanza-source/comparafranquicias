@@ -5,7 +5,12 @@ resumen: Cómo tratamos los datos personales que nos envías a través de la web
 
 ## Responsable del tratamiento
 
-%TITULAR%, con NIF %NIF% y domicilio en %DOMICILIO%. Contacto: %EMAIL%.
+El responsable del tratamiento de los datos es el titular de %WEB%:
+
+- **Titular:** %TITULAR%
+- **NIF:** %NIF%
+- **Domicilio:** %DOMICILIO%
+- **Contacto:** %EMAIL%
 
 ## Cómo nos llegan tus datos
 

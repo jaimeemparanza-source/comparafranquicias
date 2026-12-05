@@ -1254,9 +1254,16 @@ def _rellenar_legales(S, texto: str) -> str:
                "%DOMICILIO%": ("titular.domicilio", t.get("domicilio", "")),
                "%EMAIL%": ("contacto.email", S.cfg.get("contacto", {}).get("email", "")),
                "%WEB%": ("url", S.dominio.split("//", 1)[-1])}
+    if not valores["%EMAIL%"][1] and not S.demo:
+        raise ValueError("Para quitar el modo de prueba falta el email de contacto en config.json (contacto.email).")
     faltan = [campo for marca, (campo, valor) in valores.items() if marca in texto and not valor]
     if faltan and not S.demo:
-        raise ValueError("Para quitar el modo de prueba faltan estos datos en config.json: " + ", ".join(faltan))
+        # El titular decidió no publicarlos: se omiten esas líneas y se deja constancia en la compilación
+        aviso = "Faltan en el aviso legal y la privacidad (la LSSI y el RGPD los exigen): " + ", ".join(faltan)
+        if aviso not in S.avisos:
+            S.avisos.append(aviso)
+        texto = "\n".join(l for l in texto.split("\n")
+                          if not any(m in l and not v for m, (_, v) in valores.items()))
     for marca, (_, valor) in valores.items():
         texto = texto.replace(marca, valor or "[pendiente]")
     analitica = ("Medir visitas de forma agregada con Google Analytics, solo si las aceptas"
