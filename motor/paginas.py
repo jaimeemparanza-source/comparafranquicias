@@ -51,6 +51,9 @@ def bloque_franquicias(S, params) -> str:
     lista = list(S.franquicias)
     if params.get("sector"):
         lista = [f for f in lista if f["sector"] == params["sector"]]
+    if params.get("subsector"):
+        # Se indica con el slug del subsector, p. ej. subsector=cuidado-de-mayores
+        lista = [f for f in lista if f["_sub_slug"] == params["subsector"]]
     if params.get("max"):
         lista = [f for f in lista if f["inversion"] is not None and f["inversion"] <= int(params["max"])]
     if params.get("min"):
@@ -839,8 +842,13 @@ def ficha_pagina(S, f):
         desc = f"Franquicia {f['nombre']} ({sub}): {', '.join(detalles)}. Datos de su web oficial, con la fuente enlazada."
     else:
         desc = f"Franquicia {f['nombre']} ({sub}): requisitos, local y contacto según su web oficial, con la fuente enlazada."
-    titulo_seo = (f"Franquicia {f['nombre']}: inversión {minuscula(f['_inv_txt'])} | {S.nombre}" if f["_inv_txt"]
-                  else f"Franquicia {f['nombre']}: condiciones y requisitos | {S.nombre}")
+    if not f["_inv_txt"]:
+        titulo_seo = f"Franquicia {f['nombre']}: condiciones y requisitos | {S.nombre}"
+    elif "inversion" in normalizar(f["_inv_txt"]):
+        # Textos como «Sin inversión en local…»: no se antepone otra vez la palabra
+        titulo_seo = f"Franquicia {f['nombre']}: {minuscula(f['_inv_txt'])} | {S.nombre}"
+    else:
+        titulo_seo = f"Franquicia {f['nombre']}: inversión {minuscula(f['_inv_txt'])} | {S.nombre}"
     html = _doc(S, ruta=ruta, titulo=f"Franquicia {f['nombre']}", titulo_seo=titulo_seo, descripcion=desc,
                 cuerpo=cuerpo, clase="pagina-ficha", jsonld=[seo.migas(S, m), seo.ficha(S, f), seo.faq(S, faqs)])
     return _pg(S, ruta, html, lastmod=f["_consultado"] or S.hoy)

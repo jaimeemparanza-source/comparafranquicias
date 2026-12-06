@@ -2131,5 +2131,548 @@
       "https://merkamueble.com/contenido/12-sobre-nosotros"
     ],
     "consultado": "2026-12-03"
+  },
+  {
+    "slug": "masqmenos",
+    "nombre": "MásQMenos",
+    "sector": "hosteleria",
+    "subsector": "Tapas y pintxos",
+    "color": "#A8401A",
+    "lema": "Restauración informal de jamón ibérico y tapas españolas, del grupo Foodbox.",
+    "descripcion": "MásQMenos es una marca de restauración informal de Foodbox centrada en el jamón ibérico y la cocina española: tapas clásicas y actuales, raciones, ensaladas y bocados para distintos momentos del día. Busca locales urbanos con mucho paso de gente, buena visibilidad y capacidad en sala.",
+    "destaca": [
+      "Canon de 24.000 € + IVA y contrato de 12 años",
+      "Foodbox acompaña en la elección del local, el diseño, la apertura y la formación",
+      "La experiencia en restauración no es imprescindible"
+    ],
+    "perfil": "Visión empresarial, capacidad de gestión y aprecio por el producto. La experiencia previa en restauración no es imprescindible.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 150000,
+    "inversion_txt": "Desde 150.000 €",
+    "inversion_nota": "Depende del estado y del tamaño del local.",
+    "canon_entrada": 24000,
+    "canon_txt": "24.000 € + IVA",
+    "royalty": "5 % sobre ventas",
+    "royalty_pct": 5,
+    "publicidad": "1 % al fondo de marketing",
+    "publicidad_pct": 1,
+    "duracion": "12 años",
+    "pais": "España",
+    "empresa": "Foodbox",
+    "contacto": {
+      "email": "franquicias@foodbox.es"
+    },
+    "web": "https://foodbox.es/abre-tu-franquicia/masqmenos",
+    "fuentes": [
+      "https://foodbox.es/abre-tu-franquicia/masqmenos",
+      "https://www.foodbox.es/marcas/masqmenos/"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "lateral",
+    "nombre": "Lateral",
+    "sector": "hosteleria",
+    "subsector": "Restaurantes",
+    "color": "#A8401A",
+    "lema": "Bistró urbano de Foodbox con cocina todo el día y terraza.",
+    "descripcion": "Lateral es un restaurante de tipo bistró de Foodbox con más de 25 años de trayectoria. Ofrece cocina nacional e internacional sin interrupción durante todo el día, para comidas, cenas, brunch, afterwork y eventos, en ubicaciones urbanas de primer nivel con terraza.",
+    "destaca": [
+      "Más de 25 años de trayectoria",
+      "Cocina abierta sin interrupción todo el día",
+      "Contrato de 15 años"
+    ],
+    "perfil": "Visión empresarial y capacidad de gestión. Se valora especialmente la experiencia en gestión de equipos o en restauración.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 650000,
+    "inversion_txt": "Desde 650.000 €",
+    "inversion_nota": "Depende del estado y del tamaño del local, que suele ser grande y con terraza.",
+    "canon_entrada": 40000,
+    "canon_txt": "40.000 € + IVA",
+    "royalty": "5 % sobre ventas",
+    "royalty_pct": 5,
+    "publicidad": "1 % al fondo de marketing",
+    "publicidad_pct": 1,
+    "duracion": "15 años",
+    "pais": "España",
+    "empresa": "Foodbox",
+    "contacto": {
+      "email": "franquicias@foodbox.es"
+    },
+    "web": "https://foodbox.es/abre-tu-franquicia/lateral",
+    "fuentes": [
+      "https://foodbox.es/abre-tu-franquicia/lateral"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "vezzo",
+    "nombre": "Vezzo",
+    "sector": "hosteleria",
+    "subsector": "Italianos",
+    "color": "#A8401A",
+    "lema": "Cocina italiana de servicio rápido para centros comerciales, del grupo Foodbox.",
+    "descripcion": "Vezzo es la marca más reciente de Foodbox: un restaurante italiano de servicio rápido, con cocina abierta, pizza y ensaladas, en el que se pide en el mostrador y hay apoyo en sala. Se dirige a familias, jóvenes y grupos, sobre todo en centros comerciales y zonas de mucho tráfico.",
+    "destaca": [
+      "La marca más joven del grupo Foodbox",
+      "Pensada para centros comerciales y zonas de mucho tráfico",
+      "Contrato de 12 años"
+    ],
+    "perfil": "Iniciativa y capacidad de gestión. No es obligatorio tener experiencia en restauración.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 450000,
+    "inversion_txt": "Desde 450.000 €",
+    "inversion_nota": "Depende del estado y del tamaño del local.",
+    "canon_entrada": 28000,
+    "canon_txt": "28.000 € + IVA",
+    "royalty": "5 % sobre ventas",
+    "royalty_pct": 5,
+    "publicidad": "1 % al fondo de marketing",
+    "publicidad_pct": 1,
+    "duracion": "12 años",
+    "pais": "España",
+    "empresa": "Foodbox",
+    "contacto": {
+      "email": "franquicias@foodbox.es"
+    },
+    "web": "https://foodbox.es/abre-tu-franquicia/vezzo",
+    "fuentes": [
+      "https://foodbox.es/abre-tu-franquicia/vezzo"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "la-tagliatella",
+    "nombre": "La Tagliatella",
+    "sector": "hosteleria",
+    "subsector": "Italianos",
+    "color": "#A8401A",
+    "lema": "Restaurantes de cocina italiana de AmRest, con cerca de 230 locales.",
+    "descripcion": "La Tagliatella es una cadena de restaurantes de cocina italiana que pertenece a AmRest desde 2011 y abrió su primera franquicia en 2002. Tiene cerca de 230 restaurantes en más de 33 provincias, con servicio en sala, a domicilio y para llevar. Según la marca, más de la mitad de sus franquiciados tiene más de un restaurante.",
+    "destaca": [
+      "Primera franquicia abierta en 2002",
+      "Formación inicial de unas 6 a 8 semanas",
+      "La marca pone al franquiciado en contacto con entidades financieras"
+    ],
+    "perfil": "Espíritu emprendedor y dedicación a cada restaurante. La experiencia en restauración se valora, pero no es imprescindible. Los gastos de viaje y estancia durante la formación corren por cuenta del franquiciado.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 500000,
+    "inversion_txt": "Desde 500.000 €",
+    "inversion_nota": "La marca recomienda contar con unos 2.000 € por m², sin incluir el canon de entrada.",
+    "canon_entrada": 40000,
+    "duracion": "10 años renovables",
+    "superficie": "Unos 300 m² más 100 m² de terraza",
+    "poblacion": "50.000 habitantes (o centros comerciales con 400.000 visitas al mes)",
+    "establecimientos": 230,
+    "red_corta": "Cerca de 230",
+    "red_txt": "Cerca de 230 restaurantes en más de 33 provincias",
+    "pais": "España",
+    "empresa": "AmRest",
+    "zonas": [
+      "*"
+    ],
+    "aviso": "Su página de proceso habla de 3 a 6 meses hasta la apertura y sus preguntas frecuentes, de uno a dos meses: confirma los plazos con la marca.",
+    "web": "https://latagliatella.franchise.amrest.eu/es",
+    "fuentes": [
+      "https://latagliatella.franchise.amrest.eu/es",
+      "https://latagliatella.franchise.amrest.eu/es/proceso",
+      "https://latagliatella.franchise.amrest.eu/es/ventajas"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "popeyes",
+    "nombre": "Popeyes",
+    "sector": "hosteleria",
+    "subsector": "Pollo frito",
+    "color": "#A8401A",
+    "lema": "Pollo frito al estilo de Nueva Orleans, franquiciado en España por Restaurant Brands Europe.",
+    "descripcion": "Popeyes es una cadena de restaurantes especializada en pollo frito al estilo de Nueva Orleans, con más de 4.900 establecimientos en el mundo. En España la desarrolla Restaurant Brands Europe (RBE), que gestiona directamente más del 80 % de los restaurantes de su grupo. Además de la cuota de apertura, RBE indica una cuota de desarrollo de 40.000 $ + IVA para esta marca.",
+    "destaca": [
+      "Contrato de 20 años",
+      "Royalty del 6 % y aportaciones del 5 % a marketing y del 1 % a digital",
+      "El franquiciado busca el local y la marca lo aprueba"
+    ],
+    "perfil": "Amplia experiencia en restauración, conocimiento del mercado y capacidad financiera para afrontar la inversión. RBE no ofrece financiación a sus franquiciados.",
+    "perfiles": [
+      "inversor"
+    ],
+    "canon_txt": "40.000 $ + IVA",
+    "canon_corto": "40.000 $",
+    "royalty": "6 % de las ventas",
+    "royalty_pct": 6,
+    "publicidad": "5 % de marketing y 1 % digital",
+    "publicidad_pct": 6,
+    "duracion": "20 años",
+    "red_corta": "Más de 4.900 (mundo)",
+    "red_txt": "Más de 4.900 establecimientos en el mundo",
+    "pais": "Estados Unidos",
+    "empresa": "Restaurant Brands Europe",
+    "aviso": "La página de RBE expresa las cuotas de apertura en dólares ($), no en euros: confirma la moneda y el importe con la marca.",
+    "web": "https://www.rbeurope.com/abre-tu-franquicia/",
+    "fuentes": [
+      "https://www.rbeurope.com/abre-tu-franquicia/",
+      "https://www.rbeurope.com/"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "tim-hortons",
+    "nombre": "Tim Hortons",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Cafeterías canadienses de café y horneados, franquiciadas en España por Restaurant Brands Europe.",
+    "descripcion": "Tim Hortons es una cadena de cafeterías fundada en Canadá en 1964, con más de 6.000 locales en el mundo, especializada en café de arábica y productos horneados dulces y salados. En España la desarrolla Restaurant Brands Europe (RBE), que publica las cuotas de su franquicia.",
+    "destaca": [
+      "Contrato de 10 años",
+      "Cuota de apertura menor que la de Popeyes, la otra marca de RBE",
+      "Royalty del 6 % y aportaciones del 5 % a marketing y del 1 % a digital"
+    ],
+    "perfil": "Amplia experiencia en restauración, conocimiento del mercado y capacidad financiera para afrontar la inversión. RBE no ofrece financiación a sus franquiciados.",
+    "perfiles": [
+      "inversor"
+    ],
+    "canon_txt": "15.000 $ + IVA",
+    "canon_corto": "15.000 $",
+    "royalty": "6 % de las ventas",
+    "royalty_pct": 6,
+    "publicidad": "5 % de marketing y 1 % digital",
+    "publicidad_pct": 6,
+    "duracion": "10 años",
+    "red_corta": "Más de 6.000 (mundo)",
+    "red_txt": "Más de 6.000 locales en el mundo",
+    "fundacion": 1964,
+    "pais": "Canadá",
+    "empresa": "Restaurant Brands Europe",
+    "aviso": "La página de RBE expresa las cuotas de apertura en dólares ($), no en euros: confirma la moneda y el importe con la marca.",
+    "web": "https://www.rbeurope.com/abre-tu-franquicia/",
+    "fuentes": [
+      "https://www.rbeurope.com/abre-tu-franquicia/",
+      "https://www.rbeurope.com/"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "naturhouse",
+    "nombre": "Naturhouse",
+    "sector": "salud",
+    "subsector": "Dietética y nutrición",
+    "color": "#1F7A6B",
+    "lema": "Centros de dietética y nutrición sin royalty sobre las ventas.",
+    "descripcion": "Naturhouse es una marca española de dietética y nutrición nacida en 1992, con tiendas en España y en otros países. Su franquicia combina el asesoramiento nutricional con la venta de sus productos, en locales pequeños que pueden ser en propiedad o de alquiler.",
+    "destaca": [
+      "Sin royalty sobre ventas: una cuota fija de 600 € + IVA al año",
+      "Locales de 30 a 50 m²",
+      "Zona de exclusividad en la ciudad o su área de influencia"
+    ],
+    "perfil": "La marca pregunta por la formación (nutrición, dietética, farmacia u otras áreas de la salud) y por la experiencia en negocios y atención al cliente, pero su web no indica que ningún requisito sea obligatorio.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 10000,
+    "inversion_txt": "Desde 10.000 €",
+    "royalty": "No hay royalty sobre ventas: se paga una cuota fija de 600 € + IVA al año",
+    "royalty_corto": "600 €/año",
+    "superficie": "De 30 a 50 m², en propiedad o alquiler",
+    "establecimientos": 250,
+    "red_corta": "Más de 250",
+    "red_txt": "Más de 250 tiendas en España y más de 1.400 en el mundo",
+    "fundacion": 1992,
+    "pais": "España",
+    "internacional": true,
+    "aviso": "Su web de franquiciados da cifras distintas de la red (más de 250 y más de 450 tiendas en España) y muestra un copyright de 2022: confirma los datos vigentes.",
+    "web": "https://naturhouse.es/franquicia-naturhouse",
+    "fuentes": [
+      "https://naturhouse.es/franquicia-naturhouse",
+      "https://b2b.naturhouse.es/"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "english-connection",
+    "nombre": "English Connection",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Academias de inglés con un modelo en el que la marca pone la mitad de la inversión.",
+    "descripcion": "English Connection es una red de academias de inglés con más de 120 centros en España y más de 35 años enseñando el idioma; es centro examinador oficial de Cambridge. Ofrece dos modelos: uno de control compartido, en el que la marca aporta la mitad de la inversión, y otro en el que el franquiciado invierte el 100 %.",
+    "destaca": [
+      "Modelo de control compartido: la marca pone el 50 % de la inversión",
+      "Más de 120 academias en España",
+      "Apoyo en la búsqueda del local, el plan de negocio y la selección de personal"
+    ],
+    "perfil": "Personas emprendedoras, preferiblemente con un nivel B2 de inglés. La marca recomienda experiencia en atención al cliente o en gestión de pymes.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 25000,
+    "inversion_txt": "25.000 – 80.000 €",
+    "inversion_nota": "Con control compartido, el franquiciado aporta de 25.000 a 40.000 € y la marca, el resto; con control completo, invierte de 50.000 a 80.000 €. Las cifras incluyen el canon de entrada y dependen del estado del local.",
+    "canon_txt": "Incluido en la inversión",
+    "canon_corto": "Incluido",
+    "superficie": "De 120 a 200 m², preferiblemente",
+    "poblacion": "15.000 habitantes (con flexibilidad)",
+    "establecimientos": 120,
+    "red_corta": "Más de 120",
+    "red_txt": "Más de 120 academias en España",
+    "pais": "España",
+    "aviso": "Las tarjetas de cada modelo piden un nivel B2 de inglés, pero sus preguntas frecuentes dicen que no es obligatorio: confírmalo con la marca.",
+    "contacto": {
+      "email": "info@englishconnection.es"
+    },
+    "web": "https://englishconnection.es/franquicia-english-connection",
+    "fuentes": [
+      "https://englishconnection.es/franquicia-english-connection"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "clarel",
+    "nombre": "Clarel",
+    "sector": "perfumes",
+    "subsector": "Droguerías",
+    "color": "#A0416E",
+    "lema": "Droguerías y perfumerías: la marca entrega una tienda ya abierta y financia el stock.",
+    "descripcion": "Clarel es una cadena de droguería, perfumería y cuidado personal con más de 980 tiendas, de las que más de 230 son franquicias. Su modelo es poco habitual: el franquiciado se hace cargo de una tienda de Clarel que ya funciona, sin invertir en el local ni en el equipamiento, y la marca financia la mercancía.",
+    "destaca": [
+      "Tienda ya en funcionamiento, sin inversión en local ni equipamiento",
+      "La marca financia el stock y los pedidos se pagan el día después de venderlos",
+      "Formación de hasta 6 semanas antes de la apertura"
+    ],
+    "perfil": "No hace falta experiencia en el sector. Se busca orientación a la venta y al cliente, y que el franquiciado lleve la tienda en persona.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion_txt": "Sin inversión en local ni equipamiento",
+    "inversion_nota": "Se piden un aval de contrato, garantías sobre el valor del stock y un fondo de maniobra para las primeras semanas; la marca no publica los importes.",
+    "duracion": "1 año, con prórrogas anuales automáticas",
+    "superficie": "No hace falta aportarlo: la tienda es de Clarel y ya está abierta",
+    "establecimientos": 981,
+    "red_corta": "Más de 980",
+    "red_txt": "Más de 980 tiendas, de ellas más de 230 franquiciadas",
+    "pais": "España",
+    "empresa": "Clarel Beauty",
+    "web": "https://clarel.es/es/pagina-informacion-franquicias",
+    "fuentes": [
+      "https://clarel.es/es/pagina-informacion-franquicias"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "tezenis",
+    "nombre": "Tezenis",
+    "sector": "moda-intima",
+    "subsector": "Lencería",
+    "color": "#B0385A",
+    "lema": "Ropa interior, ropa de casa y pijamas del grupo Calzedonia.",
+    "descripcion": "Tezenis es la marca de ropa interior, ropa para estar en casa y pijamas para mujer, hombre y niño del grupo Calzedonia, nacida en 2003 cerca de Verona (Italia). Busca tiendas de unos 200 m² en zonas comerciales de primer nivel o en centros comerciales con mucho público, en ciudades de al menos 50.000 habitantes.",
+    "destaca": [
+      "Un responsable de zona por cada seis tiendas, de media",
+      "El producto inicial se paga en tres plazos, a 60, 90 y 120 días",
+      "Sistema informático con las ventas y el stock en tiempo real"
+    ],
+    "perfiles": [],
+    "inversion": 260000,
+    "inversion_txt": "260.000 – 290.000 € (tienda de 200 m²)",
+    "inversion_nota": "Unos 1.000 €/m² de mobiliario e instalación (con diseño, transporte y montaje) y de 60.000 a 90.000 € de producto inicial. Se pide además una garantía bancaria de 100.000 € a favor de Calzedonia antes de abrir.",
+    "superficie": "Unos 200 m² (tamaño óptimo)",
+    "poblacion": "50.000 habitantes",
+    "red_corta": "Más de 190 (mundo)",
+    "red_txt": "Más de 190 tiendas, sobre todo en Italia y el resto de Europa",
+    "fundacion": 2003,
+    "pais": "Italia",
+    "empresa": "Grupo Calzedonia",
+    "aviso": "Su página de franquicia está en inglés y el texto parece antiguo: confirma las cifras y el tamaño de la red con la marca.",
+    "web": "https://www.tezenis.com/es/static-franchising.html",
+    "fuentes": [
+      "https://www.tezenis.com/es/static-franchising.html"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "5asec",
+    "nombre": "5àsec",
+    "sector": "lavanderias",
+    "subsector": "Tintorerías",
+    "color": "#1B71A6",
+    "lema": "Tintorerías y cuidado textil de una red internacional fundada en 1968.",
+    "descripcion": "5àsec es una red internacional de tintorerías y lavanderías fundada en 1968, con más de 1.000 puntos de venta en el mundo. En España busca locales en calles principales con mucho paso de gente o en centros comerciales con hipermercado, y acompaña al franquiciado en la elección del local, la obra y la puesta en marcha.",
+    "destaca": [
+      "Formación inicial de 3 semanas y formaciones anuales",
+      "Maquinaria a través de proveedores homologados",
+      "Apoyo en la búsqueda del local y la negociación del alquiler"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 82900,
+    "inversion_txt": "Más de 82.900 € más la obra",
+    "inversion_nota": "Suma del canon de entrada (12.900 €) y de la maquinaria con el mobiliario (más de 70.000 €) que indica la marca. La obra depende del estado del local.",
+    "canon_entrada": 12900,
+    "royalty": "2,5 % (royalty de funcionamiento)",
+    "royalty_pct": 2.5,
+    "publicidad": "1 % de publicidad y otro 1 % de formación",
+    "publicidad_pct": 1,
+    "red_corta": "Más de 1.000 (mundo)",
+    "red_txt": "Más de 1.000 puntos de venta en el mundo",
+    "fundacion": 1968,
+    "pais": "Francia",
+    "aviso": "Las cuotas proceden de una entrada de su blog oficial de mayo de 2023: confirma las vigentes con la marca.",
+    "web": "https://www.5asec-franquicia.es/",
+    "fuentes": [
+      "https://www.5asec-franquicia.es/",
+      "https://blog.5asec.es/resolvemos-dudas-sobre-franquiciarte-con-5asec/",
+      "https://blog.5asec.es/abre-propia-franquicia-tintoreria-lavanderia/"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "interdomicilio",
+    "nombre": "Interdomicilio",
+    "sector": "salud",
+    "subsector": "Cuidado de mayores",
+    "color": "#1F7A6B",
+    "lema": "Agencias de ayuda a domicilio y cuidado de personas mayores.",
+    "descripcion": "Interdomicilio es una red de agencias de ayuda a domicilio, cuidado de personas mayores y limpieza doméstica, con la agencia central en Zaragoza, que forma parte del grupo francés Oui Care desde 2017. Según la marca, la inversión inicial y los costes fijos son reducidos, y en muchos casos no hace falta un local a pie de calle.",
+    "destaca": [
+      "No se pide experiencia previa en el sector",
+      "Software de gestión propio y captación de clientes para la red",
+      "Formación inicial y seguimiento continuo"
+    ],
+    "perfil": "Implicación, ganas de emprender y orientación a las personas y las familias. No se pide experiencia previa en el sector.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "superficie": "En muchos casos no hace falta un local a pie de calle",
+    "establecimientos": 70,
+    "red_corta": "Más de 70",
+    "red_txt": "Más de 70 agencias en España y en otros países",
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Grupo Oui Care",
+    "aviso": "Su web da cifras distintas del tamaño de la red (más de 70 agencias y más de 90 franquicias): confirma el dato con la marca.",
+    "contacto": {
+      "telefono": "900 102 169"
+    },
+    "web": "https://www.interdomicilio.com/franquicia-interdomicilio/",
+    "fuentes": [
+      "https://www.interdomicilio.com/franquicia-interdomicilio/",
+      "https://www.interdomicilio.com/franquicias-ayuda-domicilio/"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "peluquerias-low-cost",
+    "nombre": "Peluquerías Low Cost",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Cadena de peluquerías de precio bajo con más de 600 salones en España.",
+    "descripcion": "Peluquerías Low Cost es una cadena española de peluquerías de precio reducido con más de 600 salones en España. La marca destaca que compra el producto directamente a fábrica, sin intermediarios, y que tiene un acuerdo con BBVA para dar condiciones de financiación preferentes a sus franquiciados.",
+    "destaca": [
+      "Más de 600 salones en España",
+      "Financiación preferente con BBVA",
+      "Según la marca, la franquicia puede estar en marcha en menos de 4 semanas"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 600,
+    "red_corta": "Más de 600",
+    "red_txt": "Más de 600 salones en España",
+    "pais": "España",
+    "contacto": {
+      "email": "info@peluqueriaslowcost.com"
+    },
+    "web": "https://peluqueriaslowcost.com/abre-tu-franquicia/",
+    "fuentes": [
+      "https://peluqueriaslowcost.com/abre-tu-franquicia/",
+      "https://peluqueriaslowcost.com/"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "snap-fitness",
+    "nombre": "Snap Fitness",
+    "sector": "gimnasios",
+    "subsector": "Gimnasios 24 horas",
+    "color": "#B9352A",
+    "lema": "Gimnasios de una red internacional con cerca de 1.000 centros en más de 20 países.",
+    "descripcion": "Snap Fitness es una cadena internacional de gimnasios nacida en 2003, con cerca de 1.000 centros en más de 20 países de América, Europa, Oriente Medio y Asia-Pacífico. Su página de franquicia para España describe el acompañamiento al franquiciado en la financiación, la búsqueda del local, la contratación y la apertura, pero no publica cifras para España.",
+    "destaca": [
+      "Cerca de 1.000 gimnasios en más de 20 países",
+      "Apoyo en la financiación, el local, la contratación y la apertura",
+      "Proceso en cuatro fases, de la presentación a la apertura"
+    ],
+    "perfiles": [],
+    "red_corta": "Cerca de 1.000 (mundo)",
+    "red_txt": "Cerca de 1.000 gimnasios en más de 20 países",
+    "fundacion": 2003,
+    "pais": "Estados Unidos",
+    "empresa": "Lift Brands",
+    "aviso": "Su página de franquicia para España está en inglés y solo cita cifras de inversión de Estados Unidos y Canadá: pide a la marca las condiciones para España.",
+    "web": "https://www.snapfitness.com/es/why-franchise-with-snap-fitness",
+    "fuentes": [
+      "https://www.snapfitness.com/es/why-franchise-with-snap-fitness"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "cash-converters",
+    "nombre": "Cash Converters",
+    "sector": "reciclaje",
+    "subsector": "Segunda mano",
+    "color": "#3F7A2E",
+    "lema": "Tiendas de compraventa de productos de segunda mano.",
+    "descripcion": "Cash Converters es una cadena de tiendas de compraventa de productos de segunda mano. En España y Portugal tiene 80 tiendas en más de 50 ciudades, de las que 45 son franquicias, y suma más de 30 años de experiencia.",
+    "destaca": [
+      "80 tiendas en España y Portugal, 45 de ellas franquiciadas",
+      "Más de 30 años de experiencia",
+      "Tecnología propia para la gestión de la tienda"
+    ],
+    "perfiles": [],
+    "establecimientos": 80,
+    "red_corta": "80 tiendas",
+    "red_txt": "80 tiendas en España y Portugal, 45 de ellas franquicias",
+    "pais": "Australia",
+    "web": "https://www.cashconverters.es/es/es/franquicias/",
+    "fuentes": [
+      "https://www.cashconverters.es/es/es/franquicias/"
+    ],
+    "consultado": "2026-12-05"
+  },
+  {
+    "slug": "panishop",
+    "nombre": "Panishop",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panaderías y cafeterías de masa madre con una tradición panadera que empezó en 1902.",
+    "descripcion": "Panishop es un concepto de panadería y cafetería nacido de una tradición panadera familiar que se remonta a 1902. Tiene más de 40 establecimientos entre propios y franquiciados, más de 300 referencias de producto y dos centros de producción, y sus tiendas abren todos los días del año.",
+    "destaca": [
+      "Más de 40 establecimientos entre propios y franquiciados",
+      "Centro de formación y software de gestión propios",
+      "Distribución logística que simplifica la reposición de las tiendas"
+    ],
+    "perfiles": [],
+    "establecimientos": 40,
+    "red_corta": "Más de 40",
+    "red_txt": "Más de 40 establecimientos entre propios y franquiciados",
+    "pais": "España",
+    "web": "https://panishop.com/franquicias_panaderias/",
+    "fuentes": [
+      "https://panishop.com/franquicias_panaderias/"
+    ],
+    "consultado": "2026-12-05"
   }
 ]

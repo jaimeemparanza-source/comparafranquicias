@@ -29,6 +29,6 @@ La población española envejece y muchas personas mayores prefieren seguir vivi
 - Cómo se seleccionan y forman los cuidadores, y quién responde ante una incidencia.
 - Qué seguros incluye el modelo.
 
-## Marcas del sector salud en el directorio
+## Marcas de cuidado de mayores en el directorio
 
-{{franquicias sector=salud orden=inversion}}
+{{franquicias sector=salud subsector=cuidado-de-mayores orden=inversion}}
