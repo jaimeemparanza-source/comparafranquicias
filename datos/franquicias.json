@@ -2674,5 +2674,481 @@
       "https://panishop.com/franquicias_panaderias/"
     ],
     "consultado": "2026-12-05"
+  },
+  {
+    "slug": "la-surena",
+    "nombre": "La Sureña",
+    "sector": "hosteleria",
+    "subsector": "Cervecerías",
+    "color": "#A8401A",
+    "lema": "Cervecería de jarras y tapas a precios ajustados, del Grupo Restalia.",
+    "descripcion": "La Sureña es la cervecería del Grupo Restalia, el grupo de 100 Montaditos, pensada para tomar jarras de cerveza con tapas y raciones a precios ajustados. La marca nació en 2010 y también está en Portugal. Restalia ofrece varios formatos: local independiente, local estándar de 80 a 200 m² y espacio en zonas de restauración, además de quioscos y food trucks con una inversión menor.",
+    "destaca": [
+      "Canon de 30.000 € + IVA y contrato de 5 + 5 años",
+      "Formatos de 80 a 200 m², zona de restauración, quiosco o food truck",
+      "No se pide experiencia previa en hostelería"
+    ],
+    "perfil": "Restalia no pide experiencia previa: forma al franquiciado y a su equipo, le asigna un asesor, le ayuda a buscar el local y a conseguir financiación con bancos, y le da proveedores homologados para la obra.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 190000,
+    "inversion_txt": "190.000 – 200.000 €",
+    "inversion_nota": "La página en inglés indica una inversión desde 190.000 € y la página en español, a partir de 200.000 €.",
+    "canon_entrada": 30000,
+    "canon_txt": "30.000 € + IVA",
+    "royalty": "5,25 %",
+    "royalty_pct": 5.25,
+    "duracion": "5 + 5 años",
+    "superficie": "Desde 120 m² más terraza (formato estándar de 80 a 200 m²)",
+    "fundacion": 2010,
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Grupo Restalia",
+    "aviso": "Las páginas de Restalia no coinciden en todas las cifras: la española indica un royalty del 5,25 % y una inversión a partir de 200.000 €, y la inglesa, un 5 % y desde 190.000 €. Aquí se muestra el royalty de la página en español; confirma las condiciones vigentes con la marca.",
+    "web": "https://quieroserfranquiciado.gruporestalia.com/es/cerveceria-la-surena",
+    "fuentes": [
+      "https://quieroserfranquiciado.gruporestalia.com/es/cerveceria-la-surena",
+      "https://quieroserfranquiciado.gruporestalia.com/en/cerveceria-la-surena-jarras-y-tapas"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "panther-organic-coffee",
+    "nombre": "Panther Organic Coffee",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Cafeterías de café ecológico del Grupo Restalia, en locales de 90 a 150 m².",
+    "descripcion": "Panther Organic Coffee es la cadena de cafeterías de café ecológico del Grupo Restalia, el grupo de 100 Montaditos y La Sureña. Funciona desde 2019 y su franquicia pide locales de 90 a 150 m². Restalia acompaña al franquiciado en la búsqueda del local, la obra, la formación y la financiación.",
+    "destaca": [
+      "Canon de 40.000 € + IVA en España",
+      "Royalty del 7 % y contrato de 5 + 5 años",
+      "Locales de 90 a 150 m²"
+    ],
+    "perfil": "Restalia no pide experiencia previa: forma al franquiciado y a su equipo, le asigna un asesor, le ayuda a buscar el local y a conseguir financiación con bancos, y le da proveedores homologados para la obra.",
+    "perfiles": [
+      "inversor"
+    ],
+    "canon_entrada": 40000,
+    "canon_txt": "40.000 € + IVA",
+    "royalty": "7 %",
+    "royalty_pct": 7,
+    "duracion": "5 + 5 años",
+    "superficie": "De 90 a 150 m²",
+    "fundacion": 2019,
+    "pais": "España",
+    "empresa": "Grupo Restalia",
+    "aviso": "La página de la marca solo muestra una inversión de referencia común a todo el Grupo Restalia, que aquí no se incluye.",
+    "web": "https://quieroserfranquiciado.gruporestalia.com/en/panther",
+    "fuentes": [
+      "https://quieroserfranquiciado.gruporestalia.com/en/panther"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "udon",
+    "nombre": "UDON",
+    "sector": "hosteleria",
+    "subsector": "Asiáticos",
+    "color": "#A8401A",
+    "lema": "Restaurantes de cocina asiática con más de 80 locales, la mayoría de multifranquiciados.",
+    "descripcion": "UDON es una cadena española de restaurantes de cocina asiática fundada en 2004 como empresa familiar. Tiene más de 80 puntos de venta, nueve de ellos propios, en España, Andorra, Portugal y varios países de América. Trabaja en centros comerciales, calles comerciales y aeropuertos, con y sin servicio en mesa, y su central ayuda a buscar el local.",
+    "destaca": [
+      "El 84 % de sus locales los gestionan multifranquiciados",
+      "Formatos para centro comercial, calle y aeropuerto, con o sin servicio en mesa",
+      "La marca estima un retorno de la inversión de unos 3 años"
+    ],
+    "perfil": "Su web no detalla requisitos. Destaca que la mayor parte de su red está en manos de franquiciados con varios restaurantes.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 350000,
+    "inversion_txt": "Desde 350.000 €",
+    "inversion_nota": "Es una inversión aproximada, según la marca.",
+    "royalty": "6 %",
+    "royalty_pct": 6,
+    "establecimientos": 80,
+    "red_corta": "Más de 80",
+    "red_txt": "Más de 80 puntos de venta entre España y el extranjero, nueve de ellos propios",
+    "fundacion": 2004,
+    "pais": "España",
+    "internacional": true,
+    "aviso": "El plazo de retorno de la inversión de unos 3 años es una estimación de la propia marca.",
+    "web": "https://www.udon.com/franquicias",
+    "fuentes": [
+      "https://www.udon.com/franquicias",
+      "https://www.udon.com/en/franchises"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "curves",
+    "nombre": "Curves",
+    "sector": "gimnasios",
+    "subsector": "Boutique fitness",
+    "color": "#B9352A",
+    "lema": "Clubes de fitness para mujeres con un circuito de máquinas de resistencia.",
+    "descripcion": "Curves es una cadena de clubes de fitness femenino con más de 30 años de trayectoria y presencia en más de 40 países. Sus clubes son compactos, necesitan bastante menos superficie que un gimnasio clásico y funcionan con un circuito de máquinas de resistencia. Cada zona se concede a un único franquiciado, y la marca da formación inicial, apoyo en la apertura y seguimiento del negocio.",
+    "destaca": [
+      "Canon de 27.900 € y equipamiento de unos 27.000 €",
+      "No se exige experiencia previa",
+      "Cada zona se concede a un único franquiciado"
+    ],
+    "perfil": "No se exige experiencia previa en fitness ni en gestión de negocios. Curves no presta dinero, pero indica que los bancos suelen financiar hasta cerca del 70 %, según el perfil.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 100000,
+    "inversion_txt": "100.000 – 150.000 €",
+    "inversion_nota": "La marca anuncia la franquicia «por 54.900 €», que corresponden al canon (27.900 €) y al equipamiento (unos 27.000 €); la misma página sitúa la inversión total entre 100.000 y 150.000 €.",
+    "canon_entrada": 27900,
+    "canon_txt": "27.900 €",
+    "red_corta": "En más de 40 países",
+    "red_txt": "Presente en más de 40 países",
+    "pais": "Estados Unidos",
+    "empresa": "Curves Europe B.V.",
+    "aviso": "Según Curves, el royalty y la aportación de marketing dependen del país y los facilita su equipo de franquicias.",
+    "web": "https://www.curves.eu/es/crea-tu-franquicia-curves/",
+    "fuentes": [
+      "https://www.curves.eu/es/crea-tu-franquicia-curves/",
+      "https://www.curves.eu/es/coste-franquicia-curves/",
+      "https://www.curves.eu/es/franquicia-gimnasio-vs-independiente/"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "carls-jr",
+    "nombre": "Carl's Jr.",
+    "sector": "hosteleria",
+    "subsector": "Hamburgueserías",
+    "color": "#A8401A",
+    "lema": "Hamburgueserías de una marca con más de 4.000 restaurantes, desarrollada en España por Grupo Galería.",
+    "descripcion": "Carl's Jr. es una cadena de hamburgueserías con más de 80 años de historia y más de 4.000 restaurantes en más de 40 países. En España la desarrolla Grupo Galería, con sede en Madrid, dentro de un plan de expansión que se marcó llegar a 100 restaurantes en 2025. Según la marca, la mitad de sus franquiciados repite con otro restaurante.",
+    "destaca": [
+      "Más de 4.000 restaurantes en más de 40 países",
+      "El 50 % de sus franquiciados repite",
+      "Grupo Galería gestiona la marca en España"
+    ],
+    "perfil": "La marca pregunta a los candidatos si pueden invertir más de 450.000 € entre recursos propios y financiación y si tienen local propio o alquilado.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 450000,
+    "inversion_txt": "Más de 450.000 €",
+    "inversion_nota": "Es la capacidad de inversión por la que la marca pregunta a los candidatos (recursos propios más financiación); no publica un desglose.",
+    "red_corta": "Más de 4.000 (mundo)",
+    "red_txt": "Más de 4.000 restaurantes en más de 40 países",
+    "pais": "Estados Unidos",
+    "empresa": "Grupo Galería",
+    "aviso": "Su página de franquicia mantiene el objetivo de llegar a 100 restaurantes en 2025 y muestra un copyright de 2023, así que puede no estar al día.",
+    "contacto": {
+      "email": "info@grupogaleria.com"
+    },
+    "web": "https://carlsjr.es/abre-una-franquicia-con-nosotros/",
+    "fuentes": [
+      "https://carlsjr.es/abre-una-franquicia-con-nosotros/",
+      "https://carlsjr.es/abrir-una-franquicia-rb/"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "tony-romas",
+    "nombre": "Tony Roma's",
+    "sector": "hosteleria",
+    "subsector": "Restaurantes",
+    "color": "#A8401A",
+    "lema": "Restaurantes de cocina americana, presentes en España desde 1994.",
+    "descripcion": "Tony Roma's es una cadena de restaurantes de cocina americana nacida en 1972, con más de 400 restaurantes en el mundo, el 90 % de ellos franquiciados. Fue el primer restaurante 100 % americano en abrir en España, en 1994. Su central en España es Grupo Galería, que también gestiona Carl's Jr.",
+    "destaca": [
+      "Más de 400 restaurantes en el mundo, el 90 % franquiciados",
+      "En España desde 1994",
+      "La mitad de sus franquiciados tiene más de un restaurante"
+    ],
+    "perfil": "Solidez financiera, formación profesional y empresarial y capacidad para gestionar el negocio con el apoyo de la central. La marca advierte de que la inversión es elevada y debe estar bien respaldada.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 300000,
+    "inversion_txt": "Más de 300.000 €",
+    "inversion_nota": "Es la capacidad de inversión por la que la marca pregunta a los candidatos (recursos propios más financiación); no publica un desglose.",
+    "red_corta": "Más de 400 (mundo)",
+    "red_txt": "Más de 400 restaurantes en el mundo, el 90 % de ellos franquiciados",
+    "fundacion": 1972,
+    "pais": "Estados Unidos",
+    "empresa": "Grupo Galería",
+    "aviso": "Su web cita 31 países en una página y más de 25 en otra, y mantiene un objetivo de expansión para 2023: confirma los datos vigentes con la marca.",
+    "web": "https://tonyromas.es/abrir-franquicia-tony-romas/",
+    "fuentes": [
+      "https://tonyromas.es/abrir-franquicia-tony-romas/",
+      "https://tonyromas.es/abrir-franquicia-tony-romas/perfil-de-franquiciado/",
+      "https://tonyromas.es/abrir-franquicia-tony-romas/negocio-con-marca-tony-romas/"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "taco-bell",
+    "nombre": "Taco Bell",
+    "sector": "hosteleria",
+    "subsector": "Mexicanos",
+    "color": "#A8401A",
+    "lema": "Comida rápida de inspiración mexicana, franquiciada en España por Casual Brands Group.",
+    "descripcion": "Taco Bell es una cadena de comida rápida inspirada en la cocina mexicana que pertenece a Yum! Brands, el grupo de KFC y Pizza Hut. En España su franquicia la gestiona Restabell Franquicias, del grupo Casual Brands Group, que presenta el modelo como probado durante más de 10 años en el mercado español.",
+    "destaca": [
+      "Respaldo de Casual Brands Group y de Yum! Brands",
+      "Formación continua y proveedores seleccionados",
+      "Campañas de comunicación y marketing nacionales"
+    ],
+    "perfil": "La marca pide un compromiso total con sus estándares de servicio, calidad, limpieza y seguridad alimentaria; no publica otros requisitos.",
+    "perfiles": [],
+    "pais": "Estados Unidos",
+    "empresa": "Restabell Franquicias (Casual Brands Group)",
+    "web": "https://tacobell.es/es/franquicias",
+    "fuentes": [
+      "https://tacobell.es/es/franquicias"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "pizzerias-carlos",
+    "nombre": "Pizzerías Carlos",
+    "sector": "hosteleria",
+    "subsector": "Pizzerías",
+    "color": "#A8401A",
+    "lema": "Pizzerías con sala, reparto propio y obrador que elabora las bases cada día.",
+    "descripcion": "Pizzerías Carlos es una cadena de pizzerías que combina restaurante y reparto a domicilio con un canal propio desde sus inicios. Elabora y hornea cada día las bases de pizza en su obrador y tiene una carta que va más allá de la pizza. Según la marca, el 40 % de las ventas se hace en el local y más del 40 % de sus franquiciados tiene más de un establecimiento.",
+    "destaca": [
+      "Canon de 25.000 €, royalty del 5 % y 2 % de marketing",
+      "Cuatro semanas de formación en uno de sus restaurantes",
+      "Locales tipo de 160 m² en esquina, con terraza"
+    ],
+    "perfil": "Busca empresarios y franquiciados; su web no detalla más requisitos. La central ayuda a elegir la ubicación con herramientas de geolocalización y datos socioeconómicos.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 300000,
+    "inversion_txt": "Desde 300.000 €",
+    "canon_entrada": 25000,
+    "royalty": "5 %",
+    "royalty_pct": 5,
+    "publicidad": "2 % de las ventas al fondo de marketing",
+    "publicidad_pct": 2,
+    "superficie": "Unos 160 m² en esquina, con salida de humos y terraza",
+    "poblacion": "Más de 60.000 habitantes",
+    "establecimientos": 90,
+    "red_corta": "Más de 90",
+    "red_txt": "Más de 90 establecimientos en España",
+    "pais": "España",
+    "aviso": "Su web muestra «+90 %» junto a «establecimientos abiertos en toda España»; aquí se interpreta como más de 90 locales.",
+    "web": "https://www.pizzeriascarlos.es/abre-tu-propia-franquicia/",
+    "fuentes": [
+      "https://www.pizzeriascarlos.es/abre-tu-propia-franquicia/"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "la-famiglia",
+    "nombre": "La Famiglia se sienta a la mesa",
+    "sector": "hosteleria",
+    "subsector": "Italianos",
+    "color": "#A8401A",
+    "lema": "Restaurantes italianos nacidos en Zaragoza en el año 2000, con más de 75 locales.",
+    "descripcion": "La Famiglia se sienta a la mesa es una cadena de restaurantes de cocina italiana nacida en el año 2000, con sede en Zaragoza. Tiene más de 75 locales en España, Andorra y Portugal, donde trabaja con una master franquicia. Cuenta con obrador propio, negocia con los proveedores en nombre de sus franquiciados y forma a su equipo antes de la apertura.",
+    "destaca": [
+      "Canon de 32.000 € + IVA y contrato de 10 años",
+      "Royalty del 5 %, o del 4 % para multifranquiciados",
+      "El 60 % de sus franquiciados tiene más de un local"
+    ],
+    "perfil": "Busca perfiles de empresario gestor y franquiciados de tipo familiar. La marca ofrece facilidades de financiación con varias entidades bancarias.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 350000,
+    "inversion_txt": "Desde 350.000 €",
+    "inversion_nota": "Depende del estado y del tamaño del local.",
+    "canon_entrada": 32000,
+    "canon_txt": "32.000 € + IVA",
+    "royalty": "5 % sobre ventas (4 % para multifranquiciados)",
+    "royalty_pct": 5,
+    "publicidad": "1 % sobre ventas",
+    "publicidad_pct": 1,
+    "duracion": "10 años",
+    "poblacion": "50.000 habitantes",
+    "establecimientos": 75,
+    "red_corta": "Más de 75",
+    "red_txt": "Más de 75 locales en España, Andorra y Portugal (más de 85, según su página en español)",
+    "fundacion": 2000,
+    "pais": "España",
+    "internacional": true,
+    "empresa": "La Famiglia Franchises",
+    "aviso": "La antigua web de La Mafia se sienta a la mesa (lamafia.es) redirige ahora a la de La Famiglia se sienta a la mesa, que tiene la misma sede en Zaragoza y el mismo año de origen. Sus páginas en español e inglés no coinciden en el tamaño de la red (más de 85 y más de 75 locales).",
+    "web": "https://lafamigliarestaurantes.com/franquicias/",
+    "fuentes": [
+      "https://lafamigliarestaurantes.com/franquicias/",
+      "https://lafamigliarestaurantes.com/en/franchises/"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "mrw",
+    "nombre": "MRW",
+    "sector": "transporte",
+    "subsector": "Mensajería urgente",
+    "color": "#B04E1E",
+    "lema": "Transporte urgente de capital español, con más de 550 franquicias desde 1977.",
+    "descripcion": "MRW es una empresa de transporte urgente de capital 100 % español fundada en 1977. Trabaja con más de 550 franquicias y 58 plataformas logísticas en España, Andorra, Gibraltar y Portugal, y se presenta como la mayor red privada de transporte urgente del país. Más de 10.000 personas están vinculadas a la marca.",
+    "destaca": [
+      "Más de 550 franquicias y 58 plataformas logísticas",
+      "Casi 50 años de historia",
+      "Más de 3.500 vehículos en la red"
+    ],
+    "perfil": "Su formulario de solicitud pregunta por la experiencia del candidato con franquiciados o equipos propios y por si tiene la capacitación profesional para el transporte de mercancías.",
+    "perfiles": [],
+    "establecimientos": 550,
+    "red_corta": "Más de 550",
+    "red_txt": "Más de 550 franquicias y 58 plataformas logísticas en España, Andorra, Gibraltar y Portugal",
+    "fundacion": 1977,
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Grupo MRW",
+    "web": "https://www.mrw.es/oficina_transporte_urgente/MRW_solicitud_franquicia.asp",
+    "fuentes": [
+      "https://www.mrw.es/oficina_transporte_urgente/MRW_solicitud_franquicia.asp",
+      "https://blog.mrw.es/ventajas-de-ser-franquiciado-mrw/",
+      "https://www.mrw.es/empresa_mensajeria_urgente/MRW_empresa_paqueteria.asp"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "nacex",
+    "nombre": "NACEX",
+    "sector": "transporte",
+    "subsector": "Mensajería urgente",
+    "color": "#B04E1E",
+    "lema": "Mensajería urgente del grupo Logista, con más de 300 franquicias.",
+    "descripcion": "NACEX es una empresa de mensajería urgente que empezó a operar en España en 1995 y forma parte del grupo Logista desde 2002. Tiene más de 300 franquicias y 35 plataformas, con más de 4.300 colaboradores y más de 2.600 vehículos, y trabaja también en Portugal desde 2006. Desde 2021 tiene un programa para ayudar a sus franquiciados a electrificar la flota.",
+    "destaca": [
+      "Más de 300 franquicias y 35 plataformas",
+      "En el grupo Logista desde 2002",
+      "Programa de apoyo para electrificar la flota de los franquiciados"
+    ],
+    "perfiles": [],
+    "establecimientos": 300,
+    "red_corta": "Más de 300",
+    "red_txt": "Más de 300 franquicias y 35 plataformas (datos de febrero de 2025)",
+    "fundacion": 1995,
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Grupo Logista",
+    "aviso": "Las cifras de su red son de febrero de 2025, cuando la marca cumplió 30 años.",
+    "web": "https://www.nacex.es/irContactenosFranquiciado.do",
+    "fuentes": [
+      "https://www.nacex.es/irContactenosFranquiciado.do",
+      "https://blog.nacex.es/2025/nacex-cumple-30-anos-liderando-en-el-sector-de-la-mensajeria-urgente/"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "cebado",
+    "nombre": "Cebado",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías con tradición desde 1892 que franquician desde 1973.",
+    "descripcion": "Cebado es una firma de peluquería con más de un siglo de historia que empezó a franquiciar en 1973 y se presenta como la primera franquiciadora de España. Sus salones trabajan con productos de L'Oréal Professionnel, Kérastase y Redken, y la marca forma a los equipos cada temporada en técnicas de moda, tratamientos, manicura, pedicura y gestión del negocio.",
+    "destaca": [
+      "Franquiciadora desde 1973",
+      "Locales de 90 a 200 m² con fachada de 4 a 5 metros",
+      "Formación cada temporada en técnicas y gestión"
+    ],
+    "perfil": "Profesionales del sector con capacidad económica, formación específica y dotes de gestión y liderazgo.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "superficie": "De 90 a 200 m², a pie de calle, con fachada de 4 a 5 metros",
+    "poblacion": "Más de 25.000 habitantes (también capitales de provincia, centros comerciales y hoteles)",
+    "fundacion": 1892,
+    "pais": "España",
+    "contacto": {
+      "email": "info@cebado.es",
+      "telefono": "+34 93 280 48 38"
+    },
+    "web": "https://www.cebado.es/cebado/franquicias/",
+    "fuentes": [
+      "https://www.cebado.es/cebado/franquicias/",
+      "https://www.cebado.es/cebado/historia/"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "sisefficiency",
+    "nombre": "Sisefficiency",
+    "sector": "energias-renovables",
+    "subsector": "Eficiencia energética",
+    "color": "#876200",
+    "lema": "Asesoría energética y autoconsumo solar, con un modelo de autoempleo sin canon.",
+    "descripcion": "Sisefficiency es una empresa de asesoramiento energético nacida en 2018, con oficinas en Zaragoza. Ayuda a particulares y empresas a optimizar sus contratos de luz y gas, instala autoconsumo fotovoltaico, baterías de condensadores y analizadores de redes, y gestiona cambios de comercializadora y soluciones LED. Ofrece dos modelos de franquicia: uno de autoempleo y otro con local.",
+    "destaca": [
+      "Modelo de autoempleo sin canon de entrada",
+      "Royalty del 3 % mensual en los dos modelos",
+      "Posibilidad de exclusividad provincial"
+    ],
+    "perfil": "Perfil comercial, con iniciativa, compromiso y don de gentes. No hace falta experiencia previa en el sector energético: la marca forma al franquiciado para presupuestar instalaciones y asesorar a los clientes.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 0,
+    "canon_txt": "0 € en el modelo de autoempleo y 6.500 € en el modelo con local",
+    "canon_corto": "0 – 6.500 €",
+    "royalty": "3 % mensual",
+    "royalty_pct": 3,
+    "sin_local": true,
+    "fundacion": 2018,
+    "pais": "España",
+    "aviso": "Su web muestra un copyright de 2021. Según la marca, el margen comercial del franquiciado es del 65 % en el modelo de autoempleo y del 75 % en el modelo con local.",
+    "contacto": {
+      "email": "info@sisefficiency.es",
+      "telefono": "697 422 522"
+    },
+    "web": "https://sisefficiency.com/franquicias-de-eficiencia-energetica/",
+    "fuentes": [
+      "https://sisefficiency.com/franquicias-de-eficiencia-energetica/",
+      "https://sisefficiency.com/"
+    ],
+    "consultado": "2026-12-07"
+  },
+  {
+    "slug": "grupo-tuoficina",
+    "nombre": "Grupo tuoficina",
+    "sector": "consultoria",
+    "subsector": "Consultoría energética",
+    "color": "#3B4F7A",
+    "lema": "Asesoría de luz, gas y telefonía sin canon ni cuota: se cobra por cada contrato.",
+    "descripcion": "Grupo tuoficina es una central de asesoría energética con sede en L'Hospitalet de Llobregat. Su franquicia permite a asesorías, gestorías, administradores de fincas, autónomos, comerciales y centros de llamadas vender contratos de luz, gas, telefonía y fibra de varias comercializadoras, entre ellas Endesa, Naturgy, Iberdrola, Repsol y TotalEnergies, y cobrar una comisión por cada contrato tramitado.",
+    "destaca": [
+      "Sin canon de entrada ni cuota mensual",
+      "No hace falta local: el alta es online",
+      "Las comisiones se pueden consultar antes de firmar"
+    ],
+    "perfil": "Pensada para quien ya tiene una cartera de clientes: asesorías, gestorías, administradores de fincas, autónomos, comerciales y centros de llamadas.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 0,
+    "royalty": "No hay royalty ni cuota mensual: se cobra una comisión por cada contrato tramitado",
+    "sin_local": true,
+    "pais": "España",
+    "aviso": "La marca explica que colaborador y franquiciado firman el mismo contrato de colaboración, sin canon, local obligatorio ni zona exclusiva: se parece más a un agente comercial a comisión que a una franquicia clásica.",
+    "web": "https://www.grupotuoficina.es/franquicia",
+    "fuentes": [
+      "https://www.grupotuoficina.es/franquicia"
+    ],
+    "consultado": "2026-12-07"
   }
 ]
