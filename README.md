@@ -91,7 +91,7 @@ GitHub pausa las tareas programadas de los repositorios sin actividad durante 60
 
 **Propiedad de Google Analytics 4:** «Compara Franquicias» (G-37FF7LCH87), en la cuenta «IA Franquicias». IA Franquicias tiene su propia propiedad: cada web se mide por separado y el paso de una a otra se sigue con las UTM.
 
-**Consentimiento (Consent Mode v2, modo básico):** `app.js` declara todo denegado al cargar y no descarga `gtag.js` hasta que la persona acepta las cookies analíticas. Los eventos que ocurren antes de decidir esperan en memoria y solo se envían si acepta. Si rechaza, se descartan. Si retira el consentimiento después, se desactiva la medición y se borran las cookies `_ga` y `_ga_*`.
+**Consentimiento (Consent Mode v2, modo básico):** `app.js` declara todo denegado al cargar y no descarga `gtag.js` hasta que la persona acepta las cookies analíticas. Los eventos que ocurren antes de decidir esperan en memoria y solo se envían si acepta. Si rechaza, se descartan. Si retira el consentimiento después, se desactiva la medición, se borran las cookies `_ga` y `_ga_*` y se recarga la página para que `gtag.js` no siga cargado.
 
 **Bloque del final de la ficha:** «¿Quieres saber más sobre esta franquicia?», con el botón «Quiero saber más». Lo genera `ficha_pagina` en `motor/paginas.py` para todas las fichas, también las nuevas, mientras `asesoria.url` tenga valor. Lleva a la página de asesoramiento para inversores de IA Franquicias.
 
@@ -107,7 +107,7 @@ GitHub pausa las tareas programadas de los repositorios sin actividad durante 60
 
 Las acciones de interés se marcan con `data-interes` en la plantilla, y los enlaces de asesoramiento con `data-asesoria` (lo añade `datos_asesoria`). Para medir un botón nuevo, basta con añadirle uno de esos atributos.
 
-**En GA4** están creadas las dimensiones personalizadas de evento «Franquicia slug», «Franquicia nombre», «Franquicia sector», «Accion de interes» y «Ubicacion del boton», y `click_advisory` es evento clave. Los datos de eventos se conservan 14 meses. Las «Interacciones con formularios» de la medición mejorada están desactivadas para no duplicar eventos.
+**En GA4** están creadas las dimensiones personalizadas de evento «Franquicia slug», «Franquicia nombre», «Franquicia sector», «Accion de interes» y «Ubicacion del boton». `click_advisory` debe ser evento clave: GA4 solo deja marcarlo (estrella en Administrar > Eventos > Eventos recientes) cuando ya lo muestra en esa lista, hasta 24 horas después del primer evento recibido. Los datos de eventos se conservan 14 meses. Las «Interacciones con formularios» de la medición mejorada están desactivadas para no duplicar eventos.
 
 ## Sustituir los datos de ejemplo
 

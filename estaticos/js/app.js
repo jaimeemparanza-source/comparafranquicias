@@ -387,6 +387,8 @@
         document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
       });
     });
+    // Con gtag.js ya cargado se recarga la página, para que no quede ninguna etiqueta activa sin consentimiento
+    if (gaCargado) location.reload();
   }
   // Evento de GA4. Mientras la persona no decide, espera en memoria (máx. 20) y solo sale si acepta
   function medir(evento, params) {
