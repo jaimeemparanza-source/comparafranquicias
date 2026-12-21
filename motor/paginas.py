@@ -728,10 +728,31 @@ def ficha_pagina(S, f):
         tel = "".join(c for c in contacto["telefono"] if c.isdigit() or c == "+")
         lineas.append(f'<li>{icono("telefono")}<a href="tel:{tel}">{esc(contacto["telefono"])}</a></li>')
     contacto_html = f'<ul class="contacto-marca">{"".join(lineas)}</ul>' if lineas else ""
-    via = ("Su web indica este contacto para candidatos:" if lineas
-           else "Usa el contacto para candidatos que indica su web oficial.")
-    boton_web = f'<a class="btn btn-senal btn-bloque" href="{esc(web)}"{externo}>Ir a la web oficial {icono("flecha")}</a>' if web else ""
-    cab_web = f'<a class="btn btn-senal" href="{esc(web)}"{externo}>{icono("enlace")} Web oficial</a>' if web else ""
+    asesoria = ui.url_asesoria(S, f, "ficha")
+    if asesoria:
+        # Los botones llevan al asesoramiento para inversores; la web de la marca queda en las fuentes
+        consultora = esc(S.asesoria.get("nombre") or "")
+        destino = f' href="{esc(asesoria)}"{externo}'
+        cab_web = f'<a class="btn btn-senal"{destino}>{icono("enlace")} Solicitar asesoramiento</a>'
+        caja_lead = (f'<h2 class="caja-lead-titulo">Asesórate antes de invertir</h2>'
+                     f'<p class="caja-lead-sub">{consultora}, consultora de franquicias, revisa contigo la marca, los números, '
+                     f'la red, el contrato y tu zona antes de que firmes. El asesoramiento lo presta {consultora}, no {nombre}.</p>'
+                     f'<a class="btn btn-senal btn-bloque"{destino}>Solicitar asesoramiento {icono("flecha")}</a>')
+        if lineas:
+            caja_lead += (f'<p class="caja-lead-sub">{esc(S.nombre)} no tramita solicitudes para {nombre}. Si prefieres '
+                          f'escribir a la marca, su web indica este contacto para candidatos:</p>{contacto_html}')
+        barra_movil = f'<a class="btn btn-senal btn-bloque"{destino}>Solicitar asesoramiento</a>'
+        etiqueta_lateral = f"Asesoramiento para invertir en {nombre}"
+    else:
+        via = ("Su web indica este contacto para candidatos:" if lineas
+               else "Usa el contacto para candidatos que indica su web oficial.")
+        boton_web = f'<a class="btn btn-senal btn-bloque" href="{esc(web)}"{externo}>Ir a la web oficial {icono("flecha")}</a>' if web else ""
+        cab_web = f'<a class="btn btn-senal" href="{esc(web)}"{externo}>{icono("enlace")} Web oficial</a>' if web else ""
+        caja_lead = (f'<h2 class="caja-lead-titulo">Pide las condiciones a la marca</h2>'
+                     f'<p class="caja-lead-sub">{esc(S.nombre)} no tramita solicitudes para {nombre}. {via}</p>'
+                     f'{contacto_html}{boton_web}')
+        barra_movil = f'<a class="btn btn-senal btn-bloque" href="#contactar">Cómo contactar con {nombre}</a>'
+        etiqueta_lateral = f"Cómo contactar con {nombre}"
     cifra_clase = "caja-lead-cifra" if f["_inv_txt"] else "caja-lead-cifra caja-lead-cifra--np"
     cifra = esc(f["_inv_txt"]) if f["_inv_txt"] else "Inversión no publicada"
     lecturas = (f'<section class="bloque"><h2>Lecturas relacionadas</h2><div class="posts-mini">{noticias_html}</div></section>'
@@ -808,14 +829,11 @@ def ficha_pagina(S, f):
       <div class="caja-marca-enlaces"><a class="enlace-flecha" href="{reclamar}">Actualizar la ficha {icono('flecha')}</a></div>
     </div>
   </div>
-  <aside class="ficha-lateral" id="contactar" aria-label="Cómo contactar con {nombre}">
+  <aside class="ficha-lateral" id="contactar" aria-label="{etiqueta_lateral}">
     <div class="caja-lead caja-lead--fija">
       <p class="eyebrow">Invertir en {nombre}</p>
       <p class="{cifra_clase}">{cifra}</p>
-      <h2 class="caja-lead-titulo">Pide las condiciones a la marca</h2>
-      <p class="caja-lead-sub">{esc(S.nombre)} no tramita solicitudes para {nombre}. {via}</p>
-      {contacto_html}
-      {boton_web}
+      {caja_lead}
       <p class="nota">Antes de firmar o pagar nada, la marca debe entregarte por escrito la información precontractual, al menos 20 días hábiles antes.</p>
     </div>
   </aside>
@@ -824,7 +842,7 @@ def ficha_pagina(S, f):
   {ui.seccion_cab("Franquicias relacionadas", "", ("Ver todas las de " + s["corto"].lower(), S.url(s["url"])))}
   {ui.rejilla(S, relacionadas[:3])}
 </div></section>
-<div class="barra-movil" data-barra-movil><a class="btn btn-senal btn-bloque" href="#contactar">Cómo contactar con {nombre}</a></div>'''
+<div class="barra-movil" data-barra-movil>{barra_movil}</div>'''
 
     detalles = []
     if f["_inv_txt"]:

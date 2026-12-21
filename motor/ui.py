@@ -114,6 +114,18 @@ def insignias(f, max_n: int = 3) -> list:
     return res[:max_n]
 
 
+def url_asesoria(S, f, origen: str) -> str:
+    """Enlace al servicio de asesoramiento de config.json, con parámetros UTM para saber
+    desde qué ficha y qué botón llega cada visita. Vacío si no hay servicio configurado."""
+    base = (S.asesoria.get("url") or "").strip()
+    if not base:
+        return ""
+    base, _, ancla = base.partition("#")
+    utm = (f"utm_source=comparafranquicias&utm_medium=referral&utm_campaign={quote(origen)}"
+           f"&utm_content={quote(f['slug'])}")
+    return base + ("&" if "?" in base else "?") + utm + (f"#{ancla}" if ancla else "")
+
+
 def tarjeta(S, f, nivel: int = 3) -> str:
     s = f["_sector"]
     url = S.url(f["_url"])
@@ -123,8 +135,14 @@ def tarjeta(S, f, nivel: int = 3) -> str:
     locales = "" if f["establecimientos"] is None else f["establecimientos"]
     inv_html = euros(f["inversion"]) if f["inversion"] is not None else no_pub("No publica")
     fuente = "Datos de su web oficial" + (f" · {fecha_corta(f['_consultado'])}" if f["_consultado"] else "")
-    web = (f'<a class="btn btn-linea btn-sm" href="{esc(f["web"])}" target="_blank" rel="noopener">Web oficial'
-           f'<span class="sr"> de {nombre} (se abre en otra pestaña)</span></a>') if f["web"] else ""
+    asesoria = url_asesoria(S, f, "tarjeta")
+    if asesoria:
+        web = (f'<a class="btn btn-linea btn-sm" href="{esc(asesoria)}" target="_blank" rel="noopener">Asesoramiento'
+               f'<span class="sr"> para invertir en {nombre}, de {esc(S.asesoria.get("nombre") or "")} '
+               '(se abre en otra pestaña)</span></a>')
+    else:
+        web = (f'<a class="btn btn-linea btn-sm" href="{esc(f["web"])}" target="_blank" rel="noopener">Web oficial'
+               f'<span class="sr"> de {nombre} (se abre en otra pestaña)</span></a>') if f["web"] else ""
     return f'''<article class="tarjeta" data-slug="{f['slug']}" data-sector="{f['sector']}" data-subsector="{f['_sub_slug']}" data-inversion="{inv}" data-establecimientos="{locales}" data-perfiles="{perfiles}" data-nombre="{nombre}" style="--marca-f:{f['color']}">
   <div class="tarjeta-banda"><button type="button" class="btn-add btn-add--banda" data-add="{f['slug']}" data-nombre="{nombre}" aria-pressed="false">{icono('mas', 'ico ico-add')}{icono('check', 'ico ico-ok')}<span>Añadir</span><span class="sr"> {nombre} a tu selección</span></button><span class="monograma" aria-hidden="true">{esc(f['_iniciales'])}</span><span class="tarjeta-insignias">{''.join(insignias(f, 2))}</span></div>
   <div class="tarjeta-cuerpo">

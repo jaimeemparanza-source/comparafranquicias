@@ -85,6 +85,8 @@ class Sitio:
         self.raiz = raiz
         self.cfg = leer_json(raiz / "config.json")
         self.nombre = self.cfg["nombre"]
+        # Servicio de asesoramiento al que llevan los botones de las fichas (vacío: web oficial de la marca)
+        self.asesoria = self.cfg.get("asesoria") or {}
         base = self.cfg.get("ruta_base", "/").strip("/")
         self.prefijo = f"/{base}" if base else ""
         self.dominio = self.cfg["url"].rstrip("/")

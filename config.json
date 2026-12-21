@@ -20,6 +20,11 @@
     "direccion": "",
     "horario": "Escríbenos y te responderemos lo antes posible"
   },
+  "asesoria": {
+    "_nota": "Destino de los botones de las fichas y tarjetas en lugar de la web de cada marca. Si la url queda vacía, vuelven a enlazar la web oficial",
+    "nombre": "IA Franquicias",
+    "url": "https://www.iafranquicias.com/invertir-en-una-franquicia/"
+  },
   "redes": {
     "linkedin": "",
     "instagram": "",
