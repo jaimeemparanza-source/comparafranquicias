@@ -81,10 +81,33 @@ GitHub pausa las tareas programadas de los repositorios sin actividad durante 60
 | `redes` | Enlaces a tus perfiles (aparecen en el pie si los rellenas). |
 | `formularios.endpoint` | Dirección a la que se envían las solicitudes (JSON por POST). Sin ella, los formularios funcionan en modo demostración y no envían nada. Sirve Formspree, Make, n8n o tu propio servidor. |
 | `formularios.endpoint_newsletter` | Dirección para las altas en la newsletter (si está vacía, se usa la anterior). |
-| `analitica.ga4_id` | Google Analytics 4. Solo se carga si la persona acepta las cookies analíticas. |
+| `analitica.ga4_id` | Google Analytics 4. Solo se carga si la persona acepta las cookies analíticas (ver «Medición y asesoramiento»). |
+| `asesoria` | Destino de los botones de asesoramiento de fichas y tarjetas y del bloque del final de cada ficha, con sus UTM. Si `url` queda vacía, los botones vuelven a la web oficial de cada marca y el bloque desaparece. |
 | `analitica.google_site_verification`, `bing_site_verification` | Códigos de verificación de Google Search Console y Bing Webmaster Tools. |
 | `publicacion.hora` | Hora de publicación que se indica a Google y en el RSS. |
 | `publicacion.indexnow_clave` | Clave de IndexNow para avisar a Bing de cada noticia nueva. |
+
+## Medición y asesoramiento
+
+**Propiedad de Google Analytics 4:** «Compara Franquicias» (G-37FF7LCH87), en la cuenta «IA Franquicias». IA Franquicias tiene su propia propiedad: cada web se mide por separado y el paso de una a otra se sigue con las UTM.
+
+**Consentimiento (Consent Mode v2, modo básico):** `app.js` declara todo denegado al cargar y no descarga `gtag.js` hasta que la persona acepta las cookies analíticas. Los eventos que ocurren antes de decidir esperan en memoria y solo se envían si acepta. Si rechaza, se descartan. Si retira el consentimiento después, se desactiva la medición y se borran las cookies `_ga` y `_ga_*`.
+
+**Bloque del final de la ficha:** «¿Quieres saber más sobre esta franquicia?», con el botón «Quiero saber más». Lo genera `ficha_pagina` en `motor/paginas.py` para todas las fichas, también las nuevas, mientras `asesoria.url` tenga valor. Lleva a la página de asesoramiento para inversores de IA Franquicias.
+
+**Enlaces de asesoramiento:** los construye `url_asesoria` en `motor/ui.py`. Todos llevan `utm_source=compara_franquicias`, `utm_medium=referral`, `utm_campaign=asesoramiento_inversores`, `utm_content=<slug de la ficha>`, `franquicia=<nombre>` y `ficha=<URL de la ficha>`. La landing de IA Franquicias lee esos datos y los adjunta a la solicitud. Nunca llevan datos personales.
+
+**Eventos de GA4:**
+
+| Evento | Cuándo | Parámetros |
+| --- | --- | --- |
+| `view_franchise` | Visita a una ficha | `franchise_slug`, `franchise_name`, `franchise_sector` |
+| `click_advisory` | Clic en cualquier enlace de asesoramiento (una vez por clic, aunque sea doble) | Los anteriores y `button_location`: `cabecera`, `lateral`, `barra_movil`, `final` o `tarjeta` |
+| `franchise_interest` | Primera vez en la visita a la ficha que se usa cada acción de interés | Los de la ficha e `interest_action`: `asesoramiento`, `como_contactar`, `comparar` (solo al añadirla), `calculadora`, `fuente_oficial`, `web_oficial`, `email` o `telefono` |
+
+Las acciones de interés se marcan con `data-interes` en la plantilla, y los enlaces de asesoramiento con `data-asesoria` (lo añade `datos_asesoria`). Para medir un botón nuevo, basta con añadirle uno de esos atributos.
+
+**En GA4** están creadas las dimensiones personalizadas de evento «Franquicia slug», «Franquicia nombre», «Franquicia sector», «Accion de interes» y «Ubicacion del boton», y `click_advisory` es evento clave. Los datos de eventos se conservan 14 meses. Las «Interacciones con formularios» de la medición mejorada están desactivadas para no duplicar eventos.
 
 ## Sustituir los datos de ejemplo
 

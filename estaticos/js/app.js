@@ -352,16 +352,49 @@
     });
   }
 
-  /* ── Cookies y analítica ────────────────────────────────────────── */
-  var gaCargado = false;
+  /* ── Cookies y analítica (GA4 con Consent Mode v2, modo básico) ─── */
+  // Por defecto todo está denegado y gtag.js no se carga: nada sale hacia Google Analytics hasta
+  // que la persona acepta las cookies analíticas. Si después las retira, se desactiva y se borran.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
+  var gaCargado = false, gaActivo = false, colaGA = [];
   function cargarGA() {
-    if (gaCargado || !CFG.ga4) return; gaCargado = true;
-    var s = document.createElement("script"); s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4);
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date()); window.gtag("config", CFG.ga4, { anonymize_ip: true });
+    if (!CFG.ga4 || gaActivo) return;
+    gaActivo = true;
+    window["ga-disable-" + CFG.ga4] = false;
+    window.gtag("consent", "update", { analytics_storage: "granted" });
+    if (!gaCargado) {
+      gaCargado = true;
+      window.gtag("js", new Date()); window.gtag("config", CFG.ga4);
+      var s = document.createElement("script"); s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4);
+      document.head.appendChild(s);
+    }
+    colaGA.splice(0).forEach(function (ev) { window.gtag("event", ev[0], ev[1]); });
+  }
+  function retirarGA() {
+    colaGA = [];
+    if (!gaActivo) return;
+    gaActivo = false;
+    window["ga-disable-" + CFG.ga4] = true;
+    window.gtag("consent", "update", { analytics_storage: "denied" });
+    var dominio = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (n !== "_ga" && n.indexOf("_ga_") !== 0) return;
+      ["", "; domain=" + location.hostname, "; domain=." + dominio].forEach(function (d) {
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      });
+    });
+  }
+  // Evento de GA4. Mientras la persona no decide, espera en memoria (máx. 20) y solo sale si acepta
+  function medir(evento, params) {
+    if (!CFG.ga4) return;
+    if (gaActivo) { window.gtag("event", evento, params || {}); return; }
+    var est = almacen.leer("fex-cookies", null);
+    if (est && !est.analitica) return;
+    if (colaGA.length < 20) colaGA.push([evento, params || {}]);
   }
   function initCookies() {
     var CLAVE = "fex-cookies", banner = $("#cookies"), dlg = document.getElementById("modal-cookies"), chk = $("#ck-analitica");
@@ -369,7 +402,7 @@
     function guardar(analitica) {
       estado = { analitica: analitica, fecha: new Date().toISOString() }; almacen.guardar(CLAVE, estado);
       if (banner) banner.hidden = true;
-      if (analitica) cargarGA();
+      if (analitica) cargarGA(); else retirarGA();
     }
     if (estado) { if (estado.analitica) cargarGA(); }
     else if (banner && CFG.ga4) banner.hidden = false;
@@ -385,6 +418,43 @@
         return;
       }
       if (e.target.closest("[data-config-cookies]")) abrirConfig();
+    });
+  }
+
+  /* ── Medición de fichas y del asesoramiento (GA4) ───────────────── */
+  // view_franchise: visita a una ficha (data-ficha).
+  // franchise_interest: primera vez en la página que se usa cada acción de interés de la ficha (data-interes).
+  // click_advisory: clic en un enlace al asesoramiento de IA Franquicias (data-asesoria), en fichas y tarjetas.
+  // Sin datos personales: solo la franquicia, su sector y el botón pulsado.
+  function initMedicion() {
+    if (!CFG.ga4) return;
+    var ficha = $("[data-ficha]"), usadas = {}, ultimoClic = 0;
+    var datosFicha = ficha ? { franchise_slug: ficha.dataset.ficha, franchise_name: ficha.dataset.fichaNombre, franchise_sector: ficha.dataset.fichaSector } : null;
+    if (datosFicha) medir("view_franchise", datosFicha);
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-asesoria]");
+      if (a && Date.now() - ultimoClic > 1500) {   // un doble clic cuenta una vez
+        ultimoClic = Date.now();
+        var p = { franchise_slug: a.dataset.franquicia, franchise_name: a.dataset.franquiciaNombre, franchise_sector: a.dataset.franquiciaSector,
+          button_location: a.dataset.asesoria };
+        var mismaPestana = a.target !== "_blank" && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+        if (mismaPestana && gaActivo) {
+          // Si el enlace se abre en esta pestaña, se espera a que salga el evento (como mucho, 0,8 s)
+          e.preventDefault();
+          var ido = false, ir = function () { if (!ido) { ido = true; location.href = a.href; } };
+          p.event_callback = ir; p.event_timeout = 800;
+          setTimeout(ir, 900);
+        }
+        medir("click_advisory", p);
+      }
+      if (!datosFicha) return;
+      var el = e.target.closest("[data-interes]"); if (!el) return;
+      var accion = el.dataset.interes;
+      if (accion === "comparar" && el.getAttribute("aria-pressed") !== "true") return;   // solo cuenta al añadirla
+      if (usadas[accion]) return;
+      usadas[accion] = true;
+      medir("franchise_interest", { franchise_slug: datosFicha.franchise_slug, franchise_name: datosFicha.franchise_name,
+        franchise_sector: datosFicha.franchise_sector, interest_action: accion });
     });
   }
 
@@ -783,7 +853,7 @@
   }
 
   /* ── Arranque ───────────────────────────────────────────────────── */
-  [initTema, initNav, initSelects, initBuscadorHero, initListados, initSeleccion, initModales, initForms, initCookies, initRegistro,
+  [initTema, initNav, initSelects, initBuscadorHero, initListados, initSeleccion, initModales, initForms, initCookies, initMedicion, initRegistro,
     initCarruseles, initCopiar, initBarraMovil, initAsistente, initComparador, initCalculadora, initBuscar]
     .forEach(function (fn) { try { fn(); } catch (err) { if (window.console) console.error(fn.name, err); } });
 })();

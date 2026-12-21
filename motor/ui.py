@@ -114,16 +114,32 @@ def insignias(f, max_n: int = 3) -> list:
     return res[:max_n]
 
 
-def url_asesoria(S, f, origen: str) -> str:
-    """Enlace al servicio de asesoramiento de config.json, con parámetros UTM para saber
-    desde qué ficha y qué botón llega cada visita. Vacío si no hay servicio configurado."""
-    base = (S.asesoria.get("url") or "").strip()
+def url_asesoria(S, f) -> str:
+    """Enlace al servicio de asesoramiento de config.json para una franquicia. Vacío si no hay servicio.
+
+    Lleva las UTM de config.json (asesoria.utm_*) con utm_content = slug de la ficha, así que vale
+    para todas las fichas, también las que se añadan, sin tocar nada. Aparte van el nombre de la
+    franquicia y la URL de su ficha, que la landing de IA Franquicias guarda con el formulario.
+    El botón concreto que se pulsó no va en la URL: lo mide el evento click_advisory (button_location)."""
+    a = S.asesoria
+    base = (a.get("url") or "").strip()
     if not base:
         return ""
     base, _, ancla = base.partition("#")
-    utm = (f"utm_source=comparafranquicias&utm_medium=referral&utm_campaign={quote(origen)}"
-           f"&utm_content={quote(f['slug'])}")
-    return base + ("&" if "?" in base else "?") + utm + (f"#{ancla}" if ancla else "")
+    params = [("utm_source", a.get("utm_source") or "compara_franquicias"),
+              ("utm_medium", a.get("utm_medium") or "referral"),
+              ("utm_campaign", a.get("utm_campaign") or "asesoramiento_inversores"),
+              ("utm_content", f["slug"]),
+              ("franquicia", f["nombre"]),
+              ("ficha", S.absoluta(f["_url"]))]
+    q = "&".join(f"{k}={quote(str(v), safe='')}" for k, v in params)
+    return base + ("&" if "?" in base else "?") + q + (f"#{ancla}" if ancla else "")
+
+
+def datos_asesoria(f, ubicacion: str) -> str:
+    """Atributos de los enlaces de asesoramiento que lee app.js para el evento click_advisory."""
+    return (f' data-asesoria="{ubicacion}" data-franquicia="{esc(f["slug"])}"'
+            f' data-franquicia-nombre="{esc(f["nombre"])}" data-franquicia-sector="{esc(f["_sector"]["nombre"])}"')
 
 
 def tarjeta(S, f, nivel: int = 3) -> str:
@@ -135,9 +151,9 @@ def tarjeta(S, f, nivel: int = 3) -> str:
     locales = "" if f["establecimientos"] is None else f["establecimientos"]
     inv_html = euros(f["inversion"]) if f["inversion"] is not None else no_pub("No publica")
     fuente = "Datos de su web oficial" + (f" · {fecha_corta(f['_consultado'])}" if f["_consultado"] else "")
-    asesoria = url_asesoria(S, f, "tarjeta")
+    asesoria = url_asesoria(S, f)
     if asesoria:
-        web = (f'<a class="btn btn-linea btn-sm" href="{esc(asesoria)}" target="_blank" rel="noopener">Asesoramiento'
+        web = (f'<a class="btn btn-linea btn-sm" href="{esc(asesoria)}" target="_blank" rel="noopener"{datos_asesoria(f, "tarjeta")}>Asesoramiento'
                f'<span class="sr"> para invertir en {nombre}, de {esc(S.asesoria.get("nombre") or "")} '
                '(se abre en otra pestaña)</span></a>')
     else:

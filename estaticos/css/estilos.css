@@ -644,6 +644,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .caja-marca-t { font: 800 1.05rem var(--f-display); }
 .caja-marca p:not(.caja-marca-t) { color: var(--tinta-2); font-size: .92rem; }
 .caja-marca-enlaces { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+/* Bloque «¿Quieres saber más sobre esta franquicia?» del final de la ficha (asesoramiento de IA Franquicias) */
+.caja-asesoria { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 32px; padding: clamp(20px, 3vw, 28px); background: var(--superficie); border: 1px solid var(--linea); border-radius: 18px; box-shadow: var(--sombra); }
+.caja-asesoria .eyebrow { margin-bottom: 8px; }
+.caja-asesoria-t { font: 800 1.2rem/1.25 var(--f-display); color: var(--tinta); margin-bottom: 6px; }
+.caja-asesoria-txt { color: var(--tinta-2); font-size: .95rem; max-width: 62ch; }
+@media (max-width: 720px) { .caja-asesoria { grid-template-columns: 1fr; } .caja-asesoria .btn { width: 100%; } }
 .desplegable { border: 1px solid var(--linea); border-radius: 12px; padding: 0 16px; background: var(--superficie); }
 .desplegable summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--marca-texto); }
 .desplegable .form { padding-bottom: 16px; }

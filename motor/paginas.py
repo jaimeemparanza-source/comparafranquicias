@@ -717,48 +717,64 @@ def ficha_pagina(S, f):
     faqs = _faqs_ficha(S, f)
     faqs_html = "".join(f'<details class="faq"><summary>{esc(x["p"])}</summary><p>{esc(x["r"])}</p></details>' for x in faqs)
     revisar = "".join(f"<li>{esc(r)}</li>" for r in _revisar(f))
-    fuentes = "".join(f'<li><a href="{esc(u)}"{externo}>{esc(_url_corta(u))}</a></li>' for u in f["fuentes"])
+    # data-interes marca las acciones que cuentan como interés en la ficha (evento franchise_interest de app.js)
+    fuentes = "".join(f'<li><a href="{esc(u)}"{externo} data-interes="fuente_oficial">{esc(_url_corta(u))}</a></li>'
+                      for u in f["fuentes"])
     reclamar = S.url("/registra-tu-franquicia/?marca=" + quote(f["nombre"]))
 
     contacto = f.get("contacto") or {}
     lineas = []
     if contacto.get("email"):
-        lineas.append(f'<li>{icono("correo")}<a href="mailto:{esc(contacto["email"])}">{esc(contacto["email"])}</a></li>')
+        lineas.append(f'<li>{icono("correo")}<a href="mailto:{esc(contacto["email"])}" data-interes="email">{esc(contacto["email"])}</a></li>')
     if contacto.get("telefono"):
         tel = "".join(c for c in contacto["telefono"] if c.isdigit() or c == "+")
-        lineas.append(f'<li>{icono("telefono")}<a href="tel:{tel}">{esc(contacto["telefono"])}</a></li>')
+        lineas.append(f'<li>{icono("telefono")}<a href="tel:{tel}" data-interes="telefono">{esc(contacto["telefono"])}</a></li>')
     contacto_html = f'<ul class="contacto-marca">{"".join(lineas)}</ul>' if lineas else ""
-    asesoria = ui.url_asesoria(S, f, "ficha")
+    asesoria = ui.url_asesoria(S, f)
+    caja_asesoria = ""
     if asesoria:
         # Los botones llevan al asesoramiento para inversores; la web de la marca queda en las fuentes
         consultora = esc(S.asesoria.get("nombre") or "")
-        destino = f' href="{esc(asesoria)}"{externo}'
-        cab_web = f'<a class="btn btn-senal"{destino}>{icono("enlace")} Solicitar asesoramiento</a>'
+
+        def destino(ubicacion):
+            return f' href="{esc(asesoria)}"{externo}{ui.datos_asesoria(f, ubicacion)} data-interes="asesoramiento"'
+        cab_web = f'<a class="btn btn-senal"{destino("cabecera")}>{icono("enlace")} Solicitar asesoramiento</a>'
         caja_lead = (f'<h2 class="caja-lead-titulo">Asesórate antes de invertir</h2>'
                      f'<p class="caja-lead-sub">{consultora}, consultora de franquicias, revisa contigo la marca, los números, '
                      f'la red, el contrato y tu zona antes de que firmes. El asesoramiento lo presta {consultora}, no {nombre}.</p>'
-                     f'<a class="btn btn-senal btn-bloque"{destino}>Solicitar asesoramiento {icono("flecha")}</a>')
+                     f'<a class="btn btn-senal btn-bloque"{destino("lateral")}>Solicitar asesoramiento {icono("flecha")}</a>')
         if lineas:
             caja_lead += (f'<p class="caja-lead-sub">{esc(S.nombre)} no tramita solicitudes para {nombre}. Si prefieres '
                           f'escribir a la marca, su web indica este contacto para candidatos:</p>{contacto_html}')
-        barra_movil = f'<a class="btn btn-senal btn-bloque"{destino}>Solicitar asesoramiento</a>'
+        barra_movil = f'<a class="btn btn-senal btn-bloque"{destino("barra_movil")}>Solicitar asesoramiento</a>'
         etiqueta_lateral = f"Asesoramiento para invertir en {nombre}"
+        # Bloque del final de la ficha (brief de captación de inversores, diciembre de 2026)
+        caja_asesoria = f'''<div class="caja-asesoria">
+      <div>
+        <p class="eyebrow">Asesoramiento de {consultora}</p>
+        <p class="caja-asesoria-t">¿Quieres saber más sobre esta franquicia?</p>
+        <p class="caja-asesoria-txt">Te ayudamos a analizar oportunidades de inversión, comparar franquicias y encontrar la opción que mejor se adapte a tus objetivos.</p>
+      </div>
+      <a class="btn btn-marca"{destino("final")}>Quiero saber más {icono("flecha")}<span class="sr"> sobre {nombre} (se abre en otra pestaña)</span></a>
+    </div>'''
     else:
         via = ("Su web indica este contacto para candidatos:" if lineas
                else "Usa el contacto para candidatos que indica su web oficial.")
-        boton_web = f'<a class="btn btn-senal btn-bloque" href="{esc(web)}"{externo}>Ir a la web oficial {icono("flecha")}</a>' if web else ""
-        cab_web = f'<a class="btn btn-senal" href="{esc(web)}"{externo}>{icono("enlace")} Web oficial</a>' if web else ""
+        boton_web = (f'<a class="btn btn-senal btn-bloque" href="{esc(web)}"{externo} data-interes="web_oficial">'
+                     f'Ir a la web oficial {icono("flecha")}</a>') if web else ""
+        cab_web = (f'<a class="btn btn-senal" href="{esc(web)}"{externo} data-interes="web_oficial">'
+                   f'{icono("enlace")} Web oficial</a>') if web else ""
         caja_lead = (f'<h2 class="caja-lead-titulo">Pide las condiciones a la marca</h2>'
                      f'<p class="caja-lead-sub">{esc(S.nombre)} no tramita solicitudes para {nombre}. {via}</p>'
                      f'{contacto_html}{boton_web}')
-        barra_movil = f'<a class="btn btn-senal btn-bloque" href="#contactar">Cómo contactar con {nombre}</a>'
+        barra_movil = f'<a class="btn btn-senal btn-bloque" href="#contactar" data-interes="como_contactar">Cómo contactar con {nombre}</a>'
         etiqueta_lateral = f"Cómo contactar con {nombre}"
     cifra_clase = "caja-lead-cifra" if f["_inv_txt"] else "caja-lead-cifra caja-lead-cifra--np"
     cifra = esc(f["_inv_txt"]) if f["_inv_txt"] else "Inversión no publicada"
     lecturas = (f'<section class="bloque"><h2>Lecturas relacionadas</h2><div class="posts-mini">{noticias_html}</div></section>'
                 if noticias else "")
 
-    cuerpo = f'''<section class="ficha-cab" style="--marca-f:{f['color']}">
+    cuerpo = f'''<section class="ficha-cab" style="--marca-f:{f['color']}" data-ficha="{esc(f['slug'])}" data-ficha-nombre="{nombre}" data-ficha-sector="{esc(s['nombre'])}">
   <div class="contenedor">
     {ui.migas(S, m)}
     <div class="ficha-cab-in">
@@ -771,10 +787,10 @@ def ficha_pagina(S, f):
       </div>
       <div class="ficha-acciones">
         {cab_web}
-        <a class="btn btn-linea" href="#contactar">Cómo contactar</a>
+        <a class="btn btn-linea" href="#contactar" data-interes="como_contactar">Cómo contactar</a>
         <div class="ficha-acciones-sec">
-          <button type="button" class="btn-add" data-add="{f['slug']}" data-nombre="{nombre}" aria-pressed="false">{icono('mas', 'ico ico-add')}{icono('check', 'ico ico-ok')}<span>Comparar</span></button>
-          <a class="btn-texto" href="{calc}">{icono('calculadora')} Calcular rentabilidad</a>
+          <button type="button" class="btn-add" data-add="{f['slug']}" data-nombre="{nombre}" aria-pressed="false" data-interes="comparar">{icono('mas', 'ico ico-add')}{icono('check', 'ico ico-ok')}<span>Comparar</span></button>
+          <a class="btn-texto" href="{calc}" data-interes="calculadora">{icono('calculadora')} Calcular rentabilidad</a>
         </div>
       </div>
     </div>
@@ -795,7 +811,7 @@ def ficha_pagina(S, f):
     <section class="bloque" id="datos-economicos"><h2>¿Cuánto cuesta abrir una franquicia {nombre}?</h2>
       <dl class="tabla-datos">{tabla_eco}</dl>
       <p class="nota">{nota_inv}Datos tomados de la web oficial de la marca y no verificados por {nombre}. Confírmalos en la información precontractual.</p>
-      <a class="enlace-flecha" href="{calc}">Calcula tu rentabilidad con estos datos {icono('flecha')}</a>
+      <a class="enlace-flecha" href="{calc}" data-interes="calculadora">Calcula tu rentabilidad con estos datos {icono('flecha')}</a>
     </section>
     {_comparativa_sector(S, f)}
     <section class="bloque" id="revisar"><h2>Antes de decidir: qué revisar</h2><ul class="razones">{revisar}</ul></section>
@@ -823,6 +839,7 @@ def ficha_pagina(S, f):
       </details>
     </section>
     {lecturas}
+    {caja_asesoria}
     <div class="caja-marca">
       <p class="caja-marca-t">¿Trabajas en {nombre}?</p>
       <p>Corrige o completa los datos de esta ficha, o mejora su visibilidad ante los candidatos.</p>
@@ -1292,7 +1309,8 @@ def _rellenar_legales(S, texto: str) -> str:
                           if not any(m in l and not v for m, (_, v) in valores.items()))
     for marca, (_, valor) in valores.items():
         texto = texto.replace(marca, valor or "[pendiente]")
-    analitica = ("Medir visitas de forma agregada con Google Analytics, solo si las aceptas"
+    analitica = ("Medir de forma agregada, con Google Analytics 4 (cookies _ga y _ga_*, hasta 2 años), qué páginas "
+                 "y fichas se visitan y qué botones se pulsan. Solo si las aceptas"
                  if S.cfg.get("analitica", {}).get("ga4_id") else
                  "Ahora no usamos cookies analíticas. Si las activamos, te pediremos permiso antes")
     return texto.replace("%ANALITICA%", analitica)

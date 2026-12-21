@@ -35,6 +35,14 @@ No cedemos tus datos a terceros salvo obligación legal, y no los comunicamos a 
 
 La web se aloja en GitHub Pages (GitHub, Inc.), que registra datos técnicos de las visitas, como la dirección IP, por motivos de seguridad. Las tipografías se cargan desde Google Fonts, que también recibe la dirección IP de quien visita la web.
 
+## Medición de visitas
+
+Si aceptas las cookies analíticas, usamos Google Analytics 4, de Google Ireland Limited, para saber de forma agregada qué páginas y fichas se visitan, desde dónde llegan las visitas y qué botones se pulsan, como los de asesoramiento. No enviamos a Google Analytics tu nombre, tu email ni lo que escribes en los formularios. Google puede tratar datos en Estados Unidos con las garantías del Marco de Privacidad de Datos UE-EE. UU. Puedes retirar el consentimiento cuando quieras desde **Configurar cookies**, en el pie de página.
+
+## Enlaces al asesoramiento de IA Franquicias
+
+Los botones de asesoramiento llevan a la web de IA Franquicias. El enlace incluye el nombre de la franquicia y la dirección de la ficha desde la que llegas, para que sepan qué marca te interesa. No les enviamos ningún dato personal tuyo: si les escribes, lo haces en su web y con su política de privacidad.
+
 ## Conservación
 
 Conservamos los mensajes mientras sean necesarios para atender tu consulta y, después, durante los plazos legales aplicables. Los datos de la newsletter, hasta que pidas la baja.
