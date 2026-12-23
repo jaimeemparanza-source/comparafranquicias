@@ -17,7 +17,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 
 - **Publicado el 23 de diciembre de 2026**, con autorización del titular: la rama `rediseno-plataforma` se fusionó en `main` y se subió.
 - **Fusión con `main`:** antes de publicar, `main` tenía dos commits del 21 de diciembre: GA4 con Consent Mode v2 y el bloque «¿Quieres saber más sobre esta franquicia?» al final de cada ficha. Se conservaron enteros. El rediseño adoptó sus parámetros de enlace, que la landing de IA Franquicias ya lee, y sus eventos de GA4. Los suyos propios (`cf_*` en la URL) se descartaron para no tener dos contratos.
-- **Punto de recuperación:** la etiqueta local `antes-del-rediseno` apunta a `1be88f2`, el `main` anterior al rediseño. Para deshacer la publicación sin perder historial: `git revert -m 1 <commit de la fusión>` en `main` y subirlo.
+- **Punto de recuperación:** la web anterior a la publicación es el commit `1710779` de `main`, que ya tenía GA4 y el bloque final. Para volver a ella sin perder historial, hay que ejecutar `git revert -m 2 0601542` en `main` y subirlo. La etiqueta local `antes-del-rediseno` (`1be88f2`) es anterior incluso a esos dos commits.
 - **Construcción:** 244 páginas en unos 2 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
