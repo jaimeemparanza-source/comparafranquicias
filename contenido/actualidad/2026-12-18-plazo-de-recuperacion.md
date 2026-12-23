@@ -1,5 +1,5 @@
 ---
-titulo: Plazo de recuperación: por qué casi ninguna marca lo publica y cómo calcularlo
+titulo: Plazo de recuperación de una franquicia: qué es y cómo calcularlo
 fecha: 2026-12-18
 categoria: guias
 resumen: El plazo de recuperación es uno de los datos más buscados y de los más difíciles de conseguir. Te explicamos cómo calcularlo tú y qué supuestos revisar.
