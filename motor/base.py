@@ -55,7 +55,7 @@ def miles(n) -> str:
 
 def porcentaje(n) -> str:
     """7.25 -> «7,25 %»; 5.0 -> «5 %»."""
-    return f"{round(float(n), 2):g}".replace(".", ",") + " %"
+    return f"{round(float(n), 2):g}".replace(".", ",") + "\u00a0%"
 
 
 def minuscula(texto: str) -> str:
@@ -66,7 +66,15 @@ def minuscula(texto: str) -> str:
 
 
 def euros(n) -> str:
-    return f"{miles(n)} €"
+    return f"{miles(n)}\u00a0€"
+
+
+def unir_unidades(texto):
+    """Pone un espacio de no separación entre una cifra y su unidad («54.000 €», «6 %»)
+    para que el navegador no las parta al final de una línea."""
+    if not isinstance(texto, str):
+        return texto
+    return re.sub(r"(\d) (€|%)", "\\1\u00a0\\2", texto)
 
 
 def fecha_larga(d: dt.date) -> str:

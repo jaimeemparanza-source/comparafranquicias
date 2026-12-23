@@ -1,13 +1,21 @@
-"""Componentes HTML compartidos: iconos, documento, cabecera, pie, tarjetas, formularios y mapa."""
+"""Componentes HTML compartidos: iconos, documento, cabecera, pie, tarjetas, asesoramiento y mapa."""
 from __future__ import annotations
 
 import hashlib
 import json
-import math
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
-from .base import esc, euros, fecha_corta, miles
-from .sitio import CATEGORIAS, COLECCIONES, PERFILES, RANGOS
+from .base import esc, euros, fecha_corta
+from .sitio import CATEGORIAS, COLECCIONES, RANGOS
+
+
+def recortar(texto: str, n: int = 160) -> str:
+    """Acorta un texto por la última palabra completa que cabe (para la meta description)."""
+    texto = " ".join(str(texto).split())
+    if len(texto) <= n:
+        return texto
+    corte = texto[: n - 1].rsplit(" ", 1)[0].rstrip(",;:.—-–")
+    return corte + "…"
 
 ICONOS = {
     "buscar": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -29,9 +37,15 @@ ICONOS = {
     "brujula": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
     "subida": '<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
     "enlace": '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
+    "externo": '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18.5 13.5v5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18.5V7a1.5 1.5 0 0 1 1.5-1.5h5"/>',
     "local": '<path d="M4 10h16M5 10V20h14V10M3.5 10 5 4h14l1.5 6M10 20v-5h4v5"/>',
     "usuario": '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
     "documento": '<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    "escudo": '<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/>',
+    "grafico": '<path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="7" width="3" height="10" rx="1"/><rect x="15.5" y="4" width="3" height="13" rx="1"/>',
+    "filtro": '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+    "reloj": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    "lista": '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
     "estrella": '<path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
     "euro": '<path d="M17.5 6.5a7 7 0 1 0 0 11M4 10.5h9M4 13.5h9"/>',
     "sol": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
@@ -109,24 +123,117 @@ def insignias(f, max_n: int = 3) -> list:
         res.append('<span class="insignia">Sin canon</span>')
     if f["_sin_royalty"]:
         res.append('<span class="insignia">Sin royalty</span>')
+    if f["_sin_local"]:
+        res.append('<span class="insignia">Sin local</span>')
     if f["_internacional"]:
         res.append('<span class="insignia">Internacional</span>')
     return res[:max_n]
 
 
-def url_asesoria(S, f, origen: str) -> str:
-    """Enlace al servicio de asesoramiento de config.json, con parámetros UTM para saber
-    desde qué ficha y qué botón llega cada visita. Vacío si no hay servicio configurado."""
-    base = (S.asesoria.get("url") or "").strip()
+# ── Asesoramiento (IA Franquicias) ───────────────────────────────────────
+# Contrato de parámetros: docs/integracion-ia-franquicias.md (versión 1)
+
+CONTRATO_VERSION = "1"
+
+AREAS_ANALISIS = [
+    ("La marca y su central", "Trayectoria, equipo y solvencia de quien franquicia."),
+    ("Los números", "Inversión desglosada, cuotas y cuentas de franquiciados reales."),
+    ("La red", "Cuántos locales abren y cierran, y qué cuentan los franquiciados."),
+    ("El contrato", "Duración, exclusividad, renovación y salida."),
+    ("Tu zona", "Local, población y competencia donde quieres abrir."),
+]
+
+
+def url_asesoria(S, *, origen: str, cta: str, f=None, franquicias=None, sector=None, provincia=None,
+                 ruta=None) -> str:
+    """Enlace al servicio de asesoramiento de config.json con el contexto de la visita: qué botón
+    se pulsó, en qué tipo de página, qué marcas se miraban y su sector. Nunca datos personales.
+    Vacío si no hay servicio configurado. Los parámetros sin valor no se envían."""
+    cfg = S.asesoria
+    base = (cfg.get("url") or "").strip()
     if not base:
         return ""
     base, _, ancla = base.partition("#")
-    utm = (f"utm_source=comparafranquicias&utm_medium=referral&utm_campaign={quote(origen)}"
-           f"&utm_content={quote(f['slug'])}")
-    return base + ("&" if "?" in base else "?") + utm + (f"#{ancla}" if ancla else "")
+    marcas = list(franquicias or ([f] if f else []))[:3]
+    if not sector and marcas and len({m["sector"] for m in marcas}) == 1:
+        sector = marcas[0]["sector"]
+    pagina = ruta or (marcas[0]["_url"] if len(marcas) == 1 else None)
+    params = [("utm_source", cfg.get("utm_source") or "comparafranquicias"),
+              ("utm_medium", cfg.get("utm_medium") or "referral"),
+              ("utm_campaign", cfg.get("utm_campaign") or "asesoramiento_inversores"),
+              ("utm_id", cfg.get("utm_id") or ""),
+              ("utm_content", f"{origen}-{cta}"),
+              ("utm_term", ",".join(m["slug"] for m in marcas)),
+              ("cf_v", CONTRATO_VERSION), ("cf_origen", origen), ("cf_cta", cta),
+              ("cf_franquicia", ",".join(m["slug"] for m in marcas)),
+              ("cf_marca", ", ".join(m["nombre"] for m in marcas)),
+              ("cf_sector", sector or ""), ("cf_provincia", provincia or ""),
+              ("cf_url", S.absoluta(pagina) if pagina else "")]
+    q = urlencode([(k, v) for k, v in params if v], quote_via=quote)
+    return base + ("&" if "?" in base else "?") + q + (f"#{ancla}" if ancla else "")
 
 
-def tarjeta(S, f, nivel: int = 3) -> str:
+def enlace_asesoria(S, texto: str, *, clase: str = "btn btn-senal", origen: str, cta: str, f=None,
+                    franquicias=None, sector=None, provincia=None, ruta=None, sr: str = "", externo: bool = True,
+                    extra_attr: str = "") -> str:
+    """Botón o enlace hacia el asesoramiento, marcado para la analítica (data-cta, data-origen…)."""
+    url = url_asesoria(S, origen=origen, cta=cta, f=f, franquicias=franquicias, sector=sector,
+                       provincia=provincia, ruta=ruta)
+    if not url:
+        return ""
+    consultora = esc(S.asesoria.get("nombre") or "")
+    marcas = ",".join(m["slug"] for m in (franquicias or ([f] if f else [])))
+    sector = sector or (f["sector"] if f else "")
+    datos = f' data-cta="{esc(cta)}" data-origen="{esc(origen)}"'
+    if marcas:
+        datos += f' data-franquicia="{esc(marcas)}"'
+    if sector:
+        datos += f' data-sector="{esc(sector)}"'
+    ext = icono("externo", "ico ico-ext") if externo else ""
+    # «sr» continúa el texto visible para los lectores de pantalla («Asesoramiento» + « para invertir en…»)
+    return (f'<a class="{clase}" href="{esc(url)}" target="_blank" rel="noopener"{datos}{extra_attr}>{texto}{ext}'
+            f'<span class="sr">{esc(sr)} (en la web de {consultora}, se abre en otra pestaña)</span></a>')
+
+
+def bloque_asesoria(S, *, origen: str, titulo: str, texto: str, cta: str = "asesoramiento",
+                    boton: str = "Solicitar asesoramiento", f=None, franquicias=None, sector=None, provincia=None,
+                    ruta=None, nivel: int = 2, clase: str = "", areas: bool = True, como_funciona: bool = True,
+                    extra_attr: str = "") -> str:
+    """Bloque que explica el asesoramiento y lleva a la web de la consultora con el contexto de la página."""
+    enlace = enlace_asesoria(S, boton, clase="btn btn-senal", origen=origen, cta=cta, f=f, franquicias=franquicias,
+                             sector=sector, provincia=provincia, ruta=ruta, extra_attr=extra_attr)
+    if not enlace:
+        return ""
+    consultora = esc(S.asesoria.get("nombre") or "")
+    info = (f'<a class="enlace-flecha" href="{S.url("/asesoramiento/")}">Cómo funciona {icono("flecha")}</a>'
+            if como_funciona else "")
+    areas_html = ""
+    if areas:
+        lis = "".join(f"<li><strong>{t}</strong><span>{d}</span></li>" for t, d in AREAS_ANALISIS)
+        areas_html = f'<ul class="asesoria-areas" aria-label="Qué se revisa">{lis}</ul>'
+    return f'''<div class="asesoria {clase}">
+  <div class="asesoria-texto">
+    <p class="eyebrow">Asesoramiento para inversores</p>
+    <h{nivel} class="asesoria-titulo">{titulo}</h{nivel}>
+    <p>{texto}</p>
+    <div class="asesoria-acciones">{enlace}{info}</div>
+    <p class="nota">El asesoramiento lo presta {consultora}, no las marcas del directorio ni {esc(S.nombre)}. Se abre en su web.</p>
+  </div>
+  {areas_html}
+</div>'''
+
+
+# ── Tarjetas ─────────────────────────────────────────────────────────────
+
+def boton_comparar(f, clase: str = "btn-add") -> str:
+    nombre = esc(f["nombre"])
+    return (f'<button type="button" class="{clase}" data-add="{f["slug"]}" data-nombre="{nombre}" aria-pressed="false">'
+            f'{icono("mas", "ico ico-add")}{icono("check", "ico ico-ok")}'
+            '<span class="t-off" aria-hidden="true">Comparar</span><span class="t-on" aria-hidden="true">Añadida</span>'
+            f'<span class="sr">Comparar {nombre}</span></button>')
+
+
+def tarjeta(S, f, nivel: int = 3, nota: str | None = None) -> str:
     s = f["_sector"]
     url = S.url(f["_url"])
     nombre = esc(f["nombre"])
@@ -134,36 +241,45 @@ def tarjeta(S, f, nivel: int = 3) -> str:
     inv = "" if f["inversion"] is None else f["inversion"]
     locales = "" if f["establecimientos"] is None else f["establecimientos"]
     inv_html = euros(f["inversion"]) if f["inversion"] is not None else no_pub("No publica")
-    fuente = "Datos de su web oficial" + (f" · {fecha_corta(f['_consultado'])}" if f["_consultado"] else "")
-    asesoria = url_asesoria(S, f, "tarjeta")
-    if asesoria:
-        web = (f'<a class="btn btn-linea btn-sm" href="{esc(asesoria)}" target="_blank" rel="noopener">Asesoramiento'
-               f'<span class="sr"> para invertir en {nombre}, de {esc(S.asesoria.get("nombre") or "")} '
-               '(se abre en otra pestaña)</span></a>')
-    else:
-        web = (f'<a class="btn btn-linea btn-sm" href="{esc(f["web"])}" target="_blank" rel="noopener">Web oficial'
-               f'<span class="sr"> de {nombre} (se abre en otra pestaña)</span></a>') if f["web"] else ""
-    return f'''<article class="tarjeta" data-slug="{f['slug']}" data-sector="{f['sector']}" data-subsector="{f['_sub_slug']}" data-inversion="{inv}" data-establecimientos="{locales}" data-perfiles="{perfiles}" data-nombre="{nombre}" style="--marca-f:{f['color']}">
-  <div class="tarjeta-banda"><button type="button" class="btn-add btn-add--banda" data-add="{f['slug']}" data-nombre="{nombre}" aria-pressed="false">{icono('mas', 'ico ico-add')}{icono('check', 'ico ico-ok')}<span>Añadir</span><span class="sr"> {nombre} a tu selección</span></button><span class="monograma" aria-hidden="true">{esc(f['_iniciales'])}</span><span class="tarjeta-insignias">{''.join(insignias(f, 2))}</span></div>
-  <div class="tarjeta-cuerpo">
-    <h{nivel} class="tarjeta-nombre"><a href="{url}">{nombre}</a></h{nivel}>
-    <p class="tarjeta-sub">{esc(f['subsector'])} · {esc(s['corto'])}</p>
-    <dl class="tarjeta-datos">
-      <div><dt>Inversión desde</dt><dd>{inv_html}</dd></div>
-      <div><dt>Canon</dt><dd>{dato(f['_canon_corto'], 'No publica')}</dd></div>
-      <div><dt>Royalty</dt><dd>{dato(f['_royalty_corto'], 'No publica')}</dd></div>
-    </dl>
-    <p class="tarjeta-linea">{icono('documento')}<span>{fuente}</span></p>
+    if nota is None:
+        nota = "Datos de su web oficial" + (f" · {fecha_corta(f['_consultado'])}" if f["_consultado"] else "")
+    alta = f["_alta"].isoformat() if f["_alta"] else ""
+    marca_si = lambda v: "1" if v else ""  # noqa: E731
+    accion = enlace_asesoria(S, "Asesoramiento", clase="btn btn-linea btn-sm", origen="tarjeta", cta="asesoramiento",
+                             f=f, sr=f" para invertir en {f['nombre']}", externo=False)
+    if not accion and f["web"]:
+        accion = (f'<a class="btn btn-linea btn-sm" href="{esc(f["web"])}" target="_blank" rel="noopener">Web oficial'
+                  f'<span class="sr"> de {nombre} (se abre en otra pestaña)</span></a>')
+    ins = insignias(f, 3)
+    ins_html = f'<p class="tarjeta-insignias">{"".join(ins)}</p>' if ins else ""
+    return f'''<article class="tarjeta" data-slug="{f['slug']}" data-sector="{f['sector']}" data-subsector="{f['_sub_slug']}" data-inversion="{inv}" data-establecimientos="{locales}" data-perfiles="{perfiles}" data-nombre="{nombre}" data-texto="{esc(f['_texto'])}" data-alta="{alta}" data-sinlocal="{marca_si(f['_sin_local'])}" data-sincanon="{marca_si(f['canon_entrada'] == 0)}" data-sinroyalty="{marca_si(f['_sin_royalty'])}" data-internacional="{marca_si(f['_internacional'])}" style="--marca-f:{f['color']}">
+  <div class="tarjeta-cab">
+    <span class="monograma" aria-hidden="true">{esc(f['_iniciales'])}</span>
+    <div class="tarjeta-tit">
+      <h{nivel} class="tarjeta-nombre"><a href="{url}">{nombre}</a></h{nivel}>
+      <p class="tarjeta-sub">{esc(f['subsector'])} · {esc(s['corto'])}</p>
+    </div>
   </div>
+  <p class="tarjeta-lema">{esc(f['lema'])}</p>
+  <dl class="tarjeta-datos">
+    <div><dt>Inversión desde</dt><dd>{inv_html}</dd></div>
+    <div><dt>Canon</dt><dd>{dato(f['_canon_corto'], 'No publica')}</dd></div>
+    <div><dt>Royalty</dt><dd>{dato(f['_royalty_corto'], 'No publica')}</dd></div>
+  </dl>
+  {ins_html}
+  <p class="tarjeta-linea">{icono('documento')}<span>{esc(nota)}</span></p>
   <div class="tarjeta-acciones">
-    <a class="btn btn-senal btn-sm" href="{url}">Ver ficha</a>
-    {web}
+    <a class="btn btn-marca btn-sm" href="{url}">Ver ficha<span class="sr"> de {nombre}</span></a>
+    {accion}
+    {boton_comparar(f, "btn-add btn-add--tarjeta")}
   </div>
 </article>'''
 
 
-def rejilla(S, lista, extra_clase="") -> str:
-    return f'<div class="rejilla rejilla--tarjetas {extra_clase}">{"".join(tarjeta(S, f) for f in lista)}</div>'
+def rejilla(S, lista, extra_clase="", notas=None) -> str:
+    notas = notas or {}
+    return (f'<div class="rejilla rejilla--tarjetas {extra_clase}">'
+            f'{"".join(tarjeta(S, f, nota=notas.get(f["slug"])) for f in lista)}</div>')
 
 
 def cubierta(S, p) -> str:
@@ -193,14 +309,17 @@ def tarjeta_post(S, p, *, grande=False, nivel=3) -> str:
 </article>'''
 
 
-def tile_sector(S, s) -> str:
+def tile_sector(S, s, detalle: bool = False) -> str:
     n = len(s["marcas"])
     cuenta = f"{n} marca{'s' if n != 1 else ''}" if n else "Próximamente"
     vacio = " sector--vacio" if not n else ""
+    desde = ""
+    if detalle and s.get("inv_min") is not None:
+        desde = f'<span class="sector-desde">Desde {euros(s["inv_min"])}</span>'
     return (f'<a class="sector{vacio}" href="{S.url(s["url"])}">'
             f'<span class="sector-cod" aria-hidden="true">{s["codigo"]}</span>'
             f'<span class="sector-nombre">{esc(s["nombre"])}</span>'
-            f'<span class="sector-num">{cuenta}</span></a>')
+            f'<span class="sector-num">{cuenta}</span>{desde}</a>')
 
 
 def linea_contacto(tipo: str, valor, envoltorio: str = "p") -> str:
@@ -208,12 +327,12 @@ def linea_contacto(tipo: str, valor, envoltorio: str = "p") -> str:
     if not valor:
         return ""
     if tipo == "correo":
-        dato = f'<a href="mailto:{esc(valor)}">{esc(valor)}</a>'
+        dato_html = f'<a href="mailto:{esc(valor)}">{esc(valor)}</a>'
     elif tipo == "telefono":
-        dato = f'<a href="tel:{esc(valor.replace(" ", ""))}">{esc(valor)}</a>'
+        dato_html = f'<a href="tel:{esc(valor.replace(" ", ""))}">{esc(valor)}</a>'
     else:
-        dato = f"<span>{esc(valor)}</span>"
-    return f"<{envoltorio}>{icono(tipo)}{dato}</{envoltorio}>"
+        dato_html = f"<span>{esc(valor)}</span>"
+    return f"<{envoltorio}>{icono(tipo)}{dato_html}</{envoltorio}>"
 
 
 def chips(items) -> str:
@@ -290,55 +409,9 @@ def check_privacidad(S, pref) -> str:
             f'<label for="{pref}-priv">He leído y acepto la <a href="{S.url("/politica-de-privacidad/")}">política de privacidad</a>.</label></div>')
 
 
-def formulario_lead(S, *, pref, tipo="solicitud", franquicias="", sector="", boton="Solicitar información",
-                    llamada=True, mensaje=False, subsectores=None) -> str:
-    llam = ""
-    if llamada:
-        llam = (f'<div class="campo"><label for="{pref}-franja">¿Te llamamos? <span class="opcional">(opcional)</span></label>'
-                f'<select id="{pref}-franja" name="franja"><option value="">Prefiero email</option>'
-                '<option>9:00 - 12:00</option><option>12:00 - 15:00</option><option>15:00 - 18:00</option>'
-                '<option>18:00 - 21:00</option></select></div>')
-    msg = ""
-    if mensaje:
-        msg = (f'<div class="campo campo--ancho"><label for="{pref}-msg">Mensaje <span class="opcional">(opcional)</span></label>'
-               f'<textarea id="{pref}-msg" name="mensaje" rows="3" maxlength="800"></textarea></div>')
-    subs = ""
-    if subsectores:
-        opciones = "".join(
-            f'<li><input type="checkbox" id="{pref}-sub-{i}" name="subsectores" value="{esc(n)}">'
-            f'<label for="{pref}-sub-{i}">{esc(n)}</label></li>' for i, n in enumerate(subsectores))
-        subs = f'<fieldset class="campo-subs"><legend>¿Qué te interesa?</legend><ul class="chips-check">{opciones}</ul></fieldset>'
-    return f'''<form class="form" data-form="{tipo}" novalidate>
-  <input type="hidden" name="tipo" value="{tipo}"><input type="hidden" name="franquicias" value="{esc(franquicias)}"><input type="hidden" name="sector" value="{esc(sector)}">
-  <div class="campos">
-    <div class="campo"><label for="{pref}-nombre">Nombre</label><input id="{pref}-nombre" name="nombre" autocomplete="name" required></div>
-    <div class="campo"><label for="{pref}-email">Email</label><input id="{pref}-email" name="email" type="email" autocomplete="email" required></div>
-    <div class="campo"><label for="{pref}-tel">Teléfono <span class="opcional">(opcional)</span></label><input id="{pref}-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +\\(\\)\\-]{{9,}}"></div>
-    <div class="campo"><label for="{pref}-prov">Provincia</label><select id="{pref}-prov" name="provincia" required><option value="">Elige provincia</option>{opciones_provincias(S)}</select></div>
-    {llam}{msg}
-  </div>
-  {subs}
-  {check_privacidad(S, pref)}
-  <div class="campo-check"><input type="checkbox" id="{pref}-com" name="comunicaciones"><label for="{pref}-com">Quiero recibir novedades de franquicias que encajen conmigo.</label></div>
-  <button class="btn btn-senal btn-bloque" type="submit">{boton}</button>
-  <p class="form-estado" role="status" aria-live="polite"></p>
-</form>'''
+# ── Mapa de provincias ───────────────────────────────────────────────────
 
-
-def newsletter(S, pref="nl") -> str:
-    return f'''<section class="newsletter" aria-labelledby="{pref}-titulo"><div class="contenedor newsletter-in">
-  <div class="newsletter-texto"><p class="eyebrow">Cada semana en tu correo</p><h2 id="{pref}-titulo">Suscríbete a la newsletter</h2><p>Las publicaciones de la semana y las fichas nuevas o actualizadas del directorio. Te das de baja con un clic.</p></div>
-  <form class="form newsletter-form" data-form="newsletter" novalidate>
-    <input type="hidden" name="tipo" value="newsletter">
-    <div class="newsletter-fila"><label class="sr" for="{pref}-email">Email</label><input id="{pref}-email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required><button class="btn btn-senal" type="submit">Suscribirme</button></div>
-    {check_privacidad(S, pref)}
-    <p class="form-estado" role="status" aria-live="polite"></p>
-  </form>
-</div></section>'''
-
-
-# ── Mapa de expansión ────────────────────────────────────────────────────
-
+# Provincias resaltadas en la imagen social por defecto
 PULSOS = ["barcelona", "valencia", "sevilla", "bizkaia", "malaga", "a-coruna", "zaragoza", "illes-balears", "las-palmas", "murcia"]
 
 
@@ -349,21 +422,10 @@ def _xy(p):
     return round(24 + (lon + 9.6) * 35.4, 1), round(24 + (43.95 - lat) * 46, 1)
 
 
-def mapa(S, *, modo="hero", activas=None, marcada=None, enlaces=False, etiqueta="") -> str:
+def mapa(S, *, modo="indice", activas=None, marcada=None, enlaces=False, etiqueta="") -> str:
     pts = {p["id"]: _xy(p) for p in S.provincias}
-    mx, my = pts["madrid"]
     partes = ['<rect class="mapa-recuadro" x="14" y="400" width="164" height="72" rx="10"/>',
               '<text class="mapa-rotulo" x="24" y="418">Canarias</text>']
-    if modo == "hero":
-        orden = sorted(S.provincias, key=lambda p: math.dist(pts[p["id"]], (mx, my)))
-        for i, p in enumerate(orden):
-            if p["id"] == "madrid":
-                continue
-            x, y = pts[p["id"]]
-            dx, dy = x - mx, y - my
-            cx, cy = (mx + x) / 2 - dy * 0.18, (my + y) / 2 + dx * 0.18
-            largo = round(math.hypot(dx, dy) * 1.07, 1)
-            partes.append(f'<path class="ruta" d="M{mx} {my}Q{cx:.1f} {cy:.1f} {x} {y}" style="--l:{largo};--d:{i * 0.03:.2f}s"/>')
     for p in S.provincias:
         x, y = pts[p["id"]]
         clase = "punto"
@@ -382,62 +444,59 @@ def mapa(S, *, modo="hero", activas=None, marcada=None, enlaces=False, etiqueta=
         if enlaces:
             circ = f'<a href="{S.url("/franquicias-en/" + p["id"] + "/")}" tabindex="-1">{circ}</a>'
         partes.append(circ)
-    if modo == "hero":
-        partes.append(f'<circle class="hub-anillo" cx="{mx}" cy="{my}" r="12"/><circle class="hub" cx="{mx}" cy="{my}" r="6"/>')
-        for i, pid in enumerate(PULSOS):
-            x, y = pts[pid]
-            partes.append(f'<circle class="pulso" cx="{x}" cy="{y}" r="5" style="--d:{i * 0.65:.2f}s"/>')
     if marcada:
         x, y = pts[marcada]
         partes.append(f'<circle class="marca-anillo" cx="{x}" cy="{y}" r="13"/>')
         ty = y - 20 if y > 40 else y + 28
         partes.append(f'<text class="mapa-etiqueta" x="{x}" y="{ty}" text-anchor="middle">{esc(S.provincia[marcada]["nombre"])}</text>')
-    if modo == "hero":
-        attrs = 'aria-hidden="true" focusable="false"'
-    else:
-        attrs = f'role="img" aria-label="{esc(etiqueta)}"'
-    return f'<svg class="mapa mapa--{modo}" viewBox="0 0 500 480" {attrs}>{"".join(partes)}</svg>'
+    return f'<svg class="mapa mapa--{modo}" viewBox="0 0 500 480" role="img" aria-label="{esc(etiqueta)}">{"".join(partes)}</svg>'
 
 
 # ── Documento ────────────────────────────────────────────────────────────
 
 def _menu(S) -> str:
-    sectores = sorted(S.sectores, key=lambda s: s["nombre"])
-    lis = "".join(
-        f'<li><a href="{S.url(s["url"])}"><span>{esc(s["nombre"])}</span><span class="mega-num">{len(s["marcas"]) or ""}</span></a></li>'
-        for s in sectores)
-    rangos = "".join(f'<li><a href="{S.url("/franquicias-por-inversion/" + r["id"] + "/")}">{r["nombre"]}</a></li>' for r in RANGOS)
-    donde = "".join(f'<li><a href="{S.url(c["ruta"])}"><strong>{c["titulo"]}</strong><span>{c["lema"]}</span></a></li>' for c in COLECCIONES)
-    donde += (f'<li><a href="{S.url("/franquicias-por-provincias/")}"><strong>Franquicias por provincias</strong><span>Marcas que buscan franquiciado en tu zona</span></a></li>'
-              f'<li><a href="{S.url("/rankings/")}"><strong>Rankings</strong><span>Más locales, menor inversión y menor canon</span></a></li>')
-    cats = "".join(f'<li><a href="{S.url("/actualidad/" + k + "/")}">{v["nombre"]}</a></li>' for k, v in CATEGORIAS.items())
-    herramientas = [
-        ("/asistente/", "brujula", "Asistente", "Te propone marcas según tu inversión, zona y perfil"),
-        ("/comparador/", "columnas", "Comparador", "Enfrenta hasta tres franquicias, dato a dato"),
-        ("/calculadora-de-rentabilidad/", "calculadora", "Calculadora", "Beneficio mensual y plazo de recuperación"),
-    ]
-    herr = "".join(f'<li><a href="{S.url(r)}">{icono(i, "ico ico-herr")}<span><strong>{t}</strong><span>{d}</span></span></a></li>' for r, i, t, d in herramientas)
     total = len(S.franquicias)
+    donde = "".join(f'<li><a href="{S.url(c["ruta"])}"><strong>{c["titulo"]}</strong><span>{c["lema"]}</span></a></li>'
+                    for c in COLECCIONES)
+    rangos = "".join(f'<li><a href="{S.url("/franquicias-por-inversion/" + r["id"] + "/")}">{r["nombre"]}</a></li>' for r in RANGOS)
+    mas = (f'<li><a href="{S.url("/franquicias/?orden=recientes")}">Nuevas incorporaciones</a></li>'
+           f'<li><a href="{S.url("/franquicias-por-provincias/")}">Por provincias</a></li>'
+           f'<li><a href="{S.url("/rankings/")}">Rankings con datos</a></li>')
+    franq = (f'<div class="mega"><div><p class="mega-titulo">Dónde invertir</p><ul class="panel-lista panel-lista--desc panel-lista--dos">{donde}</ul></div>'
+             f'<div class="mega-lado"><p class="mega-titulo">Por inversión</p><ul class="mega-rangos">{rangos}</ul>'
+             f'<p class="mega-titulo">Más formas de buscar</p><ul class="mega-rangos">{mas}</ul>'
+             f'<a class="btn btn-marca btn-sm" href="{S.url("/franquicias/")}">Ver las {total} franquicias</a></div></div>')
+    lis = "".join(
+        f'<li><a href="{S.url(s["url"])}"><span>{esc(s["nombre"])}</span><span class="mega-num">{len(s["marcas"])}</span></a></li>'
+        for s in S.sectores_activos)
+    sectores = (f'<div class="mega"><div><p class="mega-titulo">Sectores con marcas en el directorio</p><ul class="mega-lista">{lis}</ul></div>'
+                f'<div class="mega-lado"><p class="mega-titulo">{len(S.sectores)} sectores</p>'
+                '<p class="mega-texto">Cada sector con sus marcas, la inversión que publican y las claves para elegir.</p>'
+                f'<a class="btn btn-marca btn-sm" href="{S.url("/sectores/")}">Todos los sectores</a></div></div>')
+    cats = [(k, v) for k, v in CATEGORIAS.items() if any(p["categoria"] == k for p in S.publicadas)]
+    actualidad = (f'<ul class="panel-lista"><li><a href="{S.url("/actualidad/")}"><strong>Toda la actualidad</strong></a></li>'
+                  + "".join(f'<li><a href="{S.url("/actualidad/" + k + "/")}">{v["nombre"]}</a></li>' for k, v in cats)
+                  + "</ul>")
+    guias = [("/guia-del-franquiciado/", "documento", "Guía del franquiciado", "Cómo elegir, financiar y abrir una franquicia"),
+             ("/actualidad/guias/", "lista", "Guías prácticas", "Canon, royalty, contrato, local y financiación"),
+             ("/preguntas-frecuentes/", "brujula", "Preguntas frecuentes", "Las dudas más habituales, resueltas"),
+             ("/asistente/", "filtro", "Asistente", "Marcas según tu inversión, tu zona y tu perfil"),
+             ("/calculadora-de-rentabilidad/", "calculadora", "Calculadora", "Beneficio mensual y plazo de recuperación")]
+    guias_html = ('<ul class="panel-lista panel-lista--herr">'
+                  + "".join(f'<li><a href="{S.url(r)}">{icono(i, "ico ico-herr")}<span><strong>{t}</strong><span>{d}</span></span></a></li>'
+                            for r, i, t, d in guias) + "</ul>")
 
     def item(ident, texto, panel, clase=""):
         return (f'<li class="nav-item" data-menu><button class="nav-boton" type="button" aria-expanded="false" aria-controls="menu-{ident}">'
                 f'{texto}{icono("chevron", "ico ico-chev")}</button><div class="nav-panel {clase}" id="menu-{ident}">{panel}</div></li>')
 
-    mega = (f'<div class="mega"><div class="mega-sectores"><p class="mega-titulo">Por sector</p><ul class="mega-lista">{lis}</ul></div>'
-            f'<div class="mega-lado"><p class="mega-titulo">Por inversión</p><ul class="mega-rangos">{rangos}</ul>'
-            f'<a class="btn btn-marca btn-sm" href="{S.url("/franquicias/")}">Ver las {total} franquicias</a></div></div>')
-    actualidad = (f'<div class="panel-cols"><ul class="panel-lista">'
-                  f'<li><a href="{S.url("/actualidad/")}"><strong>Toda la actualidad</strong></a></li>{cats}</ul>'
-                  f'<ul class="panel-lista"><li><a href="{S.url("/guia-del-franquiciado/")}">Guía del franquiciado</a></li>'
-                  f'<li><a href="{S.url("/preguntas-frecuentes/")}">Preguntas frecuentes</a></li>'
-                  f'<li><a href="{S.url("/rankings/")}">Rankings con datos</a></li>'
-                  f'<li><a href="{S.url("/franquicias-por-provincias/")}">Expansión por provincias</a></li></ul></div>')
     return ('<ul class="nav-lista">'
-            + item("franquicias", "Franquicias", mega, "nav-panel--mega")
-            + item("invertir", "Dónde invertir", f'<ul class="panel-lista panel-lista--desc">{donde}</ul>', "nav-panel--medio")
-            + item("actualidad", "Actualidad", actualidad, "nav-panel--medio")
-            + item("herramientas", "Herramientas", f'<ul class="panel-lista panel-lista--herr">{herr}</ul>')
-            + f'<li class="nav-item nav-item--movil"><a class="btn btn-senal btn-bloque" href="{S.url("/anunciate/")}">Anuncia tu franquicia</a></li>'
+            + item("franquicias", "Franquicias", franq, "nav-panel--mega")
+            + item("sectores", "Sectores", sectores, "nav-panel--mega")
+            + f'<li class="nav-item"><a class="nav-enlace" href="{S.url("/comparador/")}">Comparador</a></li>'
+            + item("actualidad", "Actualidad", actualidad)
+            + item("guias", "Guías", guias_html, "nav-panel--medio")
+            + f'<li class="nav-item nav-item--movil"><a class="btn btn-senal btn-bloque" href="{S.url("/asesoramiento/")}">Asesoramiento para invertir</a></li>'
             + "</ul>")
 
 
@@ -448,7 +507,7 @@ def cabecera(S) -> str:
     <nav class="nav" id="nav" aria-label="Principal">{_menu(S)}</nav>
     <div class="cabecera-acciones">
       <button class="icono-boton" type="button" data-abrir-busqueda aria-label="Buscar" aria-controls="busqueda" aria-expanded="false">{icono('buscar')}</button>
-      <a class="btn btn-senal btn-sm cabecera-cta" href="{S.url('/anunciate/')}">Anuncia tu franquicia</a>
+      <a class="btn btn-senal btn-sm cabecera-cta" href="{S.url('/asesoramiento/')}">Asesoramiento</a>
       <button class="icono-boton nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">{icono('menu', 'ico ico-menu')}{icono('cerrar', 'ico ico-cerrar')}</button>
     </div>
   </div>
@@ -473,10 +532,16 @@ def pie(S) -> str:
         lis = "".join(f'<li><a href="{S.url(r)}">{t}</a></li>' for t, r in enlaces)
         return f'<div><h2 class="pie-titulo">{titulo}</h2><ul>{lis}</ul></div>'
 
-    franq = [("Todas las franquicias", "/franquicias/")] + [(x["titulo"], x["ruta"]) for x in COLECCIONES] + [("Por provincias", "/franquicias-por-provincias/")]
-    actual = [("Toda la actualidad", "/actualidad/")] + [(v["nombre"], f"/actualidad/{k}/") for k, v in CATEGORIAS.items()] + [("Guía del franquiciado", "/guia-del-franquiciado/"), ("Preguntas frecuentes", "/preguntas-frecuentes/")]
-    herr = [("Asistente", "/asistente/"), ("Comparador", "/comparador/"), ("Calculadora de rentabilidad", "/calculadora-de-rentabilidad/"), ("Rankings", "/rankings/"), ("Buscador", "/buscar/")]
-    marcas = [("Anuncia tu franquicia", "/anunciate/"), ("Registra tu franquicia", "/registra-tu-franquicia/"), ("Quiénes somos", "/quienes-somos/"), ("Contacto", "/contacto/")]
+    franq = ([("Todas las franquicias", "/franquicias/"), ("Nuevas incorporaciones", "/franquicias/?orden=recientes")]
+             + [(x["titulo"], x["ruta"]) for x in COLECCIONES] + [("Por provincias", "/franquicias-por-provincias/")])
+    sect = [(s["corto"], s["url"]) for s in S.sectores_activos[:8]] + [("Todos los sectores", "/sectores/")]
+    actual = [("Toda la actualidad", "/actualidad/"), ("Guías prácticas", "/actualidad/guias/"),
+              ("Guía del franquiciado", "/guia-del-franquiciado/"), ("Preguntas frecuentes", "/preguntas-frecuentes/"),
+              ("Rankings", "/rankings/")]
+    herr = [("Comparador", "/comparador/"), ("Asistente", "/asistente/"), ("Calculadora de rentabilidad", "/calculadora-de-rentabilidad/"),
+            ("Buscador", "/buscar/"), ("Asesoramiento", "/asesoramiento/")]
+    marcas = [("Anuncia tu franquicia", "/anunciate/"), ("Registra tu franquicia", "/registra-tu-franquicia/"),
+              ("Quiénes somos", "/quienes-somos/"), ("Contacto", "/contacto/")]
     demo = ('<div class="contenedor"><p class="pie-demo">Versión de prueba: los formularios todavía no envían datos. '
             'Los datos de cada marca proceden de su web oficial, con la fuente y la fecha en su ficha, y no están verificados por la marca.</p></div>'
             if S.demo else "")
@@ -484,14 +549,14 @@ def pie(S) -> str:
   <div class="contenedor pie-in">
     <div class="pie-marca">
       {logo(S, "logo logo--pie")}
-      <p>{esc(S.cfg.get("lema", ""))}. Fichas comparables, rankings con criterio y una publicación nueva cada día.</p>
+      <p>Directorio y comparador de franquicias en España. Cada dato sale de la web oficial de la marca, con la fuente y la fecha de consulta. Publicamos una novedad cada día.</p>
       <ul class="pie-contacto">
         {linea_contacto('correo', c.get('email'), 'li')}{linea_contacto('telefono', c.get('telefono'), 'li')}{linea_contacto('pin', c.get('direccion'), 'li')}
       </ul>
       {redes_html}
     </div>
     <nav class="pie-cols" aria-label="Mapa del sitio">
-      {col("Franquicias", franq)}{col("Actualidad", actual)}{col("Herramientas", herr)}{col("Para marcas", marcas)}
+      {col("Franquicias", franq)}{col("Sectores", sect)}{col("Actualidad y guías", actual)}{col("Herramientas", herr)}{col("Para marcas", marcas)}
     </nav>
   </div>
   <div class="pie-legal"><div class="contenedor pie-legal-in">
@@ -523,7 +588,7 @@ def globales(S, extra="") -> str:
   <div class="modal-caja">
     <button class="icono-boton modal-cerrar" type="button" data-cerrar-modal aria-label="Cerrar">{icono('cerrar')}</button>
     <h2 class="modal-titulo" id="cookies-titulo">Configurar cookies</h2>
-    <div class="opcion-cookie"><div><p class="opcion-t">Técnicas</p><p>Recuerdan tu elección de cookies, el tema de color y tu selección de franquicias.</p></div><span class="chip-estado">Siempre activas</span></div>
+    <div class="opcion-cookie"><div><p class="opcion-t">Técnicas</p><p>Recuerdan tu elección de cookies, el tema de color y las franquicias que eliges para comparar.</p></div><span class="chip-estado">Siempre activas</span></div>
     <div class="opcion-cookie"><div><p class="opcion-t"><label for="ck-analitica">Analíticas</label></p><p>Nos dicen qué contenidos interesan, con datos agregados.</p></div><input class="interruptor" type="checkbox" id="ck-analitica" role="switch"></div>
     <div class="modal-pie"><button class="btn btn-marca" type="button" data-cookies="guardar">Guardar preferencias</button></div>
   </div>
@@ -531,7 +596,7 @@ def globales(S, extra="") -> str:
 {extra}
 <div class="bandeja" id="bandeja" hidden>
   <div class="contenedor bandeja-in">
-    <p class="bandeja-txt"><strong data-bandeja-n>0</strong> <span data-bandeja-label>seleccionadas</span></p>
+    <p class="bandeja-txt"><strong data-bandeja-n>0</strong> <span data-bandeja-label>para comparar</span></p>
     <ul class="bandeja-lista" data-bandeja-lista></ul>
     <div class="bandeja-acciones">
       <a class="btn btn-senal btn-sm" href="{S.url('/comparador/')}" data-bandeja-comparar>{icono('columnas')} Comparar</a>
@@ -544,13 +609,19 @@ def globales(S, extra="") -> str:
 
 def config_js(S) -> str:
     form = S.cfg.get("formularios", {})
+    a = S.asesoria
     datos = {
         "base": S.prefijo,
+        "dominio": S.dominio,
         "endpoint": form.get("endpoint", ""),
         "endpointNewsletter": form.get("endpoint_newsletter", "") or form.get("endpoint", ""),
         "demo": S.demo,
         "email": S.cfg.get("contacto", {}).get("email", ""),
         "ga4": S.cfg.get("analitica", {}).get("ga4_id", ""),
+        # El navegador arma los enlaces del comparador con el mismo contrato que url_asesoria()
+        "asesoria": {"url": a.get("url", ""), "nombre": a.get("nombre", ""), "v": CONTRATO_VERSION,
+                     "utm_source": a.get("utm_source") or "comparafranquicias", "utm_medium": a.get("utm_medium") or "referral",
+                     "utm_campaign": a.get("utm_campaign") or "asesoramiento_inversores", "utm_id": a.get("utm_id") or ""},
         "sectores": [{"id": s["id"], "nombre": s["nombre"], "url": S.url(s["url"]),
                       "subs": [{"n": x["nombre"], "s": x["slug"]} for x in s["subs"]]}
                      for s in sorted(S.sectores, key=lambda x: x["nombre"])],
@@ -564,8 +635,11 @@ def json_seguro(datos) -> str:
 
 
 def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(), imagen=None,
-              tipo_og="website", noindex=False, clase="", publicado=None, extra="", version_css="", version_js="") -> str:
-    tseo = titulo_seo or f"{titulo} | {S.nombre}"
+              tipo_og="website", noindex=False, clase="", publicado=None, extra="", version_css="", version_js="",
+              datos_pagina=None) -> str:
+    # El nombre del portal solo se añade si el título sigue cabiendo en los resultados de búsqueda
+    tseo = titulo_seo or (f"{titulo} | {S.nombre}" if len(titulo) + len(S.nombre) + 3 <= 65 else titulo)
+    descripcion = recortar(descripcion, 160)
     canon = S.absoluta(ruta)
     img = S.absoluta(imagen or "/assets/img/og-por-defecto.png")
     an = S.cfg.get("analitica", {})
@@ -584,6 +658,8 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
     ld = "".join('<script type="application/ld+json">' + json_seguro(x) + "</script>\n" for x in jsonld if x)
     aviso = ('<div class="aviso-demo"><div class="contenedor">Versión de prueba · Datos tomados de la web oficial de cada marca, sin verificar por ellas</div></div>'
              if S.demo else "")
+    # Datos de la página para la analítica (tipo de página, marca, sector); nunca datos personales
+    pagina = f' data-pagina="{esc(json.dumps(datos_pagina, ensure_ascii=False))}"' if datos_pagina else ""
     return f'''<!doctype html>
 <html lang="es">
 <head>
@@ -606,20 +682,20 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
 <meta name="twitter:title" content="{esc(titulo)}">
 <meta name="twitter:description" content="{esc(descripcion)}">
 <meta name="twitter:image" content="{img}">
-<meta name="theme-color" content="#0b4f42">
+<meta name="theme-color" content="#0b1b33">
 {verif}<link rel="icon" href="{S.url('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{S.url('/assets/img/apple-touch-icon.png')}">
 <link rel="manifest" href="{S.url('/manifest.webmanifest')}">
 <link rel="alternate" type="application/rss+xml" title="{esc(S.nombre)}" href="{S.url('/rss.xml')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="{S.url('/assets/css/estilos.css')}?v={version_css}">
-<script>try{{var t=localStorage.getItem("fex-tema");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("fex-tema");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <script type="application/json" id="fex-config">{config_js(S)}</script>
 {ld}<script src="{S.url('/assets/js/app.js')}?v={version_js}" defer></script>
 </head>
-<body class="{clase}">
+<body class="{clase}"{pagina}>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 {aviso}
 {cabecera(S)}

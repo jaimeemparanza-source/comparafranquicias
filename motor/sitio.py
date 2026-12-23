@@ -5,7 +5,7 @@ import datetime as dt
 import re
 from pathlib import Path
 
-from .base import RAIZ, ahora_madrid, euros, iniciales, leer_json, miles, normalizar, porcentaje, slug
+from .base import RAIZ, ahora_madrid, euros, iniciales, leer_json, miles, normalizar, porcentaje, slug, unir_unidades
 from .md import front_matter
 
 CATEGORIAS = {
@@ -62,6 +62,81 @@ COLECCIONES = [
      "criterio": "Incluimos las marcas cuyo país de origen no es España o cuya web indica presencia en más de un país."},
 ]
 
+# Palabras con las que la gente busca cada sector. El buscador del directorio las suma al texto
+# de cada marca para que «restaurante», «coches» o «niños» encuentren las fichas aunque no lo digan.
+# Aquí solo van palabras que valen para TODO el sector: las de una actividad concreta («pizza»,
+# «peluquería») van en SINONIMOS_SUB, para que no devuelvan el sector entero.
+SINONIMOS = {
+    "hosteleria": "restaurante restauracion hosteleria bar comida",
+    "alimentacion": "supermercado tienda de alimentacion comestibles ultramarinos conveniencia proximidad",
+    "agencias-de-viaje": "viajes vacaciones turismo",
+    "automovil": "coches vehiculos motor",
+    "consultoria": "asesoria gestoria servicios profesionales empresas",
+    "decoracion": "hogar muebles interiorismo casa",
+    "educacion": "academia formacion clases ninos cursos",
+    "energias-renovables": "energia solar placas solares fotovoltaica eficiencia energetica autoconsumo",
+    "estetica": "belleza centro de estetica tratamientos",
+    "gimnasios": "fitness deporte entrenamiento gym ejercicio",
+    "informatica": "tecnologia ordenadores moviles reparacion electronica software",
+    "inmobiliarias": "inmobiliaria pisos viviendas alquiler compraventa",
+    "lavanderias": "lavanderia lavado de ropa limpieza de ropa",
+    "moda-intima": "ropa interior moda",
+    "opticas": "optica gafas vista audiologia lentes",
+    "panaderias": "panaderia pasteleria pan bolleria horno",
+    "papeleria": "oficina material escolar",
+    "perfumes": "perfumeria cosmetica belleza maquillaje",
+    "reciclaje": "reciclaje reutilizacion",
+    "salud": "salud bienestar",
+    "telefonia": "moviles telecomunicaciones fibra operador",
+    "tiendas-especializadas": "tienda comercio retail",
+    "transporte": "mensajeria paqueteria envios logistica courier",
+    "servicios": "limpieza reparaciones mantenimiento",
+    "servicios-financieros": "finanzas creditos seguros hipotecas",
+    "turismo": "hoteles alojamiento viajes",
+    "vending": "maquinas expendedoras autoservicio",
+    "ecologicas": "ecologico bio organico natural",
+    "online": "internet ecommerce comercio electronico digital",
+    "moda-infantil": "ropa infantil ninos bebes",
+    "calzado-y-complementos": "zapatos zapateria bolsos complementos",
+    "bisuteria": "joyeria accesorios",
+    "publicidad": "marketing agencia",
+    "ropa": "moda textil boutique",
+    "administracion-de-fincas": "comunidades de vecinos fincas",
+}
+
+# Palabras de cada actividad (subsector), con su nombre sin tildes y en minúscula
+SINONIMOS_SUB = {
+    "pizzerias": "pizza pizzeria",
+    "italianos": "italiano pasta pizza",
+    "hamburgueserias": "hamburguesa burger comida rapida",
+    "pollo frito": "pollo comida rapida",
+    "bocadillerias": "bocadillo",
+    "cervecerias": "cerveza",
+    "tapas y pintxos": "tapas tapeo pinchos",
+    "mexicanos": "mexicano tacos burritos",
+    "cafeterias": "cafe coffee desayunos",
+    "heladerias": "helado yogur",
+    "asiaticos": "asiatico japones sushi noodles",
+    "talleres": "taller mecanico neumaticos",
+    "academias de idiomas": "idiomas ingles",
+    "refuerzo escolar": "matematicas lectura",
+    "depilacion": "depilacion laser",
+    "peluquerias": "peluqueria peluquero barberia",
+    "tintorerias": "tintoreria",
+    "lenceria": "lenceria",
+    "bano": "banadores bikinis",
+    "droguerias": "drogueria",
+    "segunda mano": "compraventa usados",
+    "dietetica y nutricion": "dieta nutricion",
+    "cuidado de mayores": "mayores ayuda a domicilio dependencia",
+    "tiendas multioperador": "moviles",
+    "tes e infusiones": "infusiones",
+}
+
+
+def sinonimos_sub(subsector: str) -> str:
+    return SINONIMOS_SUB.get(normalizar(subsector or ""), "")
+
 PASOS_UNIRSE = [
     ("Define tu presupuesto y tu perfil", "Calcula cuánto puedes invertir entre ahorros y financiación, y decide si vas a gestionar el negocio o a delegarlo."),
     ("Compara marcas con los mismos datos", "Inversión, canon, royalty y tamaño de la red. Usa el comparador para enfrentar tus finalistas y pregunta a cada marca por sus aperturas y cierres recientes."),
@@ -112,6 +187,13 @@ class Sitio:
         for s in self.sectores:
             s["subs"] = [{"nombre": n, "slug": slug(n)} for n in s["subsectores"]]
             s["marcas"] = [f for f in self.franquicias if f["sector"] == s["id"]]
+            invs = [f["inversion"] for f in s["marcas"] if f["inversion"] is not None]
+            s["inv_min"] = min(invs) if invs else None
+            s["inv_max"] = max(invs) if invs else None
+            s["con_inv"] = len(invs)
+        # Sectores con marcas, de más a menos, para la portada, el menú y la página de sectores
+        self.sectores_activos = sorted([s for s in self.sectores if s["marcas"]],
+                                       key=lambda x: (-len(x["marcas"]), normalizar(x["nombre"])))
         self._cargar_posts()
         self._cargar_paginas()
 
@@ -166,18 +248,42 @@ class Sitio:
             else:
                 f["_royalty_corto"] = f["royalty"]
             f["_red_corta"] = f.get("red_corta") or (miles(f["establecimientos"]) if f["establecimientos"] else None)
+            for k in ("_inv_txt", "_canon_txt", "_canon_corto", "_royalty_corto", "royalty", "publicidad"):
+                f[k] = unir_unidades(f[k])
             f["_rango"] = next((r["id"] for r in RANGOS if en_rango(inv, r)), None)
             f["_zonas_todas"] = f["zonas"] is not None and "*" in f["zonas"]
             f["_consultado"] = dt.date.fromisoformat(f["consultado"]) if f.get("consultado") else None
+            # Fecha en que la marca entró en el directorio (no cambia aunque se vuelva a consultar su web)
+            f["_alta"] = dt.date.fromisoformat(f["alta"]) if f.get("alta") else f["_consultado"]
+            if f["_sin_local"]:
+                f["_local_txt"] = "Puede empezar sin local"
+            elif f["superficie"]:
+                f["_local_txt"] = "Sí, con local"
+            else:
+                f["_local_txt"] = None
             conocidos = (f["_inv_txt"], f["_canon_txt"], f["royalty"], f["publicidad"], f["duracion"],
                          f["superficie"], f["poblacion"], f["_red_corta"], f["zonas"])
             f["_completo"] = sum(1 for x in conocidos if x is not None)
+            # Texto en el que busca el directorio: nombre, actividad, sector y sinónimos del sector
+            extras = []
+            if f["_sin_local"]:
+                extras.append("sin local")
+            if f["canon_entrada"] == 0:
+                extras.append("sin canon")
+            if f["_sin_royalty"]:
+                extras.append("sin royalty")
+            if f["_internacional"]:
+                extras.append("internacional")
+            f["_texto"] = normalizar(" ".join([f["nombre"], f["subsector"], s["nombre"], s["corto"], f["lema"],
+                                               SINONIMOS.get(s["id"], ""), sinonimos_sub(f["subsector"]), " ".join(extras)]))
         self.franquicia = {f["slug"]: f for f in self.franquicias}
         # Orden por defecto del directorio: primero las marcas que publican más datos
         self.franquicias.sort(key=lambda x: (-x["_completo"], normalizar(x["nombre"])))
         fechas = [f["_consultado"] for f in self.franquicias if f["_consultado"]]
         self.consulta = max(fechas) if fechas else None
         self.consulta_min = min(fechas) if fechas else None
+        # Últimas incorporaciones: por fecha de alta y, el mismo día, por nombre
+        self.nuevas = sorted(self.franquicias, key=lambda x: (-(x["_alta"] or dt.date.min).toordinal(), normalizar(x["nombre"])))
 
     def coleccion(self, cid: str) -> list:
         F = self.franquicias

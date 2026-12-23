@@ -18,10 +18,18 @@ Esta web no guarda en ningún servidor lo que escribes en sus formularios. Al pu
 
 ## Qué datos tratamos y para qué
 
-- **Consultas y avisos de franquicias:** tu nombre, tu email, tu provincia y lo que nos cuentes, para responderte o avisarte de marcas que encajen contigo.
-- **Newsletter:** tu email, para enviarte las publicaciones del portal hasta que pidas la baja.
+- **Consultas:** tu nombre, tu email y lo que nos cuentes en el formulario de contacto, para responderte.
 - **Marcas y anunciantes:** los datos de contacto y de la marca, para responderte y, en su caso, actualizar su ficha o prepararte una propuesta.
-- **Opiniones:** tu nombre y tu texto, para revisarlo y publicarlo si cumple las normas de la web. Tu email no se publica.
+
+## Asesoramiento para inversores
+
+Los botones de asesoramiento de la web llevan al servicio para inversores de IA Franquicias, en su propia web. Esta web no recoge esas solicitudes: los datos que escribas en el formulario de IA Franquicias los trata IA Franquicias según su política de privacidad.
+
+El enlace solo indica desde qué página llegas y qué marcas estabas mirando (por ejemplo, las de tu comparativa). No incluye tu nombre, tu email, tu teléfono ni ningún otro dato personal.
+
+## Lo que se guarda en tu navegador
+
+Las marcas que eliges para comparar, el tema de color y tu elección sobre las cookies se guardan en el almacenamiento local de tu navegador. No se envían a ningún servidor y puedes borrarlas desde la configuración del navegador.
 
 ## Base jurídica
 
@@ -37,7 +45,7 @@ La web se aloja en GitHub Pages (GitHub, Inc.), que registra datos técnicos de 
 
 ## Conservación
 
-Conservamos los mensajes mientras sean necesarios para atender tu consulta y, después, durante los plazos legales aplicables. Los datos de la newsletter, hasta que pidas la baja.
+Conservamos los mensajes mientras sean necesarios para atender tu consulta y, después, durante los plazos legales aplicables.
 
 ## Tus derechos
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 from email.utils import format_datetime
+from urllib.parse import urlsplit
 
 from .base import esc
 from .sitio import CATEGORIAS, COLECCIONES
@@ -63,6 +64,29 @@ def lista(S, nombre, franquicias) -> dict:
             "numberOfItems": len(franquicias),
             "itemListElement": [{"@type": "ListItem", "position": i, "url": S.absoluta(f["_url"]), "name": f["nombre"]}
                                 for i, f in enumerate(franquicias, 1)]}
+
+
+def coleccion(S, nombre, ruta, descripcion, items) -> dict:
+    """Página que agrupa otras páginas (p. ej. /sectores/). items: lista de (nombre, ruta)."""
+    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": nombre, "url": S.absoluta(ruta),
+            "description": descripcion, "inLanguage": "es-ES", "isPartOf": {"@id": S.absoluta("/#web")},
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
+                           "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "url": S.absoluta(r)}
+                                               for i, (n, r) in enumerate(items, 1)]}}
+
+
+def servicio_asesoria(S, ruta, titulo, descripcion) -> dict:
+    """La página de asesoramiento describe un servicio que presta la consultora de config.json, no este portal."""
+    a = S.asesoria
+    partes = urlsplit(a.get("url") or "")
+    proveedor = {"@type": "Organization", "name": a.get("nombre") or ""}
+    if partes.scheme and partes.netloc:
+        proveedor["url"] = f"{partes.scheme}://{partes.netloc}/"
+    return {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": S.absoluta(ruta),
+            "description": descripcion, "inLanguage": "es-ES", "isPartOf": {"@id": S.absoluta("/#web")},
+            "about": {"@type": "Service", "name": "Asesoramiento para invertir en una franquicia",
+                      "serviceType": "Asesoramiento a inversores en franquicias",
+                      "areaServed": {"@type": "Country", "name": "España"}, "provider": proveedor}}
 
 
 def ficha(S, f) -> dict:
@@ -139,7 +163,7 @@ def manifest(S) -> str:
     return json.dumps({
         "name": S.nombre, "short_name": "Compara", "lang": "es",
         "start_url": S.url("/"), "scope": S.url("/"), "display": "standalone",
-        "background_color": "#f3f6f4", "theme_color": "#0b4f42",
+        "background_color": "#f5f7fb", "theme_color": "#0b1b33",
         "icons": [{"src": S.url("/assets/img/icono-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
                   {"src": S.url("/assets/img/icono-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
     }, ensure_ascii=False, indent=2)
@@ -147,12 +171,23 @@ def manifest(S) -> str:
 
 def llms(S) -> str:
     lineas = [f"# {S.nombre}", "", f"> {S.cfg.get('descripcion', '')}", "", "## Secciones principales",
-              f"- [Directorio de franquicias]({S.absoluta('/franquicias/')}): todas las marcas con filtros por sector, inversión y perfil.",
+              f"- [Directorio de franquicias]({S.absoluta('/franquicias/')}): todas las marcas con buscador y filtros por sector, inversión, perfil y condiciones.",
+              f"- [Sectores]({S.absoluta('/sectores/')}): los sectores con marcas, cuántas tiene cada uno y la inversión que publican.",
+              f"- [Comparador]({S.absoluta('/comparador/')}): hasta tres marcas dato a dato; acepta ?f=marca1,marca2,marca3.",
               f"- [Franquicias por provincias]({S.absoluta('/franquicias-por-provincias/')}): marcas que buscan franquiciado en cada provincia.",
               f"- [Rankings]({S.absoluta('/rankings/')}): listas con criterio explicado.",
               f"- [Guía del franquiciado]({S.absoluta('/guia-del-franquiciado/')}): cómo elegir, financiar y abrir una franquicia.",
               f"- [Preguntas frecuentes]({S.absoluta('/preguntas-frecuentes/')})"]
     lineas += [f"- [{c['titulo']}]({S.absoluta(c['ruta'])}): {c['intro']}" for c in COLECCIONES]
+    lineas += ["", "## Cómo leer los datos",
+               "- Cada dato de una ficha sale de la web oficial de la marca, enlazada en la sección «Fuentes» con la fecha de consulta.",
+               "- «No publicado» significa que la marca no da ese dato en su web: no es un cero ni una estimación.",
+               "- Los datos no están verificados por las marcas y no son una previsión de rentabilidad.",
+               f"- Datos en bruto: {S.absoluta('/datos/franquicias.json')}"]
+    if S.asesoria.get("url"):
+        lineas += ["", "## Asesoramiento",
+                   f"- [Asesoramiento para invertir]({S.absoluta('/asesoramiento/')}): los botones de asesoramiento llevan al servicio "
+                   f"para inversores de {S.asesoria.get('nombre', '')}, que no presta este portal ni las marcas."]
     lineas += ["", "## Publicaciones recientes"]
     lineas += [f"- [{p['titulo']}]({S.absoluta(p['url'])}): {p['resumen']}" for p in S.publicadas[:25]]
     return "\n".join(lineas) + "\n"

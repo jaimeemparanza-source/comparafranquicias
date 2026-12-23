@@ -14,11 +14,13 @@ from .base import escribir
 from .sitio import CATEGORIAS
 from .ui import PULSOS, _xy
 
-MARCA = (11, 92, 75)
-SENAL = (255, 196, 61)
+# Paleta de la marca: azul noche, azul técnico y un celeste para resaltar
+MARCA = (11, 27, 51)
+SENAL = (56, 189, 248)
 BLANCO = (255, 255, 255)
-FONDO_1 = (7, 50, 42)
-FONDO_2 = (12, 92, 75)
+FONDO_1 = (8, 20, 43)
+FONDO_2 = (20, 46, 92)
+PIE = (203, 213, 225)
 
 FUENTES = [
     "C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf",
@@ -246,7 +248,7 @@ def _texto_pil(L: Lienzo, etiqueta: str, pie: str, titulo: str, tam=58, pie_x=72
         d.text((72, y), linea, font=f_t, fill=BLANCO)
         y += t + 12
     if pie:
-        d.text((pie_x, 528), pie, font=f_pie, fill=(214, 236, 229))
+        d.text((pie_x, 528), pie, font=f_pie, fill=PIE)
     salida = io.BytesIO()
     img.save(salida, "PNG", optimize=True)
     return salida.getvalue()

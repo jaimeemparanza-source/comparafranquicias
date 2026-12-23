@@ -1,0 +1,72 @@
+# Sistema de diseño
+
+Todo el estilo está en `estaticos/css/estilos.css`, sin librerías. El archivo se divide en 21 secciones numeradas, de los tokens a la impresión.
+
+## Principios
+
+- **Datos antes que adornos.** La cifra es lo que más destaca de cada tarjeta, ficha y comparativa. No hay imágenes de archivo ni ilustraciones genéricas.
+- **Azul noche para la estructura, azul técnico para la acción, grises para leer.** El azul vivo se reserva a lo que se puede pulsar.
+- **Lo que falta se ve.** Un dato no publicado aparece como «No publicado» o «No publica» (clase `.no-pub`), nunca como un hueco ni como cero.
+- **Nada de dar a entender lo que no se sabe.** El comparador marca qué valor sobresale («Más baja», «Mayor red»), no cuál es «mejor».
+- **Movimiento mínimo.** Transiciones cortas de color y sombra. Con `prefers-reduced-motion` se desactivan.
+
+## Tokens
+
+Todos los colores salen de variables de `:root`. El tema oscuro solo cambia esas variables.
+
+| Grupo | Tokens |
+| --- | --- |
+| Azul noche (estructura, portada, pie) | `--noche-950` #060f22 · `--noche-900` #08142b · `--noche-800` #0b1b33 · `--noche-700` #10284d · `--noche-600` #183766 |
+| Azul técnico (acción) | `--azul-700` #1a44c2 · `--azul-600` #1d4ed8 · `--azul-500` #2457f5 · `--azul-200/100/50` para fondos suaves |
+| Acentos | `--celeste` #38bdf8 (detalles sobre fondo oscuro) · `--ambar` #b45309 (avisos) · `--verde` #047857 (confirmaciones) |
+| Superficies | `--fondo` #f5f7fb · `--superficie` #fff · `--superficie-2` · `--superficie-3` · `--borde` #e2e8f0 · `--borde-fuerte` |
+| Texto | `--texto` #0f172a · `--texto-2` #475569 · `--texto-3` #5b6b82 · `--titulos` · `--enlace` |
+| Acción | `--senal` (botón principal) · `--senal-hover` · `--senal-suave` · `--btn-marca` (botón oscuro) · `--foco` (anillo de foco) |
+| Forma | `--radio-sm` 8px · `--radio` 12px · `--radio-lg` 18px · `--radio-xl` 24px · `--sombra-1/2/3` |
+| Medidas | `--ancho` 1200px · `--ancho-texto` 760px · `--cabecera-h` 68px (60px en móvil) · `--lado` (margen lateral fluido) |
+
+Contraste (WCAG AA pide 4,5:1 para texto normal), calculado el 23 de diciembre de 2026: `--texto-3` sobre `--fondo` 5,06:1 en claro y 7,47:1 en oscuro; sobre `--superficie-2` 4,92:1; texto blanco sobre `--senal` 5,59:1; `--enlace` sobre `--fondo` 6,25:1 (8,13:1 en oscuro). `--texto-3` es el gris más claro que se usa para texto.
+
+## Tipografía
+
+- **Inter** para texto, cifras y formularios. Las cifras usan `font-variant-numeric: tabular-nums` para que se alineen en tablas.
+- **Manrope** para titulares y nombres de marca.
+- Ahora se cargan de Google Fonts. Alojarlas en la propia web (más rápido y sin enviar la IP a Google) requiere descargar los archivos: pendiente de autorización.
+- Entre una cifra y su unidad va un espacio de no separación («54.000 €», «6 %»), con `unir_unidades()` en Python y `euros()`/`pct()` en JavaScript, para que no se partan al final de una línea.
+
+## Temas
+
+- `data-theme` en `<html>`: vacío (sigue al sistema), `light` o `dark`. El botón del pie lo cambia y lo guarda en `localStorage` (`fex-tema`).
+- Selectores: `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` y `:root[data-theme="dark"]`.
+
+## Componentes
+
+| Componente | Clases | Notas |
+| --- | --- | --- |
+| Botones | `.btn` + `.btn-senal`, `.btn-marca`, `.btn-linea`, `.btn-claro`, `.btn-sm`, `.btn-bloque` | `.btn-add` (Comparar/Añadida) usa `aria-pressed` |
+| Chips | `.chip`, `.chip--hero`, `.chip-check`, `.activo-chip` | Los filtros activos se pueden quitar uno a uno |
+| Cabecera | `.cabecera`, `.nav`, `.nav-panel--mega`, `.busqueda` | Menús desplegables con hover en escritorio y clic en móvil. El desenfoque va en `::before` para no recortar el menú móvil |
+| Tarjeta de marca | `.tarjeta`, `.monograma`, `.tarjeta-datos`, `.tarjeta-insignias` | Monograma con el color de la marca (`--marca-f`), cifras en filas dato/valor |
+| Filtros | `.filtros`, `.filtros-mas`, `.filtros--abiertos`, `.vacio` | En móvil los filtros se pliegan tras un botón con el número de filtros activos |
+| Ficha | `.ficha-cab`, `.ficha-cifras`, `.ficha-nav-barra`, `.bloque`, `.caja-lead`, `.barra-movil` | Índice fijo bajo la cabecera y barra inferior en móvil |
+| Comparador | `.comparativa`, `.comp-cab`, `.mejor`, `.mejor-tag`, `.interruptor` | En móvil cada fila pasa a columnas por marca con su nombre encima de cada valor |
+| Asesoramiento | `.asesoria`, `.asesoria--compacta`, `.pcab--asesoria`, `.reparto`, `.ley` | Siempre dice quién presta el servicio |
+| Bandeja | `.bandeja` | Selección de marcas para comparar, fija abajo. Ajusta `--bandeja-h` |
+| Avisos | `.toast`, `.modal`, `.cookies` | El aviso de cookies solo existe si hay analítica configurada |
+
+## Accesibilidad
+
+- Enlace «Saltar al contenido», foco visible (`--foco`) y todos los controles con nombre accesible.
+- Encabezados sin saltos: los listados y el asistente tienen un `h2` solo para lectores de pantalla (`.sr`).
+- Los contenedores con scroll propio llevan `position: relative` para que sus textos `.sr` no ensanchen la página.
+- Menú móvil: `aria-expanded`, cierre con Escape y vuelta del foco al botón.
+- Estados vacíos con texto y una salida («Quitar filtros», «Probar el asistente»).
+
+## Puntos de corte
+
+- 1080px: navegación de escritorio o menú móvil.
+- 1000px: la ficha pasa a una columna y aparece la barra inferior.
+- 980px: la portada pasa a una columna.
+- 760px: los filtros se pliegan.
+- 640px: comparador apilado y cabecera de 60px.
+- 520px: el buscador de la portada pasa a una columna.

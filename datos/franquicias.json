@@ -41,7 +41,8 @@
       "http://franchise.telepizza.com/es/abrir-una-franquicia-requisitos/",
       "https://www.telepizza.es/info/franquicias"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "100-montaditos",
@@ -83,7 +84,8 @@
       "https://quieroserfranquiciado.gruporestalia.com/en/100montaditos",
       "https://quieroserfranquiciado.gruporestalia.com/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "the-good-burger",
@@ -123,7 +125,8 @@
       "https://quieroserfranquiciado.gruporestalia.com/en/tgb",
       "https://quieroserfranquiciado.gruporestalia.com/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "dominos-pizza",
@@ -168,7 +171,8 @@
       "https://apppre.dominospizza.es/empresa/abre-tu-propia-franquicia",
       "https://empresa.dominospizza.es/abre-tu-propia-franquicia"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "lizarran",
@@ -206,7 +210,8 @@
       "https://comessgroup.com/unete-a-lizarran/",
       "https://lizarran.es/abre-tu-lizarran/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "cantina-mariachi",
@@ -242,7 +247,8 @@
     "fuentes": [
       "https://comessgroup.com/unete-a-cantina-mariachi/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "levaduramadre",
@@ -282,7 +288,8 @@
     "fuentes": [
       "https://comessgroup.com/unete-a-levaduramadre/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "pomodoro",
@@ -318,7 +325,8 @@
     "fuentes": [
       "https://comessgroup.com/unete-a-pomodoro/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "rodilla",
@@ -359,7 +367,8 @@
     "fuentes": [
       "https://www.rodilla.es/franquicias"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "ginos",
@@ -401,7 +410,8 @@
       "https://www.ginos.es/franquicias",
       "https://europe.alsea.net/franquicias-alsea/ginos"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "fosters-hollywood",
@@ -441,7 +451,8 @@
       "https://europe.alsea.net/franquicias-alsea/fosters-hollywood",
       "https://fostershollywood.es/franquiciados"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "smooy",
@@ -479,7 +490,8 @@
       "https://smooy.com/franquicias-smooy-ventajas/",
       "https://smooy.com/expansion-2025/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "tea-shop",
@@ -518,7 +530,8 @@
     "fuentes": [
       "https://teashop.com/en/pages/franchise"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "carrefour-express",
@@ -558,7 +571,8 @@
       "https://www.carrefour.es/franquicias-carrefour-express/mas-info/carrefour-express/",
       "https://www.carrefour.es/franquicias-carrefour-express/mas-info/abre-tu-franquicia/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "dia",
@@ -598,7 +612,8 @@
       "https://franquicia.dia.es/faqs-franquicias-dia/",
       "https://franquicia.dia.es/abre-franquicia-dia-en-funcionamiento/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "eroski",
@@ -687,7 +702,8 @@
       "https://franquicias.eroski.es/preguntas-frecuentes/",
       "https://franquicias.eroski.es/eroski-refuerza-su-red-de-franquicias-y-consolida-un-crecimiento-sostenible-con-46-aperturas-en-2025/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "caprabo",
@@ -724,7 +740,8 @@
       "https://franquicias.caprabo.com/es/caprabo-rapid/",
       "https://franquicias.caprabo.com/es/aliprox/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "spar",
@@ -762,7 +779,8 @@
       "https://spar.es/franquicias/",
       "https://spar.es/las-tiendas-spar/spar-city/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "charter",
@@ -800,7 +818,8 @@
     "fuentes": [
       "https://www.consum.es/en/news/charter-balance-first-semester-2025/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "kumon",
@@ -842,7 +861,8 @@
       "https://franquiciados.kumon.es/wp-content/uploads/2025/08/Folleto-Kumon-Franquicia_ES.pdf",
       "https://www.kumon.es/blog/unete-a-kumon-la-franquicia-educativa-numero-1-del-mundo"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "kids-and-us",
@@ -881,7 +901,8 @@
       "https://www.kidsandus.es/es/abre-tu-franquicia",
       "https://www.kidsandus.es/en/open-your-own-kidsandus/faq/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "anytime-fitness",
@@ -921,7 +942,8 @@
       "https://www.anytimefitness.es/inversion/",
       "https://www.anytimefitness.es/anytime-fitness-expansion-espana-clubes/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "no-mas-vello",
@@ -961,7 +983,8 @@
       "https://www.nomasvello.es/franquicias-depilacion-laser/",
       "https://franchising.nomasvello.es/nomasvello"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "marco-aldany",
@@ -1003,7 +1026,8 @@
       "https://marcoaldany.com/franquicias/",
       "https://marcoaldany.com/faqs/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "pressto",
@@ -1043,7 +1067,8 @@
       "https://www.pressto.com/wp-content/uploads/2019/04/Dossier_es.pdf",
       "https://www.pressto.es/franquicia-tintoreria-lavanderia-pressto/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "viajes-carrefour",
@@ -1085,7 +1110,8 @@
       "https://www.viajes.carrefour.es/franquicias",
       "https://www.viajes.carrefour.es/franquicias/nuevas-agencias"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "halcon-viajes",
@@ -1127,7 +1153,8 @@
     "fuentes": [
       "https://www.halconviajes.com/paginas/franquicias"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "folder",
@@ -1167,7 +1194,8 @@
     "fuentes": [
       "https://folder.es/corporativa/tiendas-folder/preguntas-frecuentes/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "redpiso",
@@ -1211,7 +1239,8 @@
     "fuentes": [
       "https://realestate.redpiso.es/expansion/"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "tipsa",
@@ -1248,7 +1277,8 @@
     "fuentes": [
       "https://aplicaciones.tip-sa.com/pdf/quiero-ser-agencia-tipsa.pdf"
     ],
-    "consultado": "2026-12-02"
+    "consultado": "2026-12-02",
+    "alta": "2026-12-02"
   },
   {
     "slug": "mcdonalds",
@@ -1281,7 +1311,8 @@
       "https://mcdonalds.es/empresa/franquiciate",
       "https://mcdonalds.es/empresa/sala-de-prensa/mcdonalds-busca-nuevos-franquiciados-tras-superar-ya-los-660-restaurantes-en-espana"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "pepe-taco",
@@ -1314,7 +1345,8 @@
       "https://quieroserfranquiciado.gruporestalia.com/es/pepetaco",
       "https://quieroserfranquiciado.gruporestalia.com/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "don-g",
@@ -1344,7 +1376,8 @@
     "fuentes": [
       "https://comessgroup.com/unete-a-don-g/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "vips",
@@ -1376,7 +1409,8 @@
     "fuentes": [
       "https://europe.alsea.net/franquicias-alsea/vips"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "vips-smart",
@@ -1405,7 +1439,8 @@
     "fuentes": [
       "https://europe.alsea.net/franquicias-alsea/vips-smart"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "starbucks",
@@ -1437,7 +1472,8 @@
     "fuentes": [
       "https://europe.alsea.net/franquicias-alsea/starbucks"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "sibuya",
@@ -1469,7 +1505,8 @@
     "fuentes": [
       "https://sibuyaurbansushibar.com/franquicias"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "la-andaluza-low-cost",
@@ -1494,7 +1531,8 @@
     "fuentes": [
       "https://www.laandaluzalowcost.com/franquiciate/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "taberna-del-volapie",
@@ -1526,7 +1564,8 @@
     "fuentes": [
       "https://foodbox.es/volapie"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "papizza",
@@ -1562,7 +1601,8 @@
       "https://foodbox.es/papizza",
       "https://www.papizza.es/abre-tu-papizza"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "pans-and-company",
@@ -1586,7 +1626,8 @@
     "fuentes": [
       "https://www.pansandcompany.com/en/open-your-pans/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "santagloria",
@@ -1621,7 +1662,8 @@
     "fuentes": [
       "https://www.santagloria.com/abre-tu-santagloria"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "carrefour-market",
@@ -1650,7 +1692,8 @@
       "https://www.carrefour.es/franquicias-carrefour-market/inversion-rentable-y-segura/mas-info/",
       "https://www.carrefour.es/franquicias-carrefour-market/mas-info/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "suma",
@@ -1681,7 +1724,8 @@
     "fuentes": [
       "https://www.sumasupermercados.es/hazte-franquiciado/faqs/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "condis",
@@ -1702,7 +1746,8 @@
     "fuentes": [
       "https://www.condis.es/nuestras-franquicias/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "claudio",
@@ -1728,7 +1773,8 @@
       "https://www.claudio.es/supermercados/requisitos-para-abrir-una-franquicia/",
       "https://www.claudio.es/supermercados/abrir-un-supermercado-franquiciafo-en-poblaciones-pequenas/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "froiz",
@@ -1754,7 +1800,8 @@
       "https://froiz.es/red-comercial/",
       "https://froiz.es/froiz-abre-una-franquicia-mercaexpress-en-la-estacion-maritima-de-vigo/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "general-optica",
@@ -1782,7 +1829,8 @@
     "fuentes": [
       "https://www.generaloptica.es/ca/franquicies"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "alain-afflelou",
@@ -1809,7 +1857,8 @@
       "https://www.afflelou.es/media/wysiwyg/cms/communiques-de-presse/Espagne/2025/Abril/NP_D_a_mundial_del_emprendimiento_Plan_Adelante_AFFLELOU.pdf",
       "https://www.afflelou.es/media/wysiwyg/cms/communiques-de-presse/Espagne/2025/Febrero/NP_-_Aperturas_ALAIN_AFFLELOU_2025.pdf"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "feu-vert",
@@ -1836,7 +1885,8 @@
       "https://franquicias.feuvert.es/",
       "https://franquicias.feuvert.es/feu-vert-malaga-franquicia-viso/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "phone-house",
@@ -1861,7 +1911,8 @@
     "fuentes": [
       "https://static.phonehouse.es/res_static/franquicias/DOSSIER%20COMERCIAL%20FRANQUICIAS%202026.pdf"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "beep",
@@ -1888,7 +1939,8 @@
       "https://www.beep.es/franquicias-informatica",
       "https://www.beep.es/tiendas"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "pcbox",
@@ -1914,7 +1966,8 @@
     "fuentes": [
       "https://www.pcbox.com/franquicias-informatica"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "yves-rocher",
@@ -1940,7 +1993,8 @@
     "fuentes": [
       "https://www.yves-rocher.es/conviertete-en-franquiciada"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "calzedonia",
@@ -1968,7 +2022,8 @@
     "fuentes": [
       "https://www.calzedonia.com/es/franchising-company-page.html"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "intimissimi",
@@ -1995,7 +2050,8 @@
     "fuentes": [
       "https://www.intimissimi.com/es/franchising-company-page.html"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "donpiso",
@@ -2022,7 +2078,8 @@
       "https://www.donpiso.com/negocio-franquicias-inmobiliarias-donpiso",
       "https://vender.donpiso.com/franquicia-partner/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "engel-volkers",
@@ -2044,7 +2101,8 @@
     "fuentes": [
       "https://www.engelvoelkers.com/es/es/resources/que-es-y-como-funciona-una-franquicia-engel-voelkers"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "viajes-eroski",
@@ -2077,7 +2135,8 @@
       "https://www.viajeseroski.es/landing/franquicia-digital/",
       "https://www.viajeseroski.es/landing/franquicias-fisica-digital/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "nautalia",
@@ -2101,7 +2160,8 @@
     "fuentes": [
       "https://www.nautaliaviajes.com/franquicias-asociadas/"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "merkamueble",
@@ -2130,7 +2190,8 @@
       "https://merkamueble.com/contenido/4-franquicia-merkamueble",
       "https://merkamueble.com/contenido/12-sobre-nosotros"
     ],
-    "consultado": "2026-12-03"
+    "consultado": "2026-12-03",
+    "alta": "2026-12-03"
   },
   {
     "slug": "masqmenos",
@@ -2169,7 +2230,8 @@
       "https://foodbox.es/abre-tu-franquicia/masqmenos",
       "https://www.foodbox.es/marcas/masqmenos/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "lateral",
@@ -2207,7 +2269,8 @@
     "fuentes": [
       "https://foodbox.es/abre-tu-franquicia/lateral"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "vezzo",
@@ -2245,7 +2308,8 @@
     "fuentes": [
       "https://foodbox.es/abre-tu-franquicia/vezzo"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "la-tagliatella",
@@ -2287,7 +2351,8 @@
       "https://latagliatella.franchise.amrest.eu/es/proceso",
       "https://latagliatella.franchise.amrest.eu/es/ventajas"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "popeyes",
@@ -2323,7 +2388,8 @@
       "https://www.rbeurope.com/abre-tu-franquicia/",
       "https://www.rbeurope.com/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "tim-hortons",
@@ -2360,7 +2426,8 @@
       "https://www.rbeurope.com/abre-tu-franquicia/",
       "https://www.rbeurope.com/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "naturhouse",
@@ -2396,7 +2463,8 @@
       "https://naturhouse.es/franquicia-naturhouse",
       "https://b2b.naturhouse.es/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "english-connection",
@@ -2434,7 +2502,8 @@
     "fuentes": [
       "https://englishconnection.es/franquicia-english-connection"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "clarel",
@@ -2466,7 +2535,8 @@
     "fuentes": [
       "https://clarel.es/es/pagina-informacion-franquicias"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "tezenis",
@@ -2497,7 +2567,8 @@
     "fuentes": [
       "https://www.tezenis.com/es/static-franchising.html"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "5asec",
@@ -2534,7 +2605,8 @@
       "https://blog.5asec.es/resolvemos-dudas-sobre-franquiciarte-con-5asec/",
       "https://blog.5asec.es/abre-propia-franquicia-tintoreria-lavanderia/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "interdomicilio",
@@ -2569,7 +2641,8 @@
       "https://www.interdomicilio.com/franquicia-interdomicilio/",
       "https://www.interdomicilio.com/franquicias-ayuda-domicilio/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "peluquerias-low-cost",
@@ -2599,7 +2672,8 @@
       "https://peluqueriaslowcost.com/abre-tu-franquicia/",
       "https://peluqueriaslowcost.com/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "snap-fitness",
@@ -2625,7 +2699,8 @@
     "fuentes": [
       "https://www.snapfitness.com/es/why-franchise-with-snap-fitness"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "cash-converters",
@@ -2649,7 +2724,8 @@
     "fuentes": [
       "https://www.cashconverters.es/es/es/franquicias/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "panishop",
@@ -2673,7 +2749,8 @@
     "fuentes": [
       "https://panishop.com/franquicias_panaderias/"
     ],
-    "consultado": "2026-12-05"
+    "consultado": "2026-12-05",
+    "alta": "2026-12-05"
   },
   {
     "slug": "la-surena",
@@ -2712,7 +2789,8 @@
       "https://quieroserfranquiciado.gruporestalia.com/es/cerveceria-la-surena",
       "https://quieroserfranquiciado.gruporestalia.com/en/cerveceria-la-surena-jarras-y-tapas"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "panther-organic-coffee",
@@ -2745,7 +2823,8 @@
     "fuentes": [
       "https://quieroserfranquiciado.gruporestalia.com/en/panther"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "udon",
@@ -2782,7 +2861,8 @@
       "https://www.udon.com/franquicias",
       "https://www.udon.com/en/franchises"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "curves",
@@ -2817,7 +2897,8 @@
       "https://www.curves.eu/es/coste-franquicia-curves/",
       "https://www.curves.eu/es/franquicia-gimnasio-vs-independiente/"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "carls-jr",
@@ -2853,7 +2934,8 @@
       "https://carlsjr.es/abre-una-franquicia-con-nosotros/",
       "https://carlsjr.es/abrir-una-franquicia-rb/"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "tony-romas",
@@ -2888,7 +2970,8 @@
       "https://tonyromas.es/abrir-franquicia-tony-romas/perfil-de-franquiciado/",
       "https://tonyromas.es/abrir-franquicia-tony-romas/negocio-con-marca-tony-romas/"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "taco-bell",
@@ -2911,7 +2994,8 @@
     "fuentes": [
       "https://tacobell.es/es/franquicias"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "pizzerias-carlos",
@@ -2949,7 +3033,8 @@
     "fuentes": [
       "https://www.pizzeriascarlos.es/abre-tu-propia-franquicia/"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "la-famiglia",
@@ -2993,7 +3078,8 @@
       "https://lafamigliarestaurantes.com/franquicias/",
       "https://lafamigliarestaurantes.com/en/franchises/"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "mrw",
@@ -3023,7 +3109,8 @@
       "https://blog.mrw.es/ventajas-de-ser-franquiciado-mrw/",
       "https://www.mrw.es/empresa_mensajeria_urgente/MRW_empresa_paqueteria.asp"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "nacex",
@@ -3052,7 +3139,8 @@
       "https://www.nacex.es/irContactenosFranquiciado.do",
       "https://blog.nacex.es/2025/nacex-cumple-30-anos-liderando-en-el-sector-de-la-mensajeria-urgente/"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "cebado",
@@ -3084,7 +3172,8 @@
       "https://www.cebado.es/cebado/franquicias/",
       "https://www.cebado.es/cebado/historia/"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "sisefficiency",
@@ -3121,7 +3210,8 @@
       "https://sisefficiency.com/franquicias-de-eficiencia-energetica/",
       "https://sisefficiency.com/"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   },
   {
     "slug": "grupo-tuoficina",
@@ -3149,6 +3239,7 @@
     "fuentes": [
       "https://www.grupotuoficina.es/franquicia"
     ],
-    "consultado": "2026-12-07"
+    "consultado": "2026-12-07",
+    "alta": "2026-12-07"
   }
 ]

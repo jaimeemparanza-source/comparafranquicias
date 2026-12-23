@@ -1,3 +1,6 @@
 public/
 __pycache__/
 *.pyc
+
+# Imagen social por defecto: se genera al compilar (con Pillow en GitHub Actions lleva el texto)
+estaticos/img/og-por-defecto.png

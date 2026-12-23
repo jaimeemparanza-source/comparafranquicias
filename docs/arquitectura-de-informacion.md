@@ -1,0 +1,57 @@
+# Arquitectura de la información
+
+Compara Franquicias tiene cuatro funciones: **directorio** de marcas con sus datos oficiales, **comparador**, **medio** con una publicación al día y **puerta al asesoramiento** de IA Franquicias para quien quiere ayuda antes de invertir.
+
+## Navegación principal
+
+| Menú | Contenido |
+| --- | --- |
+| Franquicias | Directorio completo, búsqueda por inversión, por provincia, listas con criterio explicado (condiciones publicadas, sin canon, hasta 60.000 €, consolidadas, internacionales) |
+| Sectores | Los sectores con marcas y sus actividades (subsectores) |
+| Comparador | Hasta tres marcas lado a lado |
+| Actualidad | Noticias, guías, reportajes, rankings, entrevistas e historias |
+| Guías | Guía del franquiciado, preguntas frecuentes, asistente y calculadora |
+| Asesoramiento (botón) | Página que explica el servicio de IA Franquicias y enlaza a él |
+| Lupa | Buscador general (marcas, sectores, provincias y publicaciones) |
+
+## Rutas
+
+Las direcciones no cambian con el rediseño. GitHub Pages no permite redirecciones 301, así que cambiar una URL indexada la perdería.
+
+| Ruta | Página |
+| --- | --- |
+| `/` | Portada |
+| `/franquicias/` | Directorio con búsqueda, filtros y orden |
+| `/franquicias/{sector}/` | Sector |
+| `/franquicias/{sector}/{marca}/` | Ficha de la marca |
+| `/sectores/` | Todos los sectores |
+| `/franquicias-por-inversion/` | Rangos de inversión |
+| `/franquicias-por-provincias/`, `/franquicias-en/{provincia}/` | Provincias |
+| `/franquicias-con-condiciones-publicadas/`, `/franquicias-sin-canon/`, `/franquicias-baratas/`, `/franquicias-de-exito/`, `/franquicias-internacionales/` | Listas, cada una con su criterio a la vista |
+| `/comparador/?f=a,b,c` | Comparador (estado en la URL; `dif=1` activa «Solo diferencias») |
+| `/asistente/` | Asistente que ordena las marcas según tus respuestas |
+| `/calculadora-de-rentabilidad/?franquicia={marca}` | Calculadora con los datos de una marca y valores de ejemplo marcados |
+| `/asesoramiento/` | Explicación del servicio de IA Franquicias |
+| `/actualidad/…`, `/rankings/` | Publicaciones y categorías |
+| `/guia-del-franquiciado/`, `/preguntas-frecuentes/` | Guías |
+| `/buscar/` | Resultados del buscador general (`noindex`) |
+| `/anunciate/`, `/registra-tu-franquicia/`, `/contacto/` | Franquiciadores y contacto |
+| `/quienes-somos/`, `/aviso-legal/`, `/politica-de-privacidad/`, `/politica-de-cookies/` | Institucional y legal |
+
+## Estado en la URL
+
+El directorio guarda en la URL la búsqueda (`q`), el sector, el subsector, la inversión, el perfil, el orden y las casillas (`sin-local=1`, `sin-canon=1`…), sin recargar la página. Un enlace copiado abre el mismo listado. Los valores que no existen se ignoran.
+
+## Búsqueda
+
+- Cada marca tiene un texto de búsqueda con su nombre, actividad, sector, lema y dos listas de sinónimos (`motor/sitio.py`):
+  - `SINONIMOS` por sector: solo palabras que valen para todo el sector («restaurante» encuentra toda la hostelería).
+  - `SINONIMOS_SUB` por actividad: «pizza» encuentra pizzerías e italianos, no todos los restaurantes.
+- Sin tildes ni mayúsculas, y con plurales («hamburguesas» encuentra «hamburguesa»).
+- Las palabras vacías («de», «en», «franquicia»…) no cuentan.
+
+## Datos
+
+- `datos/franquicias.json`: 91 marcas. Cada dato sale de la web oficial de la marca, con `fuentes` y la fecha de `consultado`. Lo que la marca no publica queda en `null` y se muestra como «No publicado».
+- `alta`: fecha en que la marca entró en el directorio. Ordena «Más recientes» y no cambia cuando se vuelve a consultar la web.
+- `datos/sectores.json`: sectores y subsectores. 23 sectores tienen marcas; los que no, aparecen como «sin marcas todavía» y no se indexan como páginas vacías.

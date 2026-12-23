@@ -1,6 +1,6 @@
 ---
 titulo: Quiénes somos
-resumen: Compara Franquicias es un portal independiente para elegir franquicia con datos comparables y la fuente de cada uno.
+resumen: Compara Franquicias es un portal para elegir franquicia con los datos que publica cada marca en su web, comparables entre sí y con la fuente de cada uno.
 ---
 
 **Compara Franquicias** es un portal para personas que quieren emprender o invertir en una franquicia y necesitan comparar marcas con datos homogéneos.

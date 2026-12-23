@@ -1,29 +1,112 @@
-/* Compara Franquicias: interacción del sitio, sin dependencias. */
+/* Compara Franquicias: interacción del sitio, sin dependencias.
+   Analítica: medir() deja cada evento en window.dataLayer (no sale del navegador) y solo lo envía
+   a Google Analytics si hay un ID configurado y el visitante ha aceptado las cookies analíticas.
+   Ningún evento lleva datos personales. Detalle de eventos y parámetros: docs/analitica.md */
 (function () {
   "use strict";
 
   var CFG = {};
   try { CFG = JSON.parse(document.getElementById("fex-config").textContent); } catch (e) { CFG = {}; }
   var BASE = CFG.base || "";
+  var PAGINA = {};
+  try { PAGINA = JSON.parse(document.body.getAttribute("data-pagina") || "{}") || {}; } catch (e) { PAGINA = {}; }
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var almacen = {
     leer: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     guardar: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
   };
+  var SUAVE = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  function norm(t) { return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function norm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function miles(n) { var s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); return (n < 0 ? "−" : "") + s; }
-  function euros(n) { return miles(n) + " €"; }
-  function pct(n) { return (n < 0 ? "−" : "") + Math.abs(n).toFixed(1).replace(".", ",") + " %"; }
+  function euros(n) { return miles(n) + "\u00a0€"; }
+  function pct(n) { return (n < 0 ? "−" : "") + Math.abs(n).toFixed(1).replace(".", ",") + "\u00a0%"; }
   function cambio(el) { el.dispatchEvent(new Event("change", { bubbles: true })); }
+  function listaHumana(xs) { return xs.length > 1 ? xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1] : xs.join(""); }
+  function unicos(xs) { return xs.filter(function (x, i) { return xs.indexOf(x) === i; }); }
+  function retrasar(fn, ms) {
+    var t;
+    return function () { var a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(null, a); }, ms); };
+  }
+  function anchoMovil() { return window.matchMedia && window.matchMedia("(max-width: 760px)").matches; }
+
+  var ICO_X = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var ICO_MAS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>';
+  var ICO_CHECK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var ICO_MENOS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg>';
 
   var toastT;
   function toast(msg) {
     var t = $("#toast"); if (!t) return;
     t.textContent = msg; t.hidden = false;
-    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600);
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2800);
+  }
+
+  /* ── Analítica ──────────────────────────────────────────────────── */
+  var consentido = false, gaCargado = false;
+  /* Un término de búsqueda que parece un email, un teléfono o un DNI no se registra */
+  function limpiarTermino(t) {
+    t = String(t || "").trim().replace(/\s+/g, " ").toLowerCase();
+    if (/@|\d{7,}/.test(t)) return "(omitido)";
+    return t.slice(0, 50);
+  }
+  function medir(evento, datos) {
+    var nombre = "cf_" + evento, obj = { event: nombre }, params = {};
+    Object.keys(datos || {}).forEach(function (k) {
+      var v = datos[k];
+      if (v === undefined || v === null || v === "") return;
+      obj[k] = v; params[k] = v;
+    });
+    if (PAGINA.tipo) { obj.tipo_pagina = PAGINA.tipo; params.tipo_pagina = PAGINA.tipo; }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(obj);
+    if (consentido && gaCargado && typeof window.gtag === "function") window.gtag("event", nombre, params);
+  }
+  function cargarGA() {
+    consentido = true;
+    if (!CFG.ga4) return;
+    window["ga-disable-" + CFG.ga4] = false;
+    if (gaCargado) return;
+    gaCargado = true;
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", CFG.ga4, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  }
+  /* Si el visitante retira el consentimiento: se corta el envío y se borran las cookies de Analytics */
+  function revocarGA() {
+    consentido = false;
+    if (!CFG.ga4) return;
+    window["ga-disable-" + CFG.ga4] = true;
+    var dominio = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (!/^_ga/.test(n)) return;
+      ["", "; domain=" + dominio, "; domain=." + dominio].forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/" + d; });
+    });
+  }
+  function host(href) { try { return new URL(href, location.href).hostname; } catch (e) { return ""; } }
+  function initMedicion() {
+    function alPulsar(e) {
+      var a = e.target.closest && e.target.closest("a[data-cta]");
+      if (a) {
+        medir("cta_asesoria", {
+          cta: a.getAttribute("data-cta"), origen: a.getAttribute("data-origen"),
+          franquicia: a.getAttribute("data-franquicia"), sector: a.getAttribute("data-sector"), destino: host(a.href)
+        });
+        return;
+      }
+      var fu = e.target.closest && e.target.closest("a[data-fuente]");
+      if (fu) medir("clic_fuente", { franquicia: PAGINA.franquicia, dominio: host(fu.href) });
+    }
+    document.addEventListener("click", alPulsar);
+    document.addEventListener("auxclick", function (e) { if (e.button === 1) alPulsar(e); });
+    if (PAGINA.tipo === "ficha") medir("ver_ficha", { franquicia: PAGINA.franquicia, sector: PAGINA.sector });
   }
 
   /* ── Tema de color ──────────────────────────────────────────────── */
@@ -44,18 +127,19 @@
 
   /* ── Navegación y búsqueda ──────────────────────────────────────── */
   function initNav() {
-    var nav = $("#nav"), toggle = $(".nav-toggle"), botones = $$(".nav-boton");
+    var nav = $("#nav"), toggle = $(".nav-toggle"), botones = $$(".nav-boton"), cab = $("#cabecera");
     var bBtn = $("[data-abrir-busqueda]"), caja = $("#busqueda");
+    var hover = window.matchMedia ? window.matchMedia("(hover: hover) and (min-width: 1081px)") : null;
     function cerrarTodos(excepto) { botones.forEach(function (b) { if (b !== excepto) b.setAttribute("aria-expanded", "false"); }); }
     function abrirMenu() {
-      var cab = $("#cabecera");
-      nav.style.setProperty("--nav-top", Math.max(0, cab.getBoundingClientRect().bottom) + "px");
-      nav.classList.add("abierta"); toggle.setAttribute("aria-expanded", "true"); toggle.setAttribute("aria-label", "Cerrar menú");
+      if (cab) nav.style.setProperty("--nav-top", Math.max(0, cab.getBoundingClientRect().bottom) + "px");
+      toggle.setAttribute("aria-expanded", "true"); toggle.setAttribute("aria-label", "Cerrar menú");
       document.body.classList.add("menu-abierto");
+      cerrarBusqueda();
     }
     function cerrarMenu() {
-      if (!nav || !toggle) return;
-      nav.classList.remove("abierta"); toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Abrir menú");
+      if (!toggle) return;
+      toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Abrir menú");
       document.body.classList.remove("menu-abierto");
     }
     function cerrarBusqueda() { if (caja && !caja.hidden) { caja.hidden = true; bBtn.setAttribute("aria-expanded", "false"); } }
@@ -65,13 +149,24 @@
         var abierto = b.getAttribute("aria-expanded") === "true";
         cerrarTodos(b); b.setAttribute("aria-expanded", abierto ? "false" : "true");
       });
+      /* Con ratón, al pasar a otro menú se cierra el que se abrió con un clic */
+      var item = b.closest(".nav-item");
+      if (item) item.addEventListener("mouseenter", function () { if (hover && hover.matches) cerrarTodos(b); });
     });
     document.addEventListener("click", function (e) { if (!e.target.closest(".nav-item")) cerrarTodos(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { cerrarTodos(); cerrarMenu(); cerrarBusqueda(); } });
-    if (toggle && nav) toggle.addEventListener("click", function () { if (nav.classList.contains("abierta")) cerrarMenu(); else abrirMenu(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var abierto = botones.filter(function (b) { return b.getAttribute("aria-expanded") === "true"; })[0];
+      cerrarTodos();
+      if (abierto && abierto.closest(".nav-item").contains(document.activeElement)) abierto.focus();
+      else if (document.body.classList.contains("menu-abierto")) { cerrarMenu(); toggle.focus(); }
+      cerrarBusqueda();
+    });
+    if (toggle && nav) toggle.addEventListener("click", function () { if (document.body.classList.contains("menu-abierto")) cerrarMenu(); else abrirMenu(); });
+    if (hover && hover.addEventListener) hover.addEventListener("change", function () { cerrarMenu(); cerrarTodos(); });
     if (bBtn && caja) bBtn.addEventListener("click", function () {
       caja.hidden = !caja.hidden; bBtn.setAttribute("aria-expanded", String(!caja.hidden));
-      if (!caja.hidden) { var q = $("#busqueda-q"); if (q) q.focus(); }
+      if (!caja.hidden) { cerrarMenu(); var q = $("#busqueda-q"); if (q) q.focus(); }
     });
   }
 
@@ -97,142 +192,310 @@
     });
   }
 
+  /* ── Buscador de la portada ─────────────────────────────────────── */
   function initBuscadorHero() {
     $$("form[data-buscador]").forEach(function (f) {
       f.addEventListener("submit", function (e) {
         e.preventDefault();
-        var sector = f.elements.sector.value, sub = f.elements.subsector.value, inv = f.elements.inversion.value;
+        var el = f.elements;
+        var q = el.q ? el.q.value.trim() : "", sector = el.sector ? el.sector.value : "", inv = el.inversion ? el.inversion.value : "";
         var s = (CFG.sectores || []).filter(function (x) { return x.id === sector; })[0];
-        var q = new URLSearchParams();
-        if (sub) q.set("subsector", sub);
-        if (inv) q.set("inversion", inv);
-        var destino = s ? s.url : f.getAttribute("action");
-        location.href = destino + (q.toString() ? "?" + q.toString() : "");
+        var p = new URLSearchParams(), destino = f.getAttribute("action") || BASE + "/franquicias/";
+        /* Solo un sector: se va a su página, que tiene su propio listado */
+        if (s && !q) destino = s.url;
+        else { if (q) p.set("q", q); if (sector) p.set("sector", sector); }
+        if (inv) p.set("inversion", inv);
+        medir("buscar", { origen: "portada", termino: limpiarTermino(q), sector: sector, inversion: inv });
+        location.href = destino + (p.toString() ? "?" + p.toString() : "");
       });
     });
   }
 
   /* ── Listados filtrables ────────────────────────────────────────── */
+  var CASILLAS = { "sin-local": "sinlocal", "sin-canon": "sincanon", "sin-royalty": "sinroyalty", "internacional": "internacional" };
+  var VACIAS = ["de", "del", "la", "las", "el", "los", "y", "e", "en", "para", "con", "un", "una", "a", "o", "que", "por", "franquicia", "franquicias"];
+  function palabras(q) { return norm(q).split(/[\s,.;:]+/).filter(function (t) { return t.length > 1 && VACIAS.indexOf(t) === -1; }); }
+  /* «cafeterias» también encuentra «cafeteria» */
+  function contiene(texto, t) {
+    if (texto.indexOf(t) > -1) return true;
+    return t.length > 4 && /s$/.test(t) && texto.indexOf(t.replace(/e?s$/, "")) > -1;
+  }
   function initListados() {
     $$("[data-listado]").forEach(function (cont) {
       var form = $("[data-filtros]", cont), rejilla = $("[data-rejilla]", cont);
-      var conteo = $("[data-conteo]", cont), vacio = $("[data-vacio]", cont);
+      var conteo = $("[data-conteo]", cont), vacio = $("[data-vacio]", cont), activos = $("[data-activos]", cont);
+      var toggle = $("[data-filtros-toggle]", cont), nFiltros = $("[data-filtros-n]", cont);
       var tarjetas = $$(".tarjeta", rejilla);
       tarjetas.forEach(function (t, i) { t.setAttribute("data-orden", i); });
       var limpiar = $$("[data-limpiar]", cont);
       var chips = $$("[data-chip-sub]", cont.parentNode);
       var el = form.elements;
       var fijo = el.sector && el.sector.type === "hidden";
+      var casillas = $$('input[type="checkbox"]', form);
+      if (conteo) conteo.setAttribute("tabindex", "-1");
+
+      function valida(sel, v) { return Array.prototype.some.call(sel.options, function (o) { return o.value === v; }); }
       var params = new URLSearchParams(location.search);
-      ["sector", "subsector", "inversion", "perfil", "q", "orden"].forEach(function (k) {
+      ["sector", "subsector", "inversion", "perfil", "orden"].forEach(function (k) {
         var v = params.get(k), campo = el[k];
-        if (!campo || v === null || campo.type === "hidden") return;
+        if (!campo || v === null || campo.type === "hidden" || !valida(campo, v)) return;
         campo.value = v;
         if (k === "sector") cambio(campo);
       });
-      if (!el.orden.value) el.orden.value = "relevancia";
+      if (el.q && params.get("q")) el.q.value = params.get("q");
+      casillas.forEach(function (c) { c.checked = params.get(c.name) === "1"; });
+      if (el.orden && !el.orden.value) el.orden.value = "relevancia";
 
       function rango(v) { if (!v) return null; var p = v.split("-"); return [parseFloat(p[0]) || 0, p[1] ? parseFloat(p[1]) : Infinity]; }
       /* Las marcas que no publican un dato llevan el atributo vacío y van al final al ordenar */
       function numero(v, defecto) { return v === "" || v === undefined ? defecto : +v; }
       function porOrden(a, b) { return a.dataset.orden - b.dataset.orden; }
       var comparadores = {
+        "recientes": function (a, b) { return (b.dataset.alta || "").localeCompare(a.dataset.alta || "") || porOrden(a, b); },
         "inversion-asc": function (a, b) { return numero(a.dataset.inversion, Infinity) - numero(b.dataset.inversion, Infinity) || porOrden(a, b); },
         "inversion-desc": function (a, b) { return numero(b.dataset.inversion, -Infinity) - numero(a.dataset.inversion, -Infinity) || porOrden(a, b); },
         "establecimientos": function (a, b) { return numero(b.dataset.establecimientos, -1) - numero(a.dataset.establecimientos, -1) || porOrden(a, b); },
         "nombre": function (a, b) { return a.dataset.nombre.localeCompare(b.dataset.nombre, "es"); }
       };
+      function estado() {
+        return {
+          sector: fijo || !el.sector ? "" : el.sector.value,
+          subsector: el.subsector ? el.subsector.value : "",
+          inversion: el.inversion ? el.inversion.value : "",
+          perfil: el.perfil ? el.perfil.value : "",
+          q: el.q ? el.q.value.trim() : "",
+          orden: el.orden ? el.orden.value : "relevancia",
+          casillas: casillas.filter(function (c) { return c.checked; }).map(function (c) { return c.name; })
+        };
+      }
+      function cumple(t, e, tokens, r) {
+        var d = t.dataset, inv = numero(d.inversion, NaN);
+        if (e.sector && d.sector !== e.sector) return false;
+        if (e.subsector && d.subsector !== e.subsector) return false;
+        if (r && (isNaN(inv) || !((inv > r[0] || r[0] === 0) && inv <= r[1]))) return false;
+        if (e.perfil && (" " + d.perfiles + " ").indexOf(" " + e.perfil + " ") === -1) return false;
+        for (var i = 0; i < e.casillas.length; i++) {
+          var c = e.casillas[i];
+          if (c === "con-inversion") { if (isNaN(inv)) return false; }
+          else if (d[CASILLAS[c]] !== "1") return false;
+        }
+        var texto = d.texto || norm(d.nombre);
+        for (var j = 0; j < tokens.length; j++) if (!contiene(texto, tokens[j])) return false;
+        return true;
+      }
+      function textoOpcion(sel) { return sel && sel.selectedIndex > -1 ? sel.options[sel.selectedIndex].text : ""; }
+      function etiquetaCasilla(c) { var s = c.parentNode.querySelector("span"); return s && s.firstChild ? s.firstChild.textContent.trim() : c.name; }
+      function pintarActivos(e) {
+        var items = [];
+        if (e.q) items.push(["q", "«" + e.q + "»"]);
+        if (e.sector) items.push(["sector", textoOpcion(el.sector)]);
+        if (e.subsector) items.push(["subsector", textoOpcion(el.subsector)]);
+        if (e.inversion) items.push(["inversion", textoOpcion(el.inversion)]);
+        if (e.perfil) items.push(["perfil", "Perfil: " + textoOpcion(el.perfil)]);
+        casillas.forEach(function (c) { if (c.checked) items.push([c.name, etiquetaCasilla(c)]); });
+        activos.innerHTML = items.map(function (it) {
+          return '<li><button class="activo-chip" type="button" data-quitar-filtro="' + it[0] + '" aria-label="Quitar el filtro ' + esc(it[1]) + '">' +
+            esc(it[1]) + ICO_X + "</button></li>";
+        }).join("");
+        activos.hidden = items.length === 0;
+        limpiar.forEach(function (b) { if (!b.closest("[data-vacio]")) b.hidden = items.length === 0; });
+        var enPanel = items.filter(function (it) { return it[0] !== "q"; }).length;
+        if (nFiltros) { nFiltros.textContent = enPanel; nFiltros.hidden = enPanel === 0; }
+        if (toggle) toggle.setAttribute("aria-label", enPanel ? "Filtros, " + enPanel + (enPanel === 1 ? " activo" : " activos") : "Filtros");
+      }
+      var ordenActual = null;
       function aplicar(actualizarUrl) {
-        var sector = fijo || !el.sector ? "" : el.sector.value;
-        var sub = el.subsector ? el.subsector.value : "";
-        var r = rango(el.inversion.value), perfil = el.perfil.value;
-        var qTexto = el.q.value.trim(), q = norm(qTexto), orden = el.orden.value;
-        var n = 0;
-        tarjetas.forEach(function (t) {
-          var d = t.dataset, inv = numero(d.inversion, NaN);
-          var ok = (!sector || d.sector === sector) && (!sub || d.subsector === sub) &&
-            (!r || (!isNaN(inv) && (inv > r[0] || r[0] === 0) && inv <= r[1])) &&
-            (!perfil || d.perfiles.split(" ").indexOf(perfil) > -1) && (!q || norm(d.nombre).indexOf(q) > -1);
-          t.hidden = !ok; if (ok) n++;
-        });
-        var cmp = comparadores[orden] || function (a, b) { return a.dataset.orden - b.dataset.orden; };
-        tarjetas.slice().sort(cmp).forEach(function (t) { rejilla.appendChild(t); });
+        var e = estado(), r = rango(e.inversion), tokens = palabras(e.q), n = 0;
+        tarjetas.forEach(function (t) { var ok = cumple(t, e, tokens, r); t.hidden = !ok; if (ok) n++; });
+        if (e.orden !== ordenActual) {
+          ordenActual = e.orden;
+          tarjetas.slice().sort(comparadores[e.orden] || porOrden).forEach(function (t) { rejilla.appendChild(t); });
+        }
         conteo.innerHTML = "<strong>" + n + "</strong> " + (n === 1 ? "franquicia" : "franquicias");
         vacio.hidden = n > 0; rejilla.hidden = n === 0;
-        var activos = Boolean(sector || sub || r || perfil || q);
-        limpiar.forEach(function (b) { if (!b.closest("[data-vacio]")) b.hidden = !activos; });
-        chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.chipSub === sub && sub !== "")); });
+        pintarActivos(e);
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", String(e.subsector !== "" && c.dataset.chipSub === e.subsector)); });
         if (actualizarUrl && history.replaceState) {
           var p = new URLSearchParams();
-          if (sector) p.set("sector", sector);
-          if (sub) p.set("subsector", sub);
-          if (el.inversion.value) p.set("inversion", el.inversion.value);
-          if (perfil) p.set("perfil", perfil);
-          if (qTexto) p.set("q", qTexto);
-          if (orden && orden !== "relevancia") p.set("orden", orden);
-          history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p.toString() : ""));
+          if (e.q) p.set("q", e.q);
+          if (e.sector) p.set("sector", e.sector);
+          if (e.subsector) p.set("subsector", e.subsector);
+          if (e.inversion) p.set("inversion", e.inversion);
+          if (e.perfil) p.set("perfil", e.perfil);
+          e.casillas.forEach(function (c) { p.set(c, "1"); });
+          if (e.orden && e.orden !== "relevancia") p.set("orden", e.orden);
+          history.replaceState(history.state, "", location.pathname + (p.toString() ? "?" + p.toString() : "") + location.hash);
         }
+        return n;
       }
-      form.addEventListener("change", function () { aplicar(true); });
-      form.addEventListener("input", function (e) { if (e.target.name === "q") aplicar(true); });
-      form.addEventListener("submit", function (e) { e.preventDefault(); aplicar(true); });
+      var ultimo = null;
+      var medirBusqueda = retrasar(function (q, n) {
+        if (!q || q === ultimo) return;
+        ultimo = q; medir("buscar", { origen: "listado", termino: limpiarTermino(q), resultados: n });
+      }, 1500);
+
+      form.addEventListener("change", function (ev) {
+        var t = ev.target; if (!t.name || t.name === "q") return;
+        var n = aplicar(true);
+        /* Solo se miden los cambios que hace el visitante, no los que hace el propio script */
+        if (ev.isTrusted === false) return;
+        var valor = t.type === "checkbox" ? (t.checked ? "1" : "(quitado)") : (t.value || "(quitado)");
+        medir(t.name === "orden" ? "ordenar" : "filtrar", { filtro: t.name, valor: valor, resultados: n });
+      });
+      form.addEventListener("input", function (ev) {
+        if (ev.target.name !== "q") return;
+        medirBusqueda(ev.target.value.trim(), aplicar(true));
+      });
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var q = el.q ? el.q.value.trim() : "", n = aplicar(true);
+        medirBusqueda(q, n);
+        if (anchoMovil() && document.activeElement) document.activeElement.blur();
+      });
+      activos.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-quitar-filtro]"); if (!b) return;
+        var k = b.getAttribute("data-quitar-filtro"), campo = el[k];
+        if (k === "sector") { campo.value = ""; cambio(campo); }
+        else if (campo && campo.type === "checkbox") campo.checked = false;
+        else if (campo) campo.value = "";
+        var n = aplicar(true);
+        medir("filtrar", { filtro: k, valor: "(quitado)", resultados: n });
+        var sig = $("button", activos);
+        (sig || conteo).focus();
+      });
       limpiar.forEach(function (b) {
         b.addEventListener("click", function () {
           ["subsector", "inversion", "perfil", "q"].forEach(function (k) { if (el[k]) el[k].value = ""; });
+          casillas.forEach(function (c) { c.checked = false; });
           if (el.sector && !fijo) { el.sector.value = ""; cambio(el.sector); }
-          el.orden.value = "relevancia";
-          aplicar(true);
+          var n = aplicar(true);
+          medir("filtrar", { filtro: "todos", valor: "(quitado)", resultados: n });
+          conteo.focus();
         });
       });
       chips.forEach(function (c) {
         c.addEventListener("click", function () {
           el.subsector.value = el.subsector.value === c.dataset.chipSub ? "" : c.dataset.chipSub;
-          aplicar(true);
+          var n = aplicar(true);
+          medir("filtrar", { filtro: "subsector", valor: el.subsector.value || "(quitado)", resultados: n });
         });
+      });
+      if (toggle) toggle.addEventListener("click", function () {
+        var abierto = form.classList.toggle("filtros--abiertos");
+        toggle.setAttribute("aria-expanded", String(abierto));
+        if (abierto) { var primero = $("select:not([disabled]), input", $("[data-filtros-mas]", form)); if (primero) primero.focus(); }
       });
       aplicar(false);
     });
   }
 
-  /* ── Selección para comparar o pedir información ────────────────── */
-  var CLAVE_SEL = "fex-seleccion";
-  function seleccion() { var s = almacen.leer(CLAVE_SEL, []); return Array.isArray(s) ? s : []; }
+  /* ── Selección para comparar ────────────────────────────────────── */
+  var CLAVE_SEL = "fex-seleccion", MAX_SEL = 12;
+  function seleccion() {
+    var s = almacen.leer(CLAVE_SEL, []);
+    return Array.isArray(s) ? s.filter(function (x) { return x && x.slug && x.nombre; }) : [];
+  }
   function guardarSeleccion(s) { almacen.guardar(CLAVE_SEL, s); pintarSeleccion(); }
+  /* Mismo contrato de parámetros que motor/ui.py: url_asesoria (docs/integracion-ia-franquicias.md) */
+  function enlaceConMarcas(href, marcas) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return href; }
+    var p = u.searchParams, fs = marcas.slice(0, 3);
+    if (fs.length) {
+      var slugs = fs.map(function (x) { return x.slug; }).join(",");
+      p.set("cf_franquicia", slugs);
+      p.set("cf_marca", fs.map(function (x) { return x.nombre; }).join(", "));
+      p.set("utm_term", slugs);
+      var sectores = unicos(fs.map(function (x) { return x.sector || ""; }));
+      if (sectores.length === 1 && sectores[0]) p.set("cf_sector", sectores[0]); else p.delete("cf_sector");
+    } else { p.delete("cf_franquicia"); p.delete("cf_marca"); p.delete("utm_term"); }
+    return u.toString();
+  }
+  function enlacesConSeleccion(s) {
+    $$("a[data-con-seleccion]").forEach(function (a) {
+      if (!a.hasAttribute("data-href-base")) a.setAttribute("data-href-base", a.getAttribute("href"));
+      a.href = enlaceConMarcas(a.getAttribute("data-href-base"), s);
+      var fs = s.slice(0, 3);
+      if (fs.length) a.setAttribute("data-franquicia", fs.map(function (x) { return x.slug; }).join(","));
+      else a.removeAttribute("data-franquicia");
+      /* Se dice qué marcas viajan en el enlace */
+      var caja = a.parentNode, nota = caja.nextElementSibling;
+      if (!nota || !nota.hasAttribute("data-con-seleccion-nota")) {
+        nota = document.createElement("p"); nota.className = "nota"; nota.setAttribute("data-con-seleccion-nota", "");
+        caja.parentNode.insertBefore(nota, caja.nextSibling);
+      }
+      nota.hidden = !fs.length;
+      nota.textContent = fs.length ? "El enlace incluye " + (fs.length === 1 ? "la marca" : "las marcas") + " de tu selección: " +
+        listaHumana(fs.map(function (x) { return x.nombre; })) + "." : "";
+    });
+  }
   function pintarSeleccion() {
     var s = seleccion();
     $$("[data-add]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(s.some(function (x) { return x.slug === b.dataset.add; })));
     });
+    enlacesConSeleccion(s);
     var bandeja = $("#bandeja"); if (!bandeja) return;
     bandeja.hidden = s.length === 0;
     document.body.classList.toggle("con-bandeja", s.length > 0);
-    $("[data-bandeja-n]").textContent = s.length;
-    $("[data-bandeja-label]").textContent = s.length === 1 ? "seleccionada" : "seleccionadas";
-    var lista = $("[data-bandeja-lista]"); lista.innerHTML = "";
+    $("[data-bandeja-n]", bandeja).textContent = s.length;
+    $("[data-bandeja-label]", bandeja).textContent = s.length === 1 ? "marca para comparar" : "marcas para comparar";
+    var lista = $("[data-bandeja-lista]", bandeja); lista.innerHTML = "";
     s.forEach(function (x) {
-      var li = document.createElement("li"); li.textContent = x.nombre;
-      var q = document.createElement("button"); q.type = "button"; q.setAttribute("aria-label", "Quitar " + x.nombre); q.textContent = "×";
-      q.addEventListener("click", function () { guardarSeleccion(seleccion().filter(function (y) { return y.slug !== x.slug; })); });
+      var li = document.createElement("li"); li.className = "bandeja-item";
+      li.appendChild(document.createTextNode(x.nombre));
+      var q = document.createElement("button"); q.type = "button"; q.className = "bandeja-quitar";
+      q.setAttribute("data-quitar-sel", x.slug); q.setAttribute("aria-label", "Quitar " + x.nombre + " de la selección");
+      q.innerHTML = ICO_X;
       li.appendChild(q); lista.appendChild(li);
     });
-    var comp = $("[data-bandeja-comparar]");
-    if (comp) comp.href = BASE + "/comparador/?f=" + s.slice(0, 3).map(function (x) { return x.slug; }).join(",");
+    var comp = $("[data-bandeja-comparar]", bandeja);
+    if (comp) comp.href = BASE + "/comparador/" + (s.length ? "?f=" + s.slice(0, 3).map(function (x) { return x.slug; }).join(",") : "");
+    medirBandeja();
+  }
+  function medirBandeja() {
+    var b = $("#bandeja");
+    document.body.style.setProperty("--bandeja-h", b && !b.hidden ? b.offsetHeight + "px" : "0px");
+  }
+  function origenDe(el) {
+    if (el.closest(".tarjeta")) return "tarjeta";
+    if (el.closest(".ficha-cab")) return "ficha";
+    if (el.closest(".bandeja")) return "bandeja";
+    return PAGINA.tipo || "pagina";
   }
   function initSeleccion() {
     document.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-add]"); if (!b) return;
-      var s = seleccion(), slug = b.dataset.add, i = -1;
-      s.forEach(function (x, j) { if (x.slug === slug) i = j; });
-      if (i > -1) { s.splice(i, 1); toast(b.dataset.nombre + " ya no está en tu selección"); }
-      else {
-        if (s.length >= 12) { toast("Puedes seleccionar hasta 12 franquicias"); return; }
-        s.push({ slug: slug, nombre: b.dataset.nombre }); toast(b.dataset.nombre + " añadida a tu selección");
+      var b = e.target.closest("[data-add]");
+      if (b) {
+        var s = seleccion(), slug = b.dataset.add, i = -1;
+        s.forEach(function (x, j) { if (x.slug === slug) i = j; });
+        if (i > -1) {
+          s.splice(i, 1); toast(b.dataset.nombre + " ya no está en tu selección");
+          medir("seleccion_quitar", { franquicia: slug, origen: origenDe(b) });
+        } else {
+          if (s.length >= MAX_SEL) { toast("Puedes guardar hasta " + MAX_SEL + " franquicias para comparar"); return; }
+          var t = b.closest(".tarjeta");
+          var sector = t ? t.getAttribute("data-sector") : (PAGINA.franquicia === slug ? PAGINA.sector : "");
+          s.push({ slug: slug, nombre: b.dataset.nombre, sector: sector || "" });
+          toast(b.dataset.nombre + " añadida para comparar");
+          medir("seleccion_anadir", { franquicia: slug, origen: origenDe(b), total: s.length });
+        }
+        guardarSeleccion(s);
+        return;
       }
-      guardarSeleccion(s);
+      var q = e.target.closest("[data-quitar-sel]");
+      if (q) {
+        var slugQ = q.getAttribute("data-quitar-sel");
+        guardarSeleccion(seleccion().filter(function (x) { return x.slug !== slugQ; }));
+        medir("seleccion_quitar", { franquicia: slugQ, origen: "bandeja" });
+        var sig = $("[data-quitar-sel]") || $("[data-bandeja-comparar]");
+        if (sig && !$("#bandeja").hidden) sig.focus();
+      }
     });
     var vaciar = $("[data-bandeja-vaciar]");
-    if (vaciar) vaciar.addEventListener("click", function () { guardarSeleccion([]); toast("Selección vaciada"); });
+    if (vaciar) vaciar.addEventListener("click", function () { guardarSeleccion([]); toast("Selección vaciada"); medir("seleccion_vaciar", {}); });
     window.addEventListener("storage", function (e) { if (e.key === CLAVE_SEL) pintarSeleccion(); });
+    window.addEventListener("resize", retrasar(medirBandeja, 150));
     pintarSeleccion();
   }
 
@@ -255,14 +518,11 @@
 
   /* ── Formularios ────────────────────────────────────────────────── */
   var MENSAJES = {
-    newsletter: ["Suscripción confirmada", "Recibirás la próxima newsletter en tu correo."],
-    opinion: ["Opinión recibida", "La revisaremos antes de publicarla."],
-    sector: ["Te mantendremos informado", "Recibirás las marcas del sector que encajen contigo."],
-    provincia: ["Aviso activado", "Te escribiremos cuando haya nuevas franquicias en tu zona."],
     anunciante: ["Mensaje enviado", "Te responderemos en 24 horas laborables."],
-    registro: ["Registro recibido", "Te llamaremos para completar la ficha de tu franquicia."],
+    registro: ["Registro recibido", "Te escribiremos para completar la ficha de tu franquicia."],
     contacto: ["Mensaje enviado", "Te responderemos lo antes posible."]
   };
+  var ASUNTOS = { anunciante: "Quiero anunciar mi franquicia", registro: "Ficha de mi franquicia", contacto: "Consulta desde la web" };
   function etiqueta(el) {
     var l = el.id && document.querySelector('label[for="' + el.id + '"]');
     return l ? l.textContent.replace(/\(.*?\)/g, "").trim() : el.name;
@@ -290,32 +550,20 @@
       f.reset();
     }
     f.hidden = true; f.parentNode.insertBefore(div, f.nextSibling); div.focus();
+    medir("formulario", { tipo: tipo, modo: modo });
   }
-
   /* Sin servicio de formularios: se abre el correo del visitante con el mensaje ya escrito */
-  var ASUNTOS = {
-    newsletter: "Alta en la newsletter", opinion: "Opinión sobre una franquicia", sector: "Quiero información de franquicias",
-    provincia: "Avisadme de franquicias en mi zona", anunciante: "Quiero anunciar mi franquicia",
-    registro: "Ficha de mi franquicia", contacto: "Consulta desde la web"
-  };
   function abrirCorreo(f, tipo) {
-    var lineas = [], intereses = [];
+    var lineas = [];
     $$("input, select, textarea", f).forEach(function (el) {
       if (!el.name || el.type === "hidden" || el.name === "privacidad") return;
-      if (el.type === "checkbox" || el.type === "radio") {
-        if (!el.checked) return;
-        if (el.name === "subsectores") intereses.push(el.value); else lineas.push(etiqueta(el));
-        return;
-      }
+      if (el.type === "checkbox" || el.type === "radio") { if (el.checked) lineas.push(etiqueta(el)); return; }
       var v = el.tagName === "SELECT" ? (el.value ? el.options[el.selectedIndex].text : "") : el.value.trim();
       if (v) lineas.push(etiqueta(el) + ": " + v);
     });
-    if (intereses.length) lineas.push("Me interesa: " + intereses.join(", "));
-    var h1 = $("h1"), titulo = h1 ? h1.textContent.trim() : document.title;
     var asunto = ASUNTOS[tipo] || ASUNTOS.contacto;
     if (tipo === "contacto" && f.elements.asunto) asunto = f.elements.asunto.value;
     else if (tipo === "registro" && f.elements.marca && f.elements.marca.value) asunto += ": " + f.elements.marca.value;
-    else if (tipo === "sector" || tipo === "provincia" || tipo === "opinion") asunto += ": " + titulo;
     lineas.push("", "Enviado desde: " + location.href.split("?")[0]);
     location.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(lineas.join("\n"));
   }
@@ -329,22 +577,22 @@
       if (invalidos.length) {
         invalidos.forEach(function (el) { el.setAttribute("aria-invalid", "true"); });
         invalidos[0].focus();
-        est.textContent = mensajeError(invalidos[0]); est.className = "form-estado error";
+        if (est) { est.textContent = mensajeError(invalidos[0]); est.className = "form-estado error"; }
         return;
       }
       var datos = {};
       new FormData(f).forEach(function (v, k) { datos[k] = k in datos ? [].concat(datos[k], v) : v; });
       datos.pagina = location.href; datos.enviado = new Date().toISOString();
-      var url = tipo === "newsletter" ? CFG.endpointNewsletter : CFG.endpoint;
-      var boton = $("button[type=submit]", f); boton.disabled = true;
-      est.textContent = ""; est.className = "form-estado";
+      var url = CFG.endpoint;
+      var boton = $("button[type=submit]", f); if (boton) boton.disabled = true;
+      if (est) { est.textContent = ""; est.className = "form-estado"; }
       function fin(ok) {
-        boton.disabled = false;
+        if (boton) boton.disabled = false;
         if (ok) exito(f, tipo, url ? "enviado" : "demo");
-        else { est.textContent = "No hemos podido enviar el formulario. Revisa tu conexión y vuelve a intentarlo, o escríbenos a " + (CFG.email || "nuestro correo") + "."; est.className = "form-estado error"; }
+        else if (est) { est.textContent = "No hemos podido enviar el formulario. Revisa tu conexión y vuelve a intentarlo, o escríbenos a " + (CFG.email || "nuestro correo") + "."; est.className = "form-estado error"; }
       }
       if (!url) {
-        if (!CFG.demo && CFG.email) { abrirCorreo(f, tipo); boton.disabled = false; exito(f, tipo, "correo"); return; }
+        if (!CFG.demo && CFG.email) { abrirCorreo(f, tipo); if (boton) boton.disabled = false; exito(f, tipo, "correo"); return; }
         setTimeout(function () { fin(true); }, 350); return;
       }
       fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(datos) })
@@ -352,24 +600,15 @@
     });
   }
 
-  /* ── Cookies y analítica ────────────────────────────────────────── */
-  var gaCargado = false;
-  function cargarGA() {
-    if (gaCargado || !CFG.ga4) return; gaCargado = true;
-    var s = document.createElement("script"); s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4);
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date()); window.gtag("config", CFG.ga4, { anonymize_ip: true });
-  }
+  /* ── Cookies ────────────────────────────────────────────────────── */
   function initCookies() {
     var CLAVE = "fex-cookies", banner = $("#cookies"), dlg = document.getElementById("modal-cookies"), chk = $("#ck-analitica");
     var estado = almacen.leer(CLAVE, null);
     function guardar(analitica) {
+      var antes = Boolean(estado && estado.analitica);
       estado = { analitica: analitica, fecha: new Date().toISOString() }; almacen.guardar(CLAVE, estado);
       if (banner) banner.hidden = true;
-      if (analitica) cargarGA();
+      if (analitica) cargarGA(); else if (antes) revocarGA();
     }
     if (estado) { if (estado.analitica) cargarGA(); }
     else if (banner && CFG.ga4) banner.hidden = false;
@@ -391,10 +630,19 @@
   /* ── Pequeñas utilidades de interfaz ────────────────────────────── */
   function initCarruseles() {
     $$("[data-carrusel]").forEach(function (c) {
-      var pista = $("[data-carrusel-pista]", c);
+      var pista = $("[data-carrusel-pista]", c), prev = $("[data-carrusel-prev]", c), next = $("[data-carrusel-next]", c);
+      if (!pista || !prev || !next) return;
       function paso() { var t = pista.firstElementChild; return t ? t.getBoundingClientRect().width + 16 : 300; }
-      $("[data-carrusel-prev]", c).addEventListener("click", function () { pista.scrollBy({ left: -paso() * 2, behavior: "smooth" }); });
-      $("[data-carrusel-next]", c).addEventListener("click", function () { pista.scrollBy({ left: paso() * 2, behavior: "smooth" }); });
+      function extremos() {
+        var max = pista.scrollWidth - pista.clientWidth - 2;
+        prev.setAttribute("aria-disabled", String(pista.scrollLeft <= 2));
+        next.setAttribute("aria-disabled", String(pista.scrollLeft >= max));
+      }
+      prev.addEventListener("click", function () { pista.scrollBy({ left: -paso() * 2, behavior: SUAVE ? "smooth" : "auto" }); });
+      next.addEventListener("click", function () { pista.scrollBy({ left: paso() * 2, behavior: SUAVE ? "smooth" : "auto" }); });
+      pista.addEventListener("scroll", retrasar(extremos, 80), { passive: true });
+      window.addEventListener("resize", retrasar(extremos, 150));
+      extremos();
     });
   }
   function copiarTexto(texto, ok) {
@@ -409,13 +657,46 @@
   function initCopiar() {
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-copiar]"); if (!b || !b.dataset.copiar) return;
-      copiarTexto(b.dataset.copiar, function () { toast("Enlace copiado"); });
+      copiarTexto(b.dataset.copiar, function () { toast("Enlace copiado"); medir("copiar_enlace", { origen: PAGINA.tipo || "pagina" }); });
     });
   }
+  /* La barra inferior de la ficha (móvil) se aparta cuando ya se ven los botones de arriba o la caja lateral */
   function initBarraMovil() {
-    var barra = $("[data-barra-movil]"), lead = $("#contactar");
-    if (!barra || !lead || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(function (es) { barra.classList.toggle("oculta", es[0].isIntersecting); }, { threshold: 0.15 }).observe(lead);
+    var barra = $("[data-barra-movil]");
+    if (!barra || !("IntersectionObserver" in window)) return;
+    var vistos = {}, objetivos = [$(".ficha-acciones"), $("#contactar")].filter(Boolean);
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vistos[objetivos.indexOf(e.target)] = e.isIntersecting; });
+      barra.classList.toggle("oculta", Object.keys(vistos).some(function (k) { return vistos[k]; }));
+    }, { threshold: 0.1 });
+    objetivos.forEach(function (o) { obs.observe(o); });
+  }
+  /* Índice de la ficha: marca la sección que se está leyendo */
+  function initFichaNav() {
+    var nav = $("[data-ficha-nav]");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    var ul = $("ul", nav), enlaces = $$('a[href^="#"]', nav), mapa = {}, visibles = {}, actual = null;
+    var secciones = enlaces.map(function (a) {
+      var s = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+      if (s) mapa[s.id] = a;
+      return s;
+    }).filter(Boolean);
+    function marcar(id) {
+      if (id === actual) return;
+      actual = id;
+      enlaces.forEach(function (a) { if (a === mapa[id]) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      var a = mapa[id];
+      if (a && ul && ul.scrollWidth > ul.clientWidth) {
+        var r = a.getBoundingClientRect(), ru = ul.getBoundingClientRect();
+        var x = ul.scrollLeft + (r.left - ru.left) - (ru.width - r.width) / 2;
+        if (ul.scrollTo) ul.scrollTo({ left: x, behavior: SUAVE ? "smooth" : "auto" }); else ul.scrollLeft = x;
+      }
+    }
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
+      for (var i = 0; i < secciones.length; i++) if (visibles[secciones[i].id]) { marcar(secciones[i].id); return; }
+    }, { rootMargin: "-140px 0px -55% 0px" });
+    secciones.forEach(function (s) { obs.observe(s); });
   }
 
   /* ── Datos de franquicias para las herramientas ─────────────────── */
@@ -425,8 +706,6 @@
     return promesaDatos;
   }
   var PERFIL_TXT = { autoempleo: "autoempleo", inversor: "inversión", multifranquicia: "multifranquicia" };
-  var ICO_CHECK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-  var ICO_MENOS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>';
 
   /* ── Asistente ──────────────────────────────────────────────────── */
   function initAsistente() {
@@ -441,13 +720,18 @@
       el[k].value = v; if (k === "sector") cambio(el.sector);
       if (k === "prioridad" && !el[k].value) el[k].value = "equilibrio";
     });
-    if (params.get("perfil")) { var r = form.querySelector('input[name="perfil"][value="' + params.get("perfil") + '"]'); if (r) r.checked = true; }
-    function nombreProv(id) { var o = el.provincia.querySelector('option[value="' + id + '"]'); return o ? o.textContent : id; }
+    if (params.get("perfil")) { var r = form.querySelector('input[name="perfil"][value="' + CSS.escape(params.get("perfil")) + '"]'); if (r) r.checked = true; }
+    function nombreProv(id) { var o = el.provincia.querySelector('option[value="' + CSS.escape(id) + '"]'); return o ? o.textContent : id; }
+    function perfilElegido() { var p = form.querySelector('input[name="perfil"]:checked'); return p ? p.value : ""; }
+    var medirAsistente = retrasar(function (n) {
+      medir("asistente_resultado", { inversion: el.inversion.value, provincia: el.provincia.value, sector: el.sector.value,
+        perfil: perfilElegido(), prioridad: el.prioridad.value, resultados: n });
+    }, 1500);
 
     cargarFranquicias().then(function (F) {
       function calcular() {
         var inv = el.inversion.value, prov = el.provincia.value, sector = el.sector.value, sub = el.subsector.value, prio = el.prioridad.value;
-        var perfilEl = form.querySelector('input[name="perfil"]:checked'), perfil = perfilEl ? perfilEl.value : "";
+        var perfil = perfilElegido();
         var min = 0, max = Infinity;
         if (inv) { var p = inv.split("-"); min = parseFloat(p[0]) || 0; max = p[1] ? parseFloat(p[1]) : Infinity; }
         var maxPrio = { inversion: 24, sin_canon: 22, consolidada: 26, sin_local: 22, equilibrio: 18 }[prio] || 18;
@@ -508,18 +792,20 @@
         var top = res.slice(0, 6);
         lista.innerHTML = "";
         top.forEach(function (r) {
+          if (!plantillas[r.f.slug]) return;
           var encaje = Math.max(35, Math.min(99, Math.round(r.pts / posible * 100)));
           var li = document.createElement("li"); li.className = "resultado";
           li.appendChild(plantillas[r.f.slug].cloneNode(true));
           var info = document.createElement("div"); info.className = "resultado-info";
-          info.innerHTML = '<p class="encaje"><span class="encaje-num">' + encaje + ' %</span><span>de encaje</span></p>' +
-            '<div class="encaje-barra" aria-hidden="true"><span style="--v:' + encaje + '"></span></div>' +
+          info.innerHTML = '<p class="encaje"><span class="encaje-num">' + encaje + ' %</span><span>de encaje con tus respuestas</span></p>' +
+            '<div class="encaje-barra" aria-hidden="true"><span style="--v:' + (encaje / 100) + '"></span></div>' +
             '<ul class="motivos">' + r.si.map(function (t) { return "<li>" + ICO_CHECK + "<span>" + esc(t) + "</span></li>"; }).join("") +
             r.no.map(function (t) { return '<li class="contra">' + ICO_MENOS + "<span>" + esc(t) + "</span></li>"; }).join("") + "</ul>";
           li.appendChild(info); lista.appendChild(li);
         });
         resumen.innerHTML = res.length
-          ? "<p><strong>" + res.length + (res.length === 1 ? " franquicia encaja" : " franquicias encajan") + "</strong> con tus respuestas." + (res.length > top.length ? " Te mostramos las " + top.length + " con más encaje." : "") + "</p>"
+          ? "<p><strong>" + res.length + (res.length === 1 ? " franquicia encaja" : " franquicias encajan") + "</strong> con tus respuestas." + (res.length > top.length ? " Te mostramos las " + top.length + " con más encaje." : "") +
+            " El encaje solo mide cuánto coinciden tus respuestas con los datos que publica cada marca: no es una previsión de rentabilidad.</p>"
           : "<p><strong>Ninguna franquicia cumple todos los criterios.</strong> Prueba con otra provincia, otro sector o un rango de inversión mayor.</p>";
         acciones.hidden = top.length < 2;
         var tres = top.slice(0, 3);
@@ -528,11 +814,12 @@
           var q = new URLSearchParams();
           ["inversion", "provincia", "sector", "subsector", "prioridad"].forEach(function (k) { if (el[k].value && !(k === "prioridad" && el[k].value === "equilibrio")) q.set(k, el[k].value); });
           if (perfil) q.set("perfil", perfil);
-          history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q.toString() : ""));
+          history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q.toString() : ""));
         }
         pintarSeleccion();
+        return res.length;
       }
-      form.addEventListener("change", calcular);
+      form.addEventListener("change", function () { medirAsistente(calcular()); });
       calcular();
     }).catch(function () { resumen.innerHTML = "<p>No se han podido cargar los datos del directorio. Recarga la página para intentarlo de nuevo.</p>"; });
   }
@@ -540,95 +827,176 @@
   /* ── Comparador ─────────────────────────────────────────────────── */
   function initComparador() {
     var cont = $("[data-comparador]"); if (!cont) return;
-    var tabla = $("[data-comp-tabla]", cont), add = $("[data-comp-add]", cont), nota = $("[data-comp-nota]", cont);
-    cargarFranquicias().then(function (F) {
-      var por = {}; F.forEach(function (f) { por[f.slug] = f; });
-      var lista = (new URLSearchParams(location.search).get("f") || "").split(",").filter(function (s) { return por[s]; });
-      if (!lista.length) lista = seleccion().map(function (x) { return x.slug; }).filter(function (s) { return por[s]; });
-      var ejemplo = false;
-      if (!lista.length) {
-        lista = F.slice().sort(function (a, b) { return b.completo - a.completo || a.nombre.localeCompare(b.nombre, "es"); })
-          .slice(0, 3).map(function (f) { return f.slug; });
-        ejemplo = true;
-      }
-      lista = lista.slice(0, 3);
-      var NO_PUB = /^No publicad[oa]$/;
-      var FILAS = [
-        ["Sector", function (f) { return f.sectorNombre; }],
-        ["Subsector", function (f) { return f.subsector; }],
-        ["Inversión", function (f) { return f.inversionTxt; }, function (f) { return f.inversion; }, "min"],
-        ["Canon de entrada", function (f) { return f.canonTxt; }, function (f) { return f.canon; }, "min"],
-        ["Royalty", function (f) { return f.royaltyTxt; }, function (f) { return f.royaltyNum; }, "min"],
-        ["Canon de publicidad", function (f) { return f.publicidadTxt; }],
-        ["Duración del contrato", function (f) { return f.duracionTxt; }],
-        ["Superficie del local", function (f) { return f.superficieTxt; }],
-        ["Población mínima", function (f) { return f.poblacionTxt; }],
-        ["Red", function (f) { return f.redTxt; }, function (f) { return f.locales; }, "max"],
+    var tabla = $("[data-comp-tabla]", cont), caja = $("[data-comp-caja]", cont), add = $("[data-comp-add]", cont), nota = $("[data-comp-nota]", cont);
+    var vacio = $("[data-comp-vacio]", cont), leyenda = $("[data-comp-leyenda]", cont), asesoria = $("[data-comp-asesoria]", cont);
+    var dif = $("[data-comp-diferencias]", cont), copiar = $("[data-comp-copiar]", cont);
+    var sugeridas = $("[data-comp-sugeridas]", cont), sugLista = $("[data-comp-sugeridas-lista]", cont);
+    var enlace = $("[data-comp-enlace]", cont), enlaceBase = enlace ? enlace.getAttribute("href") : "";
+    var MAX = 3, NO_PUB = /^No publicad[oa]$/;
+    var PERFIL = { autoempleo: "Autoempleo", inversor: "Inversión", multifranquicia: "Multifranquicia" };
+    function fuente(f) {
+      return f.web ? '<a href="' + esc(f.web) + '" target="_blank" rel="noopener" data-fuente>Web oficial<span class="sr"> de ' + esc(f.nombre) +
+        " (se abre en otra pestaña)</span></a>" + (f.consultado ? "<br><small>Consultada el " + esc(f.consultado) + "</small>" : "") : "No publicado";
+    }
+    /* [etiqueta, campo de texto o función, campo numérico, criterio para destacar, es HTML, texto de la etiqueta] */
+    var GRUPOS = [
+      ["Inversión y costes", [
+        ["Inversión", "inversionTxt", "inversion", "min", false, "Más baja"],
+        ["Canon de entrada", "canonTxt", "canon", "min", false, "Más bajo"],
+        ["Royalty", "royaltyTxt", "royaltyNum", "min", false, "Más bajo"],
+        ["Canon de publicidad", "publicidadTxt"]
+      ]],
+      ["Local y contrato", [
+        ["¿Necesita local?", "localTxt"],
+        ["Superficie del local", "superficieTxt"],
+        ["Población mínima", "poblacionTxt"],
+        ["Duración del contrato", "duracionTxt"]
+      ]],
+      ["La marca", [
+        ["Sector", "sectorNombre"],
+        ["Actividad", "subsector"],
+        ["Red", "redTxt", "locales", "max", false, "Mayor red"],
         ["Año de fundación", function (f) { return f.fundacion ? String(f.fundacion) : "No publicado"; }],
         ["País de origen", function (f) { return f.pais || "No publicado"; }],
-        ["Orientación", function (f) {
-          if (!f.perfiles.length) return "Sin clasificar";
-          var t = f.perfiles.map(function (p) { return PERFIL_TXT[p]; }).join(", ");
-          return t.charAt(0).toUpperCase() + t.slice(1);
-        }],
-        ["Fuente", function (f) { return f.web ? '<a href="' + esc(f.web) + '" target="_blank" rel="noopener">Web oficial</a><br><small>Consultada el ' + esc(f.consultado) + "</small>" : "No publicado"; }, null, null, true]
-      ];
+        ["Perfil", function (f) { return f.perfiles.length ? f.perfiles.map(function (p) { return PERFIL[p] || p; }).join(", ") : "Sin clasificar"; }]
+      ]],
+      ["Datos y fuente", [
+        ["Datos publicados", function (f) { return f.completo + " de 9"; }, "completo", "max", false, "Más datos"],
+        ["Fuente", fuente, null, null, true]
+      ]]
+    ];
+    cargarFranquicias().then(function (F) {
+      var por = {}; F.forEach(function (f) { por[f.slug] = f; });
+      var params = new URLSearchParams(location.search);
+      var lista = unicos((params.get("f") || "").split(",").filter(function (s) { return por[s]; })).slice(0, MAX);
+      var desdeSeleccion = false, totalSel = 0;
+      if (!lista.length) {
+        var sel = seleccion().map(function (x) { return x.slug; }).filter(function (s) { return por[s]; });
+        totalSel = sel.length; lista = sel.slice(0, MAX); desdeSeleccion = lista.length > 0;
+      }
+      if (dif && params.get("dif") === "1") dif.checked = true;
+      var ultimaClave = null;
+
+      function valor(fila, f) {
+        var v = typeof fila[1] === "function" ? fila[1](f) : f[fila[1]];
+        return v === null || v === undefined || v === "" ? "No publicado" : String(v);
+      }
       function pintar() {
-        var fs = lista.map(function (s) { return por[s]; });
-        var h = '<caption class="sr">Comparativa de franquicias</caption><thead><tr><th scope="col">Dato</th>';
+        var fs = lista.map(function (s) { return por[s]; }), n = fs.length;
+        caja.hidden = n === 0; vacio.hidden = n > 0; leyenda.hidden = n < 2;
+        if (asesoria) asesoria.hidden = n === 0;
+        if (copiar) copiar.hidden = n === 0;
+        if (dif) dif.disabled = n < 2;
+        tabla.classList.toggle("solo-diferencias", Boolean(dif && dif.checked && n > 1));
+        tabla.style.setProperty("--n", n);
+        if (n === 1) nota.textContent = "Añade al menos otra marca para compararlas.";
+        else if (desdeSeleccion && totalSel > MAX) nota.textContent = "Tu selección tiene " + totalSel + " marcas y el comparador muestra tres a la vez. Cambia las que quieras desde «De tu selección».";
+        else if (desdeSeleccion) nota.textContent = "Estas son las marcas que guardaste para comparar.";
+        else nota.textContent = "";
+        pintarSugeridas();
+        actualizarEnlace(fs);
+        if (!n) { tabla.innerHTML = '<caption class="sr">Comparativa de franquicias</caption>'; return; }
+        var h = '<caption class="sr">Comparativa de ' + esc(listaHumana(fs.map(function (f) { return f.nombre; }))) + "</caption><thead><tr><td></td>";
         fs.forEach(function (f) {
-          h += '<th scope="col"><div class="comp-col"><span class="comp-logo" style="--c:' + f.color + '" aria-hidden="true">' + esc(f.iniciales) + "</span>" +
-            '<a href="' + f.url + '">' + esc(f.nombre) + '</a><button class="btn-texto" type="button" data-quitar="' + f.slug + '">Quitar</button></div></th>';
+          h += '<th scope="col" class="comp-col"><div class="comp-cab"><span class="monograma monograma--xs" style="--marca-f:' + esc(f.color) + '" aria-hidden="true">' + esc(f.iniciales) + "</span>" +
+            '<div><a href="' + esc(f.url) + '">' + esc(f.nombre) + "</a><small>" + esc(f.sectorCorto || f.sectorNombre) + "</small></div>" +
+            '<button class="icono-boton comp-quitar" type="button" data-quitar="' + esc(f.slug) + '" aria-label="Quitar ' + esc(f.nombre) + ' de la comparativa">' + ICO_X + "</button></div></th>";
         });
-        for (var i = fs.length; i < 3; i++) h += '<th scope="col" class="comp-vacia">Añade una marca</th>';
-        h += "</tr></thead><tbody>";
-        FILAS.forEach(function (fila) {
-          /* «Mejor» solo entre las marcas que publican el dato, y solo si una destaca */
-          var mejor = null;
-          if (fila[2] && fs.length > 1) {
-            var vals = fs.map(fila[2]).filter(function (v) { return v !== null && v !== undefined; });
-            if (vals.length > 1) {
-              var obj = fila[3] === "min" ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
-              if (vals.filter(function (v) { return v === obj; }).length === 1) mejor = obj;
+        h += "</tr></thead>";
+        GRUPOS.forEach(function (g) {
+          var filas = "", iguales = 0;
+          g[1].forEach(function (fila) {
+            var vals = fs.map(function (f) { return valor(fila, f); });
+            var nums = fila[2] ? fs.map(function (f) { var v = f[fila[2]]; return v === null || v === undefined ? null : v; }) : null;
+            /* Se destaca un valor solo entre las marcas que publican el dato, y solo si una sobresale.
+               La etiqueta describe el dato («Más baja»); no es una recomendación */
+            var mejor = null;
+            if (nums && n > 1) {
+              var con = nums.filter(function (v) { return v !== null; });
+              if (con.length > 1) {
+                var obj = fila[3] === "min" ? Math.min.apply(null, con) : Math.max.apply(null, con);
+                if (con.filter(function (v) { return v === obj; }).length === 1) mejor = obj;
+              }
             }
-          }
-          h += '<tr><th scope="row">' + fila[0] + "</th>";
-          fs.forEach(function (f) {
-            var txt = fila[1](f);
-            var marca = mejor !== null && fila[2](f) === mejor ? ' <span class="mejor">Mejor</span>' : "";
-            var celda = fila[4] ? txt : esc(txt);
-            h += (NO_PUB.test(txt) ? '<td class="no-pub">' : "<td>") + celda + marca + "</td>";
+            var igual = n > 1 && vals.every(function (v) { return v === vals[0]; });
+            if (igual) iguales++;
+            filas += "<tr" + (igual ? ' class="igual"' : "") + '><th scope="row">' + fila[0] + "</th>";
+            fs.forEach(function (f, i) {
+              var v = vals[i], es = mejor !== null && nums[i] === mejor;
+              var celda = NO_PUB.test(v) ? '<span class="no-pub">' + esc(v) + "</span>" : (fila[4] ? v : esc(v));
+              filas += '<td data-marca="' + esc(f.nombre) + '"' + (es ? ' class="mejor"' : "") + ">" + celda + (es ? ' <span class="mejor-tag">' + (fila[5] || "Destaca") + "</span>" : "") + "</td>";
+            });
+            filas += "</tr>";
           });
-          for (var j = fs.length; j < 3; j++) h += "<td></td>";
-          h += "</tr>";
+          h += "<tbody" + (iguales === g[1].length ? ' class="todo-igual"' : "") + '><tr class="grupo"><th scope="colgroup" colspan="' + (n + 1) + '">' + g[0] + "</th></tr>" + filas + "</tbody>";
         });
-        tabla.innerHTML = h + "</tbody>";
-        nota.textContent = ejemplo ? "Ejemplo con tres de las marcas que más datos publican. Añade las que te interesen." : "";
-        $$("[data-quitar]", tabla).forEach(function (b) {
-          b.addEventListener("click", function () { lista = lista.filter(function (s) { return s !== b.dataset.quitar; }); ejemplo = false; actualizar(); });
-        });
+        tabla.innerHTML = h;
+        var clave = lista.join(",");
+        if (n > 1 && clave !== ultimaClave) { ultimaClave = clave; medir("comparar", { franquicias: clave, n: n }); }
+      }
+      function pintarSugeridas() {
+        if (!sugeridas) return;
+        var otras = seleccion().filter(function (x) { return por[x.slug] && lista.indexOf(x.slug) === -1; });
+        sugeridas.hidden = !otras.length || lista.length >= MAX;
+        sugLista.innerHTML = otras.map(function (x) {
+          return '<li><button class="chip" type="button" data-comp-sugerir="' + esc(x.slug) + '">' + ICO_MAS + esc(por[x.slug].nombre) +
+            '<span class="sr"> (añadir a la comparativa)</span></button></li>';
+        }).join("");
+      }
+      function actualizarEnlace(fs) {
+        if (!enlace) return;
+        enlace.href = enlaceConMarcas(enlaceBase, fs.map(function (f) { return { slug: f.slug, nombre: f.nombre, sector: f.sector }; }));
+        if (fs.length) enlace.setAttribute("data-franquicia", fs.map(function (f) { return f.slug; }).join(","));
+        else enlace.removeAttribute("data-franquicia");
       }
       function actualizar() {
-        if (history.replaceState) history.replaceState(null, "", location.pathname + (lista.length ? "?f=" + lista.join(",") : ""));
+        if (history.replaceState) {
+          var p = new URLSearchParams();
+          if (lista.length) p.set("f", lista.join(","));
+          if (dif && dif.checked) p.set("dif", "1");
+          history.replaceState(history.state, "", location.pathname + (p.toString() ? "?" + p.toString().replace(/%2C/g, ",") : ""));
+        }
         pintar();
       }
-      add.addEventListener("change", function () {
-        var s = add.value; add.value = "";
-        if (!s || lista.indexOf(s) > -1) return;
-        if (ejemplo) { lista = []; ejemplo = false; }
-        if (lista.length >= 3) { toast("Puedes comparar hasta tres marcas. Quita una para añadir otra."); return; }
-        lista.push(s); actualizar();
+      function anadir(slug, origen) {
+        if (!slug || !por[slug] || lista.indexOf(slug) > -1) return;
+        if (lista.length >= MAX) { toast("Puedes comparar hasta tres marcas. Quita una para añadir otra."); return; }
+        lista.push(slug); desdeSeleccion = false;
+        medir("comparador_anadir", { franquicia: slug, origen: origen });
+        actualizar();
+      }
+      add.addEventListener("change", function () { var s = add.value; add.value = ""; anadir(s, "selector"); });
+      cont.addEventListener("click", function (e) {
+        var q = e.target.closest("[data-quitar]");
+        if (q) {
+          var slug = q.getAttribute("data-quitar");
+          lista = lista.filter(function (s) { return s !== slug; }); desdeSeleccion = false;
+          medir("comparador_quitar", { franquicia: slug });
+          actualizar();
+          var sig = $("[data-quitar]", tabla);
+          (sig || add).focus();
+          return;
+        }
+        var sg = e.target.closest("[data-comp-sugerir]");
+        if (sg) { anadir(sg.getAttribute("data-comp-sugerir"), "seleccion"); add.focus(); }
       });
+      if (dif) dif.addEventListener("change", function () { medir("comparador_diferencias", { activo: dif.checked ? "1" : "0" }); actualizar(); });
+      if (copiar) copiar.addEventListener("click", function () {
+        var url = location.origin + location.pathname + (lista.length ? "?f=" + lista.join(",") : "");
+        copiarTexto(url, function () { toast("Enlace de la comparativa copiado"); medir("copiar_enlace", { origen: "comparador" }); });
+      });
+      window.addEventListener("storage", function (e) { if (e.key === CLAVE_SEL) pintarSugeridas(); });
       pintar();
     }).catch(function () { nota.textContent = "No se han podido cargar los datos. Recarga la página."; });
   }
 
   /* ── Calculadora de rentabilidad ────────────────────────────────── */
+  /* Valores de ejemplo por sector (no los publica ninguna marca): el visitante debe sustituirlos */
   var COSTE_PRODUCTO = {
     hosteleria: 30, alimentacion: 72, panaderias: 32, estetica: 15, gimnasios: 5, educacion: 6, lavanderias: 12,
     servicios: 10, salud: 12, opticas: 40, "energias-renovables": 60, informatica: 35, telefonia: 30, ropa: 55,
-    "moda-infantil": 55, "calzado-y-complementos": 52, perfumes: 50, papeleria: 55, vending: 55,
-    "servicios-financieros": 0, "agencias-de-viaje": 15, automovil: 12, ecologicas: 60, inmobiliarias: 0,
+    "moda-infantil": 55, "moda-intima": 55, "calzado-y-complementos": 52, perfumes: 50, papeleria: 55, vending: 55,
+    "servicios-financieros": 0, "agencias-de-viaje": 15, automovil: 12, ecologicas: 60, inmobiliarias: 0, reciclaje: 40,
     consultoria: 0, "tiendas-especializadas": 55, decoracion: 55, transporte: 20, "administracion-de-fincas": 0
   };
   function initCalculadora() {
@@ -674,7 +1042,7 @@
       var ventas = filas[0][1] || 1;
       filas.forEach(function (f, i) {
         var total = i === filas.length - 1;
-        h += '<tr' + (total ? ' class="total"' : "") + '><th scope="row">' + f[0] + '</th><td class="num' + (f[1] < 0 ? " negativo" : "") + '">' + euros(f[1]) + '</td><td class="num">' + pct(f[1] / ventas * 100) + "</td></tr>";
+        h += "<tr" + (total ? ' class="total"' : "") + '><th scope="row">' + f[0] + '</th><td class="num' + (f[1] < 0 ? " negativo" : "") + '">' + euros(f[1]) + '</td><td class="num">' + pct(f[1] / ventas * 100) + "</td></tr>";
       });
       $("[data-calc-desglose]", cont).innerHTML = h + "</tbody>";
     }
@@ -697,13 +1065,12 @@
         ["Personal", -personal], ["Alquiler", -alquiler], ["Suministros y otros", -otros], ["Beneficio antes de impuestos", beneficio]]);
       if (history.replaceState) {
         var f = el.franquicia.value;
-        history.replaceState(null, "", location.pathname + (f ? "?franquicia=" + encodeURIComponent(f) : ""));
+        history.replaceState(history.state, "", location.pathname + (f ? "?franquicia=" + encodeURIComponent(f) : ""));
       }
     }
     var notaFuente = $("[data-calc-nota]", cont);
-    function lista(xs) { return xs.length > 1 ? xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1] : xs.join(""); }
     /* Solo se cargan los datos que la marca publica; ventas y costes fijos siguen siendo los tuyos */
-    function partirDe(slug) {
+    function partirDe(slug, medirlo) {
       cargarFranquicias().then(function (F) {
         var f = F.filter(function (x) { return x.slug === slug; })[0];
         if (!f) { calcular(); return; }
@@ -721,24 +1088,25 @@
         if (notaFuente) {
           notaFuente.hidden = false;
           notaFuente.textContent = "Cargados los datos que publica " + f.nombre + " en su web" + (f.consultado ? " (consultada el " + f.consultado + ")" : "") + ". " +
-            (faltan.length ? "No publica " + lista(faltan) + ": mantenemos tu valor. " : "") +
-            "El coste de producto es una media orientativa del sector; las ventas y los costes fijos dependen de tu local.";
+            (faltan.length ? "No publica " + listaHumana(faltan) + ": mantenemos tu valor. " : "") +
+            "El coste de producto es un valor de ejemplo para su sector, no un dato de la marca. Las ventas y los costes fijos dependen de tu local.";
         }
         calcular();
         toast("Datos de " + f.nombre + " cargados");
+        if (medirlo) medir("calculadora_marca", { franquicia: f.slug, sector: f.sector });
       }).catch(calcular);
     }
     form.addEventListener("input", function (e) { if (e.target.name !== "franquicia") calcular(); });
     el.franquicia.addEventListener("change", function () {
-      if (el.franquicia.value) partirDe(el.franquicia.value);
+      if (el.franquicia.value) partirDe(el.franquicia.value, true);
       else { if (notaFuente) notaFuente.hidden = true; calcular(); }
     });
     var inicial = new URLSearchParams(location.search).get("franquicia");
-    if (inicial && el.franquicia.querySelector('option[value="' + inicial + '"]')) { el.franquicia.value = inicial; partirDe(inicial); }
+    if (inicial && el.franquicia.querySelector('option[value="' + CSS.escape(inicial) + '"]')) { el.franquicia.value = inicial; partirDe(inicial, false); }
     else calcular();
   }
 
-  /* ── Buscador ───────────────────────────────────────────────────── */
+  /* ── Buscador del portal ────────────────────────────────────────── */
   function resaltar(texto, tokens) {
     var n = norm(texto), marcas = [];
     tokens.forEach(function (t) { var i = n.indexOf(t); while (i > -1 && t) { marcas.push([i, i + t.length]); i = n.indexOf(t, i + t.length); } });
@@ -752,19 +1120,25 @@
     var cont = $("[data-buscar]"); if (!cont) return;
     var form = $("[data-buscar-form]", cont), input = form.elements.q, res = $("[data-buscar-res]", cont), datos = null;
     var NOMBRES = { "Franquicia": "Franquicias", "Sector": "Sectores", "Provincia": "Provincias", "Publicación": "Publicaciones", "Página": "Páginas" };
+    var ultimo = null;
+    var medirla = retrasar(function (q, n) { if (!q || q === ultimo) return; ultimo = q; medir("buscar", { origen: "buscador", termino: limpiarTermino(q), resultados: n }); }, 1500);
     function buscar() {
-      var q = input.value.trim(), tokens = norm(q).split(/\s+/).filter(Boolean);
-      if (history.replaceState) history.replaceState(null, "", location.pathname + (q ? "?q=" + encodeURIComponent(q) : ""));
+      var q = input.value.trim(), tokens = palabras(q);
+      if (history.replaceState) history.replaceState(history.state, "", location.pathname + (q ? "?q=" + encodeURIComponent(q) : ""));
       if (!tokens.length) { res.innerHTML = '<p class="nota">Escribe lo que buscas: una marca, un sector, una provincia o un tema.</p>'; return; }
-      var hallados = datos.filter(function (d) { var h = norm(d.n + " " + d.d + " " + d.k); return tokens.every(function (t) { return h.indexOf(t) > -1; }); });
-      if (!hallados.length) { res.innerHTML = '<p class="nota">No hay resultados para «' + esc(q) + '». Prueba con otra palabra o explora el <a href="' + BASE + '/franquicias/">directorio</a>.</p>'; return; }
+      var hallados = datos.filter(function (d) { var h = norm(d.n + " " + d.d + " " + d.k); return tokens.every(function (t) { return contiene(h, t); }); });
+      medirla(q, hallados.length);
+      if (!hallados.length) {
+        res.innerHTML = '<p class="nota">No hay resultados para «' + esc(q) + '». Prueba con otra palabra o explora el <a href="' + BASE + '/franquicias/">directorio</a> y los <a href="' + BASE + '/sectores/">sectores</a>.</p>';
+        return;
+      }
       var grupos = {};
       hallados.forEach(function (d) { (grupos[d.t] = grupos[d.t] || []).push(d); });
       var h = '<p class="nota">' + hallados.length + (hallados.length === 1 ? " resultado" : " resultados") + " para «" + esc(q) + "»</p>";
       Object.keys(NOMBRES).forEach(function (t) {
         if (!grupos[t]) return;
         h += '<div class="res-grupo"><h2>' + NOMBRES[t] + '</h2><ul class="res-lista">' + grupos[t].slice(0, 12).map(function (d) {
-          return '<li><a href="' + d.u + '"><strong>' + resaltar(d.n, tokens) + "</strong>" + (d.d ? "<span>" + esc(d.d) + "</span>" : "") + "</a></li>";
+          return '<li><a href="' + esc(d.u) + '"><strong>' + resaltar(d.n, tokens) + "</strong>" + (d.d ? "<span>" + esc(d.d) + "</span>" : "") + "</a></li>";
         }).join("") + "</ul></div>";
       });
       res.innerHTML = h;
@@ -783,7 +1157,7 @@
   }
 
   /* ── Arranque ───────────────────────────────────────────────────── */
-  [initTema, initNav, initSelects, initBuscadorHero, initListados, initSeleccion, initModales, initForms, initCookies, initRegistro,
-    initCarruseles, initCopiar, initBarraMovil, initAsistente, initComparador, initCalculadora, initBuscar]
+  [initCookies, initMedicion, initTema, initNav, initSelects, initBuscadorHero, initListados, initSeleccion, initModales, initForms,
+    initRegistro, initCarruseles, initCopiar, initBarraMovil, initFichaNav, initAsistente, initComparador, initCalculadora, initBuscar]
     .forEach(function (fn) { try { fn(); } catch (err) { if (window.console) console.error(fn.name, err); } });
 })();
