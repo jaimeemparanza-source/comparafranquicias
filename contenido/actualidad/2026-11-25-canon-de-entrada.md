@@ -24,7 +24,7 @@ Si alguno de estos puntos se factura aparte, súmalo a la inversión real.
 
 ## Cuánto cuesta
 
-Entre las marcas del directorio que publican su canon hay desde las que no lo cobran, como Eroski, Charter, Redpiso o TIPSA, hasta los 75.000 € que indica Marco Aldany. En restauración, las cifras publicadas van de 16.000 a 36.000 €, y en el gimnasio Anytime Fitness el canon es de 35.200 €. Las marcas que no cobran canon suelen ganar con el suministro de producto o con otras cuotas.
+Entre las marcas del directorio de las que conocemos el canon hay desde las que no lo cobran, como Eroski, Charter, Redpiso o TIPSA, hasta los 75.000 € de Marco Aldany. En restauración, las cifras van de 16.000 a 36.000 €, y en el gimnasio Anytime Fitness el canon es de 35.200 €. Las marcas que no cobran canon suelen ganar con el suministro de producto o con otras cuotas.
 
 ## Las marcas que no cobran canon
 

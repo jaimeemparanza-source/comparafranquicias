@@ -6,7 +6,7 @@ resumen: Ordenamos las franquicias del directorio por número de establecimiento
 destacado: Top 10
 ---
 
-Una red con muchos locales transmite seguridad: el modelo está probado y la marca es conocida. Pero también tiene letra pequeña. Este es el ranking del directorio por número de establecimientos, con la cifra que publica cada marca en su web. Solo entran las marcas que la publican.
+Una red con muchos locales transmite seguridad: el modelo está probado y la marca es conocida. Pero también tiene letra pequeña. Este es el ranking del directorio por número de establecimientos de cada marca. Solo entran las marcas de las que tenemos esa cifra.
 
 ## El ranking
 

@@ -37,7 +37,7 @@ Tu consentimiento al escribirnos y, en el caso de marcas y anunciantes, la aplic
 
 ## Destinatarios
 
-No cedemos tus datos a terceros salvo obligación legal, y no los comunicamos a las franquicias del directorio: si te interesa una marca, contacta con ella desde su web oficial. En el envío de los mensajes intervienen tu proveedor de correo y el nuestro.
+No cedemos tus datos a terceros salvo obligación legal, y no los comunicamos a las franquicias del directorio: si te interesa una marca, contacta directamente con ella. En el envío de los mensajes intervienen tu proveedor de correo y el nuestro.
 
 ## Datos técnicos de la navegación
 

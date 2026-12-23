@@ -2,15 +2,15 @@
 titulo: Plazo de recuperación: por qué casi ninguna marca lo publica y cómo calcularlo
 fecha: 2026-12-18
 categoria: guias
-resumen: El plazo de recuperación es uno de los datos más buscados y de los que menos publican las franquicias. Te explicamos cómo calcularlo tú y qué supuestos revisar.
+resumen: El plazo de recuperación es uno de los datos más buscados y de los más difíciles de conseguir. Te explicamos cómo calcularlo tú y qué supuestos revisar.
 destacado: Retorno
 ---
 
 El plazo de recuperación indica cuántos meses tarda un local en devolver la inversión inicial con su beneficio. Es uno de los datos más consultados y también uno de los que más conviene contrastar.
 
-## Lo que publican las marcas
+## Lo que dicen las marcas
 
-En el directorio, casi ninguna marca publica este dato en su web. Entre las que lo hacen, [Tea Shop](/franquicias/tiendas-especializadas/tea-shop/) y [Anytime Fitness](/franquicias/gimnasios-y-fitness/anytime-fitness/) hablan de un retorno de dos a tres años, y [Sibuya](/franquicias/hosteleria-y-restauracion/sibuya/), de unos tres. Son estimaciones de la propia marca: tómalas como punto de partida, no como una promesa.
+En el directorio, casi ninguna marca da este dato. Entre las que lo hacen, [Tea Shop](/franquicias/tiendas-especializadas/tea-shop/) y [Anytime Fitness](/franquicias/gimnasios-y-fitness/anytime-fitness/) hablan de un retorno de dos a tres años, y [Sibuya](/franquicias/hosteleria-y-restauracion/sibuya/), de unos tres. Son estimaciones de la propia marca: tómalas como punto de partida, no como una promesa.
 
 ## Cómo calcularlo tú
 
@@ -25,4 +25,4 @@ Lo difícil es estimar bien el beneficio:
 
 ## Haz tu propio cálculo
 
-En la [calculadora de rentabilidad](/calculadora-de-rentabilidad/) puedes cargar los datos que publica cada marca y ajustar las ventas, el alquiler y el personal a tu caso. Si el plazo que te sale es muy distinto del que te anuncia la franquicia, pregúntale por qué.
+En la [calculadora de rentabilidad](/calculadora-de-rentabilidad/) puedes cargar los datos de cada marca y ajustar las ventas, el alquiler y el personal a tu caso. Si el plazo que te sale es muy distinto del que te anuncia la franquicia, pregúntale por qué.

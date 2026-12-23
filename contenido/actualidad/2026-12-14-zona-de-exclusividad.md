@@ -30,4 +30,4 @@ Pide siempre un mapa firmado como anexo al contrato.
 
 ## Cómo comprobarla
 
-Antes de firmar, pide a la marca la lista de locales y de aperturas previstas cerca de tu zona, y comprueba que tu población cumple el mínimo que exige la franquicia. En cada ficha del [directorio](/franquicias/) verás la población mínima cuando la marca la publica.
+Antes de firmar, pide a la marca la lista de locales y de aperturas previstas cerca de tu zona, y comprueba que tu población cumple el mínimo que exige la franquicia. En cada ficha del [directorio](/franquicias/) verás la población mínima cuando la tenemos.

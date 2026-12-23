@@ -2,11 +2,11 @@
 titulo: Tu presupuesto real: lo que cuesta abrir una franquicia además de la inversión
 fecha: 2026-12-30
 categoria: guias
-resumen: Fianzas, licencias, gestoría, seguros y tesorería. Repasamos los costes que no suelen aparecer en la cifra de inversión que publican las marcas.
+resumen: Fianzas, licencias, gestoría, seguros y tesorería. Repasamos los costes que no suelen aparecer en la cifra de inversión que anuncian las marcas.
 destacado: Presupuesto
 ---
 
-La cifra de inversión que publican las marcas es un punto de partida, no el total. Antes de comprometerte, suma los costes que normalmente quedan fuera.
+La cifra de inversión que anuncian las marcas es un punto de partida, no el total. Antes de comprometerte, suma los costes que normalmente quedan fuera.
 
 ## Costes que suelen quedar fuera
 

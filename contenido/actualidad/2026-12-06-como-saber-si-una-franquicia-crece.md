@@ -2,16 +2,16 @@
 titulo: Cómo saber si una franquicia crece de verdad
 fecha: 2026-12-06
 categoria: guias
-resumen: Pocas marcas publican cuántos locales abren y cierran cada año. Te explicamos qué datos pedir, cómo leerlos y qué publican ya algunas redes del directorio.
+resumen: Pocas marcas dan a conocer cuántos locales abren y cierran cada año. Te explicamos qué datos pedir, cómo leerlos y qué sabemos ya de algunas redes del directorio.
 gancho: Una marca que crece rápido no siempre es una marca que crece bien. Estas son las preguntas que lo aclaran.
 destacado: Expansión
 ---
 
-El ritmo de expansión es una de las mejores pistas sobre la salud de una red: si abre locales, hay franquiciados que confían en ella y demanda en la calle. Pero es también uno de los datos que menos publican las marcas.
+El ritmo de expansión es una de las mejores pistas sobre la salud de una red: si abre locales, hay franquiciados que confían en ella y demanda en la calle. Pero es también uno de los datos más difíciles de conseguir.
 
-## Lo que publican algunas redes del directorio
+## Lo que sabemos de algunas redes del directorio
 
-En sus webs oficiales, solo unas pocas marcas del directorio dan cifras recientes de crecimiento:
+Solo de unas pocas marcas del directorio tenemos cifras recientes de crecimiento:
 
 - **Eroski** indica 46 aperturas de supermercados franquiciados en 2025 y prevé más de 50 en 2026. [Ver la ficha de Eroski](/franquicias/alimentacion-y-supermercados/eroski/).
 - **Charter**, la franquicia de Consum, informó de 25 aperturas en el primer semestre de 2025. [Ver la ficha de Charter](/franquicias/alimentacion-y-supermercados/charter/).
@@ -32,4 +32,4 @@ Del resto, pide los datos por escrito.
 - **Relaciona aperturas y tamaño de la red.** Diez aperturas son mucho para una marca con veinte locales y poco para una con doscientos.
 - **Comprueba la capacidad de la central.** Abrir muchos locales a la vez exige equipos de apertura y formación suficientes.
 
-En los [rankings](/rankings/) tienes el tamaño de red que publica cada marca.
+En los [rankings](/rankings/) tienes el tamaño de red de cada marca.

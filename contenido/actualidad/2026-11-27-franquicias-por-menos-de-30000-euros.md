@@ -11,7 +11,7 @@ Las franquicias con poca inversión son la puerta de entrada de muchas personas 
 
 ## La lista
 
-Ordenadas de menor a mayor según la inversión que publica cada marca en su web. Las que no la publican no aparecen:
+Ordenadas de menor a mayor inversión. Las marcas sin este dato no aparecen:
 
 {{franquicias max=30000 orden=inversion limite=12}}
 

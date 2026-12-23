@@ -1,6 +1,6 @@
 # Investigación de la competencia
 
-Análisis de producto y experiencia de uso. No se ha copiado texto, datos, diseño ni código de ninguna de estas webs: los datos de Compara Franquicias salen de la web oficial de cada marca, con la fuente enlazada.
+Análisis de producto y experiencia de uso. No se ha copiado texto, datos, diseño ni código de ninguna de estas webs: los datos de Compara Franquicias salen de la investigación propia de cada marca.
 
 Fecha de la revisión: diciembre de 2026. Páginas leídas con un lector automático, sin iniciar sesión ni rellenar formularios.
 
@@ -54,7 +54,7 @@ Son categorías comunes en el sector. Como el encargo actual pide no copiar a la
 | Ver la inversión sin abrir cada ficha | Solo en la ficha | Inversión, canon y royalty en cada tarjeta |
 | Buscar por palabra y ordenar | No | Búsqueda con sinónimos por actividad y 6 órdenes |
 | Comparar marcas lado a lado | No | Comparador de hasta 3 marcas, con «Solo diferencias» y enlace para compartir |
-| Saber de dónde sale cada dato | No se indica | Fuente oficial enlazada y fecha de consulta en cada ficha |
-| Distinguir lo que la marca no publica | Campos vacíos | «No publicado», visible y contado («Datos publicados: 7 de 9») |
+| Saber si un dato está al día | No se indica | Fecha de la última revisión en cada ficha |
+| Distinguir lo que falta | Campos vacíos | «Sin datos», visible y contado («Datos disponibles: 7 de 9») |
 | Entender una lista o etiqueta | Sin criterio | Criterio de cada lista a la vista |
 | Pedir ayuda sin dar datos a ciegas | Formularios en cada página | Un solo camino, el servicio de IA Franquicias, que dice quién lo presta y quién trata los datos |

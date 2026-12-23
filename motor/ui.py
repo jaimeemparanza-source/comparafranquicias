@@ -108,12 +108,12 @@ def seccion_cab(titulo, texto="", enlace=None, nivel=2, ident="") -> str:
     return f'<div class="seccion-cab"><div><h{nivel}{idattr}>{titulo}</h{nivel}>{t}</div>{e}</div>'
 
 
-def no_pub(texto: str = "No publicado") -> str:
-    """Hueco de un dato que la marca no publica en su web."""
+def no_pub(texto: str = "Sin datos") -> str:
+    """Hueco de un dato que no tenemos."""
     return f'<span class="no-pub">{texto}</span>'
 
 
-def dato(valor, vacio: str = "No publicado") -> str:
+def dato(valor, vacio: str = "Sin datos") -> str:
     return esc(valor) if valor not in (None, "") else no_pub(vacio)
 
 
@@ -238,9 +238,9 @@ def tarjeta(S, f, nivel: int = 3, nota: str | None = None) -> str:
     perfiles = " ".join(f["perfiles"])
     inv = "" if f["inversion"] is None else f["inversion"]
     locales = "" if f["establecimientos"] is None else f["establecimientos"]
-    inv_html = euros(f["inversion"]) if f["inversion"] is not None else no_pub("No publica")
+    inv_html = euros(f["inversion"]) if f["inversion"] is not None else no_pub()
     if nota is None:
-        nota = "Datos de su web oficial" + (f" · {fecha_corta(f['_consultado'])}" if f["_consultado"] else "")
+        nota = f"Datos revisados el {fecha_corta(f['_consultado'])}" if f["_consultado"] else "Investigación propia"
     alta = f["_alta"].isoformat() if f["_alta"] else ""
     marca_si = lambda v: "1" if v else ""  # noqa: E731
     accion = enlace_asesoria(S, "Asesoramiento", clase="btn btn-linea btn-sm", origen="tarjeta",
@@ -261,8 +261,8 @@ def tarjeta(S, f, nivel: int = 3, nota: str | None = None) -> str:
   <p class="tarjeta-lema">{esc(f['lema'])}</p>
   <dl class="tarjeta-datos">
     <div><dt>Inversión desde</dt><dd>{inv_html}</dd></div>
-    <div><dt>Canon</dt><dd>{dato(f['_canon_corto'], 'No publica')}</dd></div>
-    <div><dt>Royalty</dt><dd>{dato(f['_royalty_corto'], 'No publica')}</dd></div>
+    <div><dt>Canon</dt><dd>{dato(f['_canon_corto'])}</dd></div>
+    <div><dt>Royalty</dt><dd>{dato(f['_royalty_corto'])}</dd></div>
   </dl>
   {ins_html}
   <p class="tarjeta-linea">{icono('documento')}<span>{esc(nota)}</span></p>
@@ -469,7 +469,7 @@ def _menu(S) -> str:
         for s in S.sectores_activos)
     sectores = (f'<div class="mega"><div><p class="mega-titulo">Sectores con marcas en el directorio</p><ul class="mega-lista">{lis}</ul></div>'
                 f'<div class="mega-lado"><p class="mega-titulo">{len(S.sectores)} sectores</p>'
-                '<p class="mega-texto">Cada sector con sus marcas, la inversión que publican y las claves para elegir.</p>'
+                '<p class="mega-texto">Cada sector con sus marcas, su inversión y las claves para elegir.</p>'
                 f'<a class="btn btn-marca btn-sm" href="{S.url("/sectores/")}">Todos los sectores</a></div></div>')
     cats = [(k, v) for k, v in CATEGORIAS.items() if any(p["categoria"] == k for p in S.publicadas)]
     actualidad = (f'<ul class="panel-lista"><li><a href="{S.url("/actualidad/")}"><strong>Toda la actualidad</strong></a></li>'
@@ -541,13 +541,13 @@ def pie(S) -> str:
     marcas = [("Anuncia tu franquicia", "/anunciate/"), ("Registra tu franquicia", "/registra-tu-franquicia/"),
               ("Quiénes somos", "/quienes-somos/"), ("Contacto", "/contacto/")]
     demo = ('<div class="contenedor"><p class="pie-demo">Versión de prueba: los formularios todavía no envían datos. '
-            'Los datos de cada marca proceden de su web oficial, con la fuente y la fecha en su ficha, y no están verificados por la marca.</p></div>'
+            'Los datos de cada marca son investigación propia, con la fecha de revisión en su ficha, y la marca no los ha validado.</p></div>'
             if S.demo else "")
     return f'''<footer class="pie">
   <div class="contenedor pie-in">
     <div class="pie-marca">
       {logo(S, "logo logo--pie")}
-      <p>Directorio y comparador de franquicias en España. Cada dato sale de la web oficial de la marca, con la fuente y la fecha de consulta. Publicamos una novedad cada día.</p>
+      <p>Directorio y comparador de franquicias en España, con datos de investigación propia revisados marca a marca. Publicamos una novedad cada día.</p>
       <ul class="pie-contacto">
         {linea_contacto('correo', c.get('email'), 'li')}{linea_contacto('telefono', c.get('telefono'), 'li')}{linea_contacto('pin', c.get('direccion'), 'li')}
       </ul>
@@ -649,7 +649,7 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
     robots = ('<meta name="robots" content="noindex, follow">\n' if noindex or S.demo
               else '<meta name="robots" content="index, follow, max-image-preview:large">\n')
     ld = "".join('<script type="application/ld+json">' + json_seguro(x) + "</script>\n" for x in jsonld if x)
-    aviso = ('<div class="aviso-demo"><div class="contenedor">Versión de prueba · Datos tomados de la web oficial de cada marca, sin verificar por ellas</div></div>'
+    aviso = ('<div class="aviso-demo"><div class="contenedor">Versión de prueba · Datos orientativos de investigación propia, sin validar por las marcas</div></div>'
              if S.demo else "")
     # Datos de la página para la analítica (tipo de página, marca, sector); nunca datos personales
     pagina = f' data-pagina="{esc(json.dumps(datos_pagina, ensure_ascii=False))}"' if datos_pagina else ""

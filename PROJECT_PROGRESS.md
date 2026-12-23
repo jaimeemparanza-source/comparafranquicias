@@ -25,7 +25,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | Auditoría | Resultado |
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
-| Datos | 91 marcas: 47 publican inversión; 23 sectores con marcas y 12 sin marcas (`noindex`) |
+| Datos | 91 marcas: 47 con inversión conocida; 23 sectores con marcas y 12 sin marcas (`noindex`) |
 | Enlaces internos | 244 páginas, 0 enlaces rotos, 0 restos de plantilla |
 | SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 14 títulos de más de 70 caracteres: 13 títulos de artículos y la ficha de Viajes Eroski, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
@@ -43,6 +43,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 7. **La búsqueda distingue sector y actividad.** «Restaurante» encuentra toda la hostelería; «pizza», solo pizzerías e italianos.
 8. **Analítica solo con consentimiento.** GA4 solo se carga si la persona acepta. Lo que se escribe en los buscadores no pasa a la URL si parece un dato personal, porque la URL llega a GA4.
 9. **Cifra y unidad nunca se separan** («54.000 €»).
+10. **Los datos se presentan como investigación propia** (decisión del titular, 23 de diciembre de 2026). La web no enlaza las fuentes ni dice que los datos vengan de las webs de las marcas. Cada ficha indica la fecha de revisión y que las cifras son orientativas y la marca no las ha validado. Lo que falta aparece como «Sin datos». Las fuentes siguen en `datos/franquicias.json` para revisar los datos.
 
 ## Cambios por archivo
 
@@ -74,7 +75,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - búsqueda, filtros, 6 órdenes, chips de filtros activos, «Quitar filtros» y estado vacío;
   - el estado se guarda en la URL y se recupera al abrirla;
   - comprobado: `?q=pizza&sector=hosteleria&orden=inversion-asc` da 9 marcas ordenadas, y sector más rango sin resultados muestra el estado vacío.
-- **Ficha:** cifras clave, índice fijo, barra inferior en móvil, botón Comparar con estado, fuente oficial, botones de asesoramiento y bloque «¿Quieres saber más sobre esta franquicia?» al final.
+- **Ficha:** cifras clave, índice fijo, barra inferior en móvil, botón Comparar con estado, sección «Sobre estos datos», botones de asesoramiento y bloque «¿Quieres saber más sobre esta franquicia?» al final.
 - **Comparador:**
   - `?f=` y `dif=1`, añadir y quitar marcas;
   - etiquetas neutras y nota de datos;

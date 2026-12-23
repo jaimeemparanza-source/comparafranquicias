@@ -99,8 +99,6 @@ def ficha(S, f) -> dict:
         marca["parentOrganization"] = {"@type": "Organization", "name": f["empresa"]}
     d = {"@context": "https://schema.org", "@type": "WebPage", "name": f"Franquicia {f['nombre']}",
          "url": S.absoluta(f["_url"]), "inLanguage": "es-ES", "description": f["lema"], "about": marca}
-    if f.get("fuentes"):
-        d["citation"] = f["fuentes"]
     if f.get("_consultado"):
         d["dateModified"] = f["_consultado"].isoformat()
     return d
@@ -172,7 +170,7 @@ def manifest(S) -> str:
 def llms(S) -> str:
     lineas = [f"# {S.nombre}", "", f"> {S.cfg.get('descripcion', '')}", "", "## Secciones principales",
               f"- [Directorio de franquicias]({S.absoluta('/franquicias/')}): todas las marcas con buscador y filtros por sector, inversión, perfil y condiciones.",
-              f"- [Sectores]({S.absoluta('/sectores/')}): los sectores con marcas, cuántas tiene cada uno y la inversión que publican.",
+              f"- [Sectores]({S.absoluta('/sectores/')}): los sectores con marcas, cuántas tiene cada uno y su inversión mínima.",
               f"- [Comparador]({S.absoluta('/comparador/')}): hasta tres marcas dato a dato; acepta ?f=marca1,marca2,marca3.",
               f"- [Franquicias por provincias]({S.absoluta('/franquicias-por-provincias/')}): marcas que buscan franquiciado en cada provincia.",
               f"- [Rankings]({S.absoluta('/rankings/')}): listas con criterio explicado.",
@@ -180,9 +178,9 @@ def llms(S) -> str:
               f"- [Preguntas frecuentes]({S.absoluta('/preguntas-frecuentes/')})"]
     lineas += [f"- [{c['titulo']}]({S.absoluta(c['ruta'])}): {c['intro']}" for c in COLECCIONES]
     lineas += ["", "## Cómo leer los datos",
-               "- Cada dato de una ficha sale de la web oficial de la marca, enlazada en la sección «Fuentes» con la fecha de consulta.",
-               "- «No publicado» significa que la marca no da ese dato en su web: no es un cero ni una estimación.",
-               "- Los datos no están verificados por las marcas y no son una previsión de rentabilidad.",
+               f"- Los datos de las fichas son investigación propia de {S.nombre}; cada ficha indica la fecha de su última revisión.",
+               "- «Sin datos» significa que no tenemos ese dato: no es un cero ni una estimación.",
+               "- Son datos orientativos que las marcas no han validado, y no son una previsión de rentabilidad.",
                f"- Datos en bruto: {S.absoluta('/datos/franquicias.json')}"]
     if S.asesoria.get("url"):
         lineas += ["", "## Asesoramiento",

@@ -2,7 +2,7 @@
 
 Directorio y comparador de franquicias en España: https://www.comparafranquicias.es
 
-- **Directorio** de 91 marcas con los datos que publica cada una en su web oficial (inversión, canon, royalty, local, contrato, red), la fuente enlazada y la fecha de consulta. Lo que una marca no publica aparece como «No publicado».
+- **Directorio** de 91 marcas investigadas una a una (inversión, canon, royalty, local, contrato, red), con la fecha de la última revisión. Lo que no sabemos aparece como «Sin datos».
 - **Búsqueda, filtros y orden** con el estado guardado en la URL.
 - **Comparador** de hasta tres marcas.
 - **Sectores, provincias, rangos de inversión y listas** con el criterio de cada una a la vista.
@@ -70,7 +70,9 @@ Dentro del texto se pueden insertar listas calculadas con los datos del director
 `datos/franquicias.json` tiene una entrada por marca. Reglas:
 
 - Cada dato sale de la web oficial de la marca, con la URL en `fuentes` y la fecha en `consultado`. Se escribe con palabras propias.
-- Si la marca no publica un dato, se deja en `null`. Nunca se estima ni se completa con otras fuentes.
+- La web no muestra las fuentes ni dice de dónde salen los datos: los presenta como investigación propia, con la fecha de la última revisión (`consultado`). Así lo decidió el titular el 23 de diciembre de 2026. `fuentes` se guarda solo para poder revisar los datos.
+- En los textos de las fichas no se escribe «según su web», «su página» ni «no publica»: se usa «no tenemos el dato» o «hemos encontrado». Las afirmaciones de la marca sobre ventas, márgenes, plazos o tamaño de red mantienen «según la marca», para no presentarlas como datos propios.
+- Si la marca no publica un dato, se deja en `null` y la web muestra «Sin datos». Nunca se estima ni se completa con otras fuentes.
 - `alta` es la fecha en que la marca entró en el directorio.
 
 Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/provincias.json`, `datos/servicios.json` (planes para franquiciadores, con precio «A consultar») y `datos/faqs.json`.

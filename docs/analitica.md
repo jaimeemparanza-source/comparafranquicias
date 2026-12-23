@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | `view_franchise` | Visita a una ficha | `franchise_slug`, `franchise_name`, `franchise_sector` |
 | `click_advisory` | Clic en cualquier enlace al asesoramiento de IA Franquicias, también con la rueda del ratón | Los de la marca (si el enlace es de una o varias) y `button_location` (valores en [integracion-ia-franquicias.md](integracion-ia-franquicias.md#atributos-de-los-botones)) |
-| `franchise_interest` | Primera vez en la visita a una ficha que se usa cada acción de interés | Los de la ficha e `interest_action`: `asesoramiento`, `comparar` (solo al añadirla), `calculadora`, `fuente_oficial`, `email`, `telefono`; sin asesoramiento configurado, también `web_oficial` y `como_contactar` |
+| `franchise_interest` | Primera vez en la visita a una ficha que se usa cada acción de interés | Los de la ficha e `interest_action`: `asesoramiento`, `comparar` (solo al añadirla), `calculadora`, `email`, `telefono`; sin asesoramiento configurado, también `web_oficial` y `como_contactar` |
 
 En GA4 están creadas las dimensiones personalizadas de evento «Franquicia slug», «Franquicia nombre», «Franquicia sector», «Accion de interes» y «Ubicacion del boton». `click_advisory` debe marcarse como evento clave cuando aparezca en Administrar > Eventos.
 
@@ -42,7 +42,6 @@ Todos llevan además `tipo_pagina` (ficha, listado, comparador…), si la págin
 | `cf_comparador_anadir` | Añadir una marca desde el comparador | `franquicia`, `origen` |
 | `cf_comparador_quitar` | Quitar una marca del comparador | `franquicia` |
 | `cf_comparador_diferencias` | Interruptor «Solo diferencias» | `activo` (1 o 0) |
-| `cf_clic_fuente` | Clic en la web oficial de una marca desde el comparador (en la ficha cuenta como `franchise_interest`) | `dominio` |
 | `cf_copiar_enlace` | Botón «Copiar enlace» | `origen` |
 | `cf_formulario` | Envío de un formulario (anunciante, registro, contacto) | `tipo`, `modo` |
 | `cf_asistente_resultado` | El asistente muestra resultados (1,5 s después del último cambio) | `inversion`, `provincia`, `sector`, `perfil`, `prioridad` (opciones de las preguntas, nunca texto libre), `resultados` |

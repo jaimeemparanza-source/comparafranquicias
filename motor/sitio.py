@@ -41,25 +41,25 @@ PERFILES = {
 
 COLECCIONES = [
     {"id": "condiciones", "ruta": "/franquicias-con-condiciones-publicadas/", "titulo": "Condiciones a la vista", "corto": "Condiciones a la vista",
-     "h1": "Franquicias que publican sus condiciones", "lema": "Inversión, canon y royalty en su web",
-     "intro": "Marcas que publican en su web oficial la inversión, el canon de entrada y el royalty: los tres datos básicos para comparar.",
-     "criterio": "Incluimos las marcas cuya web oficial indica la inversión, el canon de entrada y el royalty, o que dice expresamente que no cobra alguno de ellos. Ordenadas de menor a mayor inversión."},
+     "h1": "Franquicias con las condiciones a la vista", "lema": "Inversión, canon y royalty conocidos",
+     "intro": "Marcas de las que conocemos la inversión, el canon de entrada y el royalty: los tres datos básicos para comparar.",
+     "criterio": "Incluimos las marcas de las que conocemos la inversión, el canon de entrada y el royalty, o que no cobran alguno de ellos. Ordenadas de menor a mayor inversión."},
     {"id": "sin-canon", "ruta": "/franquicias-sin-canon/", "titulo": "Franquicias sin canon", "corto": "Sin canon",
      "h1": "Franquicias sin canon de entrada", "lema": "No cobran por entrar en la red",
-     "intro": "Marcas que, según su web oficial, no cobran canon de entrada. Suelen ganar con el suministro de producto o con otras cuotas, así que revísalas.",
-     "criterio": "Incluimos las marcas cuya web oficial indica que no cobran canon de entrada. Las que no publican el dato no aparecen."},
+     "intro": "Marcas que no cobran canon de entrada. Suelen ganar con el suministro de producto o con otras cuotas, así que revísalas.",
+     "criterio": "Incluimos las marcas que no cobran canon de entrada. Las marcas sin este dato no aparecen."},
     {"id": "baratas", "ruta": "/franquicias-baratas/", "titulo": "Franquicias baratas", "corto": "Más baratas",
-     "h1": "Franquicias baratas: hasta 60.000 €", "lema": "Inversión publicada de 60.000 € o menos",
-     "intro": "Franquicias cuya web oficial indica una inversión inicial de 60.000 € o menos.",
-     "criterio": "Incluimos las marcas con una inversión publicada igual o inferior a 60.000 €, ordenadas de menor a mayor. Algunas cifras no incluyen la obra del local: lo indicamos en cada ficha."},
+     "h1": "Franquicias baratas: hasta 60.000 €", "lema": "Inversión de 60.000 € o menos",
+     "intro": "Franquicias con una inversión inicial de 60.000 € o menos.",
+     "criterio": "Incluimos las marcas con una inversión igual o inferior a 60.000 €, ordenadas de menor a mayor. Algunas cifras no incluyen la obra del local: lo indicamos en cada ficha."},
     {"id": "exito", "ruta": "/franquicias-de-exito/", "titulo": "Franquicias de éxito", "corto": "De éxito",
      "h1": "Franquicias de éxito con modelo probado", "lema": "Más de 50 locales o 15 años de historia",
-     "intro": "Redes consolidadas: según su web, tienen al menos 50 establecimientos o 15 años de historia.",
-     "criterio": "Incluimos las marcas que publican al menos 50 establecimientos o que se fundaron hace 15 años o más. Ordenadas por el tamaño de red que publican."},
+     "intro": "Redes consolidadas: tienen al menos 50 establecimientos o 15 años de historia.",
+     "criterio": "Incluimos las marcas con al menos 50 establecimientos o que se fundaron hace 15 años o más. Ordenadas por el tamaño de su red."},
     {"id": "internacionales", "ruta": "/franquicias-internacionales/", "titulo": "Franquicias internacionales", "corto": "Internacionales",
      "h1": "Franquicias internacionales", "lema": "Marcas extranjeras o presentes en varios países",
-     "intro": "Marcas de origen extranjero o que, según su web, operan en varios países.",
-     "criterio": "Incluimos las marcas cuyo país de origen no es España o cuya web indica presencia en más de un país."},
+     "intro": "Marcas de origen extranjero o que operan en varios países.",
+     "criterio": "Incluimos las marcas cuyo país de origen no es España o que están presentes en más de un país."},
 ]
 
 # Palabras con las que la gente busca cada sector. El buscador del directorio las suma al texto
@@ -217,7 +217,7 @@ class Sitio:
             if f["subsector"] not in s["subsectores"]:
                 s["subsectores"].append(f["subsector"])
                 self.avisos.append(f"Subsector añadido a {s['id']}: {f['subsector']}")
-            # Los datos salen de la web de cada marca: lo que no publica queda en None
+            # Lo que no sabemos de una marca queda en None
             for clave in ("inversion", "inversion_txt", "inversion_nota", "canon_entrada", "royalty", "publicidad",
                           "duracion", "superficie", "poblacion", "establecimientos", "fundacion", "pais", "empresa",
                           "perfil", "zonas", "web"):

@@ -21,6 +21,9 @@ BLANCO = (255, 255, 255)
 FONDO_1 = (8, 20, 43)
 FONDO_2 = (20, 46, 92)
 PIE = (203, 213, 225)
+# El mapa de la imagen social ocupa la derecha (el recuadro de Canarias empieza hacia x = 665):
+# el texto del pie no pasa de aquí
+PIE_LIMITE = 620
 
 FUENTES = [
     "C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf",
@@ -204,13 +207,19 @@ def asegurar_estaticas(S, carpeta: Path) -> list:
         L = fondo_social(S)
         if _pillow() and _fuente():
             marca(L, 72, 516, 52)
-            datos = _texto_pil(L, "DIRECTORIO DE FRANQUICIAS", S.cfg.get("lema", ""), S.nombre, tam=76, pie_x=140)
+            datos = _texto_pil(L, "DIRECTORIO DE FRANQUICIAS", _dominio(S), S.nombre, tam=76, pie_x=140)
         else:
             marca(L, 90, 205, 220)
             datos = L.png()
         escribir(destino, datos)
         creadas.append(destino.name)
     return creadas
+
+
+def _dominio(S) -> str:
+    """Dominio sin protocolo ni www («comparafranquicias.es») para el pie de la imagen por defecto."""
+    d = S.dominio.split("://")[-1].rstrip("/")
+    return d[4:] if d.startswith("www.") else d
 
 
 def _lineas(draw, texto, fuente, ancho):
@@ -236,7 +245,6 @@ def _texto_pil(L: Lienzo, etiqueta: str, pie: str, titulo: str, tam=58, pie_x=72
     img = Image.frombytes("RGB", (L.w, L.h), bytes(L.px))
     d = ImageDraw.Draw(img)
     f_et = ImageFont.truetype(ruta, 28)
-    f_pie = ImageFont.truetype(ruta, 26)
     d.text((72, 64), etiqueta, font=f_et, fill=SENAL)
     for t in (tam, tam - 6, tam - 12, tam - 18, tam - 24):
         f_t = ImageFont.truetype(ruta, t)
@@ -248,7 +256,15 @@ def _texto_pil(L: Lienzo, etiqueta: str, pie: str, titulo: str, tam=58, pie_x=72
         d.text((72, y), linea, font=f_t, fill=BLANCO)
         y += t + 12
     if pie:
-        d.text((pie_x, 528), pie, font=f_pie, fill=PIE)
+        # Si no cabe antes del mapa, se reduce la letra y, en último caso, se recorta el texto
+        tam_pie = 26
+        f_pie = ImageFont.truetype(ruta, tam_pie)
+        while tam_pie > 18 and d.textlength(pie, font=f_pie) > PIE_LIMITE - pie_x:
+            tam_pie -= 1
+            f_pie = ImageFont.truetype(ruta, tam_pie)
+        while len(pie) > 2 and d.textlength(pie, font=f_pie) > PIE_LIMITE - pie_x:
+            pie = pie[:-2].rstrip() + "…"
+        d.text((pie_x, 528 + (26 - tam_pie) // 2), pie, font=f_pie, fill=PIE)
     salida = io.BytesIO()
     img.save(salida, "PNG", optimize=True)
     return salida.getvalue()

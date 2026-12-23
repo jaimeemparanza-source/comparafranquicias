@@ -109,7 +109,6 @@
     if (PAGINA.tipo) params.tipo_pagina = PAGINA.tipo;
     enviarGA("cf_" + evento, params);
   }
-  function host(href) { try { return new URL(href, location.href).hostname; } catch (e) { return ""; } }
 
   /* ── Tema de color ──────────────────────────────────────────────── */
   function initTema() {
@@ -249,7 +248,7 @@
       if (el.orden && !el.orden.value) el.orden.value = "relevancia";
 
       function rango(v) { if (!v) return null; var p = v.split("-"); return [parseFloat(p[0]) || 0, p[1] ? parseFloat(p[1]) : Infinity]; }
-      /* Las marcas que no publican un dato llevan el atributo vacío y van al final al ordenar */
+      /* Las marcas sin un dato llevan el atributo vacío y van al final al ordenar */
       function numero(v, defecto) { return v === "" || v === undefined ? defecto : +v; }
       function porOrden(a, b) { return a.dataset.orden - b.dataset.orden; }
       var comparadores = {
@@ -650,7 +649,6 @@
   // view_franchise: visita a una ficha (data-ficha).
   // franchise_interest: primera vez en la página que se usa cada acción de interés de la ficha (data-interes).
   // click_advisory: clic en un enlace al asesoramiento de IA Franquicias (data-asesoria), en cualquier página.
-  // cf_clic_fuente: clic en la web oficial de una marca desde el comparador (data-fuente).
   // Sin datos personales: solo la franquicia, su sector y el botón pulsado.
   function initMedicion() {
     if (!CFG.ga4) return;
@@ -674,8 +672,6 @@
         }
         enviarGA("click_advisory", p);
       }
-      var fu = e.target.closest("a[data-fuente]");
-      if (fu) medir("clic_fuente", { dominio: host(fu.href) });
       if (!datosFicha) return;
       var el = e.target.closest("[data-interes]"); if (!el) return;
       var accion = el.dataset.interes;
@@ -801,7 +797,7 @@
         var posible = 50 + (inv ? 12 : 0) + (prov ? 10 : 0) + (perfil ? 14 : 0) + (sector ? 6 : 0) + maxPrio;
         var res = [];
         F.forEach(function (f) {
-          /* Un dato que la marca no publica no suma puntos, pero tampoco la descarta */
+          /* Un dato que no tenemos no suma puntos, pero tampoco descarta la marca */
           var conInv = f.inversion !== null;
           if (conInv && f.inversion > max * 1.1) return;
           if (prov && f.zonas && f.zonas.indexOf("*") === -1 && f.zonas.indexOf(prov) === -1) return;
@@ -809,15 +805,15 @@
           if (sub && f.sub !== sub) return;
           var pts = 50, si = [], no = [];
           if (inv) {
-            if (!conInv) no.push("No publica la inversión: confírmala con la marca.");
+            if (!conInv) no.push("Sin datos de inversión: confírmala con la marca.");
             else if (f.inversion <= max) { pts += 12; si.push("Encaja en tu presupuesto: " + f.inversionTxt.charAt(0).toLowerCase() + f.inversionTxt.slice(1) + "."); }
             else no.push("Supera algo tu presupuesto: " + f.inversionTxt.charAt(0).toLowerCase() + f.inversionTxt.slice(1) + ".");
             if (min && conInv && f.inversion < min * 0.5) pts -= 4;
           }
           if (prov) {
-            if (!f.zonas) { pts += 4; no.push("No publica sus zonas: pregunta si tiene hueco en " + nombreProv(prov) + "."); }
-            else if (f.zonas.indexOf(prov) > -1) { pts += 10; si.push(nombreProv(prov) + " está entre las zonas que publica la marca."); }
-            else { pts += 8; si.push("Según su web, busca franquiciados en toda España."); }
+            if (!f.zonas) { pts += 4; no.push("No conocemos sus zonas: pregunta si tiene hueco en " + nombreProv(prov) + "."); }
+            else if (f.zonas.indexOf(prov) > -1) { pts += 10; si.push(nombreProv(prov) + " está entre sus zonas de expansión."); }
+            else { pts += 8; si.push("Busca franquiciados en toda España."); }
           }
           if (perfil && f.perfiles.length) {
             if (f.perfiles.indexOf(perfil) > -1) { pts += 14; si.push("Orientada al perfil de " + PERFIL_TXT[perfil] + "."); }
@@ -833,22 +829,22 @@
             equilibrio: f.completo * 2
           }[prio] || 0;
           pts += extra;
-          if (prio === "inversion" && conInv && !inv) si.push("Inversión publicada: " + f.inversionTxt.charAt(0).toLowerCase() + f.inversionTxt.slice(1) + ".");
+          if (prio === "inversion" && conInv && !inv) si.push("Inversión: " + f.inversionTxt.charAt(0).toLowerCase() + f.inversionTxt.slice(1) + ".");
           if (prio === "sin_canon") {
             if (f.canon === 0) si.push("No cobra canon de entrada.");
             else if (f.canon !== null) si.push("Canon de entrada: " + euros(f.canon) + ".");
-            else no.push("No publica el canon de entrada.");
+            else no.push("Sin datos del canon de entrada.");
           }
           if (prio === "consolidada") {
-            if (f.locales) si.push("Red publicada: " + f.redTxt.charAt(0).toLowerCase() + f.redTxt.slice(1) + ".");
+            if (f.locales) si.push("Red: " + f.redTxt.charAt(0).toLowerCase() + f.redTxt.slice(1) + ".");
             if (f.fundacion) si.push("En el mercado desde " + f.fundacion + ".");
-            if (!f.locales && !f.fundacion) no.push("No publica el tamaño de su red ni su año de fundación.");
+            if (!f.locales && !f.fundacion) no.push("Sin datos del tamaño de su red ni de su año de fundación.");
           }
           if (prio === "sin_local") {
             if (f.sinLocal) si.push("Puede empezar sin local (" + f.superficie.charAt(0).toLowerCase() + f.superficie.slice(1) + ").");
             else no.push(f.superficie ? "Necesita local: " + f.superficie.charAt(0).toLowerCase() + f.superficie.slice(1) + "." : "Necesita local.");
           }
-          if (prio === "equilibrio") si.push("Publica " + f.completo + " de los 9 datos clave que recogemos en cada ficha.");
+          if (prio === "equilibrio") si.push("Tenemos " + f.completo + " de los 9 datos clave que recogemos en cada ficha.");
           res.push({ f: f, pts: pts, si: si, no: no });
         });
         res.sort(function (a, b) { return b.pts - a.pts; });
@@ -868,7 +864,7 @@
         });
         resumen.innerHTML = res.length
           ? "<p><strong>" + res.length + (res.length === 1 ? " franquicia encaja" : " franquicias encajan") + "</strong> con tus respuestas." + (res.length > top.length ? " Te mostramos las " + top.length + " con más encaje." : "") +
-            " El encaje solo mide cuánto coinciden tus respuestas con los datos que publica cada marca: no es una previsión de rentabilidad.</p>"
+            " El encaje solo mide cuánto coinciden tus respuestas con los datos que tenemos de cada marca: no es una previsión de rentabilidad.</p>"
           : "<p><strong>Ninguna franquicia cumple todos los criterios.</strong> Prueba con otra provincia, otro sector o un rango de inversión mayor.</p>";
         acciones.hidden = top.length < 2;
         var tres = top.slice(0, 3);
@@ -895,12 +891,8 @@
     var dif = $("[data-comp-diferencias]", cont), copiar = $("[data-comp-copiar]", cont);
     var sugeridas = $("[data-comp-sugeridas]", cont), sugLista = $("[data-comp-sugeridas-lista]", cont);
     var enlace = $("[data-comp-enlace]", cont), enlaceBase = enlace ? enlace.getAttribute("href") : "";
-    var MAX = 3, NO_PUB = /^No publicad[oa]$/;
+    var MAX = 3, NO_PUB = /^Sin datos$/;
     var PERFIL = { autoempleo: "Autoempleo", inversor: "Inversión", multifranquicia: "Multifranquicia" };
-    function fuente(f) {
-      return f.web ? '<a href="' + esc(f.web) + '" target="_blank" rel="noopener" data-fuente>Web oficial<span class="sr"> de ' + esc(f.nombre) +
-        " (se abre en otra pestaña)</span></a>" + (f.consultado ? "<br><small>Consultada el " + esc(f.consultado) + "</small>" : "") : "No publicado";
-    }
     /* [etiqueta, campo de texto o función, campo numérico, criterio para destacar, es HTML, texto de la etiqueta] */
     var GRUPOS = [
       ["Inversión y costes", [
@@ -919,13 +911,13 @@
         ["Sector", "sectorNombre"],
         ["Actividad", "subsector"],
         ["Red", "redTxt", "locales", "max", false, "Mayor red"],
-        ["Año de fundación", function (f) { return f.fundacion ? String(f.fundacion) : "No publicado"; }],
-        ["País de origen", function (f) { return f.pais || "No publicado"; }],
+        ["Año de fundación", function (f) { return f.fundacion ? String(f.fundacion) : "Sin datos"; }],
+        ["País de origen", function (f) { return f.pais || "Sin datos"; }],
         ["Perfil", function (f) { return f.perfiles.length ? f.perfiles.map(function (p) { return PERFIL[p] || p; }).join(", ") : "Sin clasificar"; }]
       ]],
-      ["Datos y fuente", [
-        ["Datos publicados", function (f) { return f.completo + " de 9"; }, "completo", "max", false, "Más datos"],
-        ["Fuente", fuente, null, null, true]
+      ["Datos de la ficha", [
+        ["Datos disponibles", function (f) { return f.completo + " de 9"; }, "completo", "max", false, "Más datos"],
+        ["Última revisión", function (f) { return f.consultado; }]
       ]]
     ];
     cargarFranquicias().then(function (F) {
@@ -942,7 +934,7 @@
 
       function valor(fila, f) {
         var v = typeof fila[1] === "function" ? fila[1](f) : f[fila[1]];
-        return v === null || v === undefined || v === "" ? "No publicado" : String(v);
+        return v === null || v === undefined || v === "" ? "Sin datos" : String(v);
       }
       function pintar() {
         var fs = lista.map(function (s) { return por[s]; }), n = fs.length;
@@ -971,7 +963,7 @@
           g[1].forEach(function (fila) {
             var vals = fs.map(function (f) { return valor(fila, f); });
             var nums = fila[2] ? fs.map(function (f) { var v = f[fila[2]]; return v === null || v === undefined ? null : v; }) : null;
-            /* Se destaca un valor solo entre las marcas que publican el dato, y solo si una sobresale.
+            /* Se destaca un valor solo entre las marcas con ese dato, y solo si una sobresale.
                La etiqueta describe el dato («Más baja»); no es una recomendación */
             var mejor = null;
             if (nums && n > 1) {
@@ -1052,7 +1044,7 @@
   }
 
   /* ── Calculadora de rentabilidad ────────────────────────────────── */
-  /* Valores de ejemplo por sector (no los publica ninguna marca): el visitante debe sustituirlos */
+  /* Valores de ejemplo por sector (no son de ninguna marca): el visitante debe sustituirlos */
   var COSTE_PRODUCTO = {
     hosteleria: 30, alimentacion: 72, panaderias: 32, estetica: 15, gimnasios: 5, educacion: 6, lavanderias: 12,
     servicios: 10, salud: 12, opticas: 40, "energias-renovables": 60, informatica: 35, telefonia: 30, ropa: 55,
@@ -1130,7 +1122,7 @@
       }
     }
     var notaFuente = $("[data-calc-nota]", cont);
-    /* Solo se cargan los datos que la marca publica; ventas y costes fijos siguen siendo los tuyos */
+    /* Solo se cargan los datos que tenemos de la marca; ventas y costes fijos siguen siendo los tuyos */
     function partirDe(slug, medirlo) {
       cargarFranquicias().then(function (F) {
         var f = F.filter(function (x) { return x.slug === slug; })[0];
@@ -1148,8 +1140,8 @@
         fijar("producto", COSTE_PRODUCTO[f.sector] !== undefined ? COSTE_PRODUCTO[f.sector] : 35);
         if (notaFuente) {
           notaFuente.hidden = false;
-          notaFuente.textContent = "Cargados los datos que publica " + f.nombre + " en su web" + (f.consultado ? " (consultada el " + f.consultado + ")" : "") + ". " +
-            (faltan.length ? "No publica " + listaHumana(faltan) + ": mantenemos tu valor. " : "") +
+          notaFuente.textContent = "Cargados los datos de " + f.nombre + (f.consultado ? " (revisados el " + f.consultado + ")" : "") + ". " +
+            (faltan.length ? "No tenemos " + listaHumana(faltan) + ": mantenemos tu valor. " : "") +
             "El coste de producto es un valor de ejemplo para su sector, no un dato de la marca. Las ventas y los costes fijos dependen de tu local.";
         }
         calcular();

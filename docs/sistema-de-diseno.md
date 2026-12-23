@@ -6,7 +6,7 @@ Todo el estilo está en `estaticos/css/estilos.css`, sin librerías. El archivo 
 
 - **Datos antes que adornos.** La cifra es lo que más destaca de cada tarjeta, ficha y comparativa. No hay imágenes de archivo ni ilustraciones genéricas.
 - **Azul noche para la estructura, azul técnico para la acción, grises para leer.** El azul vivo se reserva a lo que se puede pulsar.
-- **Lo que falta se ve.** Un dato no publicado aparece como «No publicado» o «No publica» (clase `.no-pub`), nunca como un hueco ni como cero.
+- **Lo que falta se ve.** Un dato que no tenemos aparece como «Sin datos» (clase `.no-pub`), nunca como un hueco ni como cero.
 - **Nada de dar a entender lo que no se sabe.** El comparador marca qué valor sobresale («Más baja», «Mayor red»), no cuál es «mejor».
 - **Movimiento mínimo.** Transiciones cortas de color y sombra. Con `prefers-reduced-motion` se desactivan.
 
