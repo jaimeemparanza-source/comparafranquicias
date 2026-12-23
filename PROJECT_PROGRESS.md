@@ -103,7 +103,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 1. **Calculadora:** con una marca cargada, las ventas de ejemplo pueden mostrar «No se recupera» en rojo junto al nombre de la marca. Propuesta: no mostrar resultados hasta que la persona escriba sus ventas, o rotular el bloque como «Escenario de ejemplo».
 2. **Enlaces a IA Franquicias:** si hay acuerdo comercial, Google pide marcarlos con `rel="sponsored"`. Decisión del titular.
-3. **Coincidencias con franquiciashoy.es:** tramos de inversión, nombres de sector y listas (ver [docs/investigacion-competencia.md](docs/investigacion-competencia.md)). Decisión del titular. Los tramos se pueden cambiar sin perder posicionamiento; las URL no.
+3. **Coincidencias con franquiciashoy.es:** tramos de inversión, nombres de sector y listas, heredados de la estructura que se tomó como referencia al crear el portal (ver [docs/investigacion-competencia.md](docs/investigacion-competencia.md)). Decisión del titular. Los tramos se pueden cambiar sin perder posicionamiento; las URL no.
 4. **Títulos largos:** acortar los títulos de los 13 artículos de más de 70 caracteres si se quiere que Google no los corte.
 5. **Minificar CSS y JS** en `build.py`.
 6. **Prueba con lector de pantalla** (NVDA o VoiceOver).

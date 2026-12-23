@@ -36,13 +36,13 @@ Por indicación expresa del titular, **no se reutiliza nada de franquiciashoy.es
 - una página por sector;
 - un asistente con inteligencia artificial.
 
-**Coincidencias que conviene revisar.** Varias piezas de Compara Franquicias, anteriores a este rediseño, coinciden con ese esquema:
+**Coincidencias.** Al crear el portal se tomó como referencia la estructura de franquiciashoy.es, con diseño, textos y datos propios. De esa etapa, anterior a este rediseño, vienen varias coincidencias:
 
 - los cuatro tramos de inversión (60.000 / 120.000 / 250.000 €);
 - buena parte de los nombres y direcciones de sector (por ejemplo `/franquicias/alimentacion-y-supermercados/`);
 - listas con nombres parecidos (`/franquicias-baratas/`, `/franquicias-de-exito/`, `/franquicias-internacionales/`).
 
-Son categorías comunes en el sector y los textos y datos son propios, pero es una decisión del titular:
+Son categorías comunes en el sector. Como el encargo actual pide no copiar a la competencia, queda a decisión del titular si diferenciarlas:
 
 - **Los tramos de inversión** se pueden cambiar sin perder posicionamiento, porque son parámetros de filtro (por ejemplo, tramos según el reparto real de las 47 marcas que publican inversión).
 - **Las direcciones de sector y de las listas** ya están indexadas. GitHub Pages no permite redirecciones 301, así que cambiarlas perdería el posicionamiento que tengan.
