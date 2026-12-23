@@ -729,6 +729,12 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .caja-lead .nota { margin: 1rem 0 0; }
 .contacto-marca { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.4rem; font-size: 0.92rem; }
 .contacto-marca li { display: flex; align-items: center; gap: 0.5rem; overflow-wrap: anywhere; }
+/* Bloque «¿Quieres saber más sobre esta franquicia?» del final de la ficha (asesoramiento de IA Franquicias) */
+.caja-asesoria { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; padding: clamp(1.25rem, 1rem + 1.2vw, 1.9rem); background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-lg); box-shadow: var(--sombra-2); }
+.caja-asesoria .eyebrow { margin-bottom: 0.5rem; }
+.caja-asesoria-t { font: 800 clamp(1.15rem, 1rem + 0.5vw, 1.35rem)/1.25 var(--fuente-titulos); color: var(--titulos); margin: 0 0 0.4rem; }
+.caja-asesoria-txt { color: var(--texto-2); font-size: 0.95rem; max-width: 62ch; margin: 0; }
+@media (max-width: 720px) { .caja-asesoria { grid-template-columns: 1fr; } .caja-asesoria .btn { width: 100%; justify-content: center; } }
 .barra-movil { display: none; }
 @media (max-width: 1000px) {
   .ficha-cuerpo { grid-template-columns: 1fr; }

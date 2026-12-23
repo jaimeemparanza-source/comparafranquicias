@@ -1,7 +1,6 @@
 /* Compara Franquicias: interacción del sitio, sin dependencias.
-   Analítica: medir() deja cada evento en window.dataLayer (no sale del navegador) y solo lo envía
-   a Google Analytics si hay un ID configurado y el visitante ha aceptado las cookies analíticas.
-   Ningún evento lleva datos personales. Detalle de eventos y parámetros: docs/analitica.md */
+   Analítica: Google Analytics 4 con Consent Mode v2. Nada sale hacia Google hasta que el visitante
+   acepta las cookies analíticas, y ningún evento lleva datos personales. Eventos: docs/analitica.md */
 (function () {
   "use strict";
 
@@ -44,70 +43,73 @@
     clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2800);
   }
 
-  /* ── Analítica ──────────────────────────────────────────────────── */
-  var consentido = false, gaCargado = false;
-  /* Un término de búsqueda que parece un email, un teléfono o un DNI no se registra */
-  function limpiarTermino(t) {
-    t = String(t || "").trim().replace(/\s+/g, " ").toLowerCase();
-    if (/@|\d{7,}/.test(t)) return "(omitido)";
-    return t.slice(0, 50);
-  }
-  function medir(evento, datos) {
-    var nombre = "cf_" + evento, obj = { event: nombre }, params = {};
-    Object.keys(datos || {}).forEach(function (k) {
-      var v = datos[k];
-      if (v === undefined || v === null || v === "") return;
-      obj[k] = v; params[k] = v;
-    });
-    if (PAGINA.tipo) { obj.tipo_pagina = PAGINA.tipo; params.tipo_pagina = PAGINA.tipo; }
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(obj);
-    if (consentido && gaCargado && typeof window.gtag === "function") window.gtag("event", nombre, params);
-  }
+  /* ── Analítica: GA4 con Consent Mode v2 (modo básico) ───────────── */
+  // Por defecto todo está denegado y gtag.js no se carga: nada sale hacia Google Analytics hasta que
+  // la persona acepta las cookies analíticas. Si después las retira, se desactiva y se borran.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
+  var gaCargado = false, gaActivo = false, colaGA = [];
   function cargarGA() {
-    consentido = true;
-    if (!CFG.ga4) return;
+    if (!CFG.ga4 || gaActivo) return;
+    gaActivo = true;
     window["ga-disable-" + CFG.ga4] = false;
-    if (gaCargado) return;
-    gaCargado = true;
-    var s = document.createElement("script"); s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4);
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", CFG.ga4, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    window.gtag("consent", "update", { analytics_storage: "granted" });
+    if (!gaCargado) {
+      gaCargado = true;
+      window.gtag("js", new Date()); window.gtag("config", CFG.ga4);
+      var s = document.createElement("script"); s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4);
+      document.head.appendChild(s);
+    }
+    colaGA.splice(0).forEach(function (ev) { window.gtag("event", ev[0], ev[1]); });
   }
-  /* Si el visitante retira el consentimiento: se corta el envío y se borran las cookies de Analytics */
-  function revocarGA() {
-    consentido = false;
-    if (!CFG.ga4) return;
+  function retirarGA() {
+    colaGA = [];
+    if (!gaActivo) return;
+    gaActivo = false;
     window["ga-disable-" + CFG.ga4] = true;
+    window.gtag("consent", "update", { analytics_storage: "denied" });
     var dominio = location.hostname.replace(/^www\./, "");
     document.cookie.split(";").forEach(function (c) {
       var n = c.split("=")[0].trim();
-      if (!/^_ga/.test(n)) return;
-      ["", "; domain=" + dominio, "; domain=." + dominio].forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/" + d; });
+      if (n !== "_ga" && n.indexOf("_ga_") !== 0) return;
+      ["", "; domain=" + location.hostname, "; domain=." + dominio].forEach(function (d) {
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      });
     });
+    // Con gtag.js ya cargado se recarga la página, para que no quede ninguna etiqueta activa sin consentimiento
+    if (gaCargado) location.reload();
+  }
+  // Evento de GA4. Mientras la persona no decide, espera en memoria y solo sale si acepta; si rechaza, se descarta.
+  // Los de uso de la web (cf_*) ocupan como mucho 20 huecos de la cola, para que siempre quepan los del asesoramiento
+  function enviarGA(evento, params) {
+    if (!CFG.ga4) return;
+    if (gaActivo) { window.gtag("event", evento, params || {}); return; }
+    var est = almacen.leer("fex-cookies", null);
+    if (est && !est.analitica) return;
+    if (colaGA.length < (evento.indexOf("cf_") === 0 ? 20 : 30)) colaGA.push([evento, params || {}]);
+  }
+  /* Un email, un teléfono o un DNI escritos en un buscador no se miden ni pasan a la URL
+     (la URL de cada página llega a GA4 como page_location) */
+  function pareceDatoPersonal(t) { return /@/.test(t) || /\d{7,}/.test(String(t).replace(/(\d)[\s.\-]+(?=\d)/g, "$1")); }
+  function limpiarTermino(t) {
+    t = String(t || "").trim().replace(/\s+/g, " ").toLowerCase();
+    if (pareceDatoPersonal(t)) return "(omitido)";
+    return t.slice(0, 50);
+  }
+  function terminoEnUrl(q) { return q && !pareceDatoPersonal(q) ? q : ""; }
+  // Evento de uso de la web (buscar, filtrar, comparar…): prefijo cf_ y tipo de página; los datos vacíos no se envían
+  function medir(evento, datos) {
+    var params = {};
+    Object.keys(datos || {}).forEach(function (k) {
+      var v = datos[k];
+      if (v !== undefined && v !== null && v !== "") params[k] = v;
+    });
+    if (PAGINA.tipo) params.tipo_pagina = PAGINA.tipo;
+    enviarGA("cf_" + evento, params);
   }
   function host(href) { try { return new URL(href, location.href).hostname; } catch (e) { return ""; } }
-  function initMedicion() {
-    function alPulsar(e) {
-      var a = e.target.closest && e.target.closest("a[data-cta]");
-      if (a) {
-        medir("cta_asesoria", {
-          cta: a.getAttribute("data-cta"), origen: a.getAttribute("data-origen"),
-          franquicia: a.getAttribute("data-franquicia"), sector: a.getAttribute("data-sector"), destino: host(a.href)
-        });
-        return;
-      }
-      var fu = e.target.closest && e.target.closest("a[data-fuente]");
-      if (fu) medir("clic_fuente", { franquicia: PAGINA.franquicia, dominio: host(fu.href) });
-    }
-    document.addEventListener("click", alPulsar);
-    document.addEventListener("auxclick", function (e) { if (e.button === 1) alPulsar(e); });
-    if (PAGINA.tipo === "ficha") medir("ver_ficha", { franquicia: PAGINA.franquicia, sector: PAGINA.sector });
-  }
 
   /* ── Tema de color ──────────────────────────────────────────────── */
   function initTema() {
@@ -203,7 +205,7 @@
         var p = new URLSearchParams(), destino = f.getAttribute("action") || BASE + "/franquicias/";
         /* Solo un sector: se va a su página, que tiene su propio listado */
         if (s && !q) destino = s.url;
-        else { if (q) p.set("q", q); if (sector) p.set("sector", sector); }
+        else { if (terminoEnUrl(q)) p.set("q", q); if (sector) p.set("sector", sector); }
         if (inv) p.set("inversion", inv);
         medir("buscar", { origen: "portada", termino: limpiarTermino(q), sector: sector, inversion: inv });
         location.href = destino + (p.toString() ? "?" + p.toString() : "");
@@ -315,19 +317,25 @@
         vacio.hidden = n > 0; rejilla.hidden = n === 0;
         pintarActivos(e);
         chips.forEach(function (c) { c.setAttribute("aria-pressed", String(e.subsector !== "" && c.dataset.chipSub === e.subsector)); });
-        if (actualizarUrl && history.replaceState) {
-          var p = new URLSearchParams();
-          if (e.q) p.set("q", e.q);
-          if (e.sector) p.set("sector", e.sector);
-          if (e.subsector) p.set("subsector", e.subsector);
-          if (e.inversion) p.set("inversion", e.inversion);
-          if (e.perfil) p.set("perfil", e.perfil);
-          e.casillas.forEach(function (c) { p.set(c, "1"); });
-          if (e.orden && e.orden !== "relevancia") p.set("orden", e.orden);
-          history.replaceState(history.state, "", location.pathname + (p.toString() ? "?" + p.toString() : "") + location.hash);
-        }
+        if (actualizarUrl) escribirUrl(e);
         return n;
       }
+      /* El estado va a la URL para poder compartirlo. GA4 cuenta cada cambio de URL como una vista de página:
+         lo escrito en el buscador se apunta cuando la persona deja de escribir, y nunca si parece un dato personal */
+      function escribirUrl(e) {
+        if (!history.replaceState) return;
+        var p = new URLSearchParams();
+        if (terminoEnUrl(e.q)) p.set("q", e.q);
+        if (e.sector) p.set("sector", e.sector);
+        if (e.subsector) p.set("subsector", e.subsector);
+        if (e.inversion) p.set("inversion", e.inversion);
+        if (e.perfil) p.set("perfil", e.perfil);
+        e.casillas.forEach(function (c) { p.set(c, "1"); });
+        if (e.orden && e.orden !== "relevancia") p.set("orden", e.orden);
+        var nueva = location.pathname + (p.toString() ? "?" + p.toString() : "") + location.hash;
+        if (nueva !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", nueva);
+      }
+      var urlRetrasada = retrasar(function () { escribirUrl(estado()); }, 1000);
       var ultimo = null;
       var medirBusqueda = retrasar(function (q, n) {
         if (!q || q === ultimo) return;
@@ -344,7 +352,8 @@
       });
       form.addEventListener("input", function (ev) {
         if (ev.target.name !== "q") return;
-        medirBusqueda(ev.target.value.trim(), aplicar(true));
+        medirBusqueda(ev.target.value.trim(), aplicar(false));
+        urlRetrasada();
       });
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -396,28 +405,39 @@
     return Array.isArray(s) ? s.filter(function (x) { return x && x.slug && x.nombre; }) : [];
   }
   function guardarSeleccion(s) { almacen.guardar(CLAVE_SEL, s); pintarSeleccion(); }
-  /* Mismo contrato de parámetros que motor/ui.py: url_asesoria (docs/integracion-ia-franquicias.md) */
+  /* Mismos parámetros que motor/ui.py: url_asesoria (docs/integracion-ia-franquicias.md). Con marcas elegidas,
+     utm_content lleva sus slugs, franquicia sus nombres y, si es una sola, ficha la URL de su ficha */
+  function sectorDe(id) { return (CFG.sectores || []).filter(function (x) { return x.id === id; })[0] || null; }
+  function urlFicha(m) {
+    var s = m.url ? null : sectorDe(m.sector), ruta = m.url || (s ? s.url + m.slug + "/" : "");
+    return ruta ? (CFG.dominio || location.origin) + ruta : "";
+  }
   function enlaceConMarcas(href, marcas) {
     var u;
     try { u = new URL(href, location.href); } catch (e) { return href; }
     var p = u.searchParams, fs = marcas.slice(0, 3);
     if (fs.length) {
-      var slugs = fs.map(function (x) { return x.slug; }).join(",");
-      p.set("cf_franquicia", slugs);
-      p.set("cf_marca", fs.map(function (x) { return x.nombre; }).join(", "));
-      p.set("utm_term", slugs);
-      var sectores = unicos(fs.map(function (x) { return x.sector || ""; }));
-      if (sectores.length === 1 && sectores[0]) p.set("cf_sector", sectores[0]); else p.delete("cf_sector");
-    } else { p.delete("cf_franquicia"); p.delete("cf_marca"); p.delete("utm_term"); }
+      p.set("utm_content", fs.map(function (x) { return x.slug; }).join(","));
+      p.set("franquicia", fs.map(function (x) { return x.nombre; }).join(", "));
+      var ficha = fs.length === 1 ? urlFicha(fs[0]) : "";
+      if (ficha) p.set("ficha", ficha); else p.delete("ficha");
+    }
     return u.toString();
+  }
+  /* Enlace al asesoramiento con las marcas elegidas y los datos que lee la medición (click_advisory) */
+  function marcarEnlace(a, base, marcas) {
+    var fs = marcas.slice(0, 3), sectores = unicos(fs.map(function (x) { return x.sector || ""; }));
+    var s = sectores.length === 1 ? sectorDe(sectores[0]) : null;
+    a.href = enlaceConMarcas(base, fs);
+    var datos = { franquicia: fs.map(function (x) { return x.slug; }).join(","),
+      franquiciaNombre: fs.map(function (x) { return x.nombre; }).join(", "), franquiciaSector: s ? s.nombre : "" };
+    Object.keys(datos).forEach(function (k) { if (datos[k]) a.dataset[k] = datos[k]; else delete a.dataset[k]; });
   }
   function enlacesConSeleccion(s) {
     $$("a[data-con-seleccion]").forEach(function (a) {
       if (!a.hasAttribute("data-href-base")) a.setAttribute("data-href-base", a.getAttribute("href"));
-      a.href = enlaceConMarcas(a.getAttribute("data-href-base"), s);
+      marcarEnlace(a, a.getAttribute("data-href-base"), s);
       var fs = s.slice(0, 3);
-      if (fs.length) a.setAttribute("data-franquicia", fs.map(function (x) { return x.slug; }).join(","));
-      else a.removeAttribute("data-franquicia");
       /* Se dice qué marcas viajan en el enlace */
       var caja = a.parentNode, nota = caja.nextElementSibling;
       if (!nota || !nota.hasAttribute("data-con-seleccion-nota")) {
@@ -605,10 +625,9 @@
     var CLAVE = "fex-cookies", banner = $("#cookies"), dlg = document.getElementById("modal-cookies"), chk = $("#ck-analitica");
     var estado = almacen.leer(CLAVE, null);
     function guardar(analitica) {
-      var antes = Boolean(estado && estado.analitica);
       estado = { analitica: analitica, fecha: new Date().toISOString() }; almacen.guardar(CLAVE, estado);
       if (banner) banner.hidden = true;
-      if (analitica) cargarGA(); else if (antes) revocarGA();
+      if (analitica) cargarGA(); else retirarGA();
     }
     if (estado) { if (estado.analitica) cargarGA(); }
     else if (banner && CFG.ga4) banner.hidden = false;
@@ -625,6 +644,50 @@
       }
       if (e.target.closest("[data-config-cookies]")) abrirConfig();
     });
+  }
+
+  /* ── Medición de fichas y del asesoramiento (GA4) ───────────────── */
+  // view_franchise: visita a una ficha (data-ficha).
+  // franchise_interest: primera vez en la página que se usa cada acción de interés de la ficha (data-interes).
+  // click_advisory: clic en un enlace al asesoramiento de IA Franquicias (data-asesoria), en cualquier página.
+  // cf_clic_fuente: clic en la web oficial de una marca desde el comparador (data-fuente).
+  // Sin datos personales: solo la franquicia, su sector y el botón pulsado.
+  function initMedicion() {
+    if (!CFG.ga4) return;
+    var ficha = $("[data-ficha]"), usadas = {}, ultimoClic = 0;
+    var datosFicha = ficha ? { franchise_slug: ficha.dataset.ficha, franchise_name: ficha.dataset.fichaNombre, franchise_sector: ficha.dataset.fichaSector } : null;
+    if (datosFicha) enviarGA("view_franchise", datosFicha);
+    function alPulsar(e) {
+      var a = e.target.closest("[data-asesoria]");
+      if (a && Date.now() - ultimoClic > 1500) {   // un doble clic cuenta una vez
+        ultimoClic = Date.now();
+        var p = { franchise_slug: a.dataset.franquicia, franchise_name: a.dataset.franquiciaNombre, franchise_sector: a.dataset.franquiciaSector,
+          button_location: a.dataset.asesoria };
+        Object.keys(p).forEach(function (k) { if (!p[k]) delete p[k]; });   // los enlaces sin marca no llevan franchise_*
+        var mismaPestana = a.target !== "_blank" && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+        if (mismaPestana && gaActivo) {
+          // Si el enlace se abre en esta pestaña, se espera a que salga el evento (como mucho, 0,8 s)
+          e.preventDefault();
+          var ido = false, ir = function () { if (!ido) { ido = true; location.href = a.href; } };
+          p.event_callback = ir; p.event_timeout = 800;
+          setTimeout(ir, 900);
+        }
+        enviarGA("click_advisory", p);
+      }
+      var fu = e.target.closest("a[data-fuente]");
+      if (fu) medir("clic_fuente", { dominio: host(fu.href) });
+      if (!datosFicha) return;
+      var el = e.target.closest("[data-interes]"); if (!el) return;
+      var accion = el.dataset.interes;
+      if (accion === "comparar" && el.getAttribute("aria-pressed") !== "true") return;   // solo cuenta al añadirla
+      if (usadas[accion]) return;
+      usadas[accion] = true;
+      enviarGA("franchise_interest", { franchise_slug: datosFicha.franchise_slug, franchise_name: datosFicha.franchise_name,
+        franchise_sector: datosFicha.franchise_sector, interest_action: accion });
+    }
+    document.addEventListener("click", alPulsar);
+    // El clic con la rueda abre el enlace en otra pestaña sin pasar por «click»
+    document.addEventListener("auxclick", function (e) { if (e.button === 1) alPulsar(e); });
   }
 
   /* ── Pequeñas utilidades de interfaz ────────────────────────────── */
@@ -945,9 +1008,7 @@
       }
       function actualizarEnlace(fs) {
         if (!enlace) return;
-        enlace.href = enlaceConMarcas(enlaceBase, fs.map(function (f) { return { slug: f.slug, nombre: f.nombre, sector: f.sector }; }));
-        if (fs.length) enlace.setAttribute("data-franquicia", fs.map(function (f) { return f.slug; }).join(","));
-        else enlace.removeAttribute("data-franquicia");
+        marcarEnlace(enlace, enlaceBase, fs.map(function (f) { return { slug: f.slug, nombre: f.nombre, sector: f.sector, url: f.url }; }));
       }
       function actualizar() {
         if (history.replaceState) {
@@ -1122,9 +1183,16 @@
     var NOMBRES = { "Franquicia": "Franquicias", "Sector": "Sectores", "Provincia": "Provincias", "Publicación": "Publicaciones", "Página": "Páginas" };
     var ultimo = null;
     var medirla = retrasar(function (q, n) { if (!q || q === ultimo) return; ultimo = q; medir("buscar", { origen: "buscador", termino: limpiarTermino(q), resultados: n }); }, 1500);
+    /* Igual que en el directorio: la búsqueda pasa a la URL al dejar de escribir y nunca si parece un dato personal */
+    var urlRetrasada = retrasar(function (q) {
+      if (!history.replaceState) return;
+      q = terminoEnUrl(q);
+      var nueva = location.pathname + (q ? "?q=" + encodeURIComponent(q) : "");
+      if (nueva !== location.pathname + location.search) history.replaceState(history.state, "", nueva);
+    }, 1000);
     function buscar() {
       var q = input.value.trim(), tokens = palabras(q);
-      if (history.replaceState) history.replaceState(history.state, "", location.pathname + (q ? "?q=" + encodeURIComponent(q) : ""));
+      urlRetrasada(q);
       if (!tokens.length) { res.innerHTML = '<p class="nota">Escribe lo que buscas: una marca, un sector, una provincia o un tema.</p>'; return; }
       var hallados = datos.filter(function (d) { var h = norm(d.n + " " + d.d + " " + d.k); return tokens.every(function (t) { return contiene(h, t); }); });
       medirla(q, hallados.length);
@@ -1157,7 +1225,8 @@
   }
 
   /* ── Arranque ───────────────────────────────────────────────────── */
-  [initCookies, initMedicion, initTema, initNav, initSelects, initBuscadorHero, initListados, initSeleccion, initModales, initForms,
+  // initMedicion va después de initSeleccion: así el botón «Comparar» ya se ve pulsado cuando se mide
+  [initCookies, initTema, initNav, initSelects, initBuscadorHero, initListados, initSeleccion, initMedicion, initModales, initForms,
     initRegistro, initCarruseles, initCopiar, initBarraMovil, initFichaNav, initAsistente, initComparador, initCalculadora, initBuscar]
     .forEach(function (fn) { try { fn(); } catch (err) { if (window.console) console.error(fn.name, err); } });
 })();

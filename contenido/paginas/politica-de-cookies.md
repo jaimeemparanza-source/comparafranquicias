@@ -18,4 +18,4 @@ Las preferencias técnicas se guardan en el almacenamiento local del navegador y
 
 ## Cómo configurarlas
 
-Puedes aceptar, rechazar o configurar las cookies analíticas desde el aviso que aparece en tu primera visita o, en cualquier momento, con el botón **Configurar cookies** del pie de página. También puedes borrarlas desde la configuración de tu navegador.
+Puedes aceptar, rechazar o configurar las cookies analíticas desde el aviso que aparece en tu primera visita o, en cualquier momento, con el botón **Configurar cookies** del pie de página. Si las retiras, dejamos de medir y borramos las cookies de Google Analytics de esta web. También puedes borrarlas desde la configuración de tu navegador.

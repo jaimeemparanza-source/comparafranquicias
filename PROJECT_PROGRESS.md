@@ -15,8 +15,9 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 
 ## Estado
 
-- **Rama:** `rediseno-plataforma`. Nada de esto está publicado: la web en producción sigue siendo la de `main`.
-- **Punto de recuperación:** la etiqueta `antes-del-rediseno` apunta al último commit de `main` antes del rediseño (`1be88f2`). Para volver atrás: `git checkout main`, o `git reset --hard antes-del-rediseno` en una rama.
+- **Publicado el 23 de diciembre de 2026**, con autorización del titular: la rama `rediseno-plataforma` se fusionó en `main` y se subió.
+- **Fusión con `main`:** antes de publicar, `main` tenía dos commits del 21 de diciembre: GA4 con Consent Mode v2 y el bloque «¿Quieres saber más sobre esta franquicia?» al final de cada ficha. Se conservaron enteros. El rediseño adoptó sus parámetros de enlace, que la landing de IA Franquicias ya lee, y sus eventos de GA4. Los suyos propios (`cf_*` en la URL) se descartaron para no tener dos contratos.
+- **Punto de recuperación:** la etiqueta local `antes-del-rediseno` apunta a `1be88f2`, el `main` anterior al rediseño. Para deshacer la publicación sin perder historial: `git revert -m 1 <commit de la fusión>` en `main` y subirlo.
 - **Construcción:** 244 páginas en unos 2 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
@@ -28,19 +29,19 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | Enlaces internos | 244 páginas, 0 enlaces rotos, 0 restos de plantilla |
 | SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 14 títulos de más de 70 caracteres: 13 títulos de artículos y la ficha de Viajes Eroski, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
-| Analítica | No había medición. Se diseñó una capa de eventos sin datos personales ([docs/analitica.md](docs/analitica.md)) |
+| Analítica | GA4 con consentimiento (desde el 21 de diciembre) más los eventos de uso del rediseño, sin datos personales ([docs/analitica.md](docs/analitica.md)) |
 | Honestidad del contenido | Se quitaron promesas que la web no cumple: captación de candidatos, newsletter, llamadas y reuniones agendadas |
 
 ## Decisiones
 
-1. **No se publica nada sin autorización.** Todo el trabajo está en una rama.
+1. **No se publica nada sin autorización.** El rediseño se hizo en una rama y se publicó cuando el titular lo autorizó.
 2. **Las URL no cambian.** GitHub Pages no admite redirecciones 301.
-3. **Un solo camino de captación:** el asesoramiento de IA Franquicias, en su web. Compara Franquicias no tiene formulario de inversores. El enlace lleva el contexto de la visita sin datos personales ([contrato v1](docs/integracion-ia-franquicias.md)).
+3. **Un solo camino de captación:** el asesoramiento de IA Franquicias, en su web. Compara Franquicias no tiene formulario de inversores. El enlace lleva la marca que se estaba mirando, sin datos personales ([parámetros](docs/integracion-ia-franquicias.md)).
 4. **La web no dice que Compara Franquicias e IA Franquicias tengan el mismo dueño.** Dice quién presta cada servicio.
 5. **No se llama independiente al asesoramiento.**
 6. **El comparador describe y no recomienda.** «Más baja», «Mayor red» o «Más datos» en vez de «Mejor».
 7. **La búsqueda distingue sector y actividad.** «Restaurante» encuentra toda la hostelería; «pizza», solo pizzerías e italianos.
-8. **Sin analítica hasta tener ID y consentimiento.** GA4 solo se carga si se configura y la persona acepta.
+8. **Analítica solo con consentimiento.** GA4 solo se carga si la persona acepta. Lo que se escribe en los buscadores no pasa a la URL si parece un dato personal, porque la URL llega a GA4.
 9. **Cifra y unidad nunca se separan** («54.000 €»).
 
 ## Cambios por archivo
@@ -48,9 +49,9 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | Archivo | Cambio |
 | --- | --- |
 | `estaticos/css/estilos.css` | Reescrito: tokens, tema claro y oscuro, 21 secciones, móvil primero |
-| `estaticos/js/app.js` | Reescrito: navegación, filtros con URL, búsqueda con sinónimos, selección, comparador, asistente, calculadora y analítica `cf_*` |
+| `estaticos/js/app.js` | Reescrito: navegación, filtros con URL, búsqueda con sinónimos, selección, comparador, asistente y calculadora. Analítica: el GA4 de `main` más los eventos `cf_*` |
 | `motor/paginas.py` | Nueva portada, sectores, asesoramiento, comparador y listados. Encabezados, títulos y textos para anunciantes |
-| `motor/ui.py` | Enlace al asesoramiento con contrato v1, tarjetas, cabecera, pie, `recortar()` y títulos SEO |
+| `motor/ui.py` | Enlace al asesoramiento con los parámetros de `main` (UTM, `franquicia`, `ficha`) también para varias marcas o ninguna, tarjetas, cabecera, pie, `recortar()` y títulos SEO |
 | `motor/sitio.py` | Sinónimos por sector y por actividad, fecha de alta, textos cortos con espacio de no separación |
 | `motor/seo.py`, `motor/imagenes.py` | Datos estructurados de colección y servicio, colores del manifiesto y de las imágenes |
 | `motor/base.py` | `euros()` y `porcentaje()` con espacio de no separación; `unir_unidades()` |
@@ -73,7 +74,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - búsqueda, filtros, 6 órdenes, chips de filtros activos, «Quitar filtros» y estado vacío;
   - el estado se guarda en la URL y se recupera al abrirla;
   - comprobado: `?q=pizza&sector=hosteleria&orden=inversion-asc` da 9 marcas ordenadas, y sector más rango sin resultados muestra el estado vacío.
-- **Ficha:** cifras clave, índice fijo, barra inferior en móvil, botón Comparar con estado, fuente oficial y botones de asesoramiento con el contrato completo.
+- **Ficha:** cifras clave, índice fijo, barra inferior en móvil, botón Comparar con estado, fuente oficial, botones de asesoramiento y bloque «¿Quieres saber más sobre esta franquicia?» al final.
 - **Comparador:**
   - `?f=` y `dif=1`, añadir y quitar marcas;
   - etiquetas neutras y nota de datos;
@@ -81,13 +82,18 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - enlace de asesoramiento con las marcas comparadas.
 - **Asesoramiento:** explica quién presta el servicio. El enlace incluye la selección de marcas y lo dice debajo del botón.
 - **Menú móvil:** a pantalla completa, con cierre por Escape y foco devuelto. Corregido: antes salía recortado.
-- **Analítica:** eventos comprobados en `dataLayer` (`cf_buscar`, `cf_comparar`, `cf_comparador_diferencias`, `cf_comparador_quitar`).
-- **Contrato con IA Franquicias:** 5.954 enlaces con los parámetros obligatorios, todos en otra pestaña.
+- **Analítica y consentimiento:** comprobado sin enviar nada a Google (descarga de `gtag.js` bloqueada en la prueba).
+  - Antes de decidir no sale nada.
+  - Al aceptar salen en orden los eventos guardados: `view_franchise`, `cf_seleccion_anadir`, `franchise_interest` y `click_advisory`, uno por doble clic.
+  - Al rechazar se descartan.
+  - Al retirar el consentimiento se borran las cookies `_ga*` y se recarga la página.
+- **Enlaces a IA Franquicias:** 6.045 enlaces, todos en otra pestaña. El de cada ficha es idéntico al que estaba publicado. En el comparador y en la página de asesoramiento, el enlace lleva las marcas elegidas.
+- **Buscadores:** lo escrito pasa a la URL al dejar de escribir y nunca si parece un email o un teléfono.
 
 ### Implementado, sin prueba completa
 
 - Asistente y calculadora: cargan y calculan sin errores. No se probaron todas las combinaciones.
-- Aviso de cookies y carga de GA4: no se puede probar sin un ID de GA4.
+- Llegada real de los eventos a GA4: se comprueba en el informe «Tiempo real» con la web publicada.
 - Formularios de anunciante, registro y contacto: abren el correo con el mensaje preparado. No se probó el envío.
 - Estilos de impresión y movimiento reducido.
 
@@ -112,24 +118,17 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 | Tarea | Qué hace falta |
 | --- | --- |
-| Publicar el rediseño (fusionar `rediseno-plataforma` en `main` y subirlo) | Tu autorización. La subida a `main` publica la web |
 | Alojar Inter y Manrope en la propia web | Autorización para descargar las fuentes |
 | Logotipos de las marcas | Descarga y permiso de uso de cada marca |
-| GA4 o Google Tag Manager, y herramienta de consentimiento | Crear cuentas a nombre del titular |
+| En GA4: marcar `click_advisory` como evento clave y decidir si se desactivan las vistas de página por cambios del historial | Acceso del titular a GA4 ([docs/analitica.md](docs/analitica.md)) |
 | Newsletter | Contratar un servicio |
-| Formulario de IA Franquicias con los parámetros `cf_*` | Cambios en su web, que este proyecto no toca |
+| Validación de parámetros y evento `generate_lead` en la landing de IA Franquicias | Cambios en su web, que este proyecto no toca |
 | Instalar Pillow en local | Autorización para descargar |
 | Datos del titular (nombre, NIF, domicilio) en el aviso legal | Decisión del titular. La LSSI y el RGPD los exigen |
 | Explicar en la web que IA Franquicias también trabaja para franquiciadores | Decisión del titular |
 
 ## Siguiente paso exacto
 
-Revisar la rama en local:
-
-```
-git checkout rediseno-plataforma
-python build.py
-python servidor.py
-```
-
-Abrir http://localhost:8765. Si el resultado es correcto, autorizar la fusión con `main` y la subida, que publica la web en https://www.comparafranquicias.es.
+1. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
+2. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
+3. Decidir la calculadora (punto 1 de «Pendiente»).

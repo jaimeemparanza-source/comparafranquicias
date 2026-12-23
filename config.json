@@ -21,9 +21,12 @@
     "horario": "Escríbenos y te responderemos lo antes posible"
   },
   "asesoria": {
-    "_nota": "Destino de los botones de las fichas y tarjetas en lugar de la web de cada marca. Si la url queda vacía, vuelven a enlazar la web oficial",
+    "_nota": "Destino de los botones de las fichas y tarjetas en lugar de la web de cada marca, y del bloque «¿Quieres saber más sobre esta franquicia?» del final de cada ficha. Todos los enlaces llevan estas UTM, utm_content con el slug de la ficha y, aparte, el nombre de la franquicia y la URL de su ficha. Si la url queda vacía, los botones vuelven a enlazar la web oficial y el bloque desaparece",
     "nombre": "IA Franquicias",
-    "url": "https://www.iafranquicias.com/invertir-en-una-franquicia/"
+    "url": "https://www.iafranquicias.com/invertir-en-una-franquicia/",
+    "utm_source": "compara_franquicias",
+    "utm_medium": "referral",
+    "utm_campaign": "asesoramiento_inversores"
   },
   "redes": {
     "linkedin": "",
@@ -37,7 +40,7 @@
     "endpoint_newsletter": ""
   },
   "analitica": {
-    "ga4_id": "",
+    "ga4_id": "G-37FF7LCH87",
     "google_site_verification": "YaQ7zNWAGnDhJlj1eUxsMuKtAxYddaMrSCFn3F_soUc",
     "bing_site_verification": "9A3F159FC4DF7CFE131EE5306CE5FBB6"
   },

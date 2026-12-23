@@ -8,7 +8,8 @@ Directorio y comparador de franquicias en España: https://www.comparafranquicia
 - **Sectores, provincias, rangos de inversión y listas** con el criterio de cada una a la vista.
 - **Actualidad:** una publicación nueva cada día.
 - **Herramientas:** asistente, calculadora de rentabilidad con valores de ejemplo marcados, guía del franquiciado y preguntas frecuentes.
-- **Asesoramiento:** los botones de asesoramiento llevan al servicio para inversores de IA Franquicias, con el contexto de la visita en la URL ([contrato](docs/integracion-ia-franquicias.md)).
+- **Asesoramiento:** los botones de asesoramiento y el bloque «¿Quieres saber más sobre esta franquicia?» de cada ficha llevan al servicio para inversores de IA Franquicias, con la marca que se estaba mirando en la URL ([parámetros](docs/integracion-ia-franquicias.md)).
+- **Medición:** Google Analytics 4, solo si la persona acepta las cookies analíticas.
 
 Es una web estática: se genera con Python, sin dependencias, y se publica en GitHub Pages.
 
@@ -78,14 +79,28 @@ Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/provincia
 
 | Campo | Para qué sirve |
 | --- | --- |
-| `url`, `ruta_base` | Dirección pública de la web. |
+| `url`, `ruta_base` | Dirección pública de la web (enlaces, sitemap, RSS y datos para Google). |
 | `titular` | Datos del titular para el aviso legal y la privacidad. Vacíos ahora: `build.py` avisa porque la LSSI y el RGPD los exigen. |
 | `contacto` | Email y horario que aparecen en la web. |
-| `asesoria` | Nombre y URL del servicio de asesoramiento. Vacía la URL y los botones vuelven a la web oficial de cada marca. |
+| `asesoria` | Nombre, URL y UTM del servicio de asesoramiento: destino de los botones de asesoramiento y del bloque «¿Quieres saber más sobre esta franquicia?» del final de cada ficha. Si `url` queda vacía, los botones vuelven a la web oficial de cada marca y el bloque desaparece. |
 | `formularios.endpoint` | Dirección a la que enviar los formularios (JSON por POST). Vacía: el formulario abre el programa de correo con el mensaje preparado. |
-| `analitica.ga4_id` | Google Analytics 4. Vacío: no se mide nada ni aparece el aviso de cookies ([analítica](docs/analitica.md)). |
+| `analitica.ga4_id` | Google Analytics 4. Solo se carga si la persona acepta las cookies analíticas (ver «Medición y asesoramiento»). Vacío: no se mide nada ni aparece el aviso de cookies. |
 | `analitica.*_site_verification` | Verificación de Google Search Console y Bing Webmaster Tools. |
 | `publicacion` | Hora de publicación, aviso de cola e IndexNow. |
+
+## Medición y asesoramiento
+
+**Propiedad de Google Analytics 4:** «Compara Franquicias» (G-37FF7LCH87), en la cuenta «IA Franquicias». IA Franquicias tiene su propia propiedad: cada web se mide por separado y el paso de una a otra se sigue con las UTM.
+
+**Consentimiento (Consent Mode v2, modo básico):** `app.js` declara todo denegado al cargar y no descarga `gtag.js` hasta que la persona acepta las cookies analíticas. Los eventos que ocurren antes de decidir esperan en memoria y solo se envían si acepta. Si rechaza, se descartan. Si retira el consentimiento después, se desactiva la medición, se borran las cookies `_ga` y `_ga_*` y se recarga la página para que `gtag.js` no siga cargado.
+
+**Bloque del final de la ficha:** «¿Quieres saber más sobre esta franquicia?», con el botón «Quiero saber más». Lo genera `ficha_pagina` en `motor/paginas.py` para todas las fichas, también las nuevas, mientras `asesoria.url` tenga valor. Lleva a la página de asesoramiento para inversores de IA Franquicias.
+
+**Enlaces de asesoramiento:** los construye `url_asesoria` en `motor/ui.py` (y `enlaceConMarcas` en `app.js` cuando dependen de las marcas elegidas en el comparador). Los de una marca llevan `utm_source=compara_franquicias`, `utm_medium=referral`, `utm_campaign=asesoramiento_inversores`, `utm_content=<slug de la ficha>`, `franquicia=<nombre>` y `ficha=<URL de la ficha>`. La landing de IA Franquicias lee esos datos y los adjunta a la solicitud. Nunca llevan datos personales. Los casos de varias marcas o de páginas sin marca están en [docs/integracion-ia-franquicias.md](docs/integracion-ia-franquicias.md).
+
+**Eventos de GA4:** `view_franchise`, `click_advisory` y `franchise_interest` para las fichas y el asesoramiento, y los de uso de la web con el prefijo `cf_` (búsquedas, filtros, comparador…). Parámetros y valores en [docs/analitica.md](docs/analitica.md). Los enlaces de asesoramiento se marcan con `data-asesoria` (lo añade `enlace_asesoria`) y las acciones de interés de la ficha con `data-interes`. Para medir un botón nuevo, basta con añadirle uno de esos atributos.
+
+**En GA4** están creadas las dimensiones personalizadas de evento «Franquicia slug», «Franquicia nombre», «Franquicia sector», «Accion de interes» y «Ubicacion del boton». `click_advisory` debe ser evento clave: GA4 solo deja marcarlo (estrella en Administrar > Eventos > Eventos recientes) cuando ya lo muestra en esa lista, hasta 24 horas después del primer evento recibido. Los datos de eventos se conservan 14 meses. Las «Interacciones con formularios» de la medición mejorada están desactivadas para no duplicar eventos.
 
 ## Documentación
 

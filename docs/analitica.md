@@ -1,32 +1,34 @@
 # Analítica
 
-## Estado actual
+## Estado
 
-- **No se envía nada a ninguna plataforma.** `analitica.ga4_id` está vacío en `config.json`: no se carga Google Analytics y no aparece el aviso de cookies.
-- Los eventos se escriben en `window.dataLayer`, que vive en el navegador de cada visitante y desaparece al cerrar la página. Sirven para probar la medición y quedan listos para GA4 o Google Tag Manager.
+- **Google Analytics 4**, propiedad «Compara Franquicias» (G-37FF7LCH87), en `analitica.ga4_id` de `config.json`.
+- **Consent Mode v2, modo básico.** Al cargar, todo está denegado y `gtag.js` no se descarga. Aparece el aviso de cookies con «Aceptar» y «Rechazar».
+  - Si la persona acepta, se carga GA4 y salen los eventos que esperaban en memoria (como mucho 30; los de uso de la web, 20).
+  - Si rechaza, esos eventos se descartan y no se mide nada.
+  - Si después retira el consentimiento desde «Configurar cookies», se desactiva la medición, se borran las cookies `_ga` y `_ga_*` y se recarga la página.
 - La web solo guarda en el navegador la selección de marcas, el tema de color y la elección de cookies (`localStorage`). Nada de eso sale del navegador.
-
-## Cómo se activa
-
-1. Crear una propiedad de GA4 (requiere una cuenta de Google del titular, no hecho: pendiente de autorización).
-2. Poner su ID en `config.json`: `"analitica": { "ga4_id": "G-XXXXXXX" }`.
-3. Desde ese momento:
-   - aparece el aviso de cookies con «Aceptar» y «Rechazar»;
-   - GA4 solo se carga si la persona acepta;
-   - se carga con `allow_google_signals: false` y `allow_ad_personalization_signals: false`;
-   - si después rechaza desde «Configurar cookies», se desactiva y se borran las cookies `_ga*`.
-4. En GA4, registrar como dimensiones personalizadas los parámetros de la tabla (`origen`, `cta`, `franquicia`, `sector`, `termino`…) y marcar `cf_cta_asesoria` como evento clave.
 
 ## Reglas
 
-- Todos los eventos se envían con la función `medir()` de `estaticos/js/app.js`. Ningún otro código escribe en `dataLayer` ni llama a `gtag`.
-- El nombre lleva el prefijo `cf_` para no confundirse con los eventos automáticos de GA4.
-- Cada evento añade `tipo_pagina` (ficha, listado, comparador…) cuando la página lo declara en `<body data-pagina>`.
+- Todos los eventos salen por `enviarGA()` de `estaticos/js/app.js`. Los de uso de la web pasan antes por `medir()`, que añade el prefijo `cf_` y `tipo_pagina`. Ningún otro código llama a `gtag`.
 - Los parámetros vacíos no se envían.
-- **Sin datos personales.** Los términos de búsqueda pasan por `limpiarTermino()`: se pasan a minúsculas, se cortan a 50 caracteres y, si contienen una arroba o 7 cifras seguidas (un email o un teléfono escritos en el buscador), se envían como `(omitido)`. Los formularios solo registran el tipo y el modo de envío, nunca el contenido.
-- **Sin duplicados.** Las búsquedas se miden cuando la persona deja de escribir 1,5 segundos. Los filtros y la ordenación solo se miden cuando los cambia una persona (`event.isTrusted`), no cuando la página los aplica al cargar desde la URL.
+- **Sin datos personales.** Lo que se escribe en un buscador pasa por `limpiarTermino()`: minúsculas, máximo 50 caracteres y `(omitido)` si parece un email, un teléfono o un DNI (una arroba o 7 cifras seguidas, aunque lleven espacios o puntos). Ese texto tampoco se escribe en la URL (`terminoEnUrl()`), porque la URL de cada página llega a GA4. Los formularios solo registran el tipo y el modo de envío, nunca el contenido.
+- **Sin duplicados.** Las búsquedas se miden cuando la persona deja de escribir 1,5 segundos. Los filtros y la ordenación solo se miden cuando los cambia una persona (`event.isTrusted`), no cuando la página los aplica al cargar desde la URL. Un doble clic en un botón de asesoramiento cuenta una vez.
 
-## Eventos
+## Eventos de fichas y asesoramiento
+
+| Evento | Cuándo | Parámetros |
+| --- | --- | --- |
+| `view_franchise` | Visita a una ficha | `franchise_slug`, `franchise_name`, `franchise_sector` |
+| `click_advisory` | Clic en cualquier enlace al asesoramiento de IA Franquicias, también con la rueda del ratón | Los de la marca (si el enlace es de una o varias) y `button_location` (valores en [integracion-ia-franquicias.md](integracion-ia-franquicias.md#atributos-de-los-botones)) |
+| `franchise_interest` | Primera vez en la visita a una ficha que se usa cada acción de interés | Los de la ficha e `interest_action`: `asesoramiento`, `comparar` (solo al añadirla), `calculadora`, `fuente_oficial`, `email`, `telefono`; sin asesoramiento configurado, también `web_oficial` y `como_contactar` |
+
+En GA4 están creadas las dimensiones personalizadas de evento «Franquicia slug», «Franquicia nombre», «Franquicia sector», «Accion de interes» y «Ubicacion del boton». `click_advisory` debe marcarse como evento clave cuando aparezca en Administrar > Eventos.
+
+## Eventos de uso de la web
+
+Todos llevan además `tipo_pagina` (ficha, listado, comparador…), si la página lo declara en `<body data-pagina>`.
 
 | Evento | Cuándo | Parámetros |
 | --- | --- | --- |
@@ -40,23 +42,30 @@
 | `cf_comparador_anadir` | Añadir una marca desde el comparador | `franquicia`, `origen` |
 | `cf_comparador_quitar` | Quitar una marca del comparador | `franquicia` |
 | `cf_comparador_diferencias` | Interruptor «Solo diferencias» | `activo` (1 o 0) |
-| `cf_cta_asesoria` | Clic en un botón hacia IA Franquicias (también con la rueda del ratón) | `cta`, `origen`, `franquicia`, `sector`, `destino` |
-| `cf_clic_fuente` | Clic en la fuente oficial de un dato | `franquicia`, `dominio` |
-| `cf_ver_ficha` | Se abre la ficha de una marca | `franquicia`, `sector` |
+| `cf_clic_fuente` | Clic en la web oficial de una marca desde el comparador (en la ficha cuenta como `franchise_interest`) | `dominio` |
 | `cf_copiar_enlace` | Botón «Copiar enlace» | `origen` |
 | `cf_formulario` | Envío de un formulario (anunciante, registro, contacto) | `tipo`, `modo` |
 | `cf_asistente_resultado` | El asistente muestra resultados (1,5 s después del último cambio) | `inversion`, `provincia`, `sector`, `perfil`, `prioridad` (opciones de las preguntas, nunca texto libre), `resultados` |
 | `cf_calculadora_marca` | Se cargan en la calculadora los datos de una marca | `franquicia`, `sector` |
 
+Para ver sus parámetros en los informes de GA4 hay que registrarlos como dimensiones personalizadas (por ejemplo `termino`, `filtro`, `valor` y `tipo_pagina`). Sin eso, los eventos se cuentan igual.
+
+## Vistas de página y URL
+
+El directorio, el buscador, el comparador, el asistente y la calculadora guardan su estado en la URL para poder compartirlo. Con la opción de GA4 «Cambios de página basados en eventos del historial del navegador» activada (Flujo de datos > Medición mejorada > Vistas de página), GA4 cuenta cada uno de esos cambios como una vista de página más. Para que cuenten menos:
+
+- lo que se escribe en un buscador se apunta en la URL cuando la persona deja de escribir un segundo;
+- la URL no se reescribe si no cambia.
+
+En esta web todas las páginas son páginas completas, así que esa opción no aporta nada. Si las vistas de página salen infladas, se puede desactivar en GA4 sin tocar el código.
+
 ## Cómo comprobarlo
 
-En cualquier página, en la consola del navegador:
+- En GA4, el informe «Tiempo real» o DebugView.
+- En el navegador, con las cookies aceptadas, los eventos enviados quedan en `dataLayer`:
 
 ```js
-dataLayer.filter(e => e.event && e.event.startsWith("cf_"))
+Array.from(dataLayer).filter(a => a[0] === "event").map(a => [a[1], a[2]])
 ```
 
-## Pendiente
-
-- Elegir entre GA4 directo (ya preparado) o Google Tag Manager. Con GTM, el contenedor leería estos mismos eventos de `dataLayer` y habría que quitar la carga directa de `gtag.js` para no medir dos veces.
-- Si se quiere medir antes del consentimiento con el modo de consentimiento avanzado de Google, hace falta una herramienta de consentimiento (CMP) y revisar el aviso. Ahora no se mide nada sin consentimiento.
+Antes de decidir sobre las cookies, en `dataLayer` solo está el consentimiento por defecto: los eventos esperan en memoria y no salen del navegador.

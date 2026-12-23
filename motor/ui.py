@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 
 from .base import esc, euros, fecha_corta
 from .sitio import CATEGORIAS, COLECCIONES, RANGOS
@@ -131,9 +131,7 @@ def insignias(f, max_n: int = 3) -> list:
 
 
 # ── Asesoramiento (IA Franquicias) ───────────────────────────────────────
-# Contrato de parámetros: docs/integracion-ia-franquicias.md (versión 1)
-
-CONTRATO_VERSION = "1"
+# Parámetros del enlace: docs/integracion-ia-franquicias.md. Son los que lee la landing de IA Franquicias.
 
 AREAS_ANALISIS = [
     ("La marca y su central", "Trayectoria, equipo y solvencia de quien franquicia."),
@@ -144,64 +142,64 @@ AREAS_ANALISIS = [
 ]
 
 
-def url_asesoria(S, *, origen: str, cta: str, f=None, franquicias=None, sector=None, provincia=None,
-                 ruta=None) -> str:
-    """Enlace al servicio de asesoramiento de config.json con el contexto de la visita: qué botón
-    se pulsó, en qué tipo de página, qué marcas se miraban y su sector. Nunca datos personales.
-    Vacío si no hay servicio configurado. Los parámetros sin valor no se envían."""
-    cfg = S.asesoria
-    base = (cfg.get("url") or "").strip()
+def url_asesoria(S, *, origen: str, f=None, franquicias=None, sector=None, provincia=None) -> str:
+    """Enlace al asesoramiento para inversores de config.json. Vacío si no hay servicio configurado.
+
+    Lleva las UTM de config.json (asesoria.utm_*). Si el enlace trata de marcas concretas, utm_content
+    lleva su slug (o sus slugs, separados por comas), franquicia su nombre (o sus nombres) y ficha la
+    URL de su ficha si es una sola: la landing de IA Franquicias guarda esos datos con el formulario.
+    Sin marcas, utm_content dice el tipo de página (inicio, guia…) y, en sectores y provincias, cuál.
+    El botón pulsado no va en la URL: lo mide el evento click_advisory (button_location).
+    Nunca lleva datos personales. Los parámetros sin valor no se envían."""
+    a = S.asesoria
+    base = (a.get("url") or "").strip()
     if not base:
         return ""
     base, _, ancla = base.partition("#")
     marcas = list(franquicias or ([f] if f else []))[:3]
-    if not sector and marcas and len({m["sector"] for m in marcas}) == 1:
-        sector = marcas[0]["sector"]
-    pagina = ruta or (marcas[0]["_url"] if len(marcas) == 1 else None)
-    params = [("utm_source", cfg.get("utm_source") or "comparafranquicias"),
-              ("utm_medium", cfg.get("utm_medium") or "referral"),
-              ("utm_campaign", cfg.get("utm_campaign") or "asesoramiento_inversores"),
-              ("utm_id", cfg.get("utm_id") or ""),
-              ("utm_content", f"{origen}-{cta}"),
-              ("utm_term", ",".join(m["slug"] for m in marcas)),
-              ("cf_v", CONTRATO_VERSION), ("cf_origen", origen), ("cf_cta", cta),
-              ("cf_franquicia", ",".join(m["slug"] for m in marcas)),
-              ("cf_marca", ", ".join(m["nombre"] for m in marcas)),
-              ("cf_sector", sector or ""), ("cf_provincia", provincia or ""),
-              ("cf_url", S.absoluta(pagina) if pagina else "")]
-    q = urlencode([(k, v) for k, v in params if v], quote_via=quote)
+    contenido = (",".join(m["slug"] for m in marcas) if marcas
+                 else "-".join(x for x in (origen, sector, provincia) if x))
+    params = [("utm_source", a.get("utm_source") or "compara_franquicias"),
+              ("utm_medium", a.get("utm_medium") or "referral"),
+              ("utm_campaign", a.get("utm_campaign") or "asesoramiento_inversores"),
+              ("utm_content", contenido),
+              ("franquicia", ", ".join(m["nombre"] for m in marcas)),
+              ("ficha", S.absoluta(marcas[0]["_url"]) if len(marcas) == 1 else "")]
+    q = "&".join(f"{k}={quote(str(v), safe='')}" for k, v in params if v)
     return base + ("&" if "?" in base else "?") + q + (f"#{ancla}" if ancla else "")
 
 
-def enlace_asesoria(S, texto: str, *, clase: str = "btn btn-senal", origen: str, cta: str, f=None,
-                    franquicias=None, sector=None, provincia=None, ruta=None, sr: str = "", externo: bool = True,
+def enlace_asesoria(S, texto: str, *, clase: str = "btn btn-senal", origen: str, ubicacion: str = "", f=None,
+                    franquicias=None, sector=None, provincia=None, sr: str = "", externo: bool = True,
                     extra_attr: str = "") -> str:
-    """Botón o enlace hacia el asesoramiento, marcado para la analítica (data-cta, data-origen…)."""
-    url = url_asesoria(S, origen=origen, cta=cta, f=f, franquicias=franquicias, sector=sector,
-                       provincia=provincia, ruta=ruta)
+    """Botón o enlace hacia el asesoramiento. Lleva lo que lee app.js para el evento click_advisory:
+    data-asesoria (button_location: la posición en la ficha, «tarjeta» o, si no se indica, el tipo de
+    página) y la marca o marcas del enlace (data-franquicia, -nombre y -sector)."""
+    url = url_asesoria(S, origen=origen, f=f, franquicias=franquicias, sector=sector, provincia=provincia)
     if not url:
         return ""
     consultora = esc(S.asesoria.get("nombre") or "")
-    marcas = ",".join(m["slug"] for m in (franquicias or ([f] if f else [])))
-    sector = sector or (f["sector"] if f else "")
-    datos = f' data-cta="{esc(cta)}" data-origen="{esc(origen)}"'
+    marcas = list(franquicias or ([f] if f else []))[:3]
+    datos = f' data-asesoria="{esc(ubicacion or origen)}"'
     if marcas:
-        datos += f' data-franquicia="{esc(marcas)}"'
-    if sector:
-        datos += f' data-sector="{esc(sector)}"'
+        datos += (f' data-franquicia="{esc(",".join(m["slug"] for m in marcas))}"'
+                  f' data-franquicia-nombre="{esc(", ".join(m["nombre"] for m in marcas))}"')
+        sectores = {m["_sector"]["nombre"] for m in marcas}
+        if len(sectores) == 1:
+            datos += f' data-franquicia-sector="{esc(sectores.pop())}"'
     ext = icono("externo", "ico ico-ext") if externo else ""
     # «sr» continúa el texto visible para los lectores de pantalla («Asesoramiento» + « para invertir en…»)
     return (f'<a class="{clase}" href="{esc(url)}" target="_blank" rel="noopener"{datos}{extra_attr}>{texto}{ext}'
             f'<span class="sr">{esc(sr)} (en la web de {consultora}, se abre en otra pestaña)</span></a>')
 
 
-def bloque_asesoria(S, *, origen: str, titulo: str, texto: str, cta: str = "asesoramiento",
+def bloque_asesoria(S, *, origen: str, titulo: str, texto: str, ubicacion: str = "",
                     boton: str = "Solicitar asesoramiento", f=None, franquicias=None, sector=None, provincia=None,
-                    ruta=None, nivel: int = 2, clase: str = "", areas: bool = True, como_funciona: bool = True,
+                    nivel: int = 2, clase: str = "", areas: bool = True, como_funciona: bool = True,
                     extra_attr: str = "") -> str:
     """Bloque que explica el asesoramiento y lleva a la web de la consultora con el contexto de la página."""
-    enlace = enlace_asesoria(S, boton, clase="btn btn-senal", origen=origen, cta=cta, f=f, franquicias=franquicias,
-                             sector=sector, provincia=provincia, ruta=ruta, extra_attr=extra_attr)
+    enlace = enlace_asesoria(S, boton, clase="btn btn-senal", origen=origen, ubicacion=ubicacion, f=f,
+                             franquicias=franquicias, sector=sector, provincia=provincia, extra_attr=extra_attr)
     if not enlace:
         return ""
     consultora = esc(S.asesoria.get("nombre") or "")
@@ -225,9 +223,9 @@ def bloque_asesoria(S, *, origen: str, titulo: str, texto: str, cta: str = "ases
 
 # ── Tarjetas ─────────────────────────────────────────────────────────────
 
-def boton_comparar(f, clase: str = "btn-add") -> str:
+def boton_comparar(f, clase: str = "btn-add", extra: str = "") -> str:
     nombre = esc(f["nombre"])
-    return (f'<button type="button" class="{clase}" data-add="{f["slug"]}" data-nombre="{nombre}" aria-pressed="false">'
+    return (f'<button type="button" class="{clase}" data-add="{f["slug"]}" data-nombre="{nombre}" aria-pressed="false"{extra}>'
             f'{icono("mas", "ico ico-add")}{icono("check", "ico ico-ok")}'
             '<span class="t-off" aria-hidden="true">Comparar</span><span class="t-on" aria-hidden="true">Añadida</span>'
             f'<span class="sr">Comparar {nombre}</span></button>')
@@ -245,7 +243,7 @@ def tarjeta(S, f, nivel: int = 3, nota: str | None = None) -> str:
         nota = "Datos de su web oficial" + (f" · {fecha_corta(f['_consultado'])}" if f["_consultado"] else "")
     alta = f["_alta"].isoformat() if f["_alta"] else ""
     marca_si = lambda v: "1" if v else ""  # noqa: E731
-    accion = enlace_asesoria(S, "Asesoramiento", clase="btn btn-linea btn-sm", origen="tarjeta", cta="asesoramiento",
+    accion = enlace_asesoria(S, "Asesoramiento", clase="btn btn-linea btn-sm", origen="tarjeta",
                              f=f, sr=f" para invertir en {f['nombre']}", externo=False)
     if not accion and f["web"]:
         accion = (f'<a class="btn btn-linea btn-sm" href="{esc(f["web"])}" target="_blank" rel="noopener">Web oficial'
@@ -609,7 +607,6 @@ def globales(S, extra="") -> str:
 
 def config_js(S) -> str:
     form = S.cfg.get("formularios", {})
-    a = S.asesoria
     datos = {
         "base": S.prefijo,
         "dominio": S.dominio,
@@ -618,10 +615,6 @@ def config_js(S) -> str:
         "demo": S.demo,
         "email": S.cfg.get("contacto", {}).get("email", ""),
         "ga4": S.cfg.get("analitica", {}).get("ga4_id", ""),
-        # El navegador arma los enlaces del comparador con el mismo contrato que url_asesoria()
-        "asesoria": {"url": a.get("url", ""), "nombre": a.get("nombre", ""), "v": CONTRATO_VERSION,
-                     "utm_source": a.get("utm_source") or "comparafranquicias", "utm_medium": a.get("utm_medium") or "referral",
-                     "utm_campaign": a.get("utm_campaign") or "asesoramiento_inversores", "utm_id": a.get("utm_id") or ""},
         "sectores": [{"id": s["id"], "nombre": s["nombre"], "url": S.url(s["url"]),
                       "subs": [{"n": x["nombre"], "s": x["slug"]} for x in s["subs"]]}
                      for s in sorted(S.sectores, key=lambda x: x["nombre"])],
