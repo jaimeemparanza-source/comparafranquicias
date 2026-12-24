@@ -46,13 +46,27 @@ Contraste (WCAG AA pide 4,5:1 para texto normal), calculado el 23 de diciembre d
 | Botones | `.btn` + `.btn-senal`, `.btn-marca`, `.btn-linea`, `.btn-claro`, `.btn-sm`, `.btn-bloque` | `.btn-add` (Comparar/Añadida) usa `aria-pressed` |
 | Chips | `.chip`, `.chip--hero`, `.chip-check`, `.activo-chip` | Los filtros activos se pueden quitar uno a uno |
 | Cabecera | `.cabecera`, `.nav`, `.nav-panel--mega`, `.busqueda` | Menús desplegables con hover en escritorio y clic en móvil. El desenfoque va en `::before` para no recortar el menú móvil |
-| Tarjeta de marca | `.tarjeta`, `.monograma`, `.tarjeta-datos`, `.tarjeta-insignias` | Monograma con el color de la marca (`--marca-f`), cifras en filas dato/valor |
+| Tarjeta de marca | `.tarjeta`, `.picto--marca`, `.tarjeta-datos`, `.tarjeta-insignias` | Emblema con el pictograma de la actividad, cifras en filas dato/valor |
 | Filtros | `.filtros`, `.filtros-mas`, `.filtros--abiertos`, `.vacio` | En móvil los filtros se pliegan tras un botón con el número de filtros activos |
 | Ficha | `.ficha-cab`, `.ficha-cifras`, `.ficha-nav-barra`, `.bloque`, `.caja-lead`, `.barra-movil` | Índice fijo bajo la cabecera y barra inferior en móvil |
 | Comparador | `.comparativa`, `.comp-cab`, `.mejor`, `.mejor-tag`, `.interruptor` | En móvil cada fila pasa a columnas por marca con su nombre encima de cada valor |
 | Asesoramiento | `.asesoria`, `.asesoria--compacta`, `.pcab--asesoria`, `.caja-asesoria` (final de la ficha), `.reparto`, `.ley` | Siempre dice quién presta el servicio |
 | Bandeja | `.bandeja` | Selección de marcas para comparar, fija abajo. Ajusta `--bandeja-h` |
 | Avisos | `.toast`, `.modal`, `.cookies` | El aviso de cookies solo existe si hay analítica configurada |
+
+## Emblemas y pictogramas
+
+Las marcas, los sectores y las publicaciones llevan pictogramas propios en lugar de logotipos o de iniciales. Los logotipos reales necesitan autorización para descargarlos y el permiso de cada marca.
+
+- **Origen:** `motor/pictos.py`, con 64 dibujos propios en una rejilla de 24 × 24 y trazo redondeado. No usan ninguna librería de iconos.
+- **Qué pictograma lleva cada cosa:**
+  - cada sector tiene el suyo (`SECTOR`);
+  - cada marca, el de su actividad (`ACTIVIDAD`, por subsector) o, si no hay, el de su sector;
+  - cada publicación, el de su categoría como marca de agua y el de su sector en la esquina.
+- **Color:** cada sector tiene uno (`COLOR`), con contraste AA frente al blanco. Cada marca varía el de su sector según su slug, hasta 10° de tono y un 4 % de luz, para que las marcas de un mismo sector no sean idénticas. La variación también respeta el contraste.
+- **Clases:** `.picto` (48 px), `.picto--mini` (22 px, menú y chips), `.picto--xs` (28 px, tablas), `.picto.sector-cod` (46 px) y `.sector-cod--grande` (68 px) para los sectores, y `.picto--xl` (92 px, 64 px en móvil) en la cabecera de la ficha. El color llega en `--em`.
+- **En el comparador:** el JavaScript pinta los emblemas con `<use>` sobre `assets/img/pictos.svg`. `build.py` genera ese archivo y le añade un `?v=` con su huella.
+- **Accesibilidad:** son decorativos (`aria-hidden`) y el nombre va siempre al lado.
 
 ## Accesibilidad
 

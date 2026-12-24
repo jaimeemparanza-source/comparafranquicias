@@ -1,6 +1,6 @@
 # Estado del proyecto: rediseño de Compara Franquicias
 
-Última actualización: 23 de diciembre de 2026.
+Última actualización: 24 de diciembre de 2026.
 
 ## Objetivo
 
@@ -26,7 +26,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
 | Datos | 91 marcas: 47 con inversión conocida; 23 sectores con marcas y 12 sin marcas (`noindex`) |
-| Enlaces internos | 244 páginas, 0 enlaces rotos, 0 restos de plantilla |
+| Enlaces internos | 245 páginas, 0 enlaces rotos, 0 restos de plantilla (24 de diciembre) |
 | SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 14 títulos de más de 70 caracteres: 13 títulos de artículos y la ficha de Viajes Eroski, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
 | Analítica | GA4 con consentimiento (desde el 21 de diciembre) más los eventos de uso del rediseño, sin datos personales ([docs/analitica.md](docs/analitica.md)) |
@@ -44,6 +44,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 8. **Analítica solo con consentimiento.** GA4 solo se carga si la persona acepta. Lo que se escribe en los buscadores no pasa a la URL si parece un dato personal, porque la URL llega a GA4.
 9. **Cifra y unidad nunca se separan** («54.000 €»).
 10. **Los datos se presentan como investigación propia** (decisión del titular, 23 de diciembre de 2026). La web no enlaza las fuentes ni dice que los datos vengan de las webs de las marcas. Cada ficha indica la fecha de revisión y que las cifras son orientativas y la marca no las ha validado. Lo que falta aparece como «Sin datos». Las fuentes siguen en `datos/franquicias.json` para revisar los datos.
+11. **Emblemas propios en lugar de logotipos** (24 de diciembre de 2026). Cada marca muestra el pictograma de su actividad sobre el color de su sector, y cada sector y cada tipo de publicación tiene el suyo ([sistema de diseño](docs/sistema-de-diseno.md#emblemas-y-pictogramas)). Los logotipos reales siguen pendientes de autorización.
 
 ## Cambios por archivo
 
@@ -55,6 +56,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `motor/ui.py` | Enlace al asesoramiento con los parámetros de `main` (UTM, `franquicia`, `ficha`) también para varias marcas o ninguna, tarjetas, cabecera, pie, `recortar()` y títulos SEO |
 | `motor/sitio.py` | Sinónimos por sector y por actividad, fecha de alta, textos cortos con espacio de no separación |
 | `motor/seo.py`, `motor/imagenes.py` | Datos estructurados de colección y servicio, colores del manifiesto y de las imágenes |
+| `motor/pictos.py` | Nuevo: 64 pictogramas propios, color por sector, tono por marca y el sprite del comparador |
 | `motor/base.py` | `euros()` y `porcentaje()` con espacio de no separación; `unir_unidades()` |
 | `datos/franquicias.json` | Campo `alta` |
 | `datos/servicios.json` | Planes para franquiciadores sin promesas que la web no cumple |
@@ -120,7 +122,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 | Tarea | Qué hace falta |
 | --- | --- |
 | Alojar Inter y Manrope en la propia web | Autorización para descargar las fuentes |
-| Logotipos de las marcas | Descarga y permiso de uso de cada marca |
+| Logotipos de las marcas | Descarga y permiso de uso de cada marca. Mientras tanto, cada marca lleva el pictograma de su actividad |
 | En GA4: marcar `click_advisory` como evento clave y decidir si se desactivan las vistas de página por cambios del historial | Acceso del titular a GA4 ([docs/analitica.md](docs/analitica.md)) |
 | Newsletter | Contratar un servicio |
 | Validación de parámetros y evento `generate_lead` en la landing de IA Franquicias | Cambios en su web, que este proyecto no toca |

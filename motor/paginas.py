@@ -5,7 +5,7 @@ import datetime as dt
 import json
 from urllib.parse import quote
 
-from . import seo, ui
+from . import pictos, seo, ui
 from .base import DIAS, esc, euros, fecha_corta, fecha_larga, miles, minuscula, normalizar, porcentaje, tiempo_lectura
 from .md import markdown
 from .sitio import CATEGORIAS, COLECCIONES, PASOS_UNIRSE, PERFILES, RANGOS, SINONIMOS, sinonimos_sub
@@ -208,8 +208,8 @@ def _comparativa_portada(S, trio) -> str:
              ("Royalty", lambda f: dato(f["_royalty_corto"])),
              ("Locales", lambda f: dato(f["_red_corta"]))]
     cab = "".join(
-        f'<th scope="col"><a href="{S.url(f["_url"])}"><span class="monograma monograma--xs" style="--marca-f:{f["color"]}" aria-hidden="true">'
-        f'{esc(f["_iniciales"])}</span><span>{esc(f["nombre"])}</span></a><span class="hero-comp-sub">{esc(f["_sector"]["corto"])}</span></th>'
+        f'<th scope="col"><a href="{S.url(f["_url"])}">{pictos.emblema(f, "xs")}'
+        f'<span>{esc(f["nombre"])}</span></a><span class="hero-comp-sub">{esc(f["_sector"]["corto"])}</span></th>'
         for f in trio)
     cuerpo = "".join(f'<tr><th scope="row">{t}</th>' + "".join(f"<td>{fn(f)}</td>" for f in trio) + "</tr>" for t, fn in filas)
     url = S.url("/comparador/?f=" + ",".join(f["slug"] for f in trio))
@@ -287,7 +287,7 @@ def inicio(S):
 
     principales = S.sectores_activos[:11]
     tiles = "".join(ui.tile_sector(S, s, detalle=True) for s in principales)
-    tiles += (f'<a class="sector sector--todos" href="{S.url("/sectores/")}"><span class="sector-cod" aria-hidden="true">{icono("lista")}</span>'
+    tiles += (f'<a class="sector sector--todos" href="{S.url("/sectores/")}"><span class="picto sector-cod" style="--em:#4A5A72" aria-hidden="true">{icono("lista")}</span>'
               f'<span class="sector-nombre">Todos los sectores</span><span class="sector-num">{n_sect} con marcas</span></a>')
     sec_sectores = f'''<section class="seccion">
   <div class="contenedor">
@@ -414,7 +414,7 @@ def sector_pagina(S, s):
     datos = (f'<dl class="pcab-datos"><div><dt>Marcas</dt><dd>{n}</dd></div>'
              f'<div><dt>Inversión</dt><dd>{rango or "—"}</dd></div>'
              f'<div><dt>Con inversión conocida</dt><dd>{publican}</dd></div></dl>')
-    extra = f'<div class="pcab-sector"><span class="sector-cod sector-cod--grande" aria-hidden="true">{s["codigo"]}</span>{datos}</div>'
+    extra = f'<div class="pcab-sector">{pictos.sector(s, " sector-cod--grande")}{datos}</div>'
     cab = ui.cabecera_pagina(S, titulo=titulo, eyebrow="Sector", intro=esc(s["intro"]), ruta_migas=m, extra=extra, clase="pcab--sector")
     if n:
         conteo = {}
@@ -473,12 +473,12 @@ def sectores_pagina(S):
         inv = (f'<span class="sc-inv"><span class="sr">Inversión: </span>{rango}</span>' if rango
                else f'<span class="sc-inv">{ui.no_pub("Sin datos de inversión")}</span>')
         tarjetas.append(
-            f'<li><a class="sector-card" href="{S.url(s["url"])}"><span class="sector-cod" aria-hidden="true">{s["codigo"]}</span>'
+            f'<li><a class="sector-card" href="{S.url(s["url"])}">{pictos.sector(s)}'
             f'<span class="sc-cuerpo"><span class="sc-nombre">{esc(s["nombre"])}</span><span class="sc-subs">{esc(subs_txt)}</span></span>'
             f'<span class="sc-datos"><span class="sc-n"><strong>{n}</strong> {"marca" if n == 1 else "marcas"}</span>{inv}</span></a></li>')
     vacios_html = ""
     if vacios:
-        lis = "".join(f"<li><span class=\"chip chip--apagado\">{esc(s['nombre'])}</span></li>" for s in vacios)
+        lis = "".join(f"<li><span class=\"chip chip--apagado chip--picto\">{pictos.mini(s)}{esc(s['nombre'])}</span></li>" for s in vacios)
         vacios_html = _seccion(ui.seccion_cab("Sectores sin marcas todavía", "Los incorporaremos a medida que investiguemos marcas del sector.")
                                + f'<ul class="chips">{lis}</ul>', "seccion--alt")
     desc = (f"Franquicias por sectores en España: {len(activos)} sectores con marcas en el directorio, cuántas franquicias tiene cada uno "
@@ -881,7 +881,7 @@ def ficha_pagina(S, f):
   <div class="contenedor">
     {ui.migas(S, m)}
     <div class="ficha-cab-in">
-      <div class="ficha-logo" aria-hidden="true">{esc(f['_iniciales'])}</div>
+      {pictos.emblema(f, "xl", " ficha-logo")}
       <div class="ficha-titulos">
         <p class="eyebrow"><a href="{S.url(s['url'])}">{esc(s['nombre'])}</a> · {esc(f['subsector'])}</p>
         <h1><span class="ficha-h1-pre">Franquicia </span>{nombre}</h1>
@@ -1573,7 +1573,7 @@ def json_franquicias(S) -> str:
         datos.append({
             "slug": f["slug"], "nombre": f["nombre"], "url": S.url(f["_url"]), "sector": f["sector"],
             "sectorNombre": f["_sector"]["nombre"], "sectorCorto": f["_sector"]["corto"], "subsector": f["subsector"],
-            "sub": f["_sub_slug"], "color": f["color"], "iniciales": f["_iniciales"],
+            "sub": f["_sub_slug"], "color": f["color"], "iniciales": f["_iniciales"], "picto": f["_picto"], "tono": f["_tono"],
             "inversion": f["inversion"], "inversionTxt": inv_txt,
             "canon": f["canon_entrada"], "canonTxt": f["_canon_txt"] or np_m,
             "royaltyTxt": f["royalty"] or np_m, "royaltyNum": f["_royalty_num"], "royaltyPct": f.get("royalty_pct"),

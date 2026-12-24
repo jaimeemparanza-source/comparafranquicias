@@ -19,6 +19,11 @@
 
   function norm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  /* Emblema de una marca: su pictograma (pictos.svg, generado por build.py) sobre el degradado de su color */
+  function emblema(f, tam) {
+    return '<span class="picto picto--marca' + (tam ? " picto--" + tam : "") + '" style="--em:' + esc(f.tono || f.color || "") + '" aria-hidden="true">' +
+      '<svg class="ico" viewBox="0 0 24 24" focusable="false"><use href="' + esc((CFG.pictos || "") + "#p-" + (f.picto || "tienda")) + '"></use></svg></span>';
+  }
   function miles(n) { var s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); return (n < 0 ? "−" : "") + s; }
   function euros(n) { return miles(n) + "\u00a0€"; }
   function pct(n) { return (n < 0 ? "−" : "") + Math.abs(n).toFixed(1).replace(".", ",") + "\u00a0%"; }
@@ -953,7 +958,7 @@
         if (!n) { tabla.innerHTML = '<caption class="sr">Comparativa de franquicias</caption>'; return; }
         var h = '<caption class="sr">Comparativa de ' + esc(listaHumana(fs.map(function (f) { return f.nombre; }))) + "</caption><thead><tr><td></td>";
         fs.forEach(function (f) {
-          h += '<th scope="col" class="comp-col"><div class="comp-cab"><span class="monograma monograma--xs" style="--marca-f:' + esc(f.color) + '" aria-hidden="true">' + esc(f.iniciales) + "</span>" +
+          h += '<th scope="col" class="comp-col"><div class="comp-cab">' + emblema(f, "xs") +
             '<div><a href="' + esc(f.url) + '">' + esc(f.nombre) + "</a><small>" + esc(f.sectorCorto || f.sectorNombre) + "</small></div>" +
             '<button class="icono-boton comp-quitar" type="button" data-quitar="' + esc(f.slug) + '" aria-label="Quitar ' + esc(f.nombre) + ' de la comparativa">' + ICO_X + "</button></div></th>";
         });

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import shutil
 import sys
 import time
@@ -20,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from motor import imagenes, paginas, seo, ui  # noqa: E402
+from motor import imagenes, paginas, pictos, seo, ui  # noqa: E402
 from motor.base import RAIZ, escribir, fecha_larga  # noqa: E402
 from motor.sitio import Sitio  # noqa: E402
 
@@ -59,6 +60,9 @@ def main() -> int:
     shutil.copyfile(estaticos / "img" / "favicon.svg", salida / "favicon.svg")
     S.version_css = ui.version(estaticos / "css" / "estilos.css")
     S.version_js = ui.version(estaticos / "js" / "app.js")
+    sprite = pictos.sprite()
+    escribir(salida / "assets" / "img" / "pictos.svg", sprite)
+    S.url_pictos = f"{S.url('/assets/img/pictos.svg')}?v={hashlib.sha1(sprite.encode()).hexdigest()[:10]}"
     S.og = imagenes.imagenes_publicaciones(S, salida / "og")
 
     lista = paginas.todas(S)

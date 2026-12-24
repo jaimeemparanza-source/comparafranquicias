@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from .base import RAIZ, ahora_madrid, euros, iniciales, leer_json, miles, normalizar, porcentaje, slug, unir_unidades
+from . import pictos
 from .md import front_matter
 
 CATEGORIAS = {
@@ -187,6 +188,8 @@ class Sitio:
         for s in self.sectores:
             s["subs"] = [{"nombre": n, "slug": slug(n)} for n in s["subsectores"]]
             s["marcas"] = [f for f in self.franquicias if f["sector"] == s["id"]]
+            s["_picto"] = pictos.picto_sector(s["id"])
+            s["_color"] = pictos.color_sector(s)
             invs = [f["inversion"] for f in s["marcas"] if f["inversion"] is not None]
             s["inv_min"] = min(invs) if invs else None
             s["inv_max"] = max(invs) if invs else None
@@ -228,6 +231,8 @@ class Sitio:
             f["_sector"] = s
             f["_url"] = f"{s['url']}{f['slug']}/"
             f["_iniciales"] = iniciales(f["nombre"])
+            f["_picto"] = pictos.picto_marca(f)
+            f["_tono"] = pictos.tono_marca(f)
             f["_sub_slug"] = slug(f["subsector"])
             f["_anios"] = self.anio - f["fundacion"] if f["fundacion"] else None
             f["_internacional"] = bool(f.get("internacional")) or f["pais"] not in (None, "España")

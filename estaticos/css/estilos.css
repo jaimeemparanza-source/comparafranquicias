@@ -233,6 +233,8 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .chip[aria-pressed="true"] { background: var(--btn-marca); border-color: var(--btn-marca); color: #fff; }
 .chip[aria-pressed="true"] span { color: rgb(255 255 255 / 0.75); }
 .chip--apagado { color: var(--texto-3); background: transparent; border-style: dashed; cursor: default; }
+.chip .picto { color: #fff; font-size: inherit; }
+.chip--picto { padding-left: 0.35rem; }
 .chips--filtro { margin-bottom: 1.25rem; }
 .chip-estado { font-size: 0.8rem; font-weight: 600; color: var(--verde); white-space: nowrap; }
 .insignia {
@@ -292,8 +294,9 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .mega-titulo { font: 700 0.72rem/1.3 var(--fuente); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-3); margin: 0.25rem 0 0.35rem; }
 .mega-texto { font-size: 0.875rem; color: var(--texto-2); margin: 0 0 0.5rem; }
 .mega-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.1rem 0.75rem; }
-.mega-lista a { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.55rem; border-radius: 6px; color: var(--texto); text-decoration: none; font-size: 0.9rem; }
+.mega-lista a { display: flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.55rem; border-radius: 6px; color: var(--texto); text-decoration: none; font-size: 0.9rem; }
 .mega-lista a:hover { background: var(--superficie-2); color: var(--enlace); }
+.mega-nombre { flex: 1; min-width: 0; }
 .mega-num { color: var(--texto-3); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .mega-rangos { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.05rem; width: 100%; }
 .mega-rangos a { display: block; padding: 0.3rem 0.5rem; border-radius: 6px; color: var(--texto); text-decoration: none; font-size: 0.9rem; }
@@ -485,9 +488,9 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .sector-desde { color: var(--texto-2); }
 .sector--vacio { opacity: 0.7; }
 .sector--todos { background: var(--superficie-2); border-style: dashed; }
-.sector-cod { display: inline-grid; place-items: center; min-width: 46px; height: 46px; padding: 0 0.4rem; border-radius: var(--radio-sm); background: var(--btn-marca); color: #fff; font: 800 0.78rem/1 var(--fuente-titulos); letter-spacing: 0.06em; }
-.sector-cod .ico { width: 1.25rem; height: 1.25rem; }
-.sector-cod--grande { min-width: 64px; height: 64px; font-size: 1rem; border-radius: var(--radio); }
+.picto.sector-cod { width: 46px; height: 46px; border-radius: 13px; }
+.picto.sector-cod--grande { width: 68px; height: 68px; border-radius: 19px; }
+.picto.sector-cod--grande .ico { stroke-width: 1.6; }
 
 .sectores-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0.85rem; }
 .sector-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.1rem 1.2rem; border-radius: var(--radio-lg); background: var(--superficie); border: 1px solid var(--borde); color: var(--texto); text-decoration: none; box-shadow: var(--sombra-1); height: 100%; }
@@ -530,14 +533,28 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 /* ── 8. Tarjetas de franquicia ────────────────────────────────────────── */
 .rejilla { display: grid; gap: 1rem; }
 .rejilla--tarjetas { grid-template-columns: repeat(auto-fill, minmax(282px, 1fr)); }
-.monograma {
-  display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: var(--radio);
-  background: color-mix(in srgb, var(--marca-f, var(--senal)) 14%, var(--superficie));
-  color: color-mix(in srgb, var(--marca-f, var(--senal)) 78%, var(--texto));
-  border: 1px solid color-mix(in srgb, var(--marca-f, var(--senal)) 28%, transparent);
-  font: 800 0.95rem/1 var(--fuente-titulos); letter-spacing: 0.02em;
+/* Emblemas: pictograma propio (motor/pictos.py) sobre el degradado del color de la marca o del sector.
+   Sustituyen a los logotipos, que exigen el permiso de cada marca. Son decorativos: el nombre va siempre al lado. */
+.picto {
+  --em: var(--marca-f, var(--senal));
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px;
+  color: #fff; isolation: isolate;
+  background: var(--em);
+  background:
+    radial-gradient(120% 85% at 15% 0%, rgb(255 255 255 / 0.26), transparent 60%),
+    linear-gradient(150deg, color-mix(in oklab, var(--em) 84%, #fff) 0%, var(--em) 50%, color-mix(in oklab, var(--em) 76%, #000) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 -2px 0 rgb(0 0 0 / 0.12), 0 8px 18px -10px color-mix(in srgb, var(--em) 85%, #000);
 }
-.monograma--xs { width: 26px; height: 26px; border-radius: 7px; font-size: 0.66rem; }
+.picto .ico { width: 56%; height: 56%; stroke-width: 1.7; vertical-align: 0; }
+.picto--xs { width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+.picto--xs .ico { width: 64%; height: 64%; stroke-width: 2; }
+.picto--mini { width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+.picto--mini .ico { width: 66%; height: 66%; stroke-width: 2.1; }
+.picto--xl { width: 92px; height: 92px; border-radius: 26px; }
+.picto--xl .ico { stroke-width: 1.5; }
+.tarjeta .picto--marca { transition: transform 0.2s; }
+.tarjeta:hover .picto--marca { transform: translateY(-2px) rotate(-3deg); }
+@media (prefers-reduced-motion: reduce) { .tarjeta:hover .picto--marca { transform: none; } }
 .tarjeta {
   display: flex; flex-direction: column; gap: 0.85rem; padding: 1.15rem; border-radius: var(--radio-lg);
   background: var(--superficie); border: 1px solid var(--borde); box-shadow: var(--sombra-1); transition: border-color 0.15s, box-shadow 0.15s;
@@ -655,11 +672,6 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 /* ── 11. Ficha de franquicia ──────────────────────────────────────────── */
 .ficha-cab { background: var(--superficie); border-top: 4px solid var(--marca-f, var(--senal)); border-bottom: 1px solid var(--borde); padding: 1.5rem 0 1.75rem; }
 .ficha-cab-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem 1.75rem; align-items: start; }
-.ficha-logo {
-  display: grid; place-items: center; width: 84px; height: 84px; border-radius: var(--radio-lg);
-  background: color-mix(in srgb, var(--marca-f) 13%, var(--superficie)); color: color-mix(in srgb, var(--marca-f) 78%, var(--texto));
-  border: 1px solid color-mix(in srgb, var(--marca-f) 28%, transparent); font: 800 1.6rem/1 var(--fuente-titulos);
-}
 .ficha-titulos h1 { font-size: clamp(1.9rem, 1.3rem + 2.3vw, 3rem); letter-spacing: -0.03em; margin: 0 0 0.4rem; }
 .ficha-h1-pre { display: block; font: 700 0.8rem/1.4 var(--fuente); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-3); }
 .ficha-lema { font-size: 1.08rem; color: var(--texto-2); margin: 0 0 0.75rem; max-width: 60ch; }
@@ -675,7 +687,7 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .cifra-fuente dd span { display: block; color: var(--texto-3); font-weight: 400; font-size: 0.8rem; }
 @media (max-width: 1000px) { .ficha-cab-in { grid-template-columns: auto minmax(0, 1fr); } .ficha-acciones { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: center; } }
 @media (max-width: 900px) { .ficha-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ficha-cifras > div { border-top: 1px solid var(--borde); } .ficha-cifras > div:nth-child(-n+2) { border-top: 0; } .ficha-cifras > div:nth-child(odd) { border-left: 0; } .cifra-fuente { grid-column: 1 / -1; border-left: 0 !important; } }
-@media (max-width: 560px) { .ficha-logo { width: 60px; height: 60px; font-size: 1.15rem; } .ficha-cab-in { gap: 1rem; } }
+@media (max-width: 560px) { .picto.ficha-logo { width: 64px; height: 64px; border-radius: 19px; } .ficha-cab-in { gap: 1rem; } }
 
 .ficha-nav-barra { position: sticky; top: var(--cabecera-h); z-index: 40; background: var(--cabecera-fondo); border-bottom: 1px solid var(--borde); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .ficha-nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
@@ -800,7 +812,7 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
   .comparativa thead td { display: none; }
   .comparativa thead th { display: block; padding: 0.7rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
   .comp-col { min-width: 0; }
-  /* La cruz va arriba a la derecha, en la fila del monograma: el nombre tiene todo el ancho debajo */
+  /* La cruz va arriba a la derecha, en la fila del emblema: el nombre tiene todo el ancho debajo */
   .comp-cab { grid-template-columns: 1fr; gap: 0.35rem; position: relative; }
   .comp-cab a { font-size: 0.9rem; overflow-wrap: break-word; hyphens: auto; }
   .comp-cab small { display: none; }
@@ -869,7 +881,9 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .cubierta--entrevistas { background: linear-gradient(135deg, #172554, #3b82f6); }
 .cubierta--historias { background: linear-gradient(135deg, #0c4a6e, #0ea5e9); }
 .cubierta-cat { font: 700 0.7rem/1.2 var(--fuente); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; position: relative; z-index: 1; }
-.cubierta-cod { position: absolute; top: 0.9rem; right: 1rem; z-index: 1; font: 800 0.72rem/1 var(--fuente-titulos); letter-spacing: 0.08em; padding: 0.3rem 0.45rem; border-radius: 6px; background: rgb(255 255 255 / 0.16); }
+.cubierta-cod { position: absolute; top: 0.85rem; right: 0.9rem; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgb(255 255 255 / 0.16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+.cubierta-cod .ico { width: 17px; height: 17px; stroke-width: 2; vertical-align: 0; }
+.cubierta-picto { position: absolute; right: -6%; bottom: -16%; width: 56%; height: auto; aspect-ratio: 1; opacity: 0.14; stroke-width: 1.3; pointer-events: none; }
 .cubierta-dest { position: relative; z-index: 1; font: 800 clamp(1.3rem, 1rem + 1.4vw, 2rem)/1.05 var(--fuente-titulos); letter-spacing: -0.02em; max-width: 14ch; }
 .cubierta-fecha { position: relative; z-index: 1; font-size: 0.75rem; opacity: 0.8; }
 .post { display: grid; gap: 0.85rem; align-content: start; }

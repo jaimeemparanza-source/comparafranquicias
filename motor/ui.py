@@ -6,6 +6,7 @@ import json
 from urllib.parse import quote
 
 from .base import esc, euros, fecha_corta
+from . import pictos
 from .sitio import CATEGORIAS, COLECCIONES, RANGOS
 
 
@@ -252,7 +253,7 @@ def tarjeta(S, f, nivel: int = 3, nota: str | None = None) -> str:
     ins_html = f'<p class="tarjeta-insignias">{"".join(ins)}</p>' if ins else ""
     return f'''<article class="tarjeta" data-slug="{f['slug']}" data-sector="{f['sector']}" data-subsector="{f['_sub_slug']}" data-inversion="{inv}" data-establecimientos="{locales}" data-perfiles="{perfiles}" data-nombre="{nombre}" data-texto="{esc(f['_texto'])}" data-alta="{alta}" data-sinlocal="{marca_si(f['_sin_local'])}" data-sincanon="{marca_si(f['canon_entrada'] == 0)}" data-sinroyalty="{marca_si(f['_sin_royalty'])}" data-internacional="{marca_si(f['_internacional'])}" style="--marca-f:{f['color']}">
   <div class="tarjeta-cab">
-    <span class="monograma" aria-hidden="true">{esc(f['_iniciales'])}</span>
+    {pictos.emblema(f)}
     <div class="tarjeta-tit">
       <h{nivel} class="tarjeta-nombre"><a href="{url}">{nombre}</a></h{nivel}>
       <p class="tarjeta-sub">{esc(f['subsector'])} · {esc(s['corto'])}</p>
@@ -282,9 +283,10 @@ def rejilla(S, lista, extra_clase="", notas=None) -> str:
 
 def cubierta(S, p) -> str:
     cat = CATEGORIAS[p["categoria"]]
-    codigo = S.sector[p["sector"]]["codigo"] if p["sector"] else ""
-    cod = f'<span class="cubierta-cod">{codigo}</span>' if codigo else ""
-    return (f'<span class="cubierta cubierta--{p["categoria"]}" aria-hidden="true">'
+    sec = S.sector[p["sector"]] if p["sector"] else None
+    cod = f'<span class="cubierta-cod">{pictos.svg(sec["_picto"])}</span>' if sec else ""
+    fondo = pictos.svg(pictos.CATEGORIA.get(p["categoria"], "periodico"), "ico cubierta-picto")
+    return (f'<span class="cubierta cubierta--{p["categoria"]}" aria-hidden="true">{fondo}'
             f'<span class="cubierta-cat">{cat["singular"]}</span>{cod}'
             f'<span class="cubierta-dest">{esc(p["destacado"])}</span>'
             f'<span class="cubierta-fecha">{fecha_corta(p["fecha"])}</span></span>')
@@ -315,7 +317,7 @@ def tile_sector(S, s, detalle: bool = False) -> str:
     if detalle and s.get("inv_min") is not None:
         desde = f'<span class="sector-desde">Desde {euros(s["inv_min"])}</span>'
     return (f'<a class="sector{vacio}" href="{S.url(s["url"])}">'
-            f'<span class="sector-cod" aria-hidden="true">{s["codigo"]}</span>'
+            f'{pictos.sector(s)}'
             f'<span class="sector-nombre">{esc(s["nombre"])}</span>'
             f'<span class="sector-num">{cuenta}</span>{desde}</a>')
 
@@ -465,7 +467,7 @@ def _menu(S) -> str:
              f'<p class="mega-titulo">Más formas de buscar</p><ul class="mega-rangos">{mas}</ul>'
              f'<a class="btn btn-marca btn-sm" href="{S.url("/franquicias/")}">Ver las {total} franquicias</a></div></div>')
     lis = "".join(
-        f'<li><a href="{S.url(s["url"])}"><span>{esc(s["nombre"])}</span><span class="mega-num">{len(s["marcas"])}</span></a></li>'
+        f'<li><a href="{S.url(s["url"])}">{pictos.mini(s)}<span class="mega-nombre">{esc(s["nombre"])}</span><span class="mega-num">{len(s["marcas"])}</span></a></li>'
         for s in S.sectores_activos)
     sectores = (f'<div class="mega"><div><p class="mega-titulo">Sectores con marcas en el directorio</p><ul class="mega-lista">{lis}</ul></div>'
                 f'<div class="mega-lado"><p class="mega-titulo">{len(S.sectores)} sectores</p>'
@@ -615,6 +617,7 @@ def config_js(S) -> str:
         "demo": S.demo,
         "email": S.cfg.get("contacto", {}).get("email", ""),
         "ga4": S.cfg.get("analitica", {}).get("ga4_id", ""),
+        "pictos": getattr(S, "url_pictos", ""),
         "sectores": [{"id": s["id"], "nombre": s["nombre"], "url": S.url(s["url"]),
                       "subs": [{"n": x["nombre"], "s": x["slug"]} for x in s["subs"]]}
                      for s in sorted(S.sectores, key=lambda x: x["nombre"])],
