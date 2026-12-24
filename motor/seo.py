@@ -93,6 +93,8 @@ def ficha(S, f) -> dict:
     marca = {"@type": "Organization", "name": f["nombre"]}
     if f.get("web"):
         marca["url"] = f["web"]
+    if f.get("_logo"):
+        marca["logo"] = f["_logo"]["abs"]
     if f.get("fundacion"):
         marca["foundingDate"] = str(f["fundacion"])
     if f.get("empresa"):

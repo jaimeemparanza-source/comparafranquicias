@@ -74,6 +74,7 @@ Dentro del texto se pueden insertar listas calculadas con los datos del director
 - En los textos de las fichas no se escribe «según su web», «su página» ni «no publica»: se usa «no tenemos el dato» o «hemos encontrado». Las afirmaciones de la marca sobre ventas, márgenes, plazos o tamaño de red mantienen «según la marca», para no presentarlas como datos propios.
 - Si la marca no publica un dato, se deja en `null` y la web muestra «Sin datos». Nunca se estima ni se completa con otras fuentes.
 - `alta` es la fecha en que la marca entró en el directorio.
+- El logotipo de cada marca está en `estaticos/logos/` y su origen (URL y fecha) en `datos/logos.json`. Sale de la web oficial de la marca o de su grupo y no se retoca. Sin entrada en `datos/logos.json`, la marca muestra el pictograma de su actividad ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)).
 
 Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/provincias.json`, `datos/servicios.json` (planes para franquiciadores, con precio «A consultar») y `datos/faqs.json`.
 

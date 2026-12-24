@@ -19,8 +19,18 @@
 
   function norm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  /* Emblema de una marca: su pictograma (pictos.svg, generado por build.py) sobre el degradado de su color */
+  /* Logotipo oficial de la marca si lo tenemos; si no, su emblema: el pictograma (pictos.svg, generado por
+     build.py) sobre el degradado de su color */
   function emblema(f, tam) {
+    if (f.logo) {
+      var w = f.logoW | 0 || 1, h = f.logoH | 0 || 1;
+      var forma = w > h * 1.3 ? "ancho" : (h > w * 1.3 ? "alto" : "cuadrado");
+      /* --r y --nh: la CSS fija el tamaño antes de que cargue la imagen (igual que motor/pictos.py: logo) */
+      return '<span class="marca-logo marca-logo--' + forma + (tam ? " marca-logo--" + tam : "") + '"' +
+        (f.logoFondo ? ' style="--logo-fondo:' + esc(f.logoFondo) + '"' : "") + ' aria-hidden="true"><img src="' +
+        esc(f.logo) + '" alt="" width="' + w + '" height="' + h + '" style="--r:' + (w / h).toFixed(4) + ';--nh:' + h +
+        'px" loading="lazy" decoding="async"></span>';
+    }
     return '<span class="picto picto--marca' + (tam ? " picto--" + tam : "") + '" style="--em:' + esc(f.tono || f.color || "") + '" aria-hidden="true">' +
       '<svg class="ico" viewBox="0 0 24 24" focusable="false"><use href="' + esc((CFG.pictos || "") + "#p-" + (f.picto || "tienda")) + '"></use></svg></span>';
   }

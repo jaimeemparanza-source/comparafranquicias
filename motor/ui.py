@@ -252,8 +252,8 @@ def tarjeta(S, f, nivel: int = 3, nota: str | None = None) -> str:
     ins = insignias(f, 3)
     ins_html = f'<p class="tarjeta-insignias">{"".join(ins)}</p>' if ins else ""
     return f'''<article class="tarjeta" data-slug="{f['slug']}" data-sector="{f['sector']}" data-subsector="{f['_sub_slug']}" data-inversion="{inv}" data-establecimientos="{locales}" data-perfiles="{perfiles}" data-nombre="{nombre}" data-texto="{esc(f['_texto'])}" data-alta="{alta}" data-sinlocal="{marca_si(f['_sin_local'])}" data-sincanon="{marca_si(f['canon_entrada'] == 0)}" data-sinroyalty="{marca_si(f['_sin_royalty'])}" data-internacional="{marca_si(f['_internacional'])}" style="--marca-f:{f['color']}">
+  <a class="tarjeta-logo" href="{url}" tabindex="-1" aria-hidden="true">{pictos.logo(f, " marca-logo--tarjeta") or pictos.emblema(f)}</a>
   <div class="tarjeta-cab">
-    {pictos.emblema(f)}
     <div class="tarjeta-tit">
       <h{nivel} class="tarjeta-nombre"><a href="{url}">{nombre}</a></h{nivel}>
       <p class="tarjeta-sub">{esc(f['subsector'])} · {esc(s['corto'])}</p>
@@ -560,7 +560,7 @@ def pie(S) -> str:
     </nav>
   </div>
   <div class="pie-legal"><div class="contenedor pie-legal-in">
-    <p>© {S.anio} {esc(S.nombre)}</p>
+    <p>© {S.anio} {esc(S.nombre)}. Las marcas y logotipos de las franquicias pertenecen a sus titulares.</p>
     <ul>
       <li><a href="{S.url('/aviso-legal/')}">Aviso legal</a></li>
       <li><a href="{S.url('/politica-de-privacidad/')}">Privacidad</a></li>

@@ -1,8 +1,8 @@
-"""Pictogramas propios de Compara Franquicias: emblema de cada marca y de cada sector.
+"""Logotipos de las marcas y pictogramas propios de Compara Franquicias.
 
-No hay logotipos de las marcas: usarlos exige descargarlos y el permiso de cada una. Cada marca lleva el
-pictograma de su actividad sobre un degradado de su color, y cada sector el suyo. Todos los dibujos son
-propios, en una rejilla de 24 × 24 con trazo redondeado, como el resto de iconos de la web (ui.ICONOS).
+Cada marca muestra su logotipo o icono oficial (estaticos/logos, con su origen en datos/logos.json). Si no lo
+tenemos, lleva el pictograma de su actividad sobre un degradado de su color; cada sector lleva el suyo. Los
+pictogramas son propios, en una rejilla de 24 × 24 con trazo redondeado, como el resto de iconos (ui.ICONOS).
 """
 from __future__ import annotations
 
@@ -236,6 +236,30 @@ def emblema(f, tam: str = "", extra: str = "") -> str:
     """Emblema de una marca: su pictograma sobre el degradado de su color. Es decorativo: el nombre va al lado."""
     mod = f" picto--{tam}" if tam else ""
     return f'<span class="picto picto--marca{mod}{extra}" style="--em:{f["_tono"]}" aria-hidden="true">{svg(f["_picto"])}</span>'
+
+
+def logo(f, extra: str = "", diferida: bool = True) -> str:
+    """Logotipo oficial de la marca, sin deformarlo, sobre una placa blanca (o sobre su color si el logotipo es
+    blanco). Es decorativo: el nombre va siempre al lado. Vacío si no lo tenemos.
+    --r (proporción) y --nh (altura natural) dejan a la CSS fijar su tamaño antes de que cargue la imagen.
+    diferida=False para el que se ve nada más abrir la página (cabecera de la ficha)."""
+    info = f.get("_logo")
+    if not info:
+        return ""
+    ancho, alto = info["ancho"], info["alto"]
+    forma = "ancho" if ancho > alto * 1.3 else ("alto" if alto > ancho * 1.3 else "cuadrado")
+    estilo = f' style="--logo-fondo:{info["fondo"]}"' if info.get("fondo") else ""
+    carga = ' loading="lazy"' if diferida else ""
+    return (f'<span class="marca-logo marca-logo--{forma}{extra}"{estilo} aria-hidden="true">'
+            f'<img src="{info["url"]}" alt="" width="{ancho}" height="{alto}" style="--r:{ancho / alto:.4f};'
+            f'--nh:{alto}px"{carga} decoding="async"></span>')
+
+
+def marca(f, tam: str = "", extra: str = "", diferida: bool = True) -> str:
+    """Logotipo de la marca si lo tenemos; si no, su emblema. tam: "", "xs" o "xl"."""
+    if f.get("_logo"):
+        return logo(f, (f" marca-logo--{tam}" if tam else "") + extra, diferida)
+    return emblema(f, tam, extra)
 
 
 def sector(s, extra: str = "") -> str:

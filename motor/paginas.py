@@ -208,7 +208,7 @@ def _comparativa_portada(S, trio) -> str:
              ("Royalty", lambda f: dato(f["_royalty_corto"])),
              ("Locales", lambda f: dato(f["_red_corta"]))]
     cab = "".join(
-        f'<th scope="col"><a href="{S.url(f["_url"])}">{pictos.emblema(f, "xs")}'
+        f'<th scope="col"><a href="{S.url(f["_url"])}">{pictos.marca(f, "xs")}'
         f'<span>{esc(f["nombre"])}</span></a><span class="hero-comp-sub">{esc(f["_sector"]["corto"])}</span></th>'
         for f in trio)
     cuerpo = "".join(f'<tr><th scope="row">{t}</th>' + "".join(f"<td>{fn(f)}</td>" for f in trio) + "</tr>" for t, fn in filas)
@@ -881,7 +881,7 @@ def ficha_pagina(S, f):
   <div class="contenedor">
     {ui.migas(S, m)}
     <div class="ficha-cab-in">
-      {pictos.emblema(f, "xl", " ficha-logo")}
+      {pictos.marca(f, "xl", " ficha-logo", diferida=False)}
       <div class="ficha-titulos">
         <p class="eyebrow"><a href="{S.url(s['url'])}">{esc(s['nombre'])}</a> · {esc(f['subsector'])}</p>
         <h1><span class="ficha-h1-pre">Franquicia </span>{nombre}</h1>
@@ -1574,6 +1574,8 @@ def json_franquicias(S) -> str:
             "slug": f["slug"], "nombre": f["nombre"], "url": S.url(f["_url"]), "sector": f["sector"],
             "sectorNombre": f["_sector"]["nombre"], "sectorCorto": f["_sector"]["corto"], "subsector": f["subsector"],
             "sub": f["_sub_slug"], "color": f["color"], "iniciales": f["_iniciales"], "picto": f["_picto"], "tono": f["_tono"],
+            "logo": f["_logo"]["url"] if f["_logo"] else "", "logoW": f["_logo"]["ancho"] if f["_logo"] else 0,
+            "logoH": f["_logo"]["alto"] if f["_logo"] else 0, "logoFondo": (f["_logo"] or {}).get("fondo") or "",
             "inversion": f["inversion"], "inversionTxt": inv_txt,
             "canon": f["canon_entrada"], "canonTxt": f["_canon_txt"] or np_m,
             "royaltyTxt": f["royalty"] or np_m, "royaltyNum": f["_royalty_num"], "royaltyPct": f.get("royalty_pct"),

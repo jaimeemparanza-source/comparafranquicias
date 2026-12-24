@@ -56,7 +56,7 @@ Contraste (WCAG AA pide 4,5:1 para texto normal), calculado el 23 de diciembre d
 
 ## Emblemas y pictogramas
 
-Las marcas, los sectores y las publicaciones llevan pictogramas propios en lugar de logotipos o de iniciales. Los logotipos reales necesitan autorización para descargarlos y el permiso de cada marca.
+Los sectores y las publicaciones llevan pictogramas propios. Las marcas llevan su logotipo oficial ([abajo](#logotipos-de-las-marcas)) y, si no lo tenemos, el pictograma de su actividad.
 
 - **Origen:** `motor/pictos.py`, con 64 dibujos propios en una rejilla de 24 × 24 y trazo redondeado. No usan ninguna librería de iconos.
 - **Qué pictograma lleva cada cosa:**
@@ -67,6 +67,18 @@ Las marcas, los sectores y las publicaciones llevan pictogramas propios en lugar
 - **Clases:** `.picto` (48 px), `.picto--mini` (22 px, menú y chips), `.picto--xs` (28 px, tablas), `.picto.sector-cod` (46 px) y `.sector-cod--grande` (68 px) para los sectores, y `.picto--xl` (92 px, 64 px en móvil) en la cabecera de la ficha. El color llega en `--em`.
 - **En el comparador:** el JavaScript pinta los emblemas con `<use>` sobre `assets/img/pictos.svg`. `build.py` genera ese archivo y le añade un `?v=` con su huella.
 - **Accesibilidad:** son decorativos (`aria-hidden`) y el nombre va siempre al lado.
+
+## Logotipos de las marcas
+
+Desde el 24 de diciembre de 2026, a petición del titular, cada marca muestra su logotipo o icono oficial antes de abrir la ficha (tarjetas), en la cabecera de la ficha, en la tabla de la portada y en el comparador.
+
+- **Origen:** la web oficial de la marca o la de su grupo, nunca un directorio. `datos/logos.json` guarda, por slug, el archivo, su tamaño, la URL de la que se tomó (`fuente`) y la fecha (`consultado`). La web no muestra la fuente.
+- **Archivos:** `estaticos/logos/<slug>.<ext>` (PNG, JPEG, WebP o SVG), que se publican en `/assets/logos/` con `?v=` y su huella. Los SVG no llevan scripts, eventos ni referencias externas. A los SVG solo se les ajusta el tamaño declarado para que llenen la placa, y los PNG muy grandes se reducen sin deformarlos.
+- **Placa:** `.marca-logo`, blanca en los dos temas, o del color de `fondo` si el logotipo es blanco. Forma `--ancho`, `--alto` o `--cuadrado` según la proporción. Tamaños: `--xs` (30 px, tablas y comparador), `--tarjeta` (64 px), `--xl` (92 px, 64 px en móvil, cabecera de la ficha).
+- **Sin saltos al cargar:** `pictos.logo` y `app.js` ponen en la imagen su proporción (`--r`) y su altura natural (`--nh`). La CSS calcula el tamaño antes de que llegue la imagen y nunca amplía un icono pequeño por encima de su tamaño real.
+- **Carga:** diferida (`loading="lazy"`) salvo en la cabecera de la ficha, que se ve nada más abrir la página.
+- **Accesibilidad:** el logotipo es decorativo (`alt=""` y `aria-hidden`), porque el nombre de la marca va siempre al lado.
+- **Retirar uno:** borrar su entrada de `datos/logos.json` y su archivo. La marca vuelve a su pictograma.
 
 ## Accesibilidad
 

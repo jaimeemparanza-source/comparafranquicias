@@ -19,6 +19,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 - **Fusión con `main`:** antes de publicar, `main` tenía dos commits del 21 de diciembre: GA4 con Consent Mode v2 y el bloque «¿Quieres saber más sobre esta franquicia?» al final de cada ficha. Se conservaron enteros. El rediseño adoptó sus parámetros de enlace, que la landing de IA Franquicias ya lee, y sus eventos de GA4. Los suyos propios (`cf_*` en la URL) se descartaron para no tener dos contratos.
 - **Punto de recuperación:** la web anterior a la publicación es el commit `1710779` de `main`, que ya tenía GA4 y el bloque final. Para volver a ella sin perder historial, hay que ejecutar `git revert -m 2 0601542` en `main` y subirlo. La etiqueta local `antes-del-rediseno` (`1be88f2`) es anterior incluso a esos dos commits.
 - **100 marcas nuevas, publicadas el 24 de diciembre de 2026** con autorización del titular (commit `d62125a`), investigadas con el mismo método que las 91 anteriores y repartidas por todos los sectores.
+- **Logotipos oficiales (24 de diciembre de 2026, a petición del titular), sin publicar:** 187 de las 191 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. Están en la rama `logos-y-100-marcas-mas`. Las otras 4 (Folder, Charter, Viajes Eroski y Tim Hortons) siguen con su pictograma porque su web no se pudo leer.
 - **Construcción:** 345 páginas en unos 4 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
@@ -45,7 +46,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 8. **Analítica solo con consentimiento.** GA4 solo se carga si la persona acepta. Lo que se escribe en los buscadores no pasa a la URL si parece un dato personal, porque la URL llega a GA4.
 9. **Cifra y unidad nunca se separan** («54.000 €»).
 10. **Los datos se presentan como investigación propia** (decisión del titular, 23 de diciembre de 2026). La web no enlaza las fuentes ni dice que los datos vengan de las webs de las marcas. Cada ficha indica la fecha de revisión y que las cifras son orientativas y la marca no las ha validado. Lo que falta aparece como «Sin datos». Las fuentes siguen en `datos/franquicias.json` para revisar los datos.
-11. **Emblemas propios en lugar de logotipos** (24 de diciembre de 2026). Cada marca muestra el pictograma de su actividad sobre el color de su sector, y cada sector y cada tipo de publicación tiene el suyo ([sistema de diseño](docs/sistema-de-diseno.md#emblemas-y-pictogramas)). Los logotipos reales siguen pendientes de autorización.
+11. **Logotipo oficial de cada marca** (pedido del titular el 24 de diciembre de 2026). Cada marca muestra el logotipo o icono que publica en su propia web (o en la de su grupo), sin retocarlo, sobre una placa blanca o sobre su color si el logotipo es blanco. Si no lo tenemos, lleva el pictograma de su actividad. Los sectores y las publicaciones siguen con sus pictogramas propios ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)). El aviso legal y el pie indican que las marcas y los logotipos pertenecen a sus titulares. Si una marca pide que se retire el suyo, se borra su entrada de `datos/logos.json` y su archivo de `estaticos/logos/`.
 
 ## Cambios por archivo
 
@@ -57,7 +58,8 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `motor/ui.py` | Enlace al asesoramiento con los parámetros de `main` (UTM, `franquicia`, `ficha`) también para varias marcas o ninguna, tarjetas, cabecera, pie, `recortar()` y títulos SEO |
 | `motor/sitio.py` | Sinónimos por sector y por actividad, fecha de alta, textos cortos con espacio de no separación |
 | `motor/seo.py`, `motor/imagenes.py` | Datos estructurados de colección y servicio, colores del manifiesto y de las imágenes |
-| `motor/pictos.py` | Nuevo: 64 pictogramas propios, color por sector, tono por marca y el sprite del comparador. Pictograma para las actividades de las marcas nuevas |
+| `motor/pictos.py` | Nuevo: 64 pictogramas propios, color por sector, tono por marca y el sprite del comparador. Pictograma para las actividades de las marcas nuevas. `logo()` y `marca()` pintan el logotipo oficial y, si falta, el emblema |
+| `datos/logos.json`, `estaticos/logos/` | Nuevos: el logotipo de cada marca, con la URL de la que se tomó y la fecha |
 | `motor/base.py` | `euros()` y `porcentaje()` con espacio de no separación; `unir_unidades()` |
 | `datos/franquicias.json` | Campo `alta`. 100 marcas nuevas el 24 de diciembre |
 | `datos/sectores.json` | 16 subsectores nuevos para las marcas nuevas (barberías, autoescuelas, pilates, kebabs…) |
@@ -124,7 +126,6 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 | Tarea | Qué hace falta |
 | --- | --- |
 | Alojar Inter y Manrope en la propia web | Autorización para descargar las fuentes |
-| Logotipos de las marcas | Descarga y permiso de uso de cada marca. Mientras tanto, cada marca lleva el pictograma de su actividad |
 | En GA4: marcar `click_advisory` como evento clave y decidir si se desactivan las vistas de página por cambios del historial | Acceso del titular a GA4 ([docs/analitica.md](docs/analitica.md)) |
 | Newsletter | Contratar un servicio |
 | Validación de parámetros y evento `generate_lead` en la landing de IA Franquicias | Cambios en su web, que este proyecto no toca |

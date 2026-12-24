@@ -24,7 +24,7 @@ Este sitio no tiene relación comercial con las marcas del directorio, salvo que
 
 ## Propiedad intelectual e industrial
 
-Los textos, el diseño y el código de este sitio pertenecen a su titular. Las marcas, nombres comerciales y logotipos de las franquicias citadas pertenecen a sus respectivos dueños y se mencionan solo para identificarlas.
+Los textos, el diseño y el código de este sitio pertenecen a su titular. Las marcas, nombres comerciales y logotipos de las franquicias citadas pertenecen a sus respectivos dueños; se muestran solo para identificar a cada marca y no implican relación con ella ni su respaldo.
 
 Si representas a una marca y quieres corregir o completar su ficha, escríbenos a %EMAIL%.
 

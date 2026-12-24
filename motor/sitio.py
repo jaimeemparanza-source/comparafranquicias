@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import re
 from pathlib import Path
 
@@ -176,6 +177,8 @@ class Sitio:
         self.sectores = leer_json(datos / "sectores.json")
         self.provincias = leer_json(datos / "provincias.json")
         self.franquicias = leer_json(datos / "franquicias.json")
+        # Logotipo o icono oficial de cada marca: el archivo está en estaticos/logos y su origen, en datos/logos.json
+        self.logos = leer_json(datos / "logos.json") if (datos / "logos.json").exists() else {}
         self.faqs = leer_json(datos / "faqs.json")
         self.servicios = leer_json(datos / "servicios.json")
 
@@ -199,6 +202,20 @@ class Sitio:
                                        key=lambda x: (-len(x["marcas"]), normalizar(x["nombre"])))
         self._cargar_posts()
         self._cargar_paginas()
+
+    def _logo(self, marca: str) -> dict | None:
+        """Logotipo de la marca listo para pintar, o None si no lo tenemos (entonces se usa su emblema)."""
+        info = self.logos.get(marca)
+        if not info:
+            return None
+        archivo = self.raiz / "estaticos" / "logos" / info["archivo"]
+        if not archivo.exists():
+            self.avisos.append(f"Falta el logotipo de {marca}: estaticos/logos/{info['archivo']}")
+            return None
+        ruta = f"/assets/logos/{info['archivo']}"
+        version = hashlib.sha1(archivo.read_bytes()).hexdigest()[:10]
+        return {"url": f"{self.url(ruta)}?v={version}", "abs": self.absoluta(ruta), "ancho": int(info["ancho"]),
+                "alto": int(info["alto"]), "fondo": info.get("fondo")}
 
     # ── Rutas ────────────────────────────────────────────────────────────
     def url(self, ruta: str) -> str:
@@ -233,6 +250,7 @@ class Sitio:
             f["_iniciales"] = iniciales(f["nombre"])
             f["_picto"] = pictos.picto_marca(f)
             f["_tono"] = pictos.tono_marca(f)
+            f["_logo"] = self._logo(f["slug"])
             f["_sub_slug"] = slug(f["subsector"])
             f["_anios"] = self.anio - f["fundacion"] if f["fundacion"] else None
             f["_internacional"] = bool(f.get("internacional")) or f["pais"] not in (None, "España")
