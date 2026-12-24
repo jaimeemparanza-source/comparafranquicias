@@ -18,7 +18,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 - **Publicado el 23 de diciembre de 2026**, con autorización del titular: la rama `rediseno-plataforma` se fusionó en `main` y se subió.
 - **Fusión con `main`:** antes de publicar, `main` tenía dos commits del 21 de diciembre: GA4 con Consent Mode v2 y el bloque «¿Quieres saber más sobre esta franquicia?» al final de cada ficha. Se conservaron enteros. El rediseño adoptó sus parámetros de enlace, que la landing de IA Franquicias ya lee, y sus eventos de GA4. Los suyos propios (`cf_*` en la URL) se descartaron para no tener dos contratos.
 - **Punto de recuperación:** la web anterior a la publicación es el commit `1710779` de `main`, que ya tenía GA4 y el bloque final. Para volver a ella sin perder historial, hay que ejecutar `git revert -m 2 0601542` en `main` y subirlo. La etiqueta local `antes-del-rediseno` (`1be88f2`) es anterior incluso a esos dos commits.
-- **100 marcas nuevas (24 de diciembre de 2026)** en la rama `anade-100-marcas`, investigadas con el mismo método que las 91 anteriores y repartidas por todos los sectores. Pendiente de autorización para publicar.
+- **100 marcas nuevas, publicadas el 24 de diciembre de 2026** con autorización del titular (commit `d62125a`), investigadas con el mismo método que las 91 anteriores y repartidas por todos los sectores.
 - **Construcción:** 345 páginas en unos 4 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
@@ -134,7 +134,6 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 ## Siguiente paso exacto
 
-1. Publicar la rama `anade-100-marcas` (las 100 marcas nuevas) si el titular lo autoriza.
-2. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
-3. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
-4. Decidir la calculadora (punto 1 de «Pendiente»).
+1. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
+2. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
+3. Decidir la calculadora (punto 1 de «Pendiente»).
