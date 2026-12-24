@@ -6331,5 +6331,3059 @@
     ],
     "consultado": "2026-12-24",
     "alta": "2026-12-24"
+  },
+  {
+    "slug": "franck-provost",
+    "nombre": "Franck Provost",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías de gama alta con la idea de un «lujo asequible».",
+    "descripcion": "Franck Provost es la marca con la que nació el grupo de peluquerías Provalliance: su primer salón abrió en 1975 junto a París. Tiene unos 35 salones en España y alrededor de 700 en 31 países. La central busca el local con el franquiciado, cierra el presupuesto antes de empezar la obra y forma a los equipos en sus academias de Madrid y Barcelona.",
+    "destaca": [
+      "35 salones en España y unos 700 en 31 países",
+      "Presupuesto cerrado antes de empezar la obra",
+      "Un mes entre la firma del contrato y la apertura"
+    ],
+    "superficie": "Salón tipo de 80 m²",
+    "establecimientos": 35,
+    "red_corta": "35 en España",
+    "red_txt": "35 salones en España y unos 700 en 31 países",
+    "fundacion": 1975,
+    "pais": "Francia",
+    "internacional": true,
+    "empresa": "Grupo Provalliance",
+    "aviso": "El dossier de expansión no tiene fecha: confirma la red y las condiciones vigentes.",
+    "web": "https://franquicias.provalliance.com/franck-provost-3",
+    "fuentes": [
+      "https://franquicias.provalliance.com/franck-provost-3",
+      "https://franquicias.provalliance.com/wp-content/uploads/2023/03/FRANCK-PROVOST.pdf"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "jean-louis-david",
+    "nombre": "Jean Louis David",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías de moda nacidas en París, con más de mil salones en el mundo.",
+    "descripcion": "Jean Louis David es una marca de peluquería creada en París: su fundador abrió el primer salón en 1961 y en 1976 creó el grupo con el que empezó a franquiciar. Hoy pertenece al grupo Provalliance y suma más de mil salones en el mundo. La central ayuda a encontrar el local y forma a los equipos de forma periódica en las nuevas técnicas.",
+    "destaca": [
+      "Más de mil salones en el mundo",
+      "Franquicia desde los años setenta",
+      "Formación periódica para los equipos"
+    ],
+    "red_corta": "Más de 1.000 (mundo)",
+    "red_txt": "Más de mil salones en el mundo",
+    "fundacion": 1961,
+    "pais": "Francia",
+    "internacional": true,
+    "empresa": "Grupo Provalliance",
+    "web": "https://franquicias.provalliance.com/jean-luis-david",
+    "fuentes": [
+      "https://franquicias.provalliance.com/jean-luis-david"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "raffel-pages",
+    "nombre": "Raffel Pages",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías con sede en Barcelona y franquicias por toda Cataluña.",
+    "descripcion": "Raffel Pages es una cadena de peluquerías con sede en Barcelona y más de 50 años de experiencia, que tiene salones franquiciados repartidos por toda Cataluña. Busca nuevos franquiciados y facilita las condiciones a quien pide información.",
+    "destaca": [
+      "Más de 50 años de experiencia",
+      "Franquicias por toda Cataluña"
+    ],
+    "pais": "España",
+    "aviso": "Las condiciones económicas no están disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.raffelpages.com/es/unete-a-nosotros",
+    "fuentes": [
+      "https://www.raffelpages.com/es/unete-a-nosotros"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "toni-and-guy",
+    "nombre": "TONI&GUY",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías de una marca internacional, con salones y academia en España.",
+    "descripcion": "TONI&GUY es una marca internacional de peluquería con más de cinco décadas de historia, presente en España desde 2006, donde tiene cinco salones y una academia en Madrid, Barcelona y Valencia. Más del 90 % de sus salones funcionan en franquicia. Antes de abrir, el franquiciado trabaja al menos un año en la marca para conocerla por dentro.",
+    "destaca": [
+      "Inversión desde 60.000 € si reconviertes un salón",
+      "Contrato de 5 años renovable",
+      "Formación continua y software de gestión del salón"
+    ],
+    "perfil": "Profesionales del sector o emprendedores apasionados por la peluquería y la moda, dispuestos a trabajar antes un año en la marca.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 60000,
+    "inversion_txt": "Desde 60.000 € (reconversión) o de 100.000 a 150.000 € (desde cero)",
+    "inversion_nota": "Depende del tamaño del negocio. La preparación del nuevo franquiciado lleva unos seis meses.",
+    "duracion": "5 años, renovables",
+    "establecimientos": 5,
+    "red_corta": "5 en España",
+    "red_txt": "5 salones y una academia en España",
+    "internacional": true,
+    "web": "https://toniandguy.es/franquicia/",
+    "fuentes": [
+      "https://toniandguy.es/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "roberto-verino",
+    "nombre": "Roberto Verino",
+    "sector": "ropa",
+    "subsector": "Moda mujer",
+    "color": "#5847A6",
+    "lema": "Tiendas de moda de autor con la mercancía en depósito.",
+    "descripcion": "Roberto Verino es una firma de moda de diseño que abre tiendas en franquicia en las calles más comerciales o en los principales centros comerciales de cada ciudad. La marca deja la mercancía en depósito, repone cada semana y recoge el stock sobrante; además diseña la tienda y forma al equipo de ventas antes y después de abrir.",
+    "destaca": [
+      "Mercancía en depósito con reposición semanal",
+      "Devolución del stock sobrante",
+      "Arquitectura e interiorismo de la propia marca"
+    ],
+    "perfil": "Franquiciados con un local en la calle más comercial de su ciudad o en el principal centro comercial.",
+    "superficie": "Desde 100 m², en la mejor calle comercial o en el principal centro comercial",
+    "web": "https://www.robertoverino.com/es/empresa/franquicias",
+    "fuentes": [
+      "https://www.robertoverino.com/es/empresa/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "party-fiesta",
+    "nombre": "Party Fiesta",
+    "sector": "tiendas-especializadas",
+    "subsector": "Artículos de fiesta",
+    "color": "#A62D73",
+    "lema": "Tiendas de artículos de fiesta, globos y decoración.",
+    "descripcion": "Party Fiesta es una cadena de tiendas de artículos de fiesta, globos y decoración que nació hace unos 30 años. Tiene tres tiendas físicas, con la principal en Barcelona y otras dos en Canarias, y busca franquiciados para abrir nuevas tiendas con su marca.",
+    "destaca": [
+      "Unos 30 años en el sector",
+      "Tres tiendas físicas",
+      "Catálogo de fiesta, globos y decoración"
+    ],
+    "perfil": "Emprendedores comprometidos y con experiencia probada en la gestión de negocios.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "establecimientos": 3,
+    "red_corta": "3",
+    "red_txt": "3 tiendas: Barcelona y dos en Canarias",
+    "empresa": "Nova Global One, S.L.",
+    "web": "https://www.partyfiesta.com/franquicias/",
+    "fuentes": [
+      "https://www.partyfiesta.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "eurekakids",
+    "nombre": "Eurekakids",
+    "sector": "tiendas-especializadas",
+    "subsector": "Jugueterías",
+    "color": "#A62D73",
+    "lema": "Jugueterías educativas con un catálogo de más de 10.000 productos.",
+    "descripcion": "Eurekakids es una cadena de jugueterías educativas que funciona desde 2002 con la idea de aprender jugando. Ofrece al franquiciado un catálogo de más de 10.000 productos, formación y asesoramiento para abrir y llevar la tienda, prioridad en su zona y una comisión por las compras online de sus clientes.",
+    "destaca": [
+      "Más de 10.000 productos en catálogo",
+      "Comisión por las compras online de tus clientes",
+      "Prioridad de zona"
+    ],
+    "perfil": "Candidatos con experiencia comercial y un trato abierto, amable y cercano.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "fundacion": 2002,
+    "web": "https://www.eurekakids.es/quieres-abrir-una-tienda",
+    "fuentes": [
+      "https://www.eurekakids.es/quieres-abrir-una-tienda"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "boconcept",
+    "nombre": "BoConcept",
+    "sector": "decoracion",
+    "subsector": "Muebles",
+    "color": "#7A5A2E",
+    "lema": "Tiendas de muebles de diseño danés, sin royalties.",
+    "descripcion": "BoConcept es una marca de muebles y decoración de diseño danés fundada en 1952, con más de 270 tiendas en 60 países. Busca franquiciados para abrir tiendas de unos 350 m², con preferencia por mercados donde quepan al menos tres. No cobra royalties y da formación inicial y un responsable que sigue de cerca los resultados de cada tienda.",
+    "destaca": [
+      "Más de 270 tiendas en 60 países",
+      "Canon de entrada de 25.000 €",
+      "No hay royalty"
+    ],
+    "perfil": "Emprendedores con experiencia o directivos de empresa con afinidad por el diseño de interiores; la experiencia en retail ayuda, pero no es imprescindible.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 400000,
+    "inversion_txt": "400.000 € por tienda",
+    "inversion_nota": "Para una tienda tipo de 350 m². Se piden al menos 150.000 € en activos líquidos.",
+    "canon_entrada": 25000,
+    "canon_txt": "25.000 € (pago único)",
+    "royalty": "No hay royalty",
+    "superficie": "Unos 350 m² (tienda tipo)",
+    "red_corta": "Más de 270 (mundo)",
+    "red_txt": "Más de 270 tiendas en 60 países",
+    "fundacion": 1952,
+    "pais": "Dinamarca",
+    "internacional": true,
+    "aviso": "Las condiciones son las de su programa internacional: confirma con la marca las de España.",
+    "web": "https://www.boconcept.com/es-es/franchise/",
+    "fuentes": [
+      "https://www.boconcept.com/es-es/franchise/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "tuco",
+    "nombre": "Tuco",
+    "sector": "decoracion",
+    "subsector": "Muebles",
+    "color": "#7A5A2E",
+    "lema": "Tiendas de muebles de Rey Corporación, con tres fórmulas para unirse.",
+    "descripcion": "Tuco es una de las marcas de tiendas de muebles de Rey Corporación, un grupo con más de 80 años en el sector. El grupo ofrece abrir una tienda Tuco en franquicia, pensada para quien viene del mismo sector o de uno parecido y quiere llevar la tienda de cerca. También tiene fórmulas para inversores y en sociedad conjunta.",
+    "destaca": [
+      "Grupo con más de 80 años en el mueble",
+      "Tres fórmulas: franquicia, inversor y sociedad conjunta",
+      "Formación para la siguiente generación del negocio"
+    ],
+    "perfil": "Personas que vienen del sector del mueble o de uno parecido y quieren una gestión directa y cercana de la tienda.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "empresa": "Rey Corporación",
+    "web": "https://www.reycorporacion.com/inversores-franquicias/",
+    "fuentes": [
+      "https://www.reycorporacion.com/inversores-franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "wall-street-english",
+    "nombre": "Wall Street English",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Academias de inglés con un método propio desde 1972.",
+    "descripcion": "Wall Street English es una red internacional de academias de inglés que usa su propio método desde 1972. Está en más de 34 países, con más de 320 centros y más de 150 franquiciados. Ofrece su modelo en franquicia con un equipo de soporte, su metodología y la inversión continua de la marca en producto y tecnología.",
+    "destaca": [
+      "Más de 320 centros en más de 34 países",
+      "Más de 150 franquiciados",
+      "Método propio desde 1972"
+    ],
+    "red_corta": "Más de 320 (mundo)",
+    "red_txt": "Más de 320 centros en más de 34 países y más de 150 franquiciados",
+    "fundacion": 1972,
+    "internacional": true,
+    "aviso": "No hay condiciones económicas disponibles: pide la guía de franquicia antes de decidir.",
+    "web": "https://www.wallstreetenglish.es/franquicias/",
+    "fuentes": [
+      "https://www.wallstreetenglish.es/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "cottet",
+    "nombre": "Cottet",
+    "sector": "opticas",
+    "subsector": "Ópticas",
+    "color": "#1F5E8C",
+    "lema": "Ópticas con audiología de una marca con más de un siglo de historia.",
+    "descripcion": "Cottet es una cadena de óptica y audiología que trabaja desde 1902 y tiene tiendas en España y Andorra. Busca franquiciados para abrir tiendas con su concepto actual y un posicionamiento cuidado en salud visual y auditiva, y los acompaña con su propio equipo de expansión.",
+    "destaca": [
+      "Desde 1902",
+      "Óptica y audiología en la misma tienda",
+      "Acompañamiento del equipo de la marca"
+    ],
+    "fundacion": 1902,
+    "empresa": "Cottet, S.A.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.cottet.com/pages/franquicias",
+    "fuentes": [
+      "https://www.cottet.com/pages/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "lemon-tee",
+    "nombre": "Lemon Tee",
+    "sector": "ropa",
+    "subsector": "Moda joven",
+    "color": "#5847A6",
+    "lema": "Tiendas de camisetas personalizadas al momento, sin royalties.",
+    "descripcion": "Lemon Tee es una cadena de tiendas de camisetas y ropa que se estampan al momento con los diseños de su catálogo. Tiene 32 tiendas, 28 de ellas propias, y prepara su red de franquicias con aperturas desde 2027. No cobra royalties ni canon de publicidad, y da formación, la tecnología de estampación y un software por 50 € al mes.",
+    "destaca": [
+      "Inversión de referencia de 29.758 € con el canon incluido",
+      "No hay royalty ni canon de publicidad",
+      "Exclusividad de zona"
+    ],
+    "perfil": "Personas que buscan autoempleo, pequeños empresarios que quieren diversificar e inversores locales.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 29758,
+    "inversion_txt": "29.758 € sin IVA (referencia para 60 m²)",
+    "inversion_nota": "Incluye el canon, el stock inicial de prendas y de estampación, el mobiliario, el equipamiento y la adecuación del local. Es una referencia, no un presupuesto.",
+    "canon_entrada": 12500,
+    "canon_txt": "12.500 € sin IVA (pago único)",
+    "royalty": "No hay royalty",
+    "publicidad": "No hay canon de publicidad",
+    "duracion": "2 + 3 años",
+    "superficie": "Desde 40 m² (referencia de 60 m²)",
+    "poblacion": "Desde 50.000 habitantes",
+    "establecimientos": 32,
+    "red_corta": "32",
+    "red_txt": "32 tiendas, 28 de ellas propias",
+    "empresa": "Lemon Tee Retail, S.L.",
+    "aviso": "Las condiciones son una propuesta pendiente de aprobación y no incluyen IVA: confírmalas antes de decidir.",
+    "web": "https://www.lemonteeclub.es/landing.html",
+    "fuentes": [
+      "https://www.lemonteeclub.es/landing.html",
+      "https://lemonteeclub.es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "carlos-conde",
+    "nombre": "Carlos Conde",
+    "sector": "estetica",
+    "subsector": "Barberías",
+    "color": "#963A66",
+    "lema": "Barberías y peluquerías de hombre del grupo Provalliance.",
+    "descripcion": "Carlos Conde es una marca de barberías que abrió su primer local en 1997 y empezó a preparar su franquicia en 2010; hoy forma parte del grupo Provalliance. La central busca el local con el franquiciado, cierra el presupuesto antes de la obra y forma a los equipos con regularidad.",
+    "destaca": [
+      "Primera barbería en 1997",
+      "Presupuesto cerrado antes de empezar la obra",
+      "Un mes entre la firma del contrato y la apertura"
+    ],
+    "fundacion": 1997,
+    "empresa": "Grupo Provalliance",
+    "web": "https://franquicias.provalliance.com/carlosconde",
+    "fuentes": [
+      "https://franquicias.provalliance.com/carlosconde"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "oh-my-cut",
+    "nombre": "Oh My Cut!",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías de belleza integral del grupo Provalliance.",
+    "descripcion": "Oh My Cut! es un concepto de peluquería integral (corte, color y tratamientos capilares) con 17 años de trayectoria, del grupo Provalliance. La central da los materiales de apertura, cierra el presupuesto antes de la obra y forma a los equipos con regularidad.",
+    "destaca": [
+      "17 años de trayectoria",
+      "Un mes entre la firma del contrato y la apertura",
+      "Materiales de apertura incluidos en el soporte"
+    ],
+    "empresa": "Grupo Provalliance",
+    "web": "https://franquicias.provalliance.com/oh-my-cut",
+    "fuentes": [
+      "https://franquicias.provalliance.com/oh-my-cut"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "umbra",
+    "nombre": "UMBRA",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Franquicia inmobiliaria con coworking y tecnología propia, nacida en Jerez.",
+    "descripcion": "UMBRA es una marca inmobiliaria de Jerez de la Frontera (Cádiz) que crece con un modelo de franquicia y coworking. El franquiciado usa la herramienta de análisis de la marca, UMBRA Analytics, y se queda hasta el 91 % de los honorarios que factura.",
+    "destaca": [
+      "Canon de entrada de 8.000 €",
+      "El franquiciado se queda hasta el 91 % de sus honorarios",
+      "No hay canon de publicidad"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion_nota": "Además del canon, el equipamiento propio (ordenador, móvil y herramientas) se estima desde 3.300 €.",
+    "canon_entrada": 8000,
+    "canon_txt": "8.000 €",
+    "royalty": "9 % de los honorarios (sin IVA), más 600 € al año por la tecnología",
+    "royalty_corto": "9 %",
+    "royalty_pct": 9,
+    "publicidad": "No hay canon de publicidad",
+    "pais": "España",
+    "web": "https://www.umbra-inmo.es/franquicia-inmobiliaria",
+    "fuentes": [
+      "https://www.umbra-inmo.es/franquicia-inmobiliaria"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "primer-grupo",
+    "nombre": "Primer Grupo",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Red de agencias inmobiliarias de la Comunitat Valenciana desde 1988.",
+    "descripcion": "Primer Grupo es una red de agencias inmobiliarias nacida en 1988 en la Comunitat Valenciana, donde tiene 10 agencias. Sus franquiciados trabajan con la cartera de inmuebles de toda la red y cuentan con un proyecto de apertura, departamento jurídico, CRM y plataforma legal y de marketing.",
+    "destaca": [
+      "Cartera de inmuebles compartida con toda la red",
+      "Departamento jurídico y plataforma legal",
+      "Inversión total de 12.000 €"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 12000,
+    "inversion_txt": "12.000 €",
+    "canon_entrada": 6000,
+    "canon_txt": "6.000 €",
+    "royalty": "800 €",
+    "royalty_corto": "800 €",
+    "publicidad": "Incluida",
+    "establecimientos": 10,
+    "red_corta": "10",
+    "red_txt": "10 agencias en la Comunitat Valenciana",
+    "fundacion": 1988,
+    "pais": "España",
+    "empresa": "Master Franquicia Inmobiliaria PG, S.L.",
+    "aviso": "Las cifras son de 2022 y no dicen cada cuánto se paga el royalty: confirma las vigentes.",
+    "web": "https://www.primergrupo.com/franquicia-inmobiliaria/",
+    "fuentes": [
+      "https://www.primergrupo.com/franquicia-inmobiliaria/",
+      "https://www.primergrupo.com/como-funciona-franquicia-inmobiliaria/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "adi-energia",
+    "nombre": "ADI Energía",
+    "sector": "consultoria",
+    "subsector": "Consultoría energética",
+    "color": "#3B4F7A",
+    "lema": "Asesoría energética en franquicia, con oficina o sin local.",
+    "descripcion": "ADI Energía es una empresa de Córdoba que asesora sobre energía y la comercializa en toda España. Tiene dos modelos: la oficina comercial tradicional y una franquicia digital sin local, limitada a 100 licencias exclusivas, que incluye formación presencial, material promocional y una campaña publicitaria de inicio.",
+    "destaca": [
+      "Franquicia sin local por 2.950 € todo incluido",
+      "Solo 100 licencias exclusivas en España",
+      "Formación presencial y diploma de asesor"
+    ],
+    "perfil": "Personas que quieren ser su propio jefe dentro de una compañía grande.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 2950,
+    "inversion_txt": "2.950 € (modelo sin local)",
+    "inversion_nota": "Con facilidades de pago. Cubre alojamiento y dietas durante la formación, el material promocional y la campaña de inicio. El modelo con oficina tiene además los costes del local.",
+    "canon_entrada": 2950,
+    "canon_txt": "2.950 € (modelo sin local)",
+    "sin_local": true,
+    "pais": "España",
+    "empresa": "Comercializadora ADI España, S.L.",
+    "web": "https://adienergia.com/franquicias-2-0.php",
+    "fuentes": [
+      "https://adienergia.com/franquicias-2-0.php",
+      "https://adienergia.com/franquicias.php"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "o-mamma-mia",
+    "nombre": "O Mamma Mia",
+    "sector": "hosteleria",
+    "subsector": "Italianos",
+    "color": "#A8401A",
+    "lema": "Restaurantes italianos con royalty del 3 % y reparto propio.",
+    "descripcion": "O Mamma Mia es una cadena de restaurantes italianos con experiencia en el sector desde 1972 y más de 14 locales, sobre todo en Málaga, además de Cádiz, Córdoba, Alicante y Barcelona. Al franquiciado le da formación y acompañamiento, proveedores ya negociados, su propio canal de reparto a domicilio y ayuda para financiarse con los bancos.",
+    "destaca": [
+      "Royalty del 3 %",
+      "Contrato de 10 años",
+      "Canal propio de reparto a domicilio"
+    ],
+    "perfil": "No hace falta experiencia previa.",
+    "canon_entrada": 24000,
+    "canon_txt": "24.000 €",
+    "royalty": "3 %",
+    "royalty_pct": 3,
+    "publicidad": "1 % (marketing)",
+    "publicidad_pct": 1,
+    "duracion": "10 años",
+    "establecimientos": 14,
+    "red_corta": "Más de 14",
+    "red_txt": "Más de 14 restaurantes en Andalucía, Alicante y Barcelona",
+    "pais": "España",
+    "empresa": "Selema OMM Franchising, S.L.",
+    "web": "https://www.omammamia.com/franquicia/",
+    "fuentes": [
+      "https://www.omammamia.com/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-milanese",
+    "nombre": "La Milanese",
+    "sector": "hosteleria",
+    "subsector": "Restaurantes",
+    "color": "#A8401A",
+    "lema": "Restaurantes de milanesas con cocina central que prepara el producto.",
+    "descripcion": "La Milanese es una marca de restauración especializada en milanesas. Su central prepara las milanesas y gran parte de las salsas y aderezos, y las envía empanadas y ultracongeladas, listas para freír en el local. Al franquiciado le da formación, un kit de apertura, manuales y asistencia técnica continua.",
+    "destaca": [
+      "Inversión desde 46.000 €",
+      "Royalty fijo de 500 € al mes",
+      "Cocina central que prepara el producto"
+    ],
+    "perfil": "No hace falta experiencia previa.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 46000,
+    "inversion_txt": "Desde 46.000 €",
+    "inversion_nota": "Se pide además una tesorería inicial de 10.000 €.",
+    "canon_entrada": 15000,
+    "canon_txt": "15.000 €",
+    "royalty": "500 € al mes",
+    "royalty_corto": "500 €/mes",
+    "royalty_fijo": 500,
+    "publicidad": "150 € al mes",
+    "superficie": "Entre 90 y 120 m²",
+    "empresa": "Ghost Kitchen Madrid, S.L.",
+    "web": "https://www.lamilanese.es/",
+    "fuentes": [
+      "https://www.lamilanese.es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "cafes-panchito",
+    "nombre": "Cafés Panchito",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Tiendas pequeñas de café para llevar, de una casa donostiarra de 1914.",
+    "descripcion": "Cafés Panchito es una casa de café de San Sebastián que trabaja desde 1914 y abrió su primera tienda en 2005. Su franquicia es una tienda pequeña, de unos 30 m², de café y bebidas para llevar, pensada para el autoempleo; la central gestiona los productos y cuida la imagen de marca.",
+    "destaca": [
+      "Casa de café desde 1914",
+      "Local pequeño, de unos 30 m²",
+      "Modelo pensado para el autoempleo"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "superficie": "Unos 30 m²",
+    "establecimientos": 3,
+    "red_corta": "3",
+    "red_txt": "3 tiendas en San Sebastián",
+    "fundacion": 1914,
+    "pais": "España",
+    "empresa": "Kafezabal, S.L.",
+    "web": "https://cafespanchito.com/franquicia/",
+    "fuentes": [
+      "https://cafespanchito.com/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-casita-de-ingles",
+    "nombre": "La Casita de Inglés",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Academias de inglés para niños donde se aprende jugando.",
+    "descripcion": "La Casita de Inglés es una red de academias de inglés para niños que empezó hace más de 20 años como un proyecto familiar y se franquicia desde 2017. Tiene unos 21 centros, la mayoría en Madrid y el resto en Cataluña, Galicia y la Comunitat Valenciana, además de clases online.",
+    "destaca": [
+      "21 centros, la mayoría en Madrid",
+      "Franquicia desde 2017",
+      "Clases presenciales y online"
+    ],
+    "perfil": "Personas con espíritu emprendedor a las que les apasionan los niños y creen en aprender jugando.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 21,
+    "red_corta": "21",
+    "red_txt": "21 centros: 17 en Madrid, 2 en Cataluña, 1 en Galicia y 1 en la Comunitat Valenciana",
+    "pais": "España",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://lacasitadeingles.com/familia/franquicia/",
+    "fuentes": [
+      "https://lacasitadeingles.com/familia/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "pilates10",
+    "nombre": "Pilates10",
+    "sector": "gimnasios",
+    "subsector": "Pilates",
+    "color": "#B9352A",
+    "lema": "Estudios de pilates con reformers y academia propia de instructores.",
+    "descripcion": "Pilates10 es una red de estudios de pilates con más de 20 años de experiencia, 8 centros propios (6 de su marca dona10 y 2 Pilates10) y 19 franquicias, con centros en Cataluña y Madrid. Forma a los instructores en su propia academia, ayuda a elegir la zona y el local y ofrece una primera consultoría gratuita.",
+    "destaca": [
+      "8 centros propios y 19 franquicias",
+      "Academia propia para formar instructores",
+      "Ayuda para elegir zona y local"
+    ],
+    "perfil": "Emprendedores que quieran desarrollar su talento en el sector de la salud y la actividad física.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 120000,
+    "inversion_txt": "Entre 120.000 y 150.000 € de media",
+    "inversion_nota": "Depende del local y del número de reformers (entre 8 y 12).",
+    "establecimientos": 27,
+    "red_corta": "27",
+    "red_txt": "8 centros propios y 19 franquicias",
+    "pais": "España",
+    "empresa": "Pilates10 Franquicias, S.L.",
+    "web": "https://www.pilates10.com/franquicias/",
+    "fuentes": [
+      "https://www.pilates10.com/franquicias/",
+      "https://www.pilates10.com/franquicias/inversion-estudio-pilates10/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "pilat3s",
+    "nombre": "PILAT3S",
+    "sector": "gimnasios",
+    "subsector": "Pilates",
+    "color": "#B9352A",
+    "lema": "Estudios de pilates reformer con música y tecnología.",
+    "descripcion": "PILAT3S es una marca de pilates reformer con música y tecnología en sala, de la empresa Tribute Brands. Ha abierto más de 30 estudios en dos años, en ciudades como Madrid, Barcelona, Valencia, Lisboa, Londres o Ámsterdam. Ofrece licencias exclusivas por territorio y tiene su propia academia, PILAT3S Academy.",
+    "destaca": [
+      "Más de 30 estudios abiertos en dos años",
+      "Licencia exclusiva por territorio",
+      "Academia propia, PILAT3S Academy"
+    ],
+    "perfil": "No hace falta experiencia previa en franquicias, pero sí cumplir los requisitos financieros.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 293000,
+    "inversion_txt": "293.000 €",
+    "inversion_nota": "Incluye el canon de entrada. Se piden 135.000 € de capital líquido.",
+    "canon_entrada": 40000,
+    "canon_txt": "40.000 € (incluido en la inversión)",
+    "red_corta": "Más de 30 (mundo)",
+    "red_txt": "Más de 30 estudios en Europa y otros países",
+    "internacional": true,
+    "empresa": "Tribute Brands",
+    "aviso": "Las condiciones son las de su programa internacional: confirma con la marca las de España.",
+    "web": "https://tribute-brands.com/franchise-entrepreneur-es/",
+    "fuentes": [
+      "https://tribute-brands.com/franchise-entrepreneur-es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "onedir",
+    "nombre": "OneDiR",
+    "sector": "gimnasios",
+    "subsector": "Gimnasios de proximidad",
+    "color": "#B9352A",
+    "lema": "Gimnasios de barrio que pueden funcionar sin personal, con acceso por app.",
+    "descripcion": "OneDiR es el gimnasio de proximidad de Wellness Revolution, un grupo franquiciador de fitness y bienestar con más de 40 años de experiencia y más de 83 centros abiertos entre sus marcas. Combina fuerza, cardio y clases virtuales, y puede funcionar sin personal presencial gracias al acceso por app. La central ayuda a elegir el modelo, la ubicación y la inversión, forma al equipo y asesora en compras y equipamiento.",
+    "destaca": [
+      "Puede funcionar sin personal presencial",
+      "Inversión orientativa de 253.000 €",
+      "Grupo con más de 83 centros abiertos"
+    ],
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 253000,
+    "inversion_txt": "253.000 € sin IVA (orientativa)",
+    "inversion_nota": "Para un local desde 350 m², con el material deportivo en renting aparte. Es un escenario orientativo, no una oferta cerrada.",
+    "superficie": "Desde 350 m²",
+    "red_txt": "El grupo suma más de 83 centros entre sus marcas",
+    "empresa": "BCNFRAN 16, S.L. (Wellness Revolution)",
+    "web": "https://www.wellnessrevolution.es/onedir/index.html",
+    "fuentes": [
+      "https://www.wellnessrevolution.es/onedir/index.html"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "yogaone",
+    "nombre": "YogaOne",
+    "sector": "gimnasios",
+    "subsector": "Yoga",
+    "color": "#B9352A",
+    "lema": "Centros de yoga, pilates suelo y barre en un mismo espacio.",
+    "descripcion": "YogaOne es la marca de centros de yoga de Wellness Revolution, un grupo franquiciador de fitness y bienestar con más de 40 años de experiencia y más de 83 centros abiertos entre sus marcas. Sus centros ofrecen yoga de varios estilos y niveles, pilates suelo y barre, y pueden sumar reformer. La central ayuda a elegir el modelo, la ubicación y la inversión, forma al equipo y asesora en compras y equipamiento.",
+    "destaca": [
+      "Yoga, pilates suelo y barre en el mismo centro",
+      "Inversión orientativa de 119.500 €",
+      "Grupo con más de 83 centros abiertos"
+    ],
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 119500,
+    "inversion_txt": "119.500 € sin IVA (orientativa)",
+    "inversion_nota": "Para un local de 150 m². Es un escenario orientativo, no una oferta cerrada.",
+    "superficie": "Desde 150 m²",
+    "red_txt": "El grupo suma más de 83 centros entre sus marcas",
+    "empresa": "BCNFRAN 16, S.L. (Wellness Revolution)",
+    "web": "https://www.wellnessrevolution.es/yogaone/index.html",
+    "fuentes": [
+      "https://www.wellnessrevolution.es/yogaone/index.html"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "glow-pilates",
+    "nombre": "Glow Pilates",
+    "sector": "gimnasios",
+    "subsector": "Pilates",
+    "color": "#B9352A",
+    "lema": "Estudios de pilates reformer y suelo con método propio.",
+    "descripcion": "Glow Pilates es la marca de estudios de pilates de Wellness Revolution, un grupo franquiciador de fitness y bienestar con más de 40 años de experiencia y más de 83 centros abiertos entre sus marcas. Ofrece pilates reformer, suelo y combinado con su propio método. La central ayuda a elegir el modelo, la ubicación y la inversión, forma al equipo y asesora en compras y equipamiento.",
+    "destaca": [
+      "Reformer, suelo y combinado con método propio",
+      "Inversión orientativa de 144.500 €",
+      "Grupo con más de 83 centros abiertos"
+    ],
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 144500,
+    "inversion_txt": "144.500 € (orientativa)",
+    "inversion_nota": "Los reformers van en renting aparte. Es un escenario orientativo, no una oferta cerrada.",
+    "superficie": "Entre 180 y 350 m² (mínimo de 150 m²)",
+    "red_txt": "El grupo suma más de 83 centros entre sus marcas",
+    "empresa": "BCNFRAN 16, S.L. (Wellness Revolution)",
+    "web": "https://www.wellnessrevolution.es/glowpilates/index.html",
+    "fuentes": [
+      "https://www.wellnessrevolution.es/glowpilates/index.html"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "clinicas-revitae",
+    "nombre": "Clínicas Revitae",
+    "sector": "salud",
+    "subsector": "Medicina estética",
+    "color": "#1F7A6B",
+    "lema": "Clínicas de medicina estética, con o sin quirófano.",
+    "descripcion": "Clínicas Revitae es una red de clínicas de medicina y estética médica con sede en Cáceres y más de 15 años de experiencia, que busca franquiciados para abrir en otras ciudades. Ofrece dos formatos, una clínica tipo sin quirófano y una clínica «nodriza» con quirófano, y aporta sus acuerdos preferentes con proveedores.",
+    "destaca": [
+      "Dos formatos: con y sin quirófano",
+      "Acuerdos preferentes con proveedores",
+      "Más de 15 años de experiencia"
+    ],
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 300000,
+    "inversion_txt": "Unos 300.000 € (sin quirófano) o 500.000 € (con quirófano)",
+    "pais": "España",
+    "aviso": "No queda claro si los 300.000 y 500.000 € son el canon o la inversión total, ni si incluyen la obra: confírmalo antes de decidir.",
+    "web": "https://franquiciasrevitae.es/franquicias-de-alta-rentabilidad/",
+    "fuentes": [
+      "https://franquiciasrevitae.es/franquicias-de-alta-rentabilidad/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "centro-dietetico",
+    "nombre": "Centro Dietético",
+    "sector": "tiendas-especializadas",
+    "subsector": "Herbolarios",
+    "color": "#A62D73",
+    "lema": "Herbolarios y tiendas de dietética con más de 40 años de experiencia.",
+    "descripcion": "Centro Dietético es una cadena de herbolarios y tiendas de dietética con sede en Álava, 33 tiendas repartidas por España y tienda online. Ofrece su modelo en franquicia a quien quiere emprender y ya sabe dónde montar el negocio, con el respaldo de más de 40 años de experiencia.",
+    "destaca": [
+      "33 tiendas en España",
+      "Más de 40 años de experiencia",
+      "Tienda online propia"
+    ],
+    "perfil": "Personas que quieren emprender y ya saben dónde montar su tienda.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 33,
+    "red_corta": "33",
+    "red_txt": "33 tiendas en España",
+    "pais": "España",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://centrodietetico.es/",
+    "fuentes": [
+      "https://centrodietetico.es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "d-unas",
+    "nombre": "d-uñas",
+    "sector": "estetica",
+    "subsector": "Uñas",
+    "color": "#963A66",
+    "lema": "Salones de uñas y estética con tres formatos de franquicia.",
+    "descripcion": "d-uñas es una red de salones de uñas y estética con más de 20 años de experiencia y presencia en 9 países. Ofrece tres formatos, Stand, Classic y Beauty Experience, y enseña la parte técnica en su propia academia. La central se encarga del diseño y el equipamiento, el software propio con app, el marketing de apertura, los utensilios y uniformes y la rotulación.",
+    "destaca": [
+      "Tres formatos, de 34.900 a 54.900 € sin IVA",
+      "Presencia en 9 países",
+      "De 6 a 8 semanas de la propuesta a la apertura"
+    ],
+    "perfil": "No hace falta experiencia previa: la parte técnica se aprende en d-uñas Academy.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 34900,
+    "inversion_txt": "De 34.900 a 54.900 € sin IVA, según el formato",
+    "inversion_nota": "Stand: 34.900 €; Classic: 44.900 €; Beauty Experience: 54.900 €. Hay acuerdos de financiación bancaria.",
+    "red_txt": "Presencia en 9 países",
+    "internacional": true,
+    "empresa": "Benzaquen 2, S.L.",
+    "web": "https://d-unas.com/es/franquicia-de-unas/",
+    "fuentes": [
+      "https://d-unas.com/es/franquicia-de-unas/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "arpias",
+    "nombre": "Arpías",
+    "sector": "estetica",
+    "subsector": "Uñas",
+    "color": "#963A66",
+    "lema": "Salones de manicura y pedicura en los que la central lleva la gestión.",
+    "descripcion": "Arpías es una cadena de salones de manicura y pedicura con centros en Barcelona, Madrid, Zaragoza, Lleida, Málaga y Valencia. Su franquicia está pensada para que la central gestione el salón: se ocupa de la operación y las reservas, la formación del equipo, el marketing y los productos.",
+    "destaca": [
+      "La central gestiona el salón",
+      "Canon de entrada de 25.000 €",
+      "Salones de 50 a 75 m²"
+    ],
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 70000,
+    "inversion_txt": "Desde 70.000 €",
+    "canon_entrada": 25000,
+    "canon_txt": "25.000 €",
+    "royalty": "6 %",
+    "royalty_pct": 6,
+    "duracion": "5 años, prorrogables",
+    "superficie": "Entre 50 y 75 m²",
+    "poblacion": "Ciudades medianas y grandes",
+    "red_txt": "Salones en Barcelona, Madrid, Zaragoza, Lleida, Málaga y Valencia",
+    "pais": "España",
+    "empresa": "Arpías, S.L.",
+    "web": "https://www.somosarpias.com/franquicias",
+    "fuentes": [
+      "https://www.somosarpias.com/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "cool-nails",
+    "nombre": "Cool Nails",
+    "sector": "estetica",
+    "subsector": "Uñas",
+    "color": "#963A66",
+    "lema": "Salones de uñas y belleza sin canon de entrada.",
+    "descripcion": "Cool Nails es una cadena de salones de uñas y belleza con centros en la Comunitat Valenciana, Barcelona y Madrid. Ofrece un proyecto llave en mano con estudio de viabilidad, ayuda para buscar local, acuerdos bancarios para financiarse, software de gestión, apoyo en marketing digital y formación profesional certificada.",
+    "destaca": [
+      "No hay canon de entrada",
+      "Inversión desde 24.990 €",
+      "Locales desde 30 m² (15 m² en centros comerciales)"
+    ],
+    "perfil": "Personas con espíritu emprendedor y sentido comercial.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 24990,
+    "inversion_txt": "Desde 24.990 €",
+    "canon_entrada": 0,
+    "duracion": "5 años, renovables",
+    "superficie": "Desde 30 m² (desde 15 m² en centros comerciales)",
+    "red_txt": "Salones en la Comunitat Valenciana, Barcelona y Madrid",
+    "pais": "España",
+    "web": "https://coolnails.es/",
+    "fuentes": [
+      "https://coolnails.es/",
+      "https://coolnails.es/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "happy-repair",
+    "nombre": "Happy Repair",
+    "sector": "telefonia",
+    "subsector": "Reparación de móviles",
+    "color": "#6B3FA0",
+    "lema": "Reparación rápida de móviles y tabletas con taller en la propia tienda.",
+    "descripcion": "Happy Repair es el concepto de reparación rápida de teléfonos y tabletas del grupo francés Happy Cash: cada tienda tiene un taller y un mostrador de atención. Busca emprendedores con perfil comercial y técnico, y en España tiene Madrid entre las ciudades disponibles. Antes de empezar, el franquiciado hace un curso de inmersión de dos días en una tienda.",
+    "destaca": [
+      "Derecho de entrada de 10.000 €",
+      "Dos formatos: Light y Premium",
+      "Zona de influencia de 20.000 habitantes"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 32000,
+    "inversion_txt": "32.000 € (Light) o 52.000 € (Premium), sin impuestos",
+    "inversion_nota": "Sin contar el alquiler. Incluye el derecho de entrada, el abastecimiento inicial, las herramientas y la tesorería. Se recomienda aportar de 10.000 a 15.000 € propios.",
+    "canon_entrada": 10000,
+    "canon_txt": "10.000 €",
+    "royalty": "3 % de la facturación mensual con impuestos (mínimo 150 € al mes)",
+    "royalty_corto": "3 %",
+    "royalty_pct": 3,
+    "poblacion": "Zona de influencia de 20.000 habitantes",
+    "pais": "Francia",
+    "internacional": true,
+    "empresa": "Happy Cash SAS",
+    "aviso": "La página es de 2022 y no explica todas las cuotas mensuales: confirma las condiciones vigentes con la marca.",
+    "web": "https://www.happycash-group.com/es/happy-repair/",
+    "fuentes": [
+      "https://www.happycash-group.com/es/happy-repair/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "bolopapa",
+    "nombre": "Bolopapa",
+    "sector": "telefonia",
+    "subsector": "Reparación de móviles",
+    "color": "#6B3FA0",
+    "lema": "Tiendas de reparación de móviles y venta de accesorios.",
+    "descripcion": "Bolopapa es una cadena de tiendas de reparación de móviles y tabletas, con venta de accesorios y fundas, con sede en Azuaga (Badajoz). La inversión cambia según el tamaño de la población, y la marca forma a sus franquiciados en la parte técnica.",
+    "destaca": [
+      "Inversión de 15.000 a 25.000 € según la población",
+      "Locales de 25 a 60 m²",
+      "La marca da la formación técnica"
+    ],
+    "perfil": "No hace falta conocimiento técnico, aunque la experiencia en el sector ayuda.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 15000,
+    "inversion_txt": "De 15.000 a 25.000 €, según la población",
+    "inversion_nota": "15.000 € en poblaciones de menos de 20.000 habitantes, 20.000 € entre 20.000 y 50.000 habitantes y 25.000 € a partir de 50.000.",
+    "superficie": "Entre 25 y 60 m² (también se estudian stands en centros comerciales)",
+    "pais": "España",
+    "empresa": "Bolo Papa, S.L.U.",
+    "aviso": "No tenemos el canon ni el royalty: pide las condiciones completas antes de decidir.",
+    "web": "https://bolopapa.com/franquicias-de-reparacion-de-moviles/",
+    "fuentes": [
+      "https://bolopapa.com/franquicias-de-reparacion-de-moviles/",
+      "https://bolopapa.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "rockbotic",
+    "nombre": "Rockbotic",
+    "sector": "educacion",
+    "subsector": "Robótica y programación",
+    "color": "#1B5B99",
+    "lema": "Robótica y programación para niños, con zona exclusiva.",
+    "descripcion": "Rockbotic diseña, produce e imparte desde 2012 actividades educativas de robótica y programación para niños, y está presente en más de 245 centros educativos. Tiene sedes en Madrid, Albacete, Cataluña, Málaga, Salamanca y Sevilla, y da al franquiciado su know-how, formación inicial y asistencia continua, un sistema de gestión propio y marketing online.",
+    "destaca": [
+      "Inversión desde 15.000 €",
+      "Zona de exclusividad",
+      "Presente en más de 245 centros educativos"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 15000,
+    "inversion_txt": "Desde 15.000 €",
+    "red_txt": "Sedes en Madrid, Albacete, Cataluña, Málaga, Salamanca y Sevilla",
+    "fundacion": 2012,
+    "pais": "España",
+    "empresa": "Luna TIC Design, S.L.",
+    "aviso": "No tenemos el canon ni el royalty: pide las condiciones completas antes de decidir.",
+    "web": "https://rockbotic.com/franquicia/",
+    "fuentes": [
+      "https://rockbotic.com/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "future-kids",
+    "nombre": "Future Kids",
+    "sector": "educacion",
+    "subsector": "Robótica y programación",
+    "color": "#1B5B99",
+    "lema": "Robótica, programación y habilidades digitales para niños y jóvenes.",
+    "descripcion": "Future Kids enseña robótica, programación y habilidades digitales a niños y jóvenes, y tiene más de 30 centros en España, México, República Dominicana, Chile y Marruecos. Su franquicia puede funcionar en centros educativos, academias o sedes propias, y la central aporta formación inicial, soporte pedagógico y técnico y recursos de marketing.",
+    "destaca": [
+      "Entrada de 4.000 € + IVA",
+      "Más de 30 centros en cinco países",
+      "En centros educativos, academias o sede propia"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion_nota": "La inversión inicial (acondicionamiento, kits y marketing de lanzamiento) se ajusta a cada proyecto.",
+    "canon_entrada": 4000,
+    "canon_txt": "4.000 € + IVA",
+    "royalty": "Cuota de 195 € + IVA",
+    "royalty_corto": "195 € + IVA",
+    "red_corta": "Más de 30 (mundo)",
+    "red_txt": "Más de 30 centros en España, México, República Dominicana, Chile y Marruecos",
+    "internacional": true,
+    "empresa": "Kids Engineers, S.L.",
+    "aviso": "El dossier no dice cada cuánto se paga la cuota de 195 €: confírmalo con la marca.",
+    "web": "https://futurekids.es/soluciones-y-servicios/franquicia/",
+    "fuentes": [
+      "https://futurekids.es/soluciones-y-servicios/franquicia/",
+      "https://futurekids.es/wp-content/uploads/2026/02/Dossier-Comercial-Future-Kids_version_2026.pdf"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "ecan",
+    "nombre": "ECAN",
+    "sector": "servicios",
+    "subsector": "Mascotas",
+    "color": "#4A5D75",
+    "lema": "Escuelas de educación canina con método propio.",
+    "descripcion": "ECAN es una escuela de educación canina con método propio que ya funciona en Palencia, Valladolid, Burgos y Mérida. Su franquicia incluye la marca, la tecnología y el método desde el primer día, la formación oficial del franquiciado, que no necesita experiencia previa, y un sistema de captación de clientes. Las zonas se asignan por orden de solicitud.",
+    "destaca": [
+      "Inversión desde 15.000 €",
+      "Formación incluida, sin experiencia previa",
+      "Ya funciona en 4 ciudades"
+    ],
+    "perfil": "No hace falta experiencia previa: la formación oficial está incluida.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 15000,
+    "inversion_txt": "Desde 15.000 €",
+    "superficie": "Entre 150 y 400 m²",
+    "red_corta": "4 ciudades",
+    "red_txt": "Escuelas en Palencia, Valladolid, Burgos y Mérida",
+    "pais": "España",
+    "empresa": "Instituto de Formación Canina Ecan, S.L.",
+    "aviso": "No tenemos el canon ni el royalty: pide las condiciones completas antes de decidir.",
+    "web": "https://ecanformacion.com/abre-tu-escuela/",
+    "fuentes": [
+      "https://ecanformacion.com/abre-tu-escuela/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "academia-10-formacion",
+    "nombre": "Academia 10 Formación",
+    "sector": "educacion",
+    "subsector": "Refuerzo escolar",
+    "color": "#1B5B99",
+    "lema": "Academias de inglés, apoyo escolar, universidad y oposiciones.",
+    "descripcion": "Academia 10 Formación es una red de academias con sede en Granada que imparte inglés, apoyo escolar, preparación universitaria y oposiciones, con plataforma de e-learning. Tiene centros en Granada, Alcalá de Henares, Torrejón, Leganés y Murcia, además de una sede online, y acompaña al franquiciado desde la apertura hasta la gestión diaria.",
+    "destaca": [
+      "No hace falta experiencia en educación",
+      "Centros en 5 ciudades y sede online",
+      "Acompañamiento desde la apertura"
+    ],
+    "perfil": "No hace falta experiencia en el sector educativo.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "red_corta": "5 ciudades",
+    "red_txt": "Centros en Granada, Alcalá de Henares, Torrejón, Leganés y Murcia",
+    "pais": "España",
+    "empresa": "Academia 10 Formación, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.academia10formacion.com/abre-tu-academia",
+    "fuentes": [
+      "https://www.academia10formacion.com/abre-tu-academia",
+      "https://www.academia10formacion.com/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "academia-carta-blanca",
+    "nombre": "Academia Carta Blanca",
+    "sector": "educacion",
+    "subsector": "Refuerzo escolar",
+    "color": "#1B5B99",
+    "lema": "Academias de apoyo escolar, idiomas y oposiciones.",
+    "descripcion": "Academia Carta Blanca es una red de academias de apoyo escolar, idiomas y oposiciones con centros en Madrid, Alcalá de Henares, Getafe, Valdemoro y Valladolid. Ofrece su modelo con una inversión aproximada de 35.000 € todo incluido, buenos precios en el material de apertura, asesoramiento en publicidad y ayuda para la financiación.",
+    "destaca": [
+      "Inversión de unos 35.000 € todo incluido",
+      "Ayuda para la financiación",
+      "Abierta a inversores, docentes y emprendedores"
+    ],
+    "perfil": "Inversores, docentes y emprendedores.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 35000,
+    "inversion_txt": "Unos 35.000 € todo incluido",
+    "red_txt": "Centros en Madrid, Alcalá de Henares, Getafe, Valdemoro y Valladolid",
+    "pais": "España",
+    "web": "https://academiacartablanca.es/franquicias-baratas-exitosas-educativas/",
+    "fuentes": [
+      "https://academiacartablanca.es/franquicias-baratas-exitosas-educativas/",
+      "https://academiacartablanca.es/franquicias-educativas-abrir-montar/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-gitana-loca",
+    "nombre": "La Gitana Loca",
+    "sector": "hosteleria",
+    "subsector": "Cervecerías",
+    "color": "#A8401A",
+    "lema": "Cervecerías de precios bajos con la caña a 1 € y tapas andaluzas.",
+    "descripcion": "La Gitana Loca es una cervecería sevillana de precios bajos, creada en 2013 y en franquicia desde 2014, cuyo producto estrella es la caña a 1 € con tapas andaluzas caseras. La central busca el local y negocia con el propietario, ayuda con la reforma y la decoración, selecciona y forma al personal y negocia con los proveedores.",
+    "destaca": [
+      "Canon de entrada de 15.000 € + IVA",
+      "Royalty del 4 % sobre ventas",
+      "Poblaciones desde 15.000 habitantes"
+    ],
+    "perfil": "Personas que quieran ser su propio jefe.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 50000,
+    "inversion_txt": "Desde 50.000 € + IVA",
+    "canon_entrada": 15000,
+    "canon_txt": "15.000 € + IVA",
+    "royalty": "4 % de las ventas",
+    "royalty_pct": 4,
+    "publicidad": "100 € al mes (marketing)",
+    "duracion": "10 años",
+    "superficie": "Mínimo 100 m² (sin contar la terraza)",
+    "poblacion": "Desde 15.000 habitantes",
+    "fundacion": 2013,
+    "pais": "España",
+    "empresa": "La Gitana Loca Franquicias, S.L.",
+    "web": "https://lagitanaloca.es/franquicia-cerveceria-rentable",
+    "fuentes": [
+      "https://lagitanaloca.es/franquicia-cerveceria-rentable"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "bokatines",
+    "nombre": "Bokatines",
+    "sector": "hosteleria",
+    "subsector": "Bocadillerías",
+    "color": "#A8401A",
+    "lema": "Bocaterías y cervecerías con dos planes de franquicia desde 14.999 €.",
+    "descripcion": "Bokatines es una marca de bocatería y cervecería con 9 locales, dos de ellos en Zaragoza y el resto en Amposta, Tortosa, Talavera de la Reina, Villarrobledo, La Manga del Mar Menor, Castellón y Córdoba. Tiene dos planes: Plan Renove, para transformar un local de hostelería que ya existe, y Desde Cero, con mobiliario y maquinaria incluidos.",
+    "destaca": [
+      "Plan Renove desde 14.999 € para un local existente",
+      "Royalty del 4 % y sin canon de publicidad",
+      "No hace falta experiencia en hostelería"
+    ],
+    "perfil": "No hace falta haber trabajado antes en hostelería.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 14999,
+    "inversion_txt": "Desde 14.999 € (Plan Renove) o 24.999 € (Desde Cero), sin IVA",
+    "inversion_nota": "El canon de entrada está incluido en los dos planes.",
+    "canon_txt": "Incluido en la inversión",
+    "royalty": "4 % de las ventas",
+    "royalty_pct": 4,
+    "publicidad": "No hay canon de publicidad",
+    "superficie": "Unos 120 m² y terraza (referencia, no mínimo)",
+    "establecimientos": 9,
+    "red_corta": "9",
+    "red_txt": "9 locales (noviembre de 2026)",
+    "pais": "España",
+    "web": "https://bokatines.com/franquicias/",
+    "fuentes": [
+      "https://bokatines.com/franquicias/",
+      "https://bokatines.com/wp-content/uploads/2026/11/dossier-franquicias-bokatines-actualizado-2026.pdf",
+      "https://bokatines.com/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "bendy-pastelerias",
+    "nombre": "Bendy Pastelerías",
+    "sector": "panaderias",
+    "subsector": "Pastelerías",
+    "color": "#93542A",
+    "lema": "Pastelerías y panaderías murcianas pensadas para poblaciones pequeñas.",
+    "descripcion": "Bendy es una cadena murciana de pastelería, panadería y bollería fundada en 2017, que también vende bocadillos, pizzas y snacks. Su franquicia está pensada para poblaciones pequeñas e incluye formación, asistencia, apoyo técnico en la apertura y apoyo en marketing y comunicación.",
+    "destaca": [
+      "Inversión de 80.500 € + IVA con el canon incluido",
+      "Canon de entrada de 15.000 €",
+      "Contrato de 5 años"
+    ],
+    "perfil": "No hace falta experiencia en el sector.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 80500,
+    "inversion_txt": "80.500 € + IVA (canon incluido)",
+    "canon_entrada": 15000,
+    "canon_txt": "15.000 €",
+    "duracion": "5 años",
+    "superficie": "Desde 75 m²",
+    "poblacion": "Pensada para poblaciones pequeñas",
+    "red_txt": "Tiendas en Alcantarilla y Murcia",
+    "fundacion": 2017,
+    "pais": "España",
+    "web": "https://bendypastelerias.com/franquicias/",
+    "fuentes": [
+      "https://bendypastelerias.com/franquicias/",
+      "https://bendypastelerias.com/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "el-obrador-de-goya",
+    "nombre": "El Obrador de Goya",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panadería y pastelería artesanal con producción centralizada.",
+    "descripcion": "El Obrador de Goya es una pastelería artesanal y tradicional de Getafe (Madrid) con más de 60 años de historia y más de 30 locales abiertos. Su franquicia tiene formatos take away y bakery coffee, con producción central diaria, un área de exclusividad para cada franquiciado y ofertas llave en mano.",
+    "destaca": [
+      "Más de 30 locales abiertos",
+      "Producción central diaria",
+      "Área de exclusividad para cada franquiciado"
+    ],
+    "perfil": "Emprendedores e inversores que quieran llevar un negocio de proximidad.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 110000,
+    "inversion_txt": "Entre 110.000 y 160.000 € (unos 120.000 € de media)",
+    "canon_entrada": 17000,
+    "canon_txt": "De 17.000 a 20.000 €",
+    "establecimientos": 30,
+    "red_corta": "Más de 30",
+    "red_txt": "Más de 30 locales abiertos",
+    "pais": "España",
+    "web": "https://obradordegoya.com/franquicias/",
+    "fuentes": [
+      "https://obradordegoya.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "lobi",
+    "nombre": "LOBI",
+    "sector": "educacion",
+    "subsector": "Autoescuelas",
+    "color": "#1B5B99",
+    "lema": "Red de autoescuelas navarra que suma autoescuelas en marcha.",
+    "descripcion": "LOBI es una red de autoescuelas de Navarra nacida en 2020 de un grupo con más de tres décadas en formación vial, gestoría y servicios. Ofrece dos fórmulas: franquicia, para autoescuelas que ya funcionan y quieren unirse a la marca sin exclusividad, y máster, con exclusividad de zona. Los servicios centrales se ocupan del marketing, la comunicación, la gestión y el asesoramiento legal y contable.",
+    "destaca": [
+      "Más de 6 centros operativos",
+      "Fórmula para autoescuelas que ya funcionan",
+      "Marketing, gestión y asesoría desde la central"
+    ],
+    "perfil": "Autoescuelas en marcha que quieran modernizarse.",
+    "red_corta": "Más de 6",
+    "red_txt": "Más de 6 centros en Navarra",
+    "fundacion": 2020,
+    "pais": "España",
+    "empresa": "LOBI Autoescuelas, S.L.",
+    "aviso": "Las condiciones económicas se explican en la primera reunión: pídelas antes de decidir.",
+    "web": "https://www.lobi.es/franquicia/",
+    "fuentes": [
+      "https://www.lobi.es/franquicia/",
+      "https://www.lobi.es/business/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "educachild",
+    "nombre": "EducaChild",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Centros de inglés para niños con el método Phonics.",
+    "descripcion": "EducaChild es una red de centros de inglés para niños que trabaja con el método Phonics, funciona desde 2008 y empezó a abrir nuevos centros en 2011. Su programa se imparte en 12 centros, en ciudades como Madrid y Almería. La central apoya al franquiciado en la implantación del negocio y en el día a día, y su equipo de expansión le ayuda a buscar y negociar el local.",
+    "destaca": [
+      "12 centros",
+      "Método Phonics",
+      "Ayuda para buscar y negociar el local"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 12,
+    "red_corta": "12",
+    "red_txt": "12 centros, en ciudades como Madrid y Almería",
+    "fundacion": 2008,
+    "pais": "España",
+    "empresa": "EducaChild, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://educachild.com/franquicias",
+    "fuentes": [
+      "https://educachild.com/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "green-wash",
+    "nombre": "Green Wash",
+    "sector": "automovil",
+    "subsector": "Lavado de vehículos",
+    "color": "#4A5B6B",
+    "lema": "Lavado ecológico de vehículos en parkings, locales y talleres.",
+    "descripcion": "Green Wash es una marca de lavado ecológico de vehículos fundada en 1992, con más de 100 centros montados y expansión fuera de España. Tiene varios formatos: en parking subterráneo o en superficie, en local o nave, low cost y dentro de talleres. La central acompaña al franquiciado en lo comercial, lo técnico y la operación.",
+    "destaca": [
+      "Más de 100 centros montados",
+      "Desde 1992",
+      "Formatos en parking, local, taller y low cost"
+    ],
+    "perfil": "Inversores.",
+    "perfiles": [
+      "inversor"
+    ],
+    "red_corta": "Más de 100",
+    "red_txt": "Más de 100 centros montados",
+    "fundacion": 1992,
+    "internacional": true,
+    "aviso": "No tenemos la inversión ni las condiciones: pide el dossier antes de decidir.",
+    "web": "https://greenwash.es/es/inicio/",
+    "fuentes": [
+      "https://greenwash.es/es/inicio/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "kurz-gut",
+    "nombre": "Kurz & Gut",
+    "sector": "hosteleria",
+    "subsector": "Cervecerías",
+    "color": "#A8401A",
+    "lema": "Cervecería y salchichería de inspiración alemana.",
+    "descripcion": "Kurz & Gut es una cadena de cervecerías y salchicherías de inspiración alemana que nació en 1995. Es una franquicia de origen español con 11 restaurantes en España, 3 de ellos propios. No hace falta experiencia en hostelería, porque la central da toda la formación necesaria para gestionar el restaurante.",
+    "destaca": [
+      "Canon de entrada de 18.000 €",
+      "Royalty del 4 % y publicidad del 2 %",
+      "11 restaurantes en España"
+    ],
+    "perfil": "No hace falta experiencia en el sector: la central da toda la formación.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion_txt": "Unos 1.400 € por m² de media, según el local",
+    "canon_entrada": 18000,
+    "canon_txt": "18.000 €",
+    "royalty": "4 %",
+    "royalty_pct": 4,
+    "publicidad": "2 %",
+    "publicidad_pct": 2,
+    "duracion": "10 años",
+    "superficie": "Mínimo 150 m², con posibilidad de terraza",
+    "establecimientos": 11,
+    "red_corta": "11",
+    "red_txt": "11 restaurantes en España, 3 de ellos propios",
+    "fundacion": 1995,
+    "pais": "España",
+    "web": "https://www.kurz-gut.com/franquicia/",
+    "fuentes": [
+      "https://www.kurz-gut.com/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-fabrica-del-cartucho",
+    "nombre": "La Fábrica del Cartucho",
+    "sector": "reciclaje",
+    "subsector": "Consumibles de impresión",
+    "color": "#3F7A2E",
+    "lema": "Tiendas de proximidad de cartuchos, tóner y recarga, sin canon de entrada.",
+    "descripcion": "La Fábrica del Cartucho es una cadena de tiendas de proximidad de cartuchos, tóner y telefonía del grupo TICNOVA, al que también pertenecen BEEP y PCBOX. Su franquicia no tiene canon de entrada: el pack de inicio incluye el mobiliario, su transporte y montaje, el rótulo, la cesión de una máquina de reciclaje, un curso de formación en la tienda y el software de la máquina de recarga. Después, la central da formación y soporte comercial continuo.",
+    "destaca": [
+      "Sin canon de entrada",
+      "Pack de inicio de 10.000 € + IVA",
+      "Grupo con más de 400 establecimientos en España"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 13000,
+    "inversion_txt": "13.000 € + IVA",
+    "inversion_nota": "Pack de inicio de actividad de 10.000 € + IVA y stock inicial de 3.000 € + IVA.",
+    "canon_entrada": 0,
+    "red_txt": "El grupo TICNOVA (BEEP, PCBOX y La Fábrica del Cartucho) suma más de 400 establecimientos en España",
+    "aviso": "No tenemos el royalty ni las cuotas mensuales: confírmalos con la marca.",
+    "web": "https://www.lafabricadelcartucho.com/new/index.php/abrir-tienda-franquicias-baratas-economicas-rentables-cartuchos/",
+    "fuentes": [
+      "https://www.lafabricadelcartucho.com/new/index.php/abrir-tienda-franquicias-baratas-economicas-rentables-cartuchos/",
+      "https://www.lafabricadelcartucho.com/new/index.php/que-es-tiendas-venta-cartuchos-tinta-compatibles-baratos/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "smile-joyas",
+    "nombre": "Smile Joyas",
+    "sector": "bisuteria",
+    "subsector": "Bisutería",
+    "color": "#93407F",
+    "lema": "Joyas de acero con baño de oro y novedades cada 10 días.",
+    "descripcion": "Smile Joyas es una marca de joyería fundada en 2022 que trabaja con acero inoxidable 316L, baño de oro de 18 quilates y tecnología PVD, y que incorpora diseños nuevos a sus colecciones cada 10 días desde Madrid y Sevilla. La central ayuda a adaptar el diseño de la tienda, forma al equipo y ofrece marketing y acompañamiento continuo.",
+    "destaca": [
+      "Novedades cada 10 días",
+      "Acero 316L con baño de oro de 18 quilates",
+      "Diseño de tienda y formación del equipo"
+    ],
+    "fundacion": 2022,
+    "pais": "España",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.smilejoyas.com/pages/franquicia",
+    "fuentes": [
+      "https://www.smilejoyas.com/pages/franquicia"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "natur-poke",
+    "nombre": "Natur Poke",
+    "sector": "hosteleria",
+    "subsector": "Comida saludable",
+    "color": "#A8401A",
+    "lema": "Restaurantes de poke con sede en Palma de Mallorca, con pedidos a domicilio.",
+    "descripcion": "Natur Poke es una cadena de restaurantes de poke con sede en Palma de Mallorca, con platos creados por chefs de autor y servicio de pedidos a domicilio. Tiene locales en varias localidades de Mallorca, como Manacor, Inca y Puerto Pollença, además de Alicante y Bilbao. La central ofrece formación inicial y continua, asistencia permanente, soporte de chef, un plan de marketing para cada local, mejores condiciones de compra y exclusividad de zona.",
+    "destaca": [
+      "Canon de entrada de 19.000 €",
+      "Royalty del 5 %",
+      "Exclusividad de zona"
+    ],
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 100000,
+    "inversion_txt": "De 100.000 a 150.000 € en el local",
+    "inversion_nota": "Es la inversión en el local; el canon de entrada de 19.000 € figura aparte.",
+    "canon_entrada": 19000,
+    "canon_txt": "19.000 €",
+    "royalty": "5 %",
+    "royalty_pct": 5,
+    "duracion": "10 años",
+    "superficie": "Desde 100 m²",
+    "poblacion": "Desde 40.000 habitantes",
+    "red_txt": "Locales en Mallorca, Alicante y Bilbao",
+    "pais": "España",
+    "empresa": "Natur Poke Franquicia, S.L.",
+    "web": "https://naturpoke.com/franquicia/",
+    "fuentes": [
+      "https://naturpoke.com/franquicia/",
+      "https://naturpoke.com/aviso_legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "telepoliza",
+    "nombre": "TelePóliza",
+    "sector": "servicios-financieros",
+    "subsector": "Seguros",
+    "color": "#2C6E4E",
+    "lema": "Oficinas de seguros en franquicia con 30 compañías aseguradoras.",
+    "descripcion": "TelePóliza es una red de oficinas de seguros en franquicia con sedes centrales en Monforte de Lemos (Lugo) y Madrid. Tiene más de 100 franquiciados y trabaja con 30 compañías aseguradoras. La central da formación completa en todos los ramos del sector, un software de gestión especializado y un servicio de central de compras.",
+    "destaca": [
+      "Más de 100 franquiciados",
+      "30 compañías aseguradoras",
+      "Software de gestión especializado"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 100,
+    "red_corta": "Más de 100",
+    "red_txt": "Más de 100 franquiciados",
+    "pais": "España",
+    "empresa": "Peris Correduría de Seguros, S.A.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://telepoliza.com/franquicia/",
+    "fuentes": [
+      "https://telepoliza.com/franquicia/",
+      "https://telepoliza.com/aviso-legal"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-botica-de-los-perfumes",
+    "nombre": "La Botica de los Perfumes",
+    "sector": "perfumes",
+    "subsector": "Perfumerías",
+    "color": "#A0416E",
+    "lema": "Tiendas de perfumería y cosmética sin canon de entrada ni royalties.",
+    "descripcion": "La Botica de los Perfumes es una cadena de tiendas de perfumería y cosmética con sede en Mérida (Badajoz) y tiendas repartidas por toda España. Su franquicia no tiene canon de entrada ni royalties mensuales, y la central ofrece formación inicial completa, apoyo en la apertura y la puesta en marcha y una central de compras con proveedores homologados y control del surtido.",
+    "destaca": [
+      "Sin canon de entrada ni royalties",
+      "Inversión desde 14.900 €",
+      "No hace falta experiencia en perfumería"
+    ],
+    "perfil": "Personas que quieren autoemplearse o invertir con implicación directa; no hace falta experiencia previa en perfumería o cosmética.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 14900,
+    "inversion_txt": "Desde 14.900 €",
+    "inversion_nota": "Orientativa, según el formato y la ubicación.",
+    "canon_entrada": 0,
+    "royalty": "No hay",
+    "red_txt": "Red de tiendas por toda España, con presencia en otros países",
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Distribuciones La Botica de los Perfumes, S.L.",
+    "web": "https://www.laboticadelosperfumes.com/franquicias/",
+    "fuentes": [
+      "https://www.laboticadelosperfumes.com/franquicias/",
+      "https://www.laboticadelosperfumes.com/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-ventana-natural",
+    "nombre": "La Ventana Natural",
+    "sector": "tiendas-especializadas",
+    "subsector": "Herbolarios",
+    "color": "#A62D73",
+    "lema": "Herbodietéticas de Laboratorios Ynsadiet, desde 16.000 € de inversión.",
+    "descripcion": "La Ventana Natural es la cadena de herbodietéticas que Laboratorios Ynsadiet creó en el año 2000 y con la que ha inaugurado más de 200 franquicias en España. Tiene dos formatos: la tienda, en locales de hasta 45 m² con escaparate, y La Ventana Natural Market, a partir de 50 m² de sala de venta. El franquiciado compra en la central de compras del grupo, con más de 8.000 referencias y servicio en menos de 48 horas, recibe formación continua y cuenta con una zona de exclusividad calculada sobre unos 15.000 habitantes de media.",
+    "destaca": [
+      "Inversión desde 16.000 €",
+      "Canon de entrada de 4.000 €",
+      "Central de compras con más de 8.000 referencias"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 16000,
+    "inversion_txt": "Desde 16.000 € (tienda) o desde 45.000 € (Market)",
+    "inversion_nota": "En la tienda incluye mobiliario, rotulación, nevera expositora, TPV, curso de formación, mercancía inicial y publicidad de inauguración.",
+    "canon_entrada": 4000,
+    "canon_txt": "4.000 €",
+    "duracion": "5 años",
+    "superficie": "Hasta 45 m² con escaparate (Market: desde 50 m² de sala de venta)",
+    "red_txt": "Más de 200 franquicias inauguradas en España",
+    "fundacion": 2000,
+    "empresa": "Laboratorios Ynsadiet, S.A.",
+    "web": "https://laventananatural.com/pages/franquicias",
+    "fuentes": [
+      "https://laventananatural.com/pages/franquicias",
+      "https://laventananatural.com/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "miramira",
+    "nombre": "Miramira",
+    "sector": "bisuteria",
+    "subsector": "Bisutería",
+    "color": "#93407F",
+    "lema": "Joyas de acero inoxidable con baño PVD, en más de 20 países.",
+    "descripcion": "Miramira es una marca de joyas de acero inoxidable con baño de alta calidad mediante tecnología PVD, resistentes al agua y aptas para pieles sensibles, que vende en tiendas físicas y online. Suma más de 300 puntos de venta en más de 20 países, en centros comerciales, calles principales y zonas de mucho paso. La central estudia y valida la ubicación, diseña la tienda y el visual merchandising, da formación inicial y continua y soporte diario, lleva el marketing online y offline y selecciona el producto a partir de datos.",
+    "destaca": [
+      "Más de 300 puntos de venta en más de 20 países",
+      "Estudio y validación de la ubicación",
+      "Formación inicial y continua"
+    ],
+    "superficie": "Formato flexible desde 50 m²",
+    "red_corta": "Más de 300 (mundo)",
+    "red_txt": "Más de 300 puntos de venta en más de 20 países",
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Sardinha Artesanato, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://miramiraofficial.es/pages/tu-franquicia",
+    "fuentes": [
+      "https://miramiraofficial.es/pages/tu-franquicia",
+      "https://miramiraofficial.es/pages/nuestras-tiendas",
+      "https://miramiraofficial.es/policies/legal-notice"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "perfumarte",
+    "nombre": "Perfumarte",
+    "sector": "perfumes",
+    "subsector": "Perfumerías",
+    "color": "#A0416E",
+    "lema": "Perfumerías sin canon de entrada, con todo lo necesario para empezar.",
+    "descripcion": "Perfumarte es una marca española de perfumería y ambientación con sede en Alcasser (Valencia) y más de 100 franquiciados en España y Europa. Su franquicia no tiene canon de entrada, y la inversión incluye el stock inicial, el mobiliario a medida, la reforma del local, el equipo informático y una formación completa en ventas y gestión. No hace falta experiencia en perfumería, porque la central enseña lo necesario para empezar.",
+    "destaca": [
+      "Sin canon de entrada",
+      "Inversión desde unos 49.900 €",
+      "Más de 100 franquiciados en España y Europa"
+    ],
+    "perfil": "Personas implicadas, con ganas de gestionar su propio negocio; no hace falta experiencia en el sector.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 49900,
+    "inversion_txt": "Desde unos 49.900 €",
+    "inversion_nota": "Incluye stock inicial, mobiliario a medida, reforma del local, equipo informático y formación en ventas y gestión.",
+    "canon_entrada": 0,
+    "red_corta": "Más de 100 (con otros países)",
+    "red_txt": "Más de 100 franquiciados en España y Europa",
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Etramufrep, S.L.",
+    "aviso": "No tenemos el royalty ni otras cuotas: confírmalos con la marca.",
+    "web": "https://www.perfumarte.com/pages/franquicia-de-perfumes",
+    "fuentes": [
+      "https://www.perfumarte.com/pages/franquicia-de-perfumes",
+      "https://www.perfumarte.com/policies/legal-notice"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "ecofincas",
+    "nombre": "Ecofincas",
+    "sector": "administracion-de-fincas",
+    "subsector": "Administración de comunidades",
+    "color": "#3D5A80",
+    "lema": "Administración de fincas en franquicia, para perfiles comerciales.",
+    "descripcion": "Ecofincas es una red de oficinas de administración de fincas con sede en Paterna (Valencia) que ofrece a las comunidades administración, mantenimiento, limpieza y protección jurídica. Busca emprendedores con aptitud comercial y capacidad de trabajo en equipo, y les da formación inicial y continua para administrar fincas según sus estándares de calidad. Las condiciones de la franquicia se explican en un dossier que la marca envía a quien lo solicita.",
+    "destaca": [
+      "Formación inicial y continua",
+      "Administración, mantenimiento y limpieza de comunidades",
+      "Dossier informativo a petición"
+    ],
+    "perfil": "Emprendedores con aptitud comercial y capacidad de trabajo en equipo.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "pais": "España",
+    "empresa": "Fincaminium, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://ecofincas.es/nosotros/",
+    "fuentes": [
+      "https://ecofincas.es/nosotros/",
+      "https://ecofincas.es/informacion-legal-y-politica-de-privacidad/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "alcampo",
+    "nombre": "Alcampo",
+    "sector": "alimentacion",
+    "subsector": "Supermercados",
+    "color": "#1C6687",
+    "lema": "Supermercados en franquicia en tres tamaños, de 200 a 5.000 m² de sala de venta.",
+    "descripcion": "Alcampo ofrece su franquicia en tres formatos: Mi Alcampo, un supermercado urbano de ultraproximidad de 200 a 700 m² de sala de venta y entre 3.000 y 10.000 referencias; Alcampo Supermercado, de 700 a 3.000 m² y unas 10.000 referencias, y el hipermercado, de 2.500 a 5.000 m² y unas 20.000 referencias. El franquiciado trabaja con las mismas condiciones y el mismo modelo de gestión que los supermercados propios de la marca, con libertad para adaptar el negocio a su entorno. La central aporta la logística, con aprovisionamiento diario de producto fresco, un programa de fidelización de clientes, formación y acompañamiento continuo, y servicios como contabilidad, gestión de nóminas, asesoría jurídica y prevención de riesgos laborales.",
+    "destaca": [
+      "Tres formatos, de 200 a 5.000 m² de sala de venta",
+      "Mismo modelo de gestión que sus supermercados propios",
+      "Aprovisionamiento diario de producto fresco"
+    ],
+    "perfil": "Emprendedores o dueños de un supermercado en funcionamiento (formato Mi Alcampo).",
+    "perfiles": [
+      "inversor"
+    ],
+    "superficie": "Desde 200 m² de sala de venta (Mi Alcampo), 700 m² (Alcampo Supermercado) o 2.500 m² (hipermercado)",
+    "empresa": "Alcampo, S.A.U.",
+    "aviso": "No tenemos la inversión, el canon ni el royalty, y la información de sus formatos parece de 2022: confírmala con la marca.",
+    "web": "https://franquicias.alcampo.es/",
+    "fuentes": [
+      "https://franquicias.alcampo.es/",
+      "https://franquicias.alcampo.es/franquicia/mi-alcampo",
+      "https://franquicias.alcampo.es/franquicia/franquicia-alcampo-supermercado",
+      "https://franquicias.alcampo.es/franquicia/franquicia-alcampo",
+      "https://franquicias.alcampo.es/servicios-y-compromisos-alcampo-0"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "granier",
+    "nombre": "Granier",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panaderías y cafeterías con más de 300 tiendas en España.",
+    "descripcion": "Granier es una cadena de panaderías y cafeterías que empezó en un pequeño obrador y hoy suma más de 300 panaderías en España y más de 50 tiendas en otros países. La empresa franquiciadora tiene su sede en Vilanova i la Geltrú (Barcelona). A sus franquiciados les ofrece formación y apoyo continuos, facilidades de financiación, herramientas de apoyo a la venta, y producción y logística propias.",
+    "destaca": [
+      "Más de 300 panaderías en España",
+      "Facilidades de financiación",
+      "Producción y logística propias"
+    ],
+    "establecimientos": 300,
+    "red_corta": "Más de 300",
+    "red_txt": "Más de 300 panaderías en España y más de 50 tiendas en otros países",
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Consupan, S.L.U.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://pansgranier.com/franquicia/",
+    "fuentes": [
+      "https://pansgranier.com/franquicia/",
+      "https://pansgranier.com/aviso-legal-y-privacidad/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "greto-green",
+    "nombre": "Greto Green",
+    "sector": "ecologicas",
+    "subsector": "Tiendas a granel",
+    "color": "#2E7342",
+    "lema": "Tiendas a granel de detergentes, higiene y cosmética de fabricación propia.",
+    "descripcion": "Greto Green es una marca de Sabiñánigo (Huesca), activa desde 2020, que fabrica sus propios detergentes y productos de higiene y cosmética, biodegradables y con envases reutilizables, y los vende a granel en sus franquicias. La central se encarga de buscar y gestionar el local, la obra, las licencias, la financiación, la contratación de la plantilla y la formación, y prepara un estudio de viabilidad económica antes de firmar el contrato de franquicia. El franquiciado no tiene gastos de transporte, de informática ni de publicidad.",
+    "destaca": [
+      "Fabricación propia de detergentes, higiene y cosmética",
+      "La central gestiona local, obra, licencias y financiación",
+      "Sin gastos de transporte, informática ni publicidad"
+    ],
+    "publicidad": "No hay canon de publicidad",
+    "fundacion": 2020,
+    "pais": "España",
+    "empresa": "La Patena del Hombre Verde, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.gretogreen.com/franquicias/",
+    "fuentes": [
+      "https://www.gretogreen.com/franquicias/",
+      "https://www.gretogreen.com/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "hiperoffice",
+    "nombre": "HIPERoffice",
+    "sector": "papeleria",
+    "subsector": "Papelerías",
+    "color": "#9C3535",
+    "lema": "Papelerías y material de oficina con inversión desde 16.999 € + IVA.",
+    "descripcion": "HIPERoffice nació en 1999 como una pequeña papelería de barrio y hoy, con sede en Toledo, es un grupo de más de 50 tiendas que venden papelería y material de oficina a particulares y empresas de toda España, también en tiendas online. La inversión incluye 14.000 € de stock a precio de venta, repartidos en más de 600 referencias, el mobiliario, el equipo TPV y un pack de marketing. La formación dura una semana en la central de Toledo, y la marca calcula unos 30 días desde ese momento hasta tener la tienda funcionando.",
+    "destaca": [
+      "Inversión desde 16.999 € + IVA",
+      "Incluye 14.000 € de stock a precio de venta",
+      "Royalty fijo de 99 € al mes"
+    ],
+    "perfil": "Personas a las que les apasione el mundo de la distribución y del comercio.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 16999,
+    "inversion_txt": "Desde 16.999 € + IVA",
+    "inversion_nota": "Aparte van el rótulo exterior (unos 500 €), la licencia de apertura (unos 600 €), el alojamiento durante la semana de formación (200 €) y la iluminación LED (150 €).",
+    "royalty": "Fijo de 99 € al mes + IVA",
+    "royalty_fijo": 99,
+    "superficie": "Al menos 40 m² (recomendable 60 m²) y escaparate",
+    "establecimientos": 50,
+    "red_corta": "Más de 50",
+    "red_txt": "Más de 50 tiendas en el grupo",
+    "fundacion": 1999,
+    "pais": "España",
+    "web": "https://www.hiperoffice.es/franquicia-hiperoffice/",
+    "fuentes": [
+      "https://www.hiperoffice.es/franquicia-hiperoffice/",
+      "https://www.hiperoffice.es/franquicia-papeleria-2/",
+      "https://www.hiperoffice.es/franquicia-hiperoffice-2/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "toner-valles",
+    "nombre": "Toner Vallès",
+    "sector": "papeleria",
+    "subsector": "Copisterías",
+    "color": "#9C3535",
+    "lema": "Copisterías y tiendas multiservicio llave en mano, con cuota fija mensual.",
+    "descripcion": "Toner Vallès es una cadena de copisterías y tiendas multiservicio con central en Terrassa (Barcelona), que franquicia desde 1998 y lleva más de 25 años como centro de impresión. Tiene formatos de copistería y de tienda multiservicio, desde 20 m² hasta 600 m². La central monta la tienda llave en mano y facilita su catálogo de proveedores homologados, aunque el franquiciado puede trabajar con los suyos. No cobra un porcentaje de la facturación, sino una cuota fija mensual.",
+    "destaca": [
+      "Inversión total desde unos 24.990 €",
+      "Cuota fija de 100 € al mes",
+      "Tienda llave en mano"
+    ],
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 24990,
+    "inversion_txt": "De unos 24.990 € a unos 211.900 €, según el formato",
+    "inversion_nota": "Inversión total con canon, stock e impuestos incluidos.",
+    "royalty": "Fijo de 100 € al mes, sin porcentaje sobre la facturación",
+    "royalty_fijo": 100,
+    "superficie": "De 20 a 600 m², según el formato",
+    "fundacion": 1998,
+    "pais": "España",
+    "aviso": "Confirma con la marca qué incluye la cuota de 100 € al mes.",
+    "web": "https://tonervalles.es/",
+    "fuentes": [
+      "https://tonervalles.es/",
+      "https://tonervalles.es/franquicia-toner-valles/franquiciate-con-nosotros/",
+      "https://tonervalles.es/franquicia-toner-valles/modelo-de-franquicia-de-copisteria/",
+      "https://tonervalles.es/franquicia-toner-valles/preguntas-frecuentes/",
+      "https://tonervalles.com/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "enchufesolar",
+    "nombre": "EnchufeSolar",
+    "sector": "energias-renovables",
+    "subsector": "Fotovoltaica",
+    "color": "#876200",
+    "lema": "Franquicias de autoconsumo solar fotovoltaico, con apoyo de la central.",
+    "descripcion": "EnchufeSolar es una empresa de autoconsumo solar fotovoltaico con oficinas centrales en Lucena (Córdoba) que ofrece a emprendedores abrir una franquicia de su marca. La central da formación continua desde el primer día, acceso inmediato a su stock, apoyo comercial y asesoramiento en la búsqueda del local y de la ubicación.",
+    "destaca": [
+      "Formación continua desde el primer día",
+      "Acceso inmediato a stock",
+      "Apoyo comercial de las oficinas centrales"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "pais": "España",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://enchufesolar.com/abre-tu-franquicia/",
+    "fuentes": [
+      "https://enchufesolar.com/abre-tu-franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "pronetpc",
+    "nombre": "PRONETPC",
+    "sector": "informatica",
+    "subsector": "Reparación de dispositivos",
+    "color": "#3A4C9E",
+    "lema": "Tiendas de reparación informática sin canon de franquicia ni cuota fija mensual.",
+    "descripcion": "PRONETPC es una empresa de Sevilla fundada en 2005 que repara todo tipo de dispositivos, como tablets, portátiles y ordenadores, y que cuenta con una tienda propia y tres franquiciados. No cobra por la franquicia ni una cuota fija mensual, deja al franquiciado decidir la duración del contrato, sin penalización si no lo renueva, y le reserva una zona amplia en exclusiva. Da formación inicial sin coste y asesoramiento en la gestión técnica.",
+    "destaca": [
+      "Sin canon de franquicia",
+      "Sin cuota fija mensual",
+      "Zona amplia en exclusiva"
+    ],
+    "perfil": "Informáticos que buscan autoempleo, gestores sin conocimientos avanzados de informática e inversores.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "canon_entrada": 0,
+    "royalty": "No hay cuota fija mensual",
+    "duracion": "La decide el franquiciado, sin penalización si no renueva",
+    "establecimientos": 4,
+    "red_corta": "4",
+    "red_txt": "1 tienda propia y 3 franquiciados",
+    "fundacion": 2005,
+    "pais": "España",
+    "aviso": "Confirma con la marca si cobra algún porcentaje sobre las ventas y si sus condiciones siguen vigentes.",
+    "web": "https://pronetpc.com/franquicias/",
+    "fuentes": [
+      "https://pronetpc.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "save",
+    "nombre": "Save",
+    "sector": "telefonia",
+    "subsector": "Reparación de móviles",
+    "color": "#6B3FA0",
+    "lema": "Tiendas de reparación de móviles y tablets con más de 130 franquiciados en Europa.",
+    "descripcion": "Save es una red de tiendas de reparación de móviles y tablets que también vende dispositivos reacondicionados y accesorios, con más de 15 años de experiencia y más de 130 franquiciados en Europa. El franquiciado y su equipo técnico y comercial reciben formación inicial y continuada, compran los recambios a través de la central de compras de la marca y cuentan con un plan de marketing para su tienda.",
+    "destaca": [
+      "Más de 130 franquiciados en Europa",
+      "Formación inicial y continuada",
+      "Central de compras de recambios"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "red_corta": "Más de 130 (con otros países)",
+    "red_txt": "Más de 130 franquiciados en Europa",
+    "internacional": true,
+    "empresa": "Save Store Iberia, S.L.",
+    "aviso": "Hemos encontrado cifras distintas del tamaño de la red (más de 200 y más de 300 tiendas) y no tenemos las condiciones económicas: confírmalas con la marca.",
+    "web": "https://savestore.es/franquicia-save",
+    "fuentes": [
+      "https://savestore.es/franquicia-save",
+      "https://savestore.es/politicas/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "keller-williams",
+    "nombre": "Keller Williams",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Franquicia inmobiliaria con dos modelos de oficina: Market Center y Mega Agent Office.",
+    "descripcion": "Keller Williams es una red inmobiliaria que nació en 1983 y reúne a más de 159.000 agentes en 68 países. En España y Andorra ofrece dos modelos de franquicia: el Market Center, una gran oficina de 250 a 1.500 m² que da soporte a agentes inmobiliarios asociados y autónomos, pensada para ciudades de más de 150.000 habitantes, y la Mega Agent Office (MAO). La central aporta sus modelos y sistemas de trabajo, formación, tecnología, coaching y seguimiento constante, y el franquiciado tiene en exclusiva la zona de su Market Center.",
+    "destaca": [
+      "Dos modelos: Market Center y Mega Agent Office",
+      "Zona exclusiva para el Market Center",
+      "Más de 159.000 agentes en 68 países"
+    ],
+    "perfil": "Personas con un perfil alto, empresarios, preferiblemente con experiencia inmobiliaria y a quienes les guste trabajar con personas.",
+    "perfiles": [
+      "inversor"
+    ],
+    "superficie": "Market Center: de 250 a 1.500 m²",
+    "poblacion": "Market Center: ciudades de más de 150.000 habitantes",
+    "red_corta": "40 (con Andorra)",
+    "red_txt": "13 Market Centers y 27 Mega Agent Offices en España y Andorra",
+    "fundacion": 1983,
+    "internacional": true,
+    "empresa": "Franquicias de Formación y Coaching Inmobiliario, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.franquiciakellerwilliams.es/",
+    "fuentes": [
+      "https://www.franquiciakellerwilliams.es/",
+      "https://www.franquiciakellerwilliams.es/preguntas-frecuentes",
+      "https://www.franquiciakellerwilliams.es/aviso-legal",
+      "https://www.kwspain.es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "coldwell-banker",
+    "nombre": "Coldwell Banker",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Agencias inmobiliarias centradas en propiedades de lujo, con más de 20 franquicias en España.",
+    "descripcion": "Coldwell Banker es una marca inmobiliaria con historia desde 1906, centrada en el segmento de las propiedades de lujo y presente en más de 40 países, con más de 100.000 asesores y 3.000 oficinas. En España tiene más de 20 franquicias activas. La central prepara con cada candidato un plan de negocio a medida, con las condiciones financieras, los costes y la amortización, y aporta soporte personalizado, marketing especializado, formación continua a través de su programa Coldwell Banker University y herramientas tecnológicas.",
+    "destaca": [
+      "Más de 20 franquicias activas en España",
+      "Especializada en propiedades de lujo",
+      "Plan de negocio a medida para cada candidato"
+    ],
+    "establecimientos": 20,
+    "red_corta": "Más de 20",
+    "red_txt": "Más de 20 franquicias activas en España; 3.000 oficinas en más de 40 países",
+    "fundacion": 1906,
+    "internacional": true,
+    "empresa": "Clavermon, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.coldwellbanker.es/franquicia",
+    "fuentes": [
+      "https://www.coldwellbanker.es/franquicia",
+      "https://www.coldwellbanker.es/",
+      "https://www.coldwellbanker.es/aviso-legal"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "grupo-zona",
+    "nombre": "Grupo Zona",
+    "sector": "publicidad",
+    "subsector": "Imprenta y rotulación",
+    "color": "#A33C52",
+    "lema": "Franquicias de imprenta y rotulación sin cuota mensual fija ni cuota de publicidad.",
+    "descripcion": "Grupo Zona es una imprenta y empresa de rotulación de Castellón de la Plana, con un centro de producción gráfica de más de 6.000 m² y más de 20 años de experiencia. Su franquicia tiene tres formatos: punto de venta, punto de venta con imprenta digital y punto de venta con imprenta offset. La central ayuda a elegir el local, da formación básica y avanzada, y aporta el programa de gestión y presupuestos, expositores, muestras y campañas de publicidad. Cada franquicia cubre una zona de hasta 200.000 habitantes, y hay franquicias en Coslada (Madrid), Valencia, Canet d'en Berenguer (Valencia) y Moraleja (Cáceres).",
+    "destaca": [
+      "Inversión desde 15.000 €",
+      "Sin cuota mensual fija ni cuota de publicidad",
+      "Zona de hasta 200.000 habitantes por franquicia"
+    ],
+    "inversion": 15000,
+    "inversion_txt": "Desde 15.000 € (punto de venta), 35.000 € (con imprenta digital) o 60.000 € (con imprenta offset)",
+    "inversion_nota": "Cifras «desde», sin indicar si incluyen IVA.",
+    "royalty": "No hay cuota mensual fija",
+    "publicidad": "No hay canon de publicidad",
+    "establecimientos": 4,
+    "red_corta": "4",
+    "red_txt": "Franquicias en Coslada (Madrid), Valencia, Canet d'en Berenguer y Moraleja (Cáceres)",
+    "pais": "España",
+    "web": "https://grupozona.es/quienes-somos/franquicias/",
+    "fuentes": [
+      "https://grupozona.es/quienes-somos/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "escape-barcelona",
+    "nombre": "Escape Barcelona",
+    "sector": "turismo",
+    "subsector": "Experiencias",
+    "color": "#0E6F7C",
+    "lema": "Franquicia de salas de escape con la marca ESCAPE y el nombre de tu ciudad.",
+    "descripcion": "Escape Barcelona es una empresa de diseño de salas de escape que ha creado más de 8 experiencias en Barcelona y ofrece su franquicia para abrir una sala con la marca ESCAPE seguida del nombre de la ciudad. El franquiciado hace un primer pago por cada juego que la central diseñe o por el derecho a usar uno ya creado, paga después un royalty mensual por el uso de los juegos y de la marca, y debe cumplir unos requisitos de calidad en los juegos y en el trato al cliente. La central asesora en el montaje de la sala según cómo esté el sector en cada ciudad.",
+    "destaca": [
+      "Marca ESCAPE con el nombre de tu ciudad",
+      "Juegos diseñados por la central",
+      "Asesoramiento para montar la sala"
+    ],
+    "royalty": "Mensual, por el uso de los juegos y de la marca",
+    "pais": "España",
+    "empresa": "Tiktak Games, S.L.",
+    "aviso": "No tenemos la inversión ni los importes del pago inicial y del royalty, y sus datos parecen de 2023: confírmalos con la marca.",
+    "web": "https://www.escapebarcelona.com/franquicia-escape-room.php",
+    "fuentes": [
+      "https://www.escapebarcelona.com/franquicia-escape-room.php"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "mil-modelitos",
+    "nombre": "Mil Modelitos",
+    "sector": "reciclaje",
+    "subsector": "Segunda mano",
+    "color": "#3F7A2E",
+    "lema": "Tiendas de compraventa de ropa de marca de segunda mano y outlet.",
+    "descripcion": "Mil Modelitos es una marca madrileña de compraventa de ropa de marca de segunda mano y outlet, fundada en 2011, que ofrece franquicias para abrir este tipo de tiendas con un presupuesto bajo. La central asesora desde el primer momento: la normativa y las licencias del sector, cómo montar la tienda y cómo ponerla en marcha.",
+    "destaca": [
+      "Fundada en 2011",
+      "Asesoramiento desde el primer momento",
+      "Pensada para un presupuesto bajo"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "fundacion": 2011,
+    "pais": "España",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://milmodelitos.es/franquicias-economicas-mil-modelitos-tiendas-ropa-segunda-mano/",
+    "fuentes": [
+      "https://milmodelitos.es/franquicias-economicas-mil-modelitos-tiendas-ropa-segunda-mano/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "lola-casademunt",
+    "nombre": "Lola Casademunt",
+    "sector": "ropa",
+    "subsector": "Moda mujer",
+    "color": "#5847A6",
+    "lema": "Moda, calzado, bolsos y accesorios de mujer, con más de 45 años de trayectoria.",
+    "descripcion": "Lola Casademunt es una marca de moda de mujer con más de 45 años de trayectoria que vende ropa, bolsos, calzado, accesorios y bisutería. Ofrece abrir una franquicia de la marca y trabaja también con boutiques multimarca; para estudiar cada candidatura pregunta si el candidato ya tiene tienda y si trabaja con otras marcas.",
+    "destaca": [
+      "Más de 45 años de trayectoria",
+      "Ropa, bolsos, calzado, accesorios y bisutería",
+      "También trabaja con boutiques multimarca"
+    ],
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.lolacasademunt.com/es-es/pages/franquicias-multimarca",
+    "fuentes": [
+      "https://www.lolacasademunt.com/es-es/pages/franquicias-multimarca",
+      "https://www.lolacasademunt.com/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "euromaster",
+    "nombre": "Euromaster",
+    "sector": "automovil",
+    "subsector": "Talleres",
+    "color": "#4A5B6B",
+    "lema": "Talleres de neumáticos y mantenimiento con más de 400 centros franquiciados.",
+    "descripcion": "Euromaster es una red de talleres de neumáticos y mantenimiento del automóvil, para vehículos ligeros e industriales, que lleva más de 60 años en el mercado español y suma más de 400 centros franquiciados en la península ibérica. La central atrae clientes hacia los talleres con promociones, contactos digitales y acuerdos con empresas, visita en persona a cada franquiciado para ayudarle a entender el recorrido de sus clientes y forma a sus equipos con especialistas de la marca. Busca talleres que trabajen con vehículo ligero, industrial o ambos.",
+    "destaca": [
+      "Más de 400 centros franquiciados en la península ibérica",
+      "Captación de clientes con promociones y acuerdos con empresas",
+      "Formación con especialistas de la marca"
+    ],
+    "perfil": "Talleres de vehículo ligero, industrial o mixto.",
+    "red_corta": "Más de 400 (con otros países)",
+    "red_txt": "Más de 400 centros franquiciados en la península ibérica",
+    "internacional": true,
+    "empresa": "Euromaster Automoción y Servicios, S.A.U.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.euromaster-neumaticos.es/franquicias",
+    "fuentes": [
+      "https://www.euromaster-neumaticos.es/franquicias",
+      "https://www.euromaster-neumaticos.es/empresa/franquicias",
+      "https://www.euromaster-neumaticos.es/empresa/franquicias/haztefranquiciado"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "ecomputer",
+    "nombre": "Ecomputer",
+    "sector": "informatica",
+    "subsector": "Tiendas de informática",
+    "color": "#3A4C9E",
+    "lema": "Tiendas de informática y servicios tecnológicos en franquicia desde 2001.",
+    "descripcion": "Ecomputer nació en 1994 en Huesca como Computer Huesca, una empresa de venta de productos y equipos informáticos; empezó a franquiciar en 2001 y en 2017 ya tenía más de 20 tiendas. Su modelo combina la venta de equipos con los servicios tecnológicos. La central, en Cuarte (Huesca), da acceso a más de 300 fabricantes con condiciones preferentes y a un catálogo de más de 7.000 referencias, aporta su programa de gestión, apoyo en logística y formación continua, y hace campañas de publicidad de ámbito nacional que derivan clientes a la tienda de cada zona.",
+    "destaca": [
+      "Acceso a más de 300 fabricantes",
+      "Programa de gestión propio y formación continua",
+      "Publicidad nacional y clientes derivados de tu zona"
+    ],
+    "perfil": "Técnicos o comerciales que buscan autoempleo, inversores y tiendas de informática en funcionamiento.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "red_txt": "Más de 20 tiendas ya en 2017",
+    "fundacion": 1994,
+    "pais": "España",
+    "empresa": "Ecomputer, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.ecomputer.es/franquicias/",
+    "fuentes": [
+      "https://www.ecomputer.es/franquicias/",
+      "https://www.ecomputer.es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "cool-accesorios",
+    "nombre": "COOL Accesorios",
+    "sector": "telefonia",
+    "subsector": "Accesorios",
+    "color": "#6B3FA0",
+    "lema": "Tiendas de accesorios, reparación y servicios de telefonía, sin canon ni royalty.",
+    "descripcion": "COOL es una marca de accesorios y tecnología de Murcia, con más de 20 años de experiencia, cuyas tiendas combinan tres negocios: la venta de fundas, cargadores, audio, gaming y otros productos de tecnología; la reparación de móviles, ordenadores y videoconsolas, y la venta de servicios como líneas móviles, alarmas o punto de recogida de paquetes. La franquicia no tiene canon de entrada, royalty ni aportación a publicidad, y su precio incluye el mobiliario, el rótulo, el equipo informático, el montaje, la formación y el pedido inicial. La central da formación inicial y continuada, apoyo de publicidad y marketing, ayudas económicas para la expansión y zona exclusiva, y permite devolver las fundas que se queden obsoletas.",
+    "destaca": [
+      "Franquicia por 19.995 € + IVA, todo incluido",
+      "Sin canon de entrada, royalty ni canon de publicidad",
+      "Tres fuentes de ingresos: venta, reparación y servicios"
+    ],
+    "perfil": "Personas con conocimientos de comercio minorista o de tecnología.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 19995,
+    "inversion_txt": "19.995 € + IVA, todo incluido",
+    "inversion_nota": "Incluye mobiliario, rótulo exterior, pantalla, equipo informático, montaje, formación y pedido inicial. El acondicionamiento básico del local (pintura, electricidad, suelo e iluminación) corre a cargo del franquiciado, y en Canarias, Baleares y Andorra se suman 900 €.",
+    "canon_entrada": 0,
+    "royalty": "No hay royalty",
+    "publicidad": "No hay canon de publicidad",
+    "superficie": "Entre 40 y 80 m², a pie de calle, en centro comercial o en galería de hipermercado",
+    "poblacion": "Desde 5.000 habitantes",
+    "pais": "España",
+    "empresa": "COOL Accesorios, S.L.",
+    "aviso": "Tiene una promoción temporal por 9.995 € + IVA: confirma con la marca si sigue vigente.",
+    "web": "https://www.coolaccesorios.com/es/info/15-franquicia",
+    "fuentes": [
+      "https://www.coolaccesorios.com/es/info/15-franquicia",
+      "https://www.coolaccesorios.com/img/Dossier-Franquicia-COOL.pdf"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "copicentro",
+    "nombre": "Copicentro",
+    "sector": "papeleria",
+    "subsector": "Copisterías",
+    "color": "#9C3535",
+    "lema": "Copisterías e imprentas con fábrica propia, desde un local de 60 m².",
+    "descripcion": "Copicentro es una cadena de copisterías e imprentas especializada en papelería e impresión digital, nacida en Málaga en 1984 como servicio de fotocopias. Hoy suma una red de más de 65 centros y una fábrica central de 2.000 m² en la que produce sin subcontratar. Para abrir un centro basta con un local de al menos 60 m² en una zona urbana: la central da la formación necesaria, el apoyo de su fábrica y soporte continuo.",
+    "destaca": [
+      "Local de al menos 60 m² en zona urbana",
+      "Fábrica propia de 2.000 m²",
+      "Formación y soporte continuos"
+    ],
+    "superficie": "Al menos 60 m² en una zona urbana",
+    "establecimientos": 65,
+    "red_corta": "Más de 65",
+    "red_txt": "Más de 65 centros",
+    "fundacion": 1984,
+    "pais": "España",
+    "empresa": "M. C. Copigrafía, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.copicentro.net/franquicias.html",
+    "fuentes": [
+      "https://www.copicentro.net/franquicias.html",
+      "https://www.copicentro.net/nosotros.html",
+      "https://www.copicentro.net/aviso-legal.html"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "little-kings",
+    "nombre": "Little Kings",
+    "sector": "moda-infantil",
+    "subsector": "Ropa infantil",
+    "color": "#2B7286",
+    "lema": "Tiendas de moda infantil con canon de 6.000 € y sin royalty.",
+    "descripcion": "Little Kings es la cadena de tiendas de moda infantil del grupo Miranda. Abrió su primera tienda en 1995 en Andújar (Jaén), donde también empezó a franquiciar, y hoy tiene más de 84 establecimientos en España. Busca franquiciados en todo el país, con locales de más de 100 m² en zonas céntricas o comerciales de primer orden y en poblaciones de al menos 25.000 habitantes. No cobra royalty ni canon de publicidad.",
+    "destaca": [
+      "Canon de entrada de 6.000 €",
+      "Sin royalty ni canon de publicidad",
+      "Más de 84 establecimientos en España"
+    ],
+    "inversion": 25000,
+    "inversion_txt": "De 25.000 a 30.000 € en el local",
+    "inversion_nota": "Inversión prevista para el local; confirma si incluye el canon y el stock inicial. La marca no ayuda a financiarla.",
+    "canon_entrada": 6000,
+    "royalty": "No hay royalty",
+    "publicidad": "No hay canon de publicidad",
+    "duracion": "5 años",
+    "superficie": "Más de 100 m² en zona céntrica o comercial de primer orden",
+    "poblacion": "Desde 25.000 habitantes",
+    "establecimientos": 84,
+    "red_corta": "Más de 84",
+    "red_txt": "Más de 84 establecimientos en España",
+    "fundacion": 1995,
+    "pais": "España",
+    "empresa": "Little Kings, S.L.",
+    "web": "https://www.littlekings.es/franquicia",
+    "fuentes": [
+      "https://www.littlekings.es/franquicia",
+      "https://www.littlekings.es/empresa"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "teidesa",
+    "nombre": "Teidesa",
+    "sector": "servicios",
+    "subsector": "Control de plagas",
+    "color": "#4A5D75",
+    "lema": "Control de plagas en franquicia, con presencia en Levante, el centro y el sur.",
+    "descripcion": "Teidesa es un grupo de control de plagas fundado en 1995, con presencia en el Levante, el centro y el sur de España. Ha crecido con sedes propias y asociadas y, más recientemente, con empresarios franquiciados. A cada franquiciado le asigna una zona y le acompaña durante toda la relación con formación, recursos tecnológicos, marketing, y métodos y protocolos de trabajo, además de apoyo en compras, promoción, ventas y asesoramiento.",
+    "destaca": [
+      "Más de 30 años en el control de plagas",
+      "Zona asignada a cada franquiciado",
+      "Formación, tecnología y protocolos de trabajo"
+    ],
+    "perfil": "Personas que quieren montar su propia empresa.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "fundacion": 1995,
+    "pais": "España",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.teidesa.com/franquicias-de-control-de-plagas-rentables/",
+    "fuentes": [
+      "https://www.teidesa.com/franquicias-de-control-de-plagas-rentables/",
+      "https://www.teidesa.com/quienes-somos/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "no-mas-mosquitos",
+    "nombre": "No+Mosquitos",
+    "sector": "servicios",
+    "subsector": "Otros servicios",
+    "color": "#4A5D75",
+    "lema": "Franquicia sin local para instalar mosquiteras, pensada para el autoempleo.",
+    "descripcion": "No+Mosquitos es una empresa de San Vicente del Raspeig (Alicante), fundada en septiembre de 2008, que empezó instalando mosquiteras para ventanas y puertas y vende también productos contra los mosquitos. Su franquicia está pensada para el autoempleo y no necesita local. El franquiciado recibe formación desde el primer momento, tiene una zona en exclusiva y cuenta con la central de compras, la publicidad nacional de la marca, asistencia técnica y comercial y soporte permanente de la central. La marca trabaja además con instaladores autorizados y con córners que venden sus productos en otros negocios.",
+    "destaca": [
+      "Sin necesidad de local",
+      "Zona en exclusiva",
+      "Central de compras y publicidad nacional"
+    ],
+    "perfil": "Emprendedores que buscan una franquicia sin local para autoempleo.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "sin_local": true,
+    "fundacion": 2008,
+    "pais": "España",
+    "empresa": "Bookmeeting, S.L.U.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.nomasmosquitos.es/content/franquicias-sin-local",
+    "fuentes": [
+      "https://www.nomasmosquitos.es/content/franquicias-sin-local",
+      "https://www.nomasmosquitos.es/content/quienes-somos"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "bookingvans",
+    "nombre": "Bookingvans",
+    "sector": "automovil",
+    "subsector": "Alquiler de vehículos",
+    "color": "#4A5B6B",
+    "lema": "Sedes de alquiler de autocaravanas y campers, con canon de 10.700 € + IVA.",
+    "descripcion": "Bookingvans es una red de alquiler de autocaravanas y campers, con presencia en Madrid, Valencia y Asturias, que ofrece abrir una sede de la marca. Se dirige tanto a quien empieza desde cero como a quien ya tiene medios, como un parking, un taller, un concesionario, una empresa de alquiler o un negocio turístico; la gestión y la implicación local corren a cargo del franquiciado. La central aporta la marca, la web de la sede, el posicionamiento y el marketing, una central de reservas con atención telefónica, el software de gestión, formación, protocolos y soporte.",
+    "destaca": [
+      "Canon de entrada de 10.700 € + IVA",
+      "Comisión del 10 % sobre la facturación de alquiler",
+      "Central de reservas, web y software de gestión"
+    ],
+    "perfil": "Proyectos con implicación local: emprendedores o negocios con parking, taller, concesionario, alquiler o actividad turística.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "canon_entrada": 10700,
+    "canon_txt": "10.700 € + IVA",
+    "royalty": "10 % de la facturación de alquiler (comisión de la central)",
+    "royalty_pct": 10,
+    "pais": "España",
+    "empresa": "Bookingvans, S.L.",
+    "aviso": "La inversión total depende de la flota, su financiación, el parking, los seguros y la implantación: pide una estimación a la marca.",
+    "web": "https://www.bookingvans.com/unete-a-bookingvans",
+    "fuentes": [
+      "https://www.bookingvans.com/unete-a-bookingvans"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "necesito-un-trastero",
+    "nombre": "Necesito Un Trastero",
+    "sector": "servicios",
+    "subsector": "Alquiler de trasteros",
+    "color": "#4A5D75",
+    "lema": "Franquicia de alquiler de trasteros para propietarios de locales.",
+    "descripcion": "Necesito Un Trastero es una red de alquiler de trasteros con sede en Sant Cugat del Vallès (Barcelona). Su franquicia solo está abierta a propietarios de locales: el franquiciado tiene su zona en exclusiva durante todo el contrato, y la central capta a los clientes, aporta su know-how y su programa de gestión, y estudia el mercado y la competencia de cada zona. Banco Sabadell ofrece financiación para sus franquicias.",
+    "destaca": [
+      "Captación de clientes centralizada",
+      "Zona en exclusiva durante todo el contrato",
+      "Estudio del mercado y la competencia de tu zona"
+    ],
+    "perfil": "Propietarios de locales.",
+    "perfiles": [
+      "inversor"
+    ],
+    "pais": "España",
+    "empresa": "Necesito Un Trastero, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://necesitountrastero.es/franquicia-de-alquiler-de-trasteros/",
+    "fuentes": [
+      "https://necesitountrastero.es/franquicia-de-alquiler-de-trasteros/",
+      "https://necesitountrastero.es/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "grupo-pacc",
+    "nombre": "Grupo PACC",
+    "sector": "servicios-financieros",
+    "subsector": "Seguros",
+    "color": "#2C6E4E",
+    "lema": "Franquicia de correduría de seguros para mediadores con cartera propia.",
+    "descripcion": "Grupo PACC es una correduría de seguros fundada en Córdoba en 1991 que empezó a franquiciar en 1996 y tiene más de 85 oficinas en España. Cada franquiciado es dueño de su negocio y trabaja con la marca del grupo y con sus normas operativas. La central aporta condiciones negociadas con las aseguradoras, un catálogo con todos los ramos, incluidos productos en exclusiva, tecnología propia y el apoyo de sus departamentos centrales.",
+    "destaca": [
+      "Más de 85 oficinas en España",
+      "Condiciones negociadas con las aseguradoras",
+      "Todos los ramos, con productos en exclusiva"
+    ],
+    "perfil": "Mediadores con experiencia en seguros y una cartera propia que haga viable la franquicia desde el inicio.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 85,
+    "red_corta": "Más de 85",
+    "red_txt": "Más de 85 oficinas en España",
+    "fundacion": 1991,
+    "pais": "España",
+    "empresa": "Grupo PACC Correduría de Seguros, S.A.",
+    "aviso": "Legalmente, el franquiciado actúa como colaborador externo de la correduría. No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.grupopacc.es/franquicia-correduria-seguros/",
+    "fuentes": [
+      "https://www.grupopacc.es/franquicia-correduria-seguros/",
+      "https://www.grupopacc.es/",
+      "https://www.grupopacc.es/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "alquicoche",
+    "nombre": "Alquicoche",
+    "sector": "automovil",
+    "subsector": "Alquiler de vehículos",
+    "color": "#4A5B6B",
+    "lema": "Oficinas de alquiler de coches en franquicia, con inversión de 50.000 a 250.000 €.",
+    "descripcion": "Alquicoche es una marca de alquiler de coches que ofrece abrir oficinas en franquicia. La empresa conserva la marca y la infraestructura de apoyo, y el resto del negocio pertenece al franquiciado, que suele empezar con una flota de al menos 10 a 20 vehículos; la marca puede aportar esa flota inicial. La central da el software para gestionar el negocio y localizar los coches en tiempo real, y forma al franquiciado y a su equipo directivo con dos o tres días de trabajo intensivo en su sede.",
+    "destaca": [
+      "Inversión de 50.000 a 250.000 €",
+      "Flota inicial de 10 a 20 vehículos",
+      "Software de gestión y localización de la flota"
+    ],
+    "perfil": "Personas con afinidad por los coches o experiencia en el sector del automóvil.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 50000,
+    "inversion_txt": "De 50.000 a 250.000 €, sin contar el montaje y las instalaciones",
+    "canon_corto": "Según zona",
+    "canon_txt": "Pago único según la ubicación y la población; 3.000 € para negocios de alquiler con más de 5 años y más de 50 vehículos (gratis si pertenecen a una asociación del sector)",
+    "royalty": "Mensual, desde el 15 %",
+    "royalty_corto": "Desde 15 %",
+    "royalty_pct": 15,
+    "empresa": "Chase Europa, S.L.",
+    "aviso": "Sus condiciones parecen de 2022 y no tenemos el canon para candidatos sin negocio de alquiler previo: confírmalos con la marca.",
+    "web": "https://www.alquicoche.com/es/franquicia/",
+    "fuentes": [
+      "https://www.alquicoche.com/es/franquicia/",
+      "https://www.alquicoche.com/es/terminos-y-condiciones/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "perito-urgente",
+    "nombre": "Perito Urgente",
+    "sector": "servicios",
+    "subsector": "Otros servicios",
+    "color": "#4A5D75",
+    "lema": "Centros de peritaje, abogados, seguros y asesoría en franquicia, con packs desde 6.000 €.",
+    "descripcion": "Perito Urgente es una red de centros de servicios profesionales que reúne bajo una misma marca peritaje, abogados, seguros, asesoría y otros servicios, y que capta clientes en toda España. Ofrece cuatro packs de franquicia, de Serval a León, que se diferencian por las áreas de servicio incluidas y por el grado de gestión que asume la central: en el pack León, pensado para inversores, un equipo profesional se encarga de toda la administración y la gestión. Todos los packs comparten marca, formación, territorio exclusivo y soporte, y la central aporta el modelo y los primeros clientes; en el pack Serval forma y certifica al franquiciado en tres meses, incluida la asistencia a juzgados.",
+    "destaca": [
+      "Cuatro packs, de 6.000 € a 60.000 €",
+      "Territorio exclusivo en todos los packs",
+      "La central aporta formación y primeros clientes"
+    ],
+    "perfil": "Profesionales del mundo técnico, legal, de los seguros o de la gestión, emprendedores con vocación de servicio e inversores que prefieren delegar la gestión.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 6000,
+    "inversion_txt": "De 6.000 € (pack Serval) a 60.000 € (pack León)",
+    "canon_entrada": 6000,
+    "canon_txt": "6.000 € en el pack Serval y 30.000 € en los demás packs",
+    "royalty": "Del 3 % al 8 % de la facturación neta según el pack, más una cuota mensual de 250 € a 1.000 €",
+    "royalty_corto": "Cuota + % de ventas",
+    "royalty_pct": 3,
+    "publicidad": "1 % de la facturación",
+    "publicidad_pct": 1,
+    "duracion": "5 años renovables",
+    "pais": "España",
+    "aviso": "Además del royalty hay una cuota mensual fija, de 250 € a 1.000 € según el pack: confirma con la marca qué incluye cada uno.",
+    "web": "https://peritourgente.es/franquicias",
+    "fuentes": [
+      "https://peritourgente.es/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "aqui-mi-espacio",
+    "nombre": "Aquí Mi Espacio",
+    "sector": "servicios",
+    "subsector": "Alquiler de trasteros",
+    "color": "#4A5D75",
+    "lema": "Centros de trasteros de alquiler sin empleados ni horarios, con gestión delegada en la central.",
+    "descripcion": "Aquí Mi Espacio es una red de centros de trasteros de alquiler, con sede en San Vicente del Raspeig (Alicante), que suma 30 sedes firmadas en España, entre abiertas y en obra. Su franquicia es de gestión delegada: el franquiciado pone el capital y la central abre y opera el centro, atiende a los clientes los siete días de la semana, los capta con publicidad a su cargo y gestiona cobros, incidencias y morosidad. Está pensada para inversores, no para el autoempleo, y acompaña al candidato desde el principio, tenga ya local o no. Para la financiación trabaja con Sabadell, Santander y BBVA.",
+    "destaca": [
+      "Inversión desde 120.000 €, sin contar el local",
+      "La central abre y opera el centro",
+      "30 sedes firmadas en España"
+    ],
+    "perfil": "Inversores, tengan ya local o no.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 120000,
+    "inversion_txt": "Desde 120.000 € (proyecto tipo de 500 m²)",
+    "inversion_nota": "No incluye la compra ni el alquiler del local. Es una cifra orientativa, que depende de la ubicación y del estado del local.",
+    "publicidad": "La publicidad corre a cargo de la central",
+    "superficie": "Desde 250 m² (lo ideal, unos 500 m² o más), en local o nave, con 2,80 m de altura libre",
+    "poblacion": "Más de 20.000 habitantes, en calles secundarias o polígonos",
+    "red_corta": "30 firmadas",
+    "red_txt": "30 sedes firmadas en España, entre abiertas y en obra",
+    "pais": "España",
+    "empresa": "Aquí Mi Espacio Alquiler de Trasteros, S.L.",
+    "aviso": "No tenemos el canon ni el royalty: pídelos a la marca antes de decidir.",
+    "web": "https://aquimiespacio.es/franquicias-de-trasteros/",
+    "fuentes": [
+      "https://aquimiespacio.es/franquicias-de-trasteros/",
+      "https://www.aquimiespacio.es/",
+      "https://aquimiespacio.es/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "medialia-group",
+    "nombre": "Medialia Group",
+    "sector": "servicios-financieros",
+    "subsector": "Seguros",
+    "color": "#2C6E4E",
+    "lema": "Correduría de seguros con oficinas franquiciadas y agentes franquiciados sin oficina.",
+    "descripcion": "Medialia Group es una correduría de seguros de Almería, constituida en 2013, que trabaja todo tipo de seguros para particulares y empresas a través de oficinas franquiciadas, agentes franquiciados y corredores integrados en todo el país. Tiene dos fórmulas de franquicia: la oficina franquiciada, para agentes con más de 5 años de experiencia, una cartera de al menos 160.000 € y oficina propia, y el agente franquiciado sin oficina, para agentes con más de 2 años de experiencia y una cartera de al menos 150.000 €. El franquiciado conserva la propiedad de su cartera, y la central le da acceso a sus departamentos de marketing, informática, formación, administración, contabilidad y cumplimiento normativo, además de su programa de gestión y sus tarificadores.",
+    "destaca": [
+      "Oficina franquiciada o agente franquiciado sin oficina",
+      "El franquiciado conserva la propiedad de su cartera",
+      "Contrato de duración indefinida"
+    ],
+    "perfil": "Profesionales del seguro con titulación de mediador de nivel 2 y cartera propia.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_txt": "Se paga a la firma y cubre la puesta en marcha: rótulos, papelería, alta en la Dirección General de Seguros, seguro de responsabilidad civil y adaptación a la protección de datos",
+    "royalty": "Mensual, con un porcentaje que baja a medida que crece la cartera, más una cuota mensual obligatoria por las herramientas informáticas",
+    "royalty_corto": "Cuota + % de ventas",
+    "duracion": "Indefinida",
+    "red_corta": "55 franquiciados",
+    "red_txt": "55 franquiciados en España",
+    "fundacion": 2013,
+    "pais": "España",
+    "empresa": "Medialia Group Correduría de Seguros, S.L.",
+    "aviso": "No tenemos el importe del canon de entrada, del royalty ni de la cuota mensual: pídelos a la marca antes de decidir.",
+    "web": "https://www.medialiagroup.es/sistema-de-franquicia/",
+    "fuentes": [
+      "https://www.medialiagroup.es/sistema-de-franquicia/",
+      "https://www.medialiagroup.es/wp-content/uploads/dossiers/OficinaFranquiciada2026.pdf",
+      "https://www.medialiagroup.es/wp-content/uploads/dossiers/AgenteFranquiciado2026.pdf"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "pangea",
+    "nombre": "Pangea",
+    "sector": "agencias-de-viaje",
+    "subsector": "Agencias de viaje",
+    "color": "#136686",
+    "lema": "Agencias de viajes en franquicia, con canon de 20.000 € y unos 100.000 € de inversión total.",
+    "descripcion": "Pangea es una cadena de agencias de viajes con sede en Madrid y más de 10 años de historia, cuyas tiendas llevan el nombre de PANGEA The Travel Store, y tiene más de 20 franquicias activas en España. Ofrece dos caminos: abrir una tienda como inversor, sin necesidad de venir del sector, o convertir una agencia de viajes que ya funciona. La central aporta la marca, el modelo, la tecnología (programa de gestión de clientes y motor de reservas), clientes captados por internet, formación, soporte y administración, y garantiza la exclusividad territorial en la ciudad del franquiciado.",
+    "destaca": [
+      "Canon de entrada de 20.000 €",
+      "Más de 20 franquicias activas en España",
+      "Exclusividad territorial en tu ciudad"
+    ],
+    "perfil": "Inversores con capacidad de gestión, aunque no vengan del sector, y agencias de viajes que quieran pasarse a la marca.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 100000,
+    "inversion_txt": "Unos 100.000 € en total",
+    "inversion_nota": "Suma el canon de entrada (20.000 €), unos 60.000 € de reforma e imagen del local y unos 20.000 € de fondo de maniobra, el equivalente a tres meses de gastos fijos.",
+    "canon_entrada": 20000,
+    "canon_txt": "20.000 €; incluye el diseño y el proyecto de la tienda, la formación inicial y continua y el marketing de lanzamiento",
+    "establecimientos": 20,
+    "red_corta": "Más de 20",
+    "red_txt": "Más de 20 franquicias activas en España",
+    "pais": "España",
+    "empresa": "Viajes de Autor, S.L.",
+    "aviso": "No tenemos el royalty ni otras cuotas periódicas: pídelos a la marca antes de decidir.",
+    "web": "https://www.pangea.es/es-ES/franquicias/",
+    "fuentes": [
+      "https://www.pangea.es/es-ES/franquicias/",
+      "https://www.pangea.es/es-ES/franquicias/inversores/",
+      "https://www.pangea.es/es-ES/franquicias/agencias-de-viajes/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "hi-logistics",
+    "nombre": "HI Logistics",
+    "sector": "transporte",
+    "subsector": "Mensajería urgente",
+    "color": "#B04E1E",
+    "lema": "Delegaciones de logística y mensajería en franquicia, con más de 25 abiertas en España.",
+    "descripcion": "HI Logistics es una empresa de logística y mensajería con oficinas centrales en Valencia, más de 10 años de actividad y presencia en toda España, que crece abriendo delegaciones en franquicia. El canon da derecho a usar la marca e incluye un paquete inicial de rótulos, interiorismo, comunicación y marketing digital. La formación tiene dos niveles: un curso inicial de tres días en las oficinas centrales y formación continua mientras dure la delegación. Para seleccionar a los candidatos no pone requisitos de solvencia económica.",
+    "destaca": [
+      "Más de 25 delegaciones en España",
+      "Formación inicial de tres días en Valencia",
+      "El canon incluye rótulos, interiorismo y marketing digital"
+    ],
+    "establecimientos": 25,
+    "red_corta": "Más de 25",
+    "red_txt": "Más de 25 delegaciones en España",
+    "pais": "España",
+    "empresa": "Holding High New LCF Services XXI, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://hilogistics.es/abrir-delegacion",
+    "fuentes": [
+      "https://hilogistics.es/abrir-delegacion"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "mbe",
+    "nombre": "MBE",
+    "sector": "transporte",
+    "subsector": "Paquetería",
+    "color": "#B04E1E",
+    "lema": "Centros de envíos, paquetería, logística e impresión para empresas y particulares.",
+    "descripcion": "MBE (Mail Boxes Etc.) es una red de centros de servicios para empresas y particulares: envíos y paquetería, embalaje, logística y comercio electrónico, impresión y marketing. Los centros los gestionan franquiciados independientes que trabajan con la marca mediante un contrato de franquicia, y la central española está en Barcelona. La marca lleva más de 40 años en el sector, forma al franquiciado con sus cursos de soporte y formación y le da apoyo en marketing y para financiar la apertura.",
+    "destaca": [
+      "Más de 40 años de experiencia de la marca",
+      "Envíos, logística, comercio electrónico e impresión",
+      "Apoyo para financiar la apertura"
+    ],
+    "empresa": "MBE Spain 2000, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.mbe-franchising.es/franquicia-envios-y-paqueteria/",
+    "fuentes": [
+      "https://www.mbe-franchising.es/franquicia-envios-y-paqueteria/",
+      "https://www.mbe-franchising.es/ser-franquiciado-mbe/",
+      "https://www.mbe-franchising.es/como-abrir-una-franquicia-mbe/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "aime-intima",
+    "nombre": "AIMÉ íntima",
+    "sector": "moda-intima",
+    "subsector": "Lencería",
+    "color": "#B0385A",
+    "lema": "Tiendas de lencería y ropa interior multimarca del grupo de moda AIMÉ, de Valencia.",
+    "descripcion": "AIMÉ íntima es la cadena de lencería y ropa interior del Grupo AIMÉ, de Valencia, cuya marca principal vende ropa, calzado y complementos para mujer. Nació a raíz del éxito de la sección de lencería de las tiendas AIMÉ y ofrece un surtido multimarca en todas las tallas, que se renueva a menudo y se apoya en productos de compra frecuente, como los pijamas y la calcetería. Se plantea como franquicia de autoempleo, con la experiencia del grupo en compras, gestión de tienda y marketing.",
+    "destaca": [
+      "Lencería y ropa interior multimarca en todas las tallas",
+      "Respaldo del Grupo AIMÉ en compras, tienda y marketing",
+      "Pensada para el autoempleo"
+    ],
+    "perfil": "Emprendedores que buscan una franquicia de autoempleo.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "pais": "España",
+    "empresa": "Grupo Franquimedia, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://aimemoda.es/aime-intima/",
+    "fuentes": [
+      "https://aimemoda.es/aime-intima/",
+      "https://aimemoda.es/franquicias/",
+      "https://aimemoda.es/aviso-legal"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "exclusiveseo",
+    "nombre": "ExclusiveSEO",
+    "sector": "publicidad",
+    "subsector": "Marketing digital",
+    "color": "#A33C52",
+    "lema": "Franquicia de agencia SEO sin local ni empleados, con canon de 999 € + IVA.",
+    "descripcion": "ExclusiveSEO es una agencia de posicionamiento en buscadores con más de 20 años de experiencia que está creando una red de franquicias para vender servicios de SEO a pymes y profesionales. El franquiciado trabaja sin local ni empleados, desde cualquier lugar, y no necesita conocimientos técnicos: los trabajos técnicos los hacen los profesionales de la plataforma de subcontratación de la central, que además da formación continua. En su modalidad corporativa no se paga publicidad a la central y la cuota anual es fija.",
+    "destaca": [
+      "Canon de 999 € + IVA para los primeros 50",
+      "Royalty fijo de 365 € al año",
+      "Sin local, sin empleados y sin conocimientos técnicos"
+    ],
+    "perfil": "Emprendedores independientes, profesionales del marketing y perfiles tecnológicos o comerciales.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 999,
+    "canon_txt": "999 € + IVA (oferta para los primeros 50 franquiciados)",
+    "royalty": "Fijo de 365 € al año",
+    "royalty_corto": "365 €/año",
+    "publicidad": "No hay canon de publicidad",
+    "sin_local": true,
+    "pais": "España",
+    "aviso": "El canon de 999 € es una oferta para los primeros 50 franquiciados: confirma con la marca si sigue vigente.",
+    "web": "https://exclusiveseo.es/corporativa/",
+    "fuentes": [
+      "https://exclusiveseo.es/corporativa/",
+      "https://exclusiveseo.es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "bb-hotels",
+    "nombre": "B&B HOTELS",
+    "sector": "turismo",
+    "subsector": "Alojamientos",
+    "color": "#0E6F7C",
+    "lema": "Cadena hotelera que ofrece su franquicia a hoteles independientes y a proyectos nuevos.",
+    "descripcion": "B&B HOTELS es una cadena hotelera nacida en Francia, donde abrió sus primeros hoteles en 1990, y hoy suma más de 720 hoteles en 17 países. Llegó a España en 2015 y en 2016 compró el Grupo Sidorme, con 19 hoteles en el país. Ofrece su franquicia a propietarios de hoteles independientes y a promotores de hoteles nuevos: ayuda a encontrar la ubicación y el inmueble, estudia el plan de adaptación antes de firmar el contrato y da al franquiciado un programa de formación y asesoramiento diario.",
+    "destaca": [
+      "Más de 720 hoteles en 17 países",
+      "Para hoteles independientes y proyectos nuevos",
+      "Formación y asesoramiento diario"
+    ],
+    "perfil": "Propietarios de hoteles independientes y promotores de hoteles nuevos.",
+    "perfiles": [
+      "inversor"
+    ],
+    "red_corta": "Más de 720 (mundo)",
+    "red_txt": "Más de 720 hoteles en 17 países (mundo)",
+    "pais": "Francia",
+    "internacional": true,
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://franquicia.bbhotels-group.com/",
+    "fuentes": [
+      "https://franquicia.bbhotels-group.com/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "bossh-hotels",
+    "nombre": "Bossh! Hotels",
+    "sector": "turismo",
+    "subsector": "Alojamientos",
+    "color": "#0E6F7C",
+    "lema": "Cadena de hoteles, hostales y apartamentos con royalty del 5 % y sin permanencia.",
+    "descripcion": "Bossh! Hotels es una cadena de hoteles, hostales, hostels y apartamentos turísticos nacida en 2017 que ha crecido hasta más de 40 establecimientos en España. Ha adaptado el modelo de franquicia a su oferta: no pide grandes inversiones iniciales ni contratos largos, no hay permanencia y el royalty es del 5 %. Cada franquiciado tiene un gestor personal y formación propia, y la central lleva la gestión de precios e ingresos, la central de reservas, el programa de gestión y la informática, además de dar acceso a sus acuerdos con proveedores y a su central de compras. Si el propietario lo prefiere, puede trabajar con su propia marca.",
+    "destaca": [
+      "Royalty del 5 %",
+      "Sin obligación de permanencia",
+      "Más de 40 establecimientos en España"
+    ],
+    "perfil": "Propietarios de hoteles de más de 7 habitaciones, hostales, hostels o grupos de apartamentos turísticos.",
+    "perfiles": [
+      "inversor"
+    ],
+    "canon_corto": "Según el caso",
+    "canon_txt": "De forma temporal, puede no haber canon de entrada para los establecimientos que le interesan",
+    "royalty": "5 %",
+    "royalty_pct": 5,
+    "duracion": "Sin obligación de permanencia",
+    "establecimientos": 40,
+    "red_corta": "Más de 40",
+    "red_txt": "Más de 40 establecimientos en España",
+    "fundacion": 2017,
+    "pais": "España",
+    "aviso": "Parte de sus condiciones de franquicia parecen de 2022: confirma con la marca el royalty y si mantiene la entrada sin canon.",
+    "web": "https://grupobossh.com/franquicia/",
+    "fuentes": [
+      "https://grupobossh.com/franquicia/",
+      "https://hostelup.es/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "sweet-hoteles",
+    "nombre": "Sweet Hoteles",
+    "sector": "turismo",
+    "subsector": "Alojamientos",
+    "color": "#0E6F7C",
+    "lema": "Cadena hotelera de Valencia que franquicia, gestiona, compra o alquila hoteles.",
+    "descripcion": "Sweet Hoteles es una cadena hotelera con sede en Valencia que está en plena expansión por toda España. A los propietarios de hoteles les ofrece varias fórmulas: franquiciar su hotel con la cadena, dejarle la gestión manteniendo la propiedad, o vendérselo o alquilárselo. Con la franquicia, el hotel aprovecha la central de reservas propia, las compras conjuntas de suministros, limpieza y mantenimiento y los clientes extranjeros de la cadena, a cambio de comisiones de marketing, reservas y marca. Antes de empezar, la cadena hace una auditoría completa del hotel y, si el propietario no quiere llevar el día a día, le ayuda a elegir un director con experiencia en sus hoteles.",
+    "destaca": [
+      "Central de reservas propia",
+      "Auditoría completa del hotel antes de empezar",
+      "También gestiona, compra o alquila hoteles"
+    ],
+    "perfil": "Propietarios de hoteles.",
+    "perfiles": [
+      "inversor"
+    ],
+    "pais": "España",
+    "empresa": "Sweetrooms, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.sweethoteles.com/sweet-franquicia-hotelera/",
+    "fuentes": [
+      "https://www.sweethoteles.com/sweet-franquicia-hotelera/",
+      "https://www.sweethoteles.com/inversores-expansion/",
+      "https://www.sweethoteles.com/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "kiron",
+    "nombre": "Kìron",
+    "sector": "servicios-financieros",
+    "subsector": "Intermediación de crédito",
+    "color": "#2C6E4E",
+    "lema": "Red de oficinas franquiciadas de intermediación hipotecaria, con más de 95 en España.",
+    "descripcion": "Kìron es una red de intermediarios de crédito especializada en hipotecas, que ayuda a cada cliente a buscar la mejor forma de financiar la compra de su vivienda. Nació en Italia en 1994, lleva más de 30 años en el mercado hipotecario español y cuenta con más de 95 oficinas franquiciadas en todo el país. Su sede en España está en El Prat de Llobregat (Barcelona).",
+    "destaca": [
+      "Más de 95 oficinas franquiciadas en España",
+      "Más de 30 años en el mercado hipotecario español",
+      "Especializada en hipotecas"
+    ],
+    "establecimientos": 95,
+    "red_corta": "Más de 95",
+    "red_txt": "Más de 95 oficinas franquiciadas en España",
+    "fundacion": 1994,
+    "pais": "Italia",
+    "empresa": "Kiron Partner, S.L.U.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.kiron.es/conocenos/",
+    "fuentes": [
+      "https://www.kiron.es/conocenos/",
+      "https://www.kiron.es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "zulux",
+    "nombre": "Zulux",
+    "sector": "energias-renovables",
+    "subsector": "Eficiencia energética",
+    "color": "#876200",
+    "lema": "Franquicia sin local de eficiencia energética para comunidades de propietarios.",
+    "descripcion": "Zulux es una empresa de eficiencia energética para comunidades de propietarios, en marcha desde 2005, que se expande con franquicias sin local. Se dirige a comerciales y emprendedores que buscan un negocio con ingresos recurrentes y sin costes fijos: no hace falta invertir en personal, en material ni en el alquiler de una oficina. La central da una formación completa, comercial y técnica, invierte de forma constante en I+D y solo cobra royalties de marketing y publicidad, que destina a contenidos de marca para atraer clientes.",
+    "destaca": [
+      "Sin local ni costes fijos",
+      "Formación comercial y técnica",
+      "Solo royalties de marketing y publicidad"
+    ],
+    "perfil": "Comerciales y emprendedores que buscan ingresos recurrentes sin necesidad de local.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "royalty": "No hay royalty de explotación: solo royalties de marketing y publicidad",
+    "royalty_corto": "Solo de marketing",
+    "sin_local": true,
+    "fundacion": 2005,
+    "aviso": "No tenemos la inversión ni el importe de los royalties de marketing y publicidad, y su página de franquicia parece de 2020: pide las condiciones vigentes a la marca.",
+    "web": "https://www.comunidadzulux.com/franquicia/",
+    "fuentes": [
+      "https://www.comunidadzulux.com/franquicia/",
+      "https://www.comunidadzulux.com/zulux/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "autoescuelas-torcal",
+    "nombre": "Autoescuelas Torcal",
+    "sector": "educacion",
+    "subsector": "Autoescuelas",
+    "color": "#1B5B99",
+    "lema": "Red de autoescuelas y formación vial con más de 70 centros en España.",
+    "descripcion": "Torcal es una red de autoescuelas y centros de formación que nació en Málaga en 1986 con dos oficinas y hoy suma una red de más de 70 centros en España. Además de los permisos de conducir, ofrece certificados de profesionalidad, prevención de riesgos laborales, cursos de drones y de seguridad marítima y, desde 2023, cursos de recuperación de puntos autorizados por la DGT. A sus franquiciados les aporta compras con condiciones negociadas con proveedores, formación continua para profesores y personal administrativo, herramientas digitales para gestionar las clases, una aplicación de reservas, una plataforma en línea para la formación teórica y apoyo técnico y comercial.",
+    "destaca": [
+      "Más de 70 centros en España",
+      "App de reservas y teoría en línea",
+      "Formación continua para profesores y personal"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 70,
+    "red_corta": "Más de 70",
+    "red_txt": "Más de 70 centros en España",
+    "fundacion": 1986,
+    "pais": "España",
+    "empresa": "Torcal Innovación y Seguridad, S.L.",
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://uneteatorcal.es/",
+    "fuentes": [
+      "https://uneteatorcal.es/",
+      "https://uneteatorcal.es/torcal/",
+      "https://uneteatorcal.es/ventajas/",
+      "https://uneteatorcal.es/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "nails-and-friends",
+    "nombre": "Nails&Friends",
+    "sector": "estetica",
+    "subsector": "Uñas",
+    "color": "#963A66",
+    "lema": "Salones de manicura, pedicura y belleza llave en mano, con inversión desde 25.900 €.",
+    "descripcion": "Nails&Friends es una cadena de salones de manicura, pedicura y belleza, con salones en Barcelona y Madrid, especializada en uñas y belleza desde 1983, que ofrece su franquicia llave en mano en toda España. La central busca el local con el franquiciado, diseña el salón con interioristas, selecciona y forma al equipo de manicuristas con sus protocolos, forma también al franquiciado, centraliza las compras con proveedores de cosmética de primeras marcas, crea la web y la presencia en redes y, tras la apertura, analiza las ventas y visita el salón de forma periódica. Un precontrato reserva la zona mientras se busca el local, y desde que se firma el alquiler hasta la apertura pasan unas 8 semanas.",
+    "destaca": [
+      "Inversión desde 25.900 €",
+      "Llave en mano: local, equipo y compras",
+      "Unas 8 semanas desde el alquiler hasta la apertura"
+    ],
+    "perfil": "Personas con ganas de emprender, vengan o no del sector.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 25900,
+    "inversion_txt": "Desde 25.900 €",
+    "inversion_nota": "El importe final depende sobre todo del local y de la ciudad.",
+    "fundacion": 1983,
+    "pais": "España",
+    "aviso": "No tenemos el canon ni el royalty: pídelos a la marca antes de decidir.",
+    "web": "https://www.nailsandfriends.es/franquicias",
+    "fuentes": [
+      "https://www.nailsandfriends.es/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "enigma-expres",
+    "nombre": "Enigma Exprés",
+    "sector": "turismo",
+    "subsector": "Experiencias",
+    "color": "#0E6F7C",
+    "lema": "Salas de escape en franquicia, con financiación preferente de Banco Sabadell.",
+    "descripcion": "Enigma Exprés es una empresa de salas de escape (escape rooms) con locales en Madrid, Barcelona y Sevilla, que también ofrece escapes al aire libre y actividades para empresas. Llevó a cabo con Atresmedia y Fever el escape room de La Casa de Papel, por el que pasaron más de 110.000 personas en Madrid y Barcelona. Ofrece abrir una sala en franquicia con sus sistemas de trabajo y protocolos y con líneas de negocio complementarias, y sus franquiciados tienen acceso a financiación con condiciones preferentes de Banco Sabadell, pensada para abrir sin poner dinero propio.",
+    "destaca": [
+      "Locales en Madrid, Barcelona y Sevilla",
+      "Financiación preferente con Banco Sabadell",
+      "Escapes en sala y al aire libre"
+    ],
+    "pais": "España",
+    "empresa": "Enigma Exprés Entretenimiento, S.L.",
+    "aviso": "No hay condiciones económicas disponibles y su página de franquicia parece de 2021: pide las condiciones vigentes a la marca.",
+    "web": "https://www.enigmaexpres.com/franquicias-rentables",
+    "fuentes": [
+      "https://www.enigmaexpres.com/franquicias-rentables"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "change-lingerie",
+    "nombre": "CHANGE Lingerie",
+    "sector": "moda-intima",
+    "subsector": "Lencería",
+    "color": "#B0385A",
+    "lema": "Tiendas de lencería llave en mano, especializadas en el ajuste del sujetador.",
+    "descripcion": "CHANGE Lingerie es una marca europea de lencería con más de 30 años de experiencia y más de 400 tiendas, especializada en el ajuste del sujetador: sus tiendas ofrecen una amplia variedad de tallas y asesoramiento profesional. Su franquicia es llave en mano: la central aporta el diseño de la tienda, el surtido, la formación del personal, incluida una formación completa en ajuste de sujetadores, y los sistemas de gestión, además de apoyo continuo en marketing, campañas y orientación operativa y estratégica. Busca socios en buenas ubicaciones, tanto personas que abren su primer negocio como emprendedoras con experiencia en el comercio.",
+    "destaca": [
+      "Más de 400 tiendas",
+      "Franquicia llave en mano",
+      "Formación en ajuste de sujetadores"
+    ],
+    "perfil": "Personas que abren su primer negocio y emprendedoras con experiencia en el comercio.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "red_corta": "Más de 400 (mundo)",
+    "red_txt": "Más de 400 tiendas (mundo)",
+    "internacional": true,
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca y confirma que la franquicia está abierta en tu ciudad.",
+    "web": "https://www.change.com/es/retail-partner",
+    "fuentes": [
+      "https://www.change.com/es/retail-partner"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "muy-mucho",
+    "nombre": "Muy Mucho",
+    "sector": "decoracion",
+    "subsector": "Artículos para el hogar",
+    "color": "#7A5A2E",
+    "lema": "Tiendas de decoración, fragancias y artículos para el hogar de estilo mediterráneo.",
+    "descripcion": "Muy Mucho es una cadena de tiendas de decoración y artículos para el hogar que nació en 1997 con su primera tienda en la calle Casanova de Barcelona. Vende fragancias, velas, textiles, decoración, organización, baño, menaje, muebles y artículos de exterior con un estilo mediterráneo inspirado en Ibiza y Formentera, a precios asequibles y con novedades de producto cada semana. En 2015 dio el salto a la franquicia, con el que triplicó su número de tiendas en dos años y medio, y desde 2021 está también en México.",
+    "destaca": [
+      "Primera tienda en Barcelona en 1997",
+      "Franquicia desde 2015",
+      "Novedades de producto cada semana"
+    ],
+    "fundacion": 1997,
+    "pais": "España",
+    "internacional": true,
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://muymucho.com/pages/abre-tu-franquicia",
+    "fuentes": [
+      "https://muymucho.com/pages/abre-tu-franquicia",
+      "https://muymucho.com/pages/about-us"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "pikolinos",
+    "nombre": "Pikolinos",
+    "sector": "calzado-y-complementos",
+    "subsector": "Calzado",
+    "color": "#8B4A24",
+    "lema": "Marca de calzado y bolsos de piel, de elaboración artesanal, que busca franquiciados e inversores.",
+    "descripcion": "Pikolinos es una empresa familiar de calzado nacida en 1984 que cuida de forma artesanal cada proceso de fabricación, con el trabajo de la piel como seña de identidad, y que crece a nivel internacional. Su catálogo incluye calzado para mujer y hombre, además de bolsos y mochilas. Tiene una red de franquicias y busca tanto franquiciados como inversores que quieran participar en la expansión de la marca.",
+    "destaca": [
+      "Empresa familiar desde 1984",
+      "Calzado y bolsos de piel de elaboración artesanal",
+      "Busca franquiciados e inversores"
+    ],
+    "perfil": "Franquiciados e inversores que quieran participar en la expansión de la marca.",
+    "perfiles": [
+      "inversor"
+    ],
+    "fundacion": 1984,
+    "internacional": true,
+    "aviso": "No hay condiciones económicas disponibles: pídelas a la marca antes de decidir.",
+    "web": "https://www.pikolinos.com/es-es/franquiciados.html",
+    "fuentes": [
+      "https://www.pikolinos.com/es-es/franquiciados.html",
+      "https://www.pikolinos.com/es-es/esencia.html"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "goofretti",
+    "nombre": "Goofretti",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Cafeterías de especialidad con gofres, crepes y pancakes de obrador propio.",
+    "descripcion": "Goofretti es una cadena de cafeterías con sede en Barcelona que combina café de especialidad con gofres, crepes y pancakes, dulces y salados, elaborados en su obrador propio con mezclas de harinas desarrolladas por la marca. Ofrece tres formatos de local, de 30 a 150 m², que no necesitan salida de humos. Su franquicia es llave en mano: la central acompaña en el diseño y la obra del local, forma al equipo del franquiciado en sus propios puntos de venta, desplaza a su equipo tres o cuatro días para la apertura y da apoyo continuo en marketing y en la operativa. Tiene acuerdos con Dutyfree y Grupo Areas para estar en aeropuertos y estaciones de tren.",
+    "destaca": [
+      "Tres formatos de local, de 30 a 150 m²",
+      "Sin necesidad de salida de humos",
+      "Obrador propio"
+    ],
+    "superficie": "Tres formatos: de 30 a 50 m², de 80 a 120 m² y de 120 a 150 m²",
+    "pais": "España",
+    "empresa": "Goofretti World, S.L.",
+    "aviso": "No tenemos la inversión, el canon ni el royalty: pídelos a la marca antes de decidir.",
+    "web": "https://www.goofretti.com/franquicias/",
+    "fuentes": [
+      "https://www.goofretti.com/franquicias/",
+      "https://www.goofretti.com/aviso-legal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
   }
 ]

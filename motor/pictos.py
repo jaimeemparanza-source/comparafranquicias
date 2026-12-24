@@ -119,6 +119,8 @@ PICTOS = {
     "tetera": '<path d="M6 11h11v3.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M8.6 11a2.9 2.9 0 0 1 5.8 0M11.5 8.1V6.6"/>'
               '<path d="M6 15 3.4 11.2c-.3-.5.2-1.1.8-.8L6 11.8M17 12.2h1.2a2.3 2.3 0 0 1 0 4.6h-1.6"/>',
     "paquete": '<path d="M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.2l8.5 4.6"/>',
+    "globos": '<path d="M12 3.2a5.6 5.6 0 0 1 5.6 5.6c0 3.3-2.7 6.7-5.6 6.7s-5.6-3.4-5.6-6.7A5.6 5.6 0 0 1 12 3.2z"/>'
+              '<path d="M12 15.5l-1.3 1.8h2.6zM12 17.3c0 1.8 1.6 1.7 1 3.5M14.3 6.3a2.8 2.8 0 0 1 1.3 2.2"/>',
     # ── Categorías de la actualidad ───────────────────────────────────────
     "periodico": '<path d="M5 4h12a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/>'
                  '<path d="M18 8.5h2a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2"/><path d="M7.5 8h7M7.5 11.5h7M7.5 15h4.5"/>',
@@ -160,6 +162,7 @@ ACTIVIDAD = {
     "pilates": "pulso", "deportes de contacto": "pulso", "gimnasios de gama media": "pesa",
     "mantenimiento de edificios": "edificio", "marketing olfativo": "perfume", "proteccion de datos": "maletin",
     "fruterias": "manzana", "limpieza": "burbujas", "fotovoltaica": "rayo", "audiologia": "cruz", "herbolarios": "hoja",
+    "yoga": "pulso", "articulos de fiesta": "globos", "alquiler de trasteros": "paquete",
 }
 
 CATEGORIA = {"noticias": "periodico", "entrevistas": "microfono", "reportajes": "grafica", "historias": "comillas",

@@ -964,6 +964,9 @@ def ficha_pagina(S, f):
         titulo_seo = f"Franquicia {f['nombre']}: {minuscula(f['_inv_txt'])}"
     else:
         titulo_seo = f"Franquicia {f['nombre']}: inversión {minuscula(f['_inv_txt'])}"
+    # Si el detalle de la inversión (varios formatos, notas) alarga demasiado el título, se usa solo la cifra
+    if len(titulo_seo) > 65 and f.get("inversion"):
+        titulo_seo = f"Franquicia {f['nombre']}: inversión desde {euros(f['inversion'])}"
     # El nombre del portal solo se añade si el título sigue cabiendo en los resultados de búsqueda
     if len(titulo_seo) + len(S.nombre) + 3 <= 65:
         titulo_seo += f" | {S.nombre}"

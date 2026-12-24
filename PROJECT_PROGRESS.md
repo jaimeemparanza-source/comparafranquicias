@@ -19,17 +19,18 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 - **Fusión con `main`:** antes de publicar, `main` tenía dos commits del 21 de diciembre: GA4 con Consent Mode v2 y el bloque «¿Quieres saber más sobre esta franquicia?» al final de cada ficha. Se conservaron enteros. El rediseño adoptó sus parámetros de enlace, que la landing de IA Franquicias ya lee, y sus eventos de GA4. Los suyos propios (`cf_*` en la URL) se descartaron para no tener dos contratos.
 - **Punto de recuperación:** la web anterior a la publicación es el commit `1710779` de `main`, que ya tenía GA4 y el bloque final. Para volver a ella sin perder historial, hay que ejecutar `git revert -m 2 0601542` en `main` y subirlo. La etiqueta local `antes-del-rediseno` (`1be88f2`) es anterior incluso a esos dos commits.
 - **100 marcas nuevas, publicadas el 24 de diciembre de 2026** con autorización del titular (commit `d62125a`), investigadas con el mismo método que las 91 anteriores y repartidas por todos los sectores.
-- **Logotipos oficiales (24 de diciembre de 2026, a petición del titular), sin publicar:** 187 de las 191 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. Están en la rama `logos-y-100-marcas-mas`. Las otras 4 (Folder, Charter, Viajes Eroski y Tim Hortons) siguen con su pictograma porque su web no se pudo leer.
-- **Construcción:** 345 páginas en unos 4 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
+- **100 marcas nuevas más (24 de diciembre de 2026), sin publicar:** el directorio pasa de 191 a 291 marcas, con el mismo método de investigación. Están en la rama `logos-y-100-marcas-mas`, junto con los logotipos.
+- **Logotipos oficiales (24 de diciembre de 2026, a petición del titular), sin publicar:** 284 de las 291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. Están en la rama `logos-y-100-marcas-mas`. Las otras 7 (Folder, Charter, Viajes Eroski, Tim Hortons, Carlos Conde, Oh My Cut y Perito Urgente) siguen con su pictograma, porque su web no se pudo leer o no tienen una web propia aparte de la del grupo.
+- **Construcción:** 445 páginas en unos 4 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
 
 | Auditoría | Resultado |
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
-| Datos | 191 marcas: 87 con inversión conocida; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
-| Enlaces internos | 345 páginas, 0 enlaces rotos, 0 restos de plantilla (24 de diciembre, con las 100 marcas nuevas) |
-| SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 14 títulos de más de 70 caracteres: 13 títulos de artículos y la ficha de Viajes Eroski, que se dejan así |
+| Datos | 291 marcas: 136 con inversión conocida; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
+| Enlaces internos | 445 páginas, 0 enlaces rotos, 0 restos de plantilla (24 de diciembre, con las 200 marcas nuevas) |
+| SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 73 títulos de más de 70 caracteres: la mayoría de artículos, y las fichas de Viajes Eroski y Kurz & Gut, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
 | Analítica | GA4 con consentimiento (desde el 21 de diciembre) más los eventos de uso del rediseño, sin datos personales ([docs/analitica.md](docs/analitica.md)) |
 | Honestidad del contenido | Se quitaron promesas que la web no cumple: captación de candidatos, newsletter, llamadas y reuniones agendadas |
