@@ -2,7 +2,7 @@
 
 Directorio y comparador de franquicias en España: https://www.comparafranquicias.es
 
-- **Directorio** de 91 marcas investigadas una a una (inversión, canon, royalty, local, contrato, red), con la fecha de la última revisión. Lo que no sabemos aparece como «Sin datos».
+- **Directorio** de 191 marcas investigadas una a una (inversión, canon, royalty, local, contrato, red), con la fecha de la última revisión. Lo que no sabemos aparece como «Sin datos».
 - **Búsqueda, filtros y orden** con el estado guardado en la URL.
 - **Comparador** de hasta tres marcas.
 - **Sectores, provincias, rangos de inversión y listas** con el criterio de cada una a la vista.

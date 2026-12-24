@@ -3241,5 +3241,3095 @@
     ],
     "consultado": "2026-12-07",
     "alta": "2026-12-07"
+  },
+  {
+    "slug": "chocolaterias-valor",
+    "nombre": "Chocolaterías Valor",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Chocolate a la taza y churros con la tradición chocolatera de Valor.",
+    "descripcion": "Chocolaterías Valor es la red de chocolaterías de la marca de chocolates Valor, que elabora chocolate desde 1881. Sus locales sirven chocolate a la taza, churros y otros dulces, y venden también productos de la marca.",
+    "destaca": [
+      "La marca aporta la maquinaria para el chocolate y los churros",
+      "No hay canon de publicidad: entrega un kit anual de promoción",
+      "Contrato de 10 años"
+    ],
+    "inversion": 100000,
+    "inversion_txt": "Desde 100.000 €",
+    "inversion_nota": "Depende del tamaño y del estado del local.",
+    "canon_entrada": 24040,
+    "canon_txt": "24.040 € + IVA",
+    "royalty": "5 %",
+    "royalty_pct": 5,
+    "publicidad": "No hay canon de publicidad: la marca entrega un kit anual de promoción",
+    "duracion": "10 años",
+    "superficie": "Desde 100 m², con salida de humos y 5 m de fachada",
+    "poblacion": "Desde 50.000 habitantes o zonas turísticas",
+    "fundacion": 1881,
+    "pais": "España",
+    "empresa": "Chocolates Valor",
+    "zonas": [
+      "*"
+    ],
+    "aviso": "Las condiciones son de 2018: confirma las vigentes.",
+    "web": "https://www.valor.es/franquicias/",
+    "fuentes": [
+      "https://www.valor.es/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "amorino",
+    "nombre": "Amorino",
+    "sector": "hosteleria",
+    "subsector": "Heladerías",
+    "color": "#A8401A",
+    "lema": "Gelato italiano elaborado con ingredientes naturales y sin gluten.",
+    "descripcion": "Amorino es una cadena de heladerías de gelato italiano nacida en París en 2002. Sus helados se elaboran con ingredientes naturales y no llevan gluten. Las tiendas reciben el producto de un obrador central, así que en el local no se elabora helado.",
+    "destaca": [
+      "No hay royalty sobre las ventas",
+      "Más de 200 tiendas en 18 países, 26 de ellas en España",
+      "Producto elaborado en un obrador central"
+    ],
+    "perfil": "Personas con experiencia en comercio, mejor si es en restauración, y en dirigir equipos de hasta seis personas. Se puede llevar más de una tienda. La marca pide más de 300.000 € de liquidez.",
+    "perfiles": [
+      "autoempleo",
+      "multifranquicia"
+    ],
+    "canon_entrada": 30000,
+    "canon_txt": "30.000 € por tienda",
+    "royalty": "No hay royalty",
+    "publicidad": "Hasta el 2 % de las ventas netas",
+    "publicidad_pct": 2,
+    "duracion": "7 años renovables",
+    "superficie": "Ideal más de 50 m² y 20 m² de almacén; quioscos desde 15 m²",
+    "establecimientos": 26,
+    "red_corta": "26 en España",
+    "red_txt": "26 tiendas en España y más de 200 en 18 países",
+    "fundacion": 2002,
+    "pais": "Francia",
+    "internacional": true,
+    "empresa": "Fantastic Italia (en España)",
+    "aviso": "El dossier es de 2023 y no es contractual: confirma las condiciones vigentes.",
+    "web": "https://www.amorino.com/es/franchise/franchise",
+    "fuentes": [
+      "https://www.amorino.com/es/franchise/franchise"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "wok-to-walk",
+    "nombre": "Wok to Walk",
+    "sector": "hosteleria",
+    "subsector": "Asiáticos",
+    "color": "#A8401A",
+    "lema": "Comida asiática salteada al wok al momento, en cocina a la vista.",
+    "descripcion": "Wok to Walk es una cadena de comida asiática en la que cada plato se saltea al wok delante del cliente. En España tiene seis restaurantes, en Barcelona, Madrid y Pamplona, y busca socios con capital para abrir varios locales.",
+    "destaca": [
+      "Inversión de 158.000 a 350.000 € por restaurante",
+      "Busca franquiciados con experiencia en varias unidades",
+      "La marca habla de hasta un 26 % de EBITDA en algunos locales"
+    ],
+    "perfil": "Empresas con capital y experiencia como franquiciado de varias unidades, un requisito imprescindible para la marca.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 158000,
+    "inversion_txt": "158.000 – 350.000 €",
+    "inversion_nota": "Es la horquilla habitual por restaurante.",
+    "establecimientos": 6,
+    "red_txt": "6 restaurantes en España",
+    "pais": "Países Bajos",
+    "internacional": true,
+    "empresa": "Wok to Walk Franchise B.V.",
+    "web": "https://www.woktowalk.com/es/franchise/",
+    "fuentes": [
+      "https://www.woktowalk.com/es/franchise/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-pepita-burger-bar",
+    "nombre": "La Pepita Burger Bar",
+    "sector": "hosteleria",
+    "subsector": "Hamburgueserías",
+    "color": "#A8401A",
+    "lema": "Hamburguesas a la brasa con pan artesano, nacidas en Vigo.",
+    "descripcion": "La Pepita Burger Bar es una cadena de hamburgueserías nacida en Vigo en 2012. Cocina la carne a la brasa y la sirve en pan artesano. Crece con socios locales y trabaja con proveedores exclusivos para toda la red.",
+    "destaca": [
+      "18 locales abiertos en España",
+      "Crece de la mano de socios locales",
+      "Proveedores exclusivos para toda la red"
+    ],
+    "establecimientos": 18,
+    "red_txt": "18 locales en España y varios en proceso de apertura",
+    "fundacion": 2012,
+    "pais": "España",
+    "web": "https://www.lapepitaburgerbar.com/expansion/",
+    "fuentes": [
+      "https://www.lapepitaburgerbar.com/expansion/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "tasty-poke-bar",
+    "nombre": "Tasty Poke Bar",
+    "sector": "hosteleria",
+    "subsector": "Comida saludable",
+    "color": "#A8401A",
+    "lema": "Poke bowls de inspiración hawaiana con ingredientes frescos.",
+    "descripcion": "Tasty Poke Bar es una cadena de restaurantes especializada en poke, el bol hawaiano de arroz con pescado u otra proteína y verduras. Tiene más de 40 locales y acompaña a sus franquiciados con formación y apoyo continuo.",
+    "destaca": [
+      "Más de 40 locales",
+      "Formación inicial y apoyo continuo"
+    ],
+    "establecimientos": 40,
+    "red_corta": "Más de 40",
+    "red_txt": "Más de 40 locales",
+    "pais": "España",
+    "web": "https://tastypokebar.com/abre-tu-franquicia/",
+    "fuentes": [
+      "https://tastypokebar.com/abre-tu-franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "dunkin",
+    "nombre": "Dunkin'",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Café y dónuts de la cadena fundada en 1950.",
+    "descripcion": "Dunkin' es una cadena internacional de cafeterías especializada en café y dónuts, fundada en 1950 y con más de 18.000 tiendas en el mundo. En España ayuda a sus franquiciados a buscar el local, adaptarlo y tramitar contratos y licencias.",
+    "destaca": [
+      "Más de 18.000 tiendas en el mundo",
+      "Ayuda con el local, la obra, los contratos y las licencias"
+    ],
+    "red_corta": "Más de 18.000 (mundo)",
+    "red_txt": "Más de 18.000 tiendas en el mundo",
+    "fundacion": 1950,
+    "internacional": true,
+    "web": "https://www.dunkin.es/franquicias-contact/",
+    "fuentes": [
+      "https://www.dunkin.es/franquicias-contact/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "ribs",
+    "nombre": "Ribs",
+    "sector": "hosteleria",
+    "subsector": "Restaurantes",
+    "color": "#A8401A",
+    "lema": "Restaurantes de costillas y barbacoa americana del Grupo Ibersol.",
+    "descripcion": "Ribs es una cadena de restaurantes de cocina americana a la barbacoa, centrada en costillas y carnes. Pertenece al Grupo Ibersol, que ofrece a sus franquiciados acuerdos de financiación con bancos, un plan de marketing de apertura, formación y una central de compras que sirve a 700 locales del grupo.",
+    "destaca": [
+      "Acepta candidatos con o sin experiencia",
+      "Acuerdos de financiación con bancos",
+      "Central de compras de un grupo con 700 locales"
+    ],
+    "perfil": "Candidatos con o sin experiencia en restauración.",
+    "empresa": "Grupo Ibersol",
+    "web": "https://www.ribs.es/abre-tu-local/",
+    "fuentes": [
+      "https://www.ribs.es/abre-tu-local/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "365-obrador",
+    "nombre": "365 Obrador",
+    "sector": "panaderias",
+    "subsector": "Obradores",
+    "color": "#93542A",
+    "lema": "Panadería y cafetería de obrador nacida en Barcelona en 1999.",
+    "descripcion": "365 Obrador es una cadena de panaderías con cafetería nacida en Barcelona en 1999. Elabora pan, bollería y pastelería en su obrador y los vende en tiendas con zona de cafetería. Sus últimas aperturas han sido en Zaragoza, Sant Cugat y Tarragona.",
+    "destaca": [
+      "Panadería y cafetería en el mismo local",
+      "Aperturas recientes en Zaragoza, Sant Cugat y Tarragona"
+    ],
+    "fundacion": 1999,
+    "pais": "España",
+    "web": "https://365obrador.com/es/franquiciate/",
+    "fuentes": [
+      "https://365obrador.com/es/franquiciate/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "tuc-tuc",
+    "nombre": "Tuc Tuc",
+    "sector": "moda-infantil",
+    "subsector": "Ropa infantil",
+    "color": "#2B7286",
+    "lema": "Moda infantil y de bebé con diseño propio y artículos de puericultura.",
+    "descripcion": "Tuc Tuc es una marca española de moda infantil y ropa de bebé que también vende artículos de puericultura. Lleva unos 20 años en el mercado y suma 50 tiendas y más de 3.000 puntos de venta en más de 30 países.",
+    "destaca": [
+      "50 tiendas y más de 3.000 puntos de venta",
+      "Presente en más de 30 países",
+      "Moda infantil, de bebé y puericultura"
+    ],
+    "red_corta": "50 tiendas",
+    "red_txt": "50 tiendas y más de 3.000 puntos de venta en más de 30 países",
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Nath 2004, S.L.",
+    "web": "https://www.tuctuc.com/es-es/pages/franquicias",
+    "fuentes": [
+      "https://www.tuctuc.com/es-es/pages/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "geox",
+    "nombre": "Geox",
+    "sector": "calzado-y-complementos",
+    "subsector": "Calzado",
+    "color": "#8B4A24",
+    "lema": "Calzado y ropa transpirables de la marca italiana de Montebelluna.",
+    "descripcion": "Geox es una marca italiana de calzado y ropa conocida por su tecnología transpirable. Su red suma 1.095 tiendas en más de 100 países, 439 de ellas propias. Para sus franquicias busca locales en centros comerciales o en las mejores calles comerciales.",
+    "destaca": [
+      "1.095 tiendas en más de 100 países",
+      "Locales de 100 a 130 m²",
+      "Ciudades de más de 70.000 habitantes"
+    ],
+    "perfil": "Personas con experiencia en la gestión de comercio minorista.",
+    "superficie": "100 – 130 m²",
+    "poblacion": "Más de 70.000 habitantes",
+    "red_corta": "1.095 (mundo)",
+    "red_txt": "1.095 tiendas en más de 100 países, 439 de ellas propias",
+    "pais": "Italia",
+    "empresa": "Geox S.p.A.",
+    "aviso": "Son las condiciones generales del grupo para su red internacional: confirma las que aplica en España.",
+    "web": "http://www.geox.biz/en/group/geox-franchising.html",
+    "fuentes": [
+      "http://www.geox.biz/en/group/geox-franchising.html"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "re-read",
+    "nombre": "Re-Read",
+    "sector": "reciclaje",
+    "subsector": "Segunda mano",
+    "color": "#3F7A2E",
+    "lema": "Librerías de libros de segunda mano a precio fijo.",
+    "descripcion": "Re-Read es una cadena de librerías que compra y vende libros de segunda mano a un precio fijo y bajo. Ofrece exclusividad territorial y seis días de formación inicial, en la central y en la propia librería.",
+    "destaca": [
+      "Exclusividad territorial",
+      "Seis días de formación inicial",
+      "Busca franquiciados en ciudades de toda España"
+    ],
+    "perfil": "Personas a las que les gusten los libros, con ganas de llevar su propia librería y recursos para afrontar la inversión.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "pais": "España",
+    "web": "https://www.re-read.com/franquicias/",
+    "fuentes": [
+      "https://www.re-read.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "deleito",
+    "nombre": "Deleito",
+    "sector": "hosteleria",
+    "subsector": "Hamburgueserías",
+    "color": "#A8401A",
+    "lema": "Hamburguesas de la marca creada por el cocinero Alberto Gras.",
+    "descripcion": "Deleito es una cadena de hamburgueserías creada en 2022 por el cocinero Alberto Gras, finalista de MasterChef. Tiene locales en Barcelona, Sant Cugat, Sabadell, Girona, Madrid, Formigal, Ibiza y Andorra, y da servicio a sus socios con una central de compras y logística propia.",
+    "destaca": [
+      "Canon de entrada de 35.000 €",
+      "Central de compras y logística integrada",
+      "Premio Hot Concepts al servicio rápido en 2025"
+    ],
+    "perfil": "Socios con experiencia en restauración.",
+    "inversion_txt": "Desde 1.700 €/m²",
+    "inversion_nota": "Es la inversión mínima por metro cuadrado de local.",
+    "canon_entrada": 35000,
+    "royalty": "5 % de explotación",
+    "royalty_pct": 5,
+    "publicidad": "1 % (marketing)",
+    "publicidad_pct": 1,
+    "establecimientos": 15,
+    "red_txt": "15 locales",
+    "fundacion": 2022,
+    "pais": "España",
+    "empresa": "Deleito y Amigos, S.L.",
+    "web": "https://quierodeleito.com/franquicias",
+    "fuentes": [
+      "https://quierodeleito.com/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "todo-bueno",
+    "nombre": "Todo Bueno",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panaderías de barrio con una inversión contenida.",
+    "descripcion": "Todo Bueno es una cadena de panaderías con dos formatos: la tienda tradicional, en locales de 40 a 60 m², y la panadería con cafetería, en locales de 100 a 120 m². Se dirige a emprendedores con pocos recursos y busca zonas de paso o barrios con mucha población.",
+    "destaca": [
+      "Inversión total de 26.000 € en el formato tradicional",
+      "Apertura en unas 6 semanas",
+      "Formato con cafetería por 36.000 €"
+    ],
+    "perfil": "Emprendedores con ganas de tener su propio negocio y recursos limitados.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 26000,
+    "inversion_txt": "26.000 – 36.000 €",
+    "inversion_nota": "26.000 € la tienda tradicional y 36.000 € la panadería con cafetería. Incluye la reserva de ubicación, la maquinaria y el equipamiento, la adaptación del local y el canon.",
+    "canon_corto": "Incluido",
+    "canon_txt": "Incluido en la inversión",
+    "superficie": "40 – 60 m² (tradicional) o 100 – 120 m² (con cafetería)",
+    "pais": "España",
+    "web": "https://todobueno.es/modelo-tienda-tradicional/",
+    "fuentes": [
+      "https://todobueno.es/modelo-tienda-tradicional/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "be-beauty",
+    "nombre": "Be Beauty",
+    "sector": "estetica",
+    "subsector": "Centros de estética",
+    "color": "#963A66",
+    "lema": "Centros de estética integral con aparatología, manicura y pedicura.",
+    "descripcion": "Be Beauty es una red española de centros de estética integral que combina tratamientos faciales y corporales con aparatología, estética decorativa, manicura y pedicura. Tiene dos modelos de centro y no exige experiencia previa en el sector.",
+    "destaca": [
+      "Inversión desde 25.500 € sin impuestos",
+      "No hace falta experiencia en estética",
+      "Financiación a medida"
+    ],
+    "perfil": "No es necesario tener experiencia previa en el sector.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 25500,
+    "inversion_txt": "25.500 – 39.900 € + impuestos",
+    "inversion_nota": "25.500 € el modelo Advance (recepción, 2 o 3 cabinas y aparatología) y 39.900 € el modelo 360º, que añade puestos de manicura y pedicura. Incluye rotulación, selección de personal, búsqueda del local, mobiliario, formación, stock inicial y una aplicación de citas.",
+    "pais": "España",
+    "empresa": "Concept Beauty Wellness, S.L.",
+    "web": "https://www.be-beauty.es/modelos-franquicias-be-beauty/",
+    "fuentes": [
+      "https://www.be-beauty.es/modelos-franquicias-be-beauty/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "by-mascota",
+    "nombre": "By Mascota",
+    "sector": "servicios",
+    "subsector": "Mascotas",
+    "color": "#4A5D75",
+    "lema": "Peluquería canina con tienda de productos para mascotas.",
+    "descripcion": "By Mascota es una red de peluquerías caninas con una pequeña tienda de productos para mascotas, pensada para peluqueros que quieren tener su propio negocio. Su modelo Pro Pelu se monta en un local de unos 50 m² y no paga royalty sobre la facturación.",
+    "destaca": [
+      "Inversión de 24.900 € en el modelo Pro Pelu",
+      "No cobra royalty sobre la facturación",
+      "La marca estima recuperar la inversión en 2 años"
+    ],
+    "perfil": "Peluqueros caninos que quieren montar su propio negocio con poca inversión. La parte técnica de la peluquería la aporta el franquiciado.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 24900,
+    "inversion_txt": "24.900 €",
+    "inversion_nota": "Modelo Pro Pelu. Incluye estudio de ubicación, decoración, sala de peluquería equipada, tienda montada, TPV con agenda de citas, stock inicial, formación y campañas de apertura. No incluye la obra del local.",
+    "canon_entrada": 4000,
+    "royalty": "No hay royalty sobre la facturación: solo se paga el uso del sistema informático",
+    "superficie": "Unos 50 m²",
+    "pais": "España",
+    "empresa": "By Mascota Franquicias, S.L.",
+    "web": "https://franquiciasmascotas.com/franquicia-peluqueria-canina/",
+    "fuentes": [
+      "https://franquiciasmascotas.com/franquicia-peluqueria-canina/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "bz55",
+    "nombre": "bz55",
+    "sector": "gimnasios",
+    "subsector": "Boutique fitness",
+    "color": "#B9352A",
+    "lema": "Estudios boutique de entrenamiento funcional y pilates reformer.",
+    "descripcion": "bz55 es una cadena de estudios boutique de entrenamiento funcional y pilates reformer en grupos reducidos. Tiene estudios en A Coruña, Ciudad Real, Valladolid, Madrid, Valencia, Vigo, Barcelona y Gijón, y elige cada ubicación con un estudio de geomarketing.",
+    "destaca": [
+      "Canon de entrada de 20.000 €",
+      "Modelos desde 160 m²",
+      "La marca habla de un EBITDA superior al 50 % desde el tercer año"
+    ],
+    "perfil": "Inversores que buscan un negocio delegable y emprendedores que quieren dirigir su propio estudio.",
+    "perfiles": [
+      "inversor",
+      "autoempleo"
+    ],
+    "inversion": 100000,
+    "inversion_txt": "Desde 100.000 €",
+    "inversion_nota": "Depende del tamaño del local y del modelo. Incluye la búsqueda del local, la obra, el diseño, la selección y formación del equipo y el lanzamiento.",
+    "canon_entrada": 20000,
+    "royalty": "6 %",
+    "royalty_pct": 6,
+    "publicidad": "Entre 129 y 280 €",
+    "superficie": "Desde 160 m² (una sala) o 260 m² (dos salas)",
+    "pais": "España",
+    "empresa": "Bluezone Health, S.L.",
+    "web": "https://bz-55.com/franquicias/",
+    "fuentes": [
+      "https://bz-55.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "deporte-de-contacto",
+    "nombre": "Deporte de Contacto",
+    "sector": "gimnasios",
+    "subsector": "Deportes de contacto",
+    "color": "#B9352A",
+    "lema": "Clubes de boxeo, kickboxing, muay thai, jiu-jitsu y MMA.",
+    "descripcion": "Deporte de Contacto es una red de clubes de boxeo, kickboxing, muay thai, jiu-jitsu brasileño, MMA y grappling. Busca locales de al menos 200 m² útiles, concede exclusividad por zona y se puede abrir en España, Portugal y Latinoamérica.",
+    "destaca": [
+      "Inversión desde 20.000 €",
+      "Canon de entrada de 3.000 €",
+      "Exclusividad por zona"
+    ],
+    "inversion": 20000,
+    "inversion_txt": "Desde 20.000 €",
+    "inversion_nota": "Incluye la obra, el equipamiento y la puesta en marcha.",
+    "canon_entrada": 3000,
+    "royalty": "5 % de la facturación",
+    "royalty_pct": 5,
+    "publicidad": "Incluida (campañas de la marca y del centro)",
+    "duracion": "5 años prorrogables",
+    "superficie": "Desde 200 m² útiles, sin contar vestuarios",
+    "pais": "España",
+    "web": "https://deportedecontacto.com/franquicias/",
+    "fuentes": [
+      "https://deportedecontacto.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "energie-fitness",
+    "nombre": "Energie Fitness",
+    "sector": "gimnasios",
+    "subsector": "Gimnasios de gama media",
+    "color": "#B9352A",
+    "lema": "Gimnasios con sala de fitness y espacios propios de HIIT, yoga y pilates.",
+    "descripcion": "Energie Fitness es una cadena de gimnasios nacida en Reino Unido, con más de 80 clubes entre Reino Unido, Irlanda y España, 13 de ellos en España. Su formato une la sala de fitness con dos espacios propios: The Yard, para entrenamiento HIIT, y Zen Studio, para yoga y pilates.",
+    "destaca": [
+      "13 clubes en España",
+      "Zona en exclusiva para cada franquiciado",
+      "La marca habla de un EBITDA desde el 25 % por club"
+    ],
+    "perfil": "Inversores con fondos propios desde 300.000 €. La marca hace un proceso de selección para comprobar el perfil, el capital y la motivación.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 850000,
+    "inversion_txt": "Unos 850.000 € + IVA",
+    "inversion_nota": "Modelo Boutique de 750 m², con sala de fitness, The Yard, Zen Studio, tecnología de acceso, aplicación y apoyo antes de la apertura. El modelo Gym, de más de 1.000 m², se presupuesta según el proyecto.",
+    "canon_entrada": 42500,
+    "royalty": "7 % mensual",
+    "royalty_pct": 7,
+    "duracion": "10 años",
+    "superficie": "750 m² (Boutique) o más de 1.000 m² (Gym)",
+    "establecimientos": 13,
+    "red_corta": "13 en España",
+    "red_txt": "13 clubes en España y más de 80 entre Reino Unido, Irlanda y España",
+    "pais": "Reino Unido",
+    "empresa": "RGE Fitness, S.L. (Energie Fitness Iberia)",
+    "aviso": "La marca anuncia que el canon sube el 1 de enero de 2027: confirma la cifra vigente.",
+    "web": "https://www.energiefitnessiberia.com/modelos",
+    "fuentes": [
+      "https://www.energiefitnessiberia.com/modelos"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "swift-english",
+    "nombre": "Swift English",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Academias de inglés con método propio y preparación de exámenes de Cambridge.",
+    "descripcion": "Swift English es una academia de inglés de Zaragoza que franquicia su método y la preparación de los exámenes oficiales de Cambridge. Forma a los profesores desde el primer día y aporta un programa para la administración, la facturación y los presupuestos.",
+    "destaca": [
+      "Canon de entrada de 18.500 €",
+      "Programa de gestión incluido",
+      "Formación para el profesorado desde el primer día"
+    ],
+    "inversion_nota": "A la inversión se suman el alquiler y la adaptación del local.",
+    "canon_entrada": 18500,
+    "royalty": "5 % de explotación",
+    "royalty_pct": 5,
+    "publicidad": "1 % (marketing)",
+    "publicidad_pct": 1,
+    "pais": "España",
+    "web": "https://www.swiftenglish.es/swift-english/franquicia/",
+    "fuentes": [
+      "https://www.swiftenglish.es/swift-english/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "wake-up-english",
+    "nombre": "Wake Up English",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Academias de inglés sin canon de entrada ni royalties.",
+    "descripcion": "Wake Up English es una academia de inglés nacida en Arahal (Sevilla) que franquicia su modelo sin canon de entrada ni royalties y con una inversión reducida. Prepara para certificaciones oficiales.",
+    "destaca": [
+      "No hay canon de entrada",
+      "No hay royalties",
+      "Preparación para certificaciones oficiales"
+    ],
+    "canon_entrada": 0,
+    "royalty": "No hay royalty",
+    "pais": "España",
+    "empresa": "WakeUP Instituto Británico (Arahal)",
+    "aviso": "Las condiciones son de 2023: confirma las vigentes.",
+    "web": "https://wakeupenglish.es/franquiciate/",
+    "fuentes": [
+      "https://wakeupenglish.es/franquiciate/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "best-house",
+    "nombre": "Best House",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Inmobiliaria que une intermediación, servicios financieros y multiservicios.",
+    "descripcion": "Best House es una red inmobiliaria con sede en Madrid que trabaja con un modelo 3 en 1: intermediación inmobiliaria, servicios financieros y multiservicios. Se puede empezar en remoto, desde casa o un coworking, o con un local a pie de calle y exclusividad por código postal.",
+    "destaca": [
+      "Canon desde 6.000 € + IVA",
+      "Royalty fijo de 550 € al mes",
+      "Se puede empezar sin local"
+    ],
+    "perfil": "Agentes inmobiliarios autónomos y emprendedores en el modelo en remoto; empresarios, inversores o agentes consolidados en el modelo con local.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "canon_entrada": 6000,
+    "canon_txt": "6.000 – 8.000 € + IVA",
+    "royalty": "Fijo de 550 € al mes",
+    "royalty_fijo": 550,
+    "sin_local": true,
+    "pais": "España",
+    "web": "https://best-house.com/inversion/",
+    "fuentes": [
+      "https://best-house.com/inversion/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "remax",
+    "nombre": "RE/MAX",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Agencias inmobiliarias de la red internacional que llegó a España en 1994.",
+    "descripcion": "RE/MAX es una red internacional de agencias inmobiliarias que eligió España para entrar en Europa en 1994. Sus oficinas trabajan con agentes asociados y reciben de la marca formación inicial y continua.",
+    "destaca": [
+      "Primera implantación de la marca en Europa, en 1994",
+      "170 oficinas y 2.500 agentes en España",
+      "Formación inicial y continua"
+    ],
+    "establecimientos": 170,
+    "red_txt": "170 oficinas y 2.500 agentes asociados en España",
+    "internacional": true,
+    "empresa": "CDC Franquiciadora Inmobiliaria, S.A.",
+    "aviso": "La cifra de oficinas es de 2021: confirma la actual.",
+    "web": "https://franquiciaremax.es/franquicia-remax-en-espana/",
+    "fuentes": [
+      "https://franquiciaremax.es/franquicia-remax-en-espana/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "alquilofacil",
+    "nombre": "Alquilofacil",
+    "sector": "administracion-de-fincas",
+    "subsector": "Gestión de alquileres",
+    "color": "#3D5A80",
+    "lema": "Oficinas de gestión de alquileres y administración de fincas.",
+    "descripcion": "Alquilofacil es una red de oficinas de gestión de alquileres y administración de fincas con central en Reus. Tiene un modelo para emprendedores, que puede funcionar en un local, un despacho o un coworking, y otro llave en mano con la oficina montada.",
+    "destaca": [
+      "Canon desde 6.000 € + IVA",
+      "Royalty fijo de 300 € al mes",
+      "Exclusividad de marca y de zona"
+    ],
+    "perfil": "Emprendedores, profesionales autónomos del sector y pequeños inversores que buscan una segunda línea de negocio.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 18000,
+    "inversion_txt": "18.000 € + IVA (llave en mano)",
+    "inversion_nota": "Incluye el canon y el montaje completo de una oficina de unos 40 m². El modelo para emprendedores parte de un canon de 6.000 € + IVA.",
+    "canon_entrada": 6000,
+    "canon_txt": "Desde 6.000 € + IVA",
+    "royalty": "Fijo de 300 € al mes + IVA",
+    "royalty_fijo": 300,
+    "superficie": "Unos 40 m² (llave en mano)",
+    "sin_local": true,
+    "pais": "España",
+    "empresa": "Franquicias Alquilofacil, S.L.",
+    "web": "https://www.alquilofacil.es/trabaja-con-nosotros/",
+    "fuentes": [
+      "https://www.alquilofacil.es/trabaja-con-nosotros/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "lavatextil",
+    "nombre": "Lavatextil",
+    "sector": "lavanderias",
+    "subsector": "Lavanderías autoservicio",
+    "color": "#1B71A6",
+    "lema": "Lavanderías autoservicio llave en mano, sin canon ni royalties.",
+    "descripcion": "Lavatextil monta lavanderías autoservicio con maquinaria Girbau y tres modelos: autoservicio, atendido e inversor. Ayuda a buscar la ubicación, entrega el local montado y no cobra canon de entrada ni royalties. Funciona desde 2014.",
+    "destaca": [
+      "No hay canon de entrada ni royalties",
+      "Local entregado llave en mano",
+      "Zona de exclusividad"
+    ],
+    "perfil": "No hace falta experiencia: la marca da formación completa.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "canon_entrada": 0,
+    "royalty": "No hay royalty",
+    "fundacion": 2014,
+    "pais": "España",
+    "web": "https://lavatextil.com/",
+    "fuentes": [
+      "https://lavatextil.com/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "colada-perfecta",
+    "nombre": "Colada Perfecta",
+    "sector": "lavanderias",
+    "subsector": "Lavanderías autoservicio",
+    "color": "#1B71A6",
+    "lema": "Lavanderías autoservicio que funcionan sin empleados.",
+    "descripcion": "Colada Perfecta es una red de lavanderías autoservicio de Granada que franquicia su modelo sin canon de entrada ni royalties. Sus locales funcionan sin personal y la marca da cobertura legal, técnica y de gestión durante los primeros años.",
+    "destaca": [
+      "Inversión inicial de 45.000 €",
+      "No hay canon ni royalties",
+      "La marca estima un retorno de 2 a 4 años"
+    ],
+    "perfil": "Personas que buscan un negocio que se pueda gestionar a distancia y sin empleados.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 45000,
+    "inversion_txt": "45.000 €",
+    "canon_entrada": 0,
+    "royalty": "No hay royalty",
+    "duracion": "5 años como mínimo",
+    "superficie": "Desde 40 m²",
+    "establecimientos": 6,
+    "red_txt": "6 lavanderías en Granada",
+    "pais": "España",
+    "web": "https://coladaperfecta.com/franquicia-de-lavanderia/",
+    "fuentes": [
+      "https://coladaperfecta.com/franquicia-de-lavanderia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "quickgold",
+    "nombre": "Quickgold",
+    "sector": "servicios-financieros",
+    "subsector": "Compraventa de oro",
+    "color": "#2C6E4E",
+    "lema": "Compraventa de oro, cambio de moneda, empeños y joyería en un solo local.",
+    "descripcion": "Quickgold es una cadena de tiendas que reúne en el mismo local la compraventa de metales preciosos, el cambio de moneda, los empeños y la venta de joyería. Trabaja con locales pequeños y suma más de 80 tiendas activas.",
+    "destaca": [
+      "Más de 80 tiendas activas",
+      "Locales pequeños",
+      "Según la marca, el beneficio medio antes de impuestos supera los 82.000 € el tercer año"
+    ],
+    "establecimientos": 80,
+    "red_corta": "Más de 80",
+    "red_txt": "Más de 80 tiendas activas",
+    "pais": "España",
+    "empresa": "Grungo, S.L.",
+    "web": "https://www.quickgold.es/franquicia",
+    "fuentes": [
+      "https://www.quickgold.es/franquicia"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "urbancleaner",
+    "nombre": "UrbanCleaner",
+    "sector": "servicios",
+    "subsector": "Limpieza",
+    "color": "#4A5D75",
+    "lema": "Limpieza y desinfección de tapicerías y colchones a domicilio.",
+    "descripcion": "UrbanCleaner es una franquicia de limpieza y desinfección a domicilio de tapicerías, colchones y otras superficies que no necesita local. Pertenece al Grupo UrbanClean, de Valencia, que está en el mercado desde 2008.",
+    "destaca": [
+      "No hay canon de entrada",
+      "Royalty fijo de 150 € al mes",
+      "No necesita local"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 0,
+    "royalty": "Fijo de 150 € al mes",
+    "royalty_fijo": 150,
+    "sin_local": true,
+    "fundacion": 2008,
+    "pais": "España",
+    "empresa": "Grupo UrbanClean",
+    "web": "https://www.urbancleaner.es/franquicias-rentables/",
+    "fuentes": [
+      "https://www.urbancleaner.es/franquicias-rentables/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "mantenimiento-frias",
+    "nombre": "Mantenimiento Frías",
+    "sector": "servicios",
+    "subsector": "Mantenimiento de edificios",
+    "color": "#4A5D75",
+    "lema": "Mantenimiento, jardinería, piscinas y limpieza para comunidades y empresas.",
+    "descripcion": "Mantenimiento Frías es una empresa malagueña de mantenimiento, jardinería, piscinas, socorrismo, conserjería y limpieza para comunidades de vecinos, edificios y empresas. Funciona desde 2004 y su franquicia no necesita local durante los primeros años.",
+    "destaca": [
+      "Canon de entrada de 18.000 € + IVA",
+      "Sin local durante los primeros años",
+      "Formación inicial de dos semanas en la central"
+    ],
+    "perfil": "Personas con experiencia o conocimiento de los servicios auxiliares, como la jardinería o la limpieza. Se pide un aval bancario de 5.000 €.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 18000,
+    "canon_txt": "18.000 € + IVA",
+    "royalty": "4 %",
+    "royalty_pct": 4,
+    "duracion": "7 años, renovables por periodos de 5",
+    "sin_local": true,
+    "fundacion": 2004,
+    "pais": "España",
+    "web": "https://www.mantenimientofrias.com/franquicia/",
+    "fuentes": [
+      "https://www.mantenimientofrias.com/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "sinergia-visual",
+    "nombre": "Sinergia Visual",
+    "sector": "publicidad",
+    "subsector": "Imprenta y rotulación",
+    "color": "#A33C52",
+    "lema": "Tiendas de impresión digital y rotulación con venta de equipos y consumibles.",
+    "descripcion": "Sinergia Visual es una red de tiendas de impresión digital y rotulación que también vende equipos y consumibles de impresión. Nació en 2010 de la mano de Javier Navarro y entrega el local llave en mano, con la reforma y la decoración.",
+    "destaca": [
+      "No hace falta experiencia en impresión",
+      "Proyecto llave en mano",
+      "Financiación o renting para parte de la inversión"
+    ],
+    "perfil": "No se pide experiencia en el sector, pero sí capacidad para sacar adelante un negocio en crecimiento.",
+    "superficie": "Desde 50 m² en calles comerciales o desde 250 m² en polígonos",
+    "fundacion": 2010,
+    "pais": "España",
+    "web": "https://www.sinergiavisual.com/franquicias/",
+    "fuentes": [
+      "https://www.sinergiavisual.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "el-punto-24h",
+    "nombre": "El Punto 24h",
+    "sector": "vending",
+    "subsector": "Tiendas 24 horas",
+    "color": "#5E6A26",
+    "lema": "Tiendas automáticas 24 horas sin personal, llave en mano.",
+    "descripcion": "El Punto 24h monta tiendas automáticas de vending que abren las 24 horas y funcionan sin personal. Entrega el negocio llave en mano, con varios packs de equipamiento, y da a cada franquiciado un radio de exclusividad sin fecha de caducidad.",
+    "destaca": [
+      "100 franquiciados en 60 poblaciones",
+      "Exclusividad de zona permanente",
+      "Formación de gestión y garantía de un año"
+    ],
+    "perfil": "Personas que quieren ser su propio jefe con un negocio que no necesita personal.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "establecimientos": 100,
+    "red_corta": "100 franquiciados",
+    "red_txt": "100 franquiciados en 60 poblaciones",
+    "pais": "España",
+    "web": "https://elpunto24h.es/empresa/",
+    "fuentes": [
+      "https://elpunto24h.es/empresa/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "sercotel",
+    "nombre": "Sercotel",
+    "sector": "turismo",
+    "subsector": "Alojamientos",
+    "color": "#0E6F7C",
+    "lema": "Franquicia hotelera para hoteles que quieren mantener su gestión y su identidad.",
+    "descripcion": "Sercotel es una cadena hotelera española que integra hoteles en franquicia. El hotelero conserva el control de su establecimiento y recibe de la cadena un plan de comercialización completo, un equipo de revenue y un coordinador de servicios.",
+    "destaca": [
+      "84 hoteles en 56 destinos",
+      "El hotelero mantiene la gestión de su hotel",
+      "Comercialización y revenue a cargo de la cadena"
+    ],
+    "perfil": "Hoteleros que quieren mejorar la gestión y la rentabilidad de su hotel sin perder su identidad ni el control.",
+    "perfiles": [
+      "inversor"
+    ],
+    "establecimientos": 84,
+    "red_txt": "84 hoteles en 56 destinos",
+    "pais": "España",
+    "web": "https://www.sercotelhoteles.com/es/expansion/franquicias",
+    "fuentes": [
+      "https://www.sercotelhoteles.com/es/expansion/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "ecobody",
+    "nombre": "Ecobody",
+    "sector": "salud",
+    "subsector": "Fisioterapia",
+    "color": "#1F7A6B",
+    "lema": "Centros de fisioterapia para fisioterapeutas que quieren su propio negocio.",
+    "descripcion": "Ecobody es una red de centros de fisioterapia que franquicia su modelo a fisioterapeutas colegiados que quieren tener su propio centro. Pide un local de al menos 50 m², en alquiler o en propiedad, y ofrece formación continua en fisioterapia y ecografía.",
+    "destaca": [
+      "Royalty fijo de 250 € al mes + IVA",
+      "Apertura en 40 a 60 días",
+      "Formación continua en fisioterapia y ecografía"
+    ],
+    "perfil": "Fisioterapeutas graduados y colegiados, con formación en punción seca y pilates terapéutico.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 40000,
+    "canon_txt": "40.000 € (IVA incluido)",
+    "royalty": "Fijo de 250 € al mes + IVA",
+    "royalty_fijo": 250,
+    "superficie": "Desde 50 m²",
+    "pais": "España",
+    "aviso": "Estas condiciones son para las tres primeras franquicias: confirma las vigentes.",
+    "web": "https://ecobody.es/producto/franquicia-fisioterapia/",
+    "fuentes": [
+      "https://ecobody.es/producto/franquicia-fisioterapia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "inima",
+    "nombre": "INIMA",
+    "sector": "salud",
+    "subsector": "Fisioterapia",
+    "color": "#1F7A6B",
+    "lema": "Neurorrehabilitación y fisioterapia a domicilio, sin local.",
+    "descripcion": "INIMA es una red de neurorrehabilitación y fisioterapia a domicilio con sede en Alcobendas (Madrid). Su franquicia funciona sin local, concede zonas de exclusividad y ofrece condiciones especiales de financiación a los nuevos franquiciados.",
+    "destaca": [
+      "Canon desde 18.500 €, según la población",
+      "No necesita local",
+      "Zonas de exclusividad"
+    ],
+    "perfil": "Emprendedores a los que les guste el sector de la rehabilitación.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 18500,
+    "canon_txt": "Desde 18.500 €, según la población",
+    "royalty": "6 % mensual sobre ventas",
+    "royalty_pct": 6,
+    "publicidad": "2 % mensual sobre ventas (marketing)",
+    "publicidad_pct": 2,
+    "duracion": "5 años",
+    "sin_local": true,
+    "pais": "España",
+    "empresa": "INIMA Rehabilitación, S.L.",
+    "web": "https://www.inimarehabilitacion.com/franquicias-de-neurorrehabilitacion-a-domicilio/",
+    "fuentes": [
+      "https://www.inimarehabilitacion.com/franquicias-de-neurorrehabilitacion-a-domicilio/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "dasercars",
+    "nombre": "Dasercars",
+    "sector": "automovil",
+    "subsector": "Talleres",
+    "color": "#4A5B6B",
+    "lema": "Talleres mecánicos premium que solo atienden a particulares.",
+    "descripcion": "Dasercars es una red de talleres mecánicos que solo atiende a clientes particulares. Nació en un taller de Barcelona y tiene dos talleres propios, en Alcobendas y Sant Joan Despí. Permite reconvertir un taller que ya funciona o abrir uno nuevo, con uno o dos talleres como máximo por provincia.",
+    "destaca": [
+      "Sin canon de entrada al reconvertir un taller",
+      "Taller operativo en menos de 30 días",
+      "Exclusividad de zona por contrato"
+    ],
+    "perfil": "Mecánicos con experiencia o gerentes de taller, inversores y propietarios de talleres que quieran reconvertirlos.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 50000,
+    "inversion_txt": "Desde 50.000 € + impuestos",
+    "inversion_nota": "Desde 50.000 € para reconvertir un taller y desde 80.000 € para abrir uno nuevo, con un paquete llave en mano.",
+    "canon_entrada": 0,
+    "canon_corto": "0 – 8.000 €",
+    "canon_txt": "0 € al reconvertir un taller y 8.000 € en uno nuevo",
+    "royalty": "5 % + 2 % sobre neumáticos, sin royalty los 6 primeros meses",
+    "royalty_pct": 5,
+    "publicidad": "4 % (marketing)",
+    "publicidad_pct": 4,
+    "superficie": "350 – 500 m²",
+    "establecimientos": 2,
+    "red_txt": "2 talleres propios, en Alcobendas y Sant Joan Despí",
+    "pais": "España",
+    "empresa": "TDV Taller, S.L.",
+    "aviso": "Cifras orientativas: confirma las del contrato.",
+    "web": "https://www.dasercars.es/franquicia/",
+    "fuentes": [
+      "https://www.dasercars.es/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "midas",
+    "nombre": "Midas",
+    "sector": "automovil",
+    "subsector": "Talleres",
+    "color": "#4A5B6B",
+    "lema": "Talleres multimarca de mantenimiento como alternativa al concesionario.",
+    "descripcion": "Midas es una cadena de talleres multimarca de mantenimiento del automóvil que se presenta como alternativa al concesionario. Busca locales de al menos 200 m² en calles principales, parques de medianas o centros comerciales, y forma a sus franquiciados durante cinco semanas.",
+    "destaca": [
+      "Canon reducido de 10.000 a 18.000 €",
+      "Royalty del 3 % el primer año",
+      "Según la marca, un taller maduro factura de media 505.000 € con una rentabilidad del 12 %"
+    ],
+    "perfil": "Cualquier perfil, con o sin experiencia en la gestión de negocios. La marca recomienda contar con al menos 60.000 € de fondos propios.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 180000,
+    "inversion_txt": "180.000 – 250.000 €",
+    "inversion_nota": "Es la inversión media. Midas aporta 6.000 € para la campaña de apertura.",
+    "canon_entrada": 10000,
+    "canon_txt": "10.000 – 18.000 €",
+    "royalty": "5 % (3 % el primer año)",
+    "royalty_pct": 5,
+    "publicidad": "4,45 % (2 % el primer año, según la venta de neumáticos)",
+    "publicidad_pct": 4.45,
+    "superficie": "Desde 200 m²",
+    "empresa": "Midas España",
+    "web": "https://franquiciamidas.es/apertura-taller-coches/",
+    "fuentes": [
+      "https://franquiciamidas.es/apertura-taller-coches/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "limpoint",
+    "nombre": "Limpoint",
+    "sector": "automovil",
+    "subsector": "Lavado de vehículos",
+    "color": "#4A5B6B",
+    "lema": "Lavado ecológico de vehículos a mano y sin agua.",
+    "descripcion": "Limpoint es una red de puntos de lavado ecológico de vehículos, a mano y sin agua, con una variante a domicilio llamada Limpomobile. No cobra canon de entrada ni royalties: el franquiciado compra el producto a la marca y adquiere por su cuenta la maquinaria que necesita.",
+    "destaca": [
+      "No hay canon de entrada ni royalties",
+      "Compra mínima de producto de 400 € + IVA al mes",
+      "Opción a domicilio por 175 € al mes"
+    ],
+    "perfil": "Emprendedores que quieren montar su propio negocio.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 0,
+    "royalty": "No hay royalty",
+    "pais": "España",
+    "web": "https://limpoint.com/centros-de-lavado-ecologico-de-vehiculos/",
+    "fuentes": [
+      "https://limpoint.com/centros-de-lavado-ecologico-de-vehiculos/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "tierra-granel",
+    "nombre": "Tierra Granel",
+    "sector": "ecologicas",
+    "subsector": "Tiendas a granel",
+    "color": "#2E7342",
+    "lema": "Tiendas de alimentación a granel pensadas para una sola persona.",
+    "descripcion": "Tierra Granel es una red de tiendas de alimentación a granel pensadas para que las lleve una sola persona. La central es el único proveedor, se encarga de la logística y del marketing, y no cobra royalties sobre las ventas.",
+    "destaca": [
+      "Inversión desde 39.000 €",
+      "No hay royalties sobre las ventas",
+      "No hace falta experiencia en comercio"
+    ],
+    "perfil": "Personas sin experiencia previa en comercio que quieren llevar su propia tienda.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 39000,
+    "inversion_txt": "Desde 39.000 €",
+    "royalty": "No hay royalty",
+    "superficie": "40 – 60 m²",
+    "poblacion": "Más de 65.000 habitantes",
+    "pais": "España",
+    "web": "https://tierragranel.es/franquicias/",
+    "fuentes": [
+      "https://tierragranel.es/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "cero-grados-sur",
+    "nombre": "Cero Grados Sur",
+    "sector": "energias-renovables",
+    "subsector": "Fotovoltaica",
+    "color": "#876200",
+    "lema": "Venta y asesoría de instalaciones solares sin necesidad de local.",
+    "descripcion": "Cero Grados Sur es una red de asesoría comercial y técnica para vender instalaciones y productos de energía solar fotovoltaica. Vende desde 2004, su franquicia no necesita local y la central da apoyo de ingeniería, comercial y de publicidad.",
+    "destaca": [
+      "Canon de entrada de 1.500 €",
+      "Royalty fijo de 180 € al mes",
+      "No necesita local"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 1500,
+    "canon_txt": "1.500 € (incluye formación y material de venta)",
+    "royalty": "Fijo de 180 € al mes",
+    "royalty_fijo": 180,
+    "sin_local": true,
+    "red_corta": "16 (mundo)",
+    "red_txt": "16 franquicias en todo el mundo",
+    "fundacion": 2004,
+    "pais": "España",
+    "web": "https://www.cerogradossur.es/franquicia-rentable-energia-solar/",
+    "fuentes": [
+      "https://www.cerogradossur.es/franquicia-rentable-energia-solar/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "aural",
+    "nombre": "Aural",
+    "sector": "opticas",
+    "subsector": "Audiología",
+    "color": "#1F5E8C",
+    "lema": "Centros auditivos llave en mano de la red Aural Widex.",
+    "descripcion": "Aural es una red española de centros auditivos que distribuye en exclusiva los audífonos Widex desde 1978. Entrega la franquicia llave en mano, no pide aval y la ofrece también a farmacéuticos, que ya tienen clientes mayores.",
+    "destaca": [
+      "Canon de entrada de 5.000 €",
+      "No hay royalty ni canon de publicidad",
+      "No se pide aval"
+    ],
+    "perfil": "Emprendedores y, en especial, farmacéuticos que quieran sumar un centro auditivo.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 90000,
+    "inversion_txt": "Desde 90.000 €",
+    "canon_entrada": 5000,
+    "royalty": "No hay royalty",
+    "publicidad": "No hay canon de publicidad",
+    "duracion": "5 + 5 años",
+    "superficie": "Desde 65 m², en zona urbana",
+    "establecimientos": 250,
+    "red_corta": "Más de 250",
+    "red_txt": "Más de 250 centros auditivos en España",
+    "fundacion": 1978,
+    "pais": "España",
+    "empresa": "Aural Widex",
+    "web": "https://www.aural.es/franquiciados/farmaceuticos",
+    "fuentes": [
+      "https://www.aural.es/franquiciados/farmaceuticos"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "bonadea-care",
+    "nombre": "Bonadea Care",
+    "sector": "salud",
+    "subsector": "Cuidado de mayores",
+    "color": "#1F7A6B",
+    "lema": "Ayuda a domicilio y cuidado de personas mayores.",
+    "descripcion": "Bonadea Care es una red de agencias de cuidado de personas mayores y ayuda a domicilio, con cuidadores por horas, internos y servicio de ayuda a domicilio. Pertenece al grupo internacional Oui Care y lleva más de 15 años franquiciando.",
+    "destaca": [
+      "Canon inicial de 10.900 € + IVA",
+      "Apertura habitual en 3 a 6 meses",
+      "Más de 15 años de experiencia como franquicia"
+    ],
+    "perfil": "Autoempleo, con vocación por el trato con las personas.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 10900,
+    "canon_txt": "10.900 € + IVA",
+    "pais": "España",
+    "empresa": "Grupo Oui Care",
+    "web": "https://www.bonadeacare.com/franquicia-bonadea/",
+    "fuentes": [
+      "https://www.bonadeacare.com/franquicia-bonadea/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "cuidamos-mundi",
+    "nombre": "Cuidamos Mundi",
+    "sector": "salud",
+    "subsector": "Cuidado de mayores",
+    "color": "#1F7A6B",
+    "lema": "Ayuda a domicilio y cuidado de mayores con exclusividad de zona.",
+    "descripcion": "Cuidamos Mundi es una red de ayuda a domicilio y cuidado de personas mayores nacida en Burgos en 2012, con sedes en Burgos y Alicante. Su canon incluye la licencia de la marca, los sistemas de gestión, ayuda con la acreditación, apoyo comercial y exclusividad de zona.",
+    "destaca": [
+      "Inversión inicial de 17.000 €",
+      "Royalty del 2 % a partir del sexto mes",
+      "Exclusividad de zona"
+    ],
+    "perfil": "Personas empáticas y comprometidas, con vocación de ayudar a los demás.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 17000,
+    "inversion_txt": "17.000 €",
+    "canon_entrada": 12000,
+    "royalty": "2 % mensual sobre ventas, a partir del sexto mes",
+    "royalty_pct": 2,
+    "publicidad": "60 € al mes, a partir del sexto mes",
+    "superficie": "Unos 20 m²",
+    "establecimientos": 2,
+    "red_txt": "2 sedes, en Burgos y Alicante",
+    "fundacion": 2012,
+    "pais": "España",
+    "empresa": "Cuidamos Mundi, S.L.",
+    "web": "https://cuidamosmundi.com/franquicias-rentables-de-ayuda-a-domicilio/",
+    "fuentes": [
+      "https://cuidamosmundi.com/franquicias-rentables-de-ayuda-a-domicilio/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "edades",
+    "nombre": "Edades",
+    "sector": "salud",
+    "subsector": "Cuidado de mayores",
+    "color": "#1F7A6B",
+    "lema": "Oficinas de ayuda a domicilio y cuidado de personas mayores.",
+    "descripcion": "Edades es una red de oficinas de ayuda a domicilio y cuidado de personas mayores con 50 oficinas en España. La central da formación gratuita y continua, hace la campaña de lanzamiento y envía clientes a los franquiciados.",
+    "destaca": [
+      "Inversión de 29.900 € con el canon incluido",
+      "50 oficinas en funcionamiento",
+      "La central envía clientes"
+    ],
+    "perfil": "Personas físicas o empresas; la marca lo considera ideal para el autoempleo.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 29900,
+    "inversion_txt": "29.900 €",
+    "inversion_nota": "Incluye el canon de entrada.",
+    "canon_corto": "Incluido",
+    "canon_txt": "Incluido en la inversión",
+    "royalty": "8 % mensual",
+    "royalty_pct": 8,
+    "duracion": "3 años, renovables sin coste",
+    "superficie": "Desde 25 m² (aconsejable 40 m²), en local comercial",
+    "establecimientos": 50,
+    "red_txt": "50 oficinas en España",
+    "pais": "España",
+    "web": "https://edades.eu/infofranquicia/",
+    "fuentes": [
+      "https://edades.eu/infofranquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "academia-quo-vadis",
+    "nombre": "Academia Quo Vadis",
+    "sector": "educacion",
+    "subsector": "Refuerzo escolar",
+    "color": "#1B5B99",
+    "lema": "Refuerzo escolar en grupos de 2 a 5 alumnos, de Primaria a Bachillerato.",
+    "descripcion": "Academia Quo Vadis es una red de academias de refuerzo y ampliación escolar para Primaria, ESO y Bachillerato, con grupos de 2 a 5 alumnos. Nació en Premià de Mar en 2012 y en 2026 abrió su primer centro franquiciado, en El Masnou.",
+    "destaca": [
+      "Inversión de 29.990 € con el canon incluido",
+      "Poblaciones desde 18.000 habitantes",
+      "No hace falta venir del mundo de la educación"
+    ],
+    "perfil": "Personas comprometidas, no solo inversores. No es imprescindible proceder del mundo de la educación.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 29990,
+    "inversion_txt": "29.990 €",
+    "inversion_nota": "Incluye el canon de entrada y el material inicial.",
+    "canon_corto": "Incluido",
+    "canon_txt": "Incluido en la inversión",
+    "royalty": "7 % de la facturación",
+    "royalty_pct": 7,
+    "publicidad": "2 % de la facturación",
+    "publicidad_pct": 2,
+    "superficie": "Desde 80 m², con al menos 4 aulas",
+    "poblacion": "Desde 18.000 habitantes",
+    "establecimientos": 3,
+    "red_txt": "3 centros en Cataluña",
+    "fundacion": 2012,
+    "pais": "España",
+    "web": "https://www.academiaquovadis.es/abre-tu-propio-centro",
+    "fuentes": [
+      "https://www.academiaquovadis.es/abre-tu-propio-centro"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "helen-doron-english",
+    "nombre": "Helen Doron English",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Inglés para bebés, niños y adolescentes con método propio.",
+    "descripcion": "Helen Doron English es una red internacional de academias de inglés para bebés, niños y adolescentes con más de 40 años de trayectoria. Suma más de 1.200 academias y 5.000 profesores en 40 países, y da formación y apoyo continuo a sus franquiciados.",
+    "destaca": [
+      "Más de 1.200 academias en 40 países",
+      "Más de 40 años de trayectoria",
+      "Formación y apoyo continuo"
+    ],
+    "perfil": "Personas con vocación por la educación de bebés, niños y adolescentes.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "red_corta": "Más de 1.200 (mundo)",
+    "red_txt": "Más de 1.200 academias en 40 países",
+    "internacional": true,
+    "empresa": "Helen Doron Group Ltd",
+    "web": "https://helendoron.es/abre-tu-propia-academia/",
+    "fuentes": [
+      "https://helendoron.es/abre-tu-propia-academia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "logiscool",
+    "nombre": "Logiscool",
+    "sector": "educacion",
+    "subsector": "Robótica y programación",
+    "color": "#1B5B99",
+    "lema": "Programación, IA y tecnología digital para niños y jóvenes de 6 a 18 años.",
+    "descripcion": "Logiscool es una red internacional de escuelas de programación, inteligencia artificial y tecnologías digitales para niños y jóvenes de 6 a 18 años. Se fundó en 2014 y tiene más de 360 centros en 30 países.",
+    "destaca": [
+      "Más de 360 centros en 30 países",
+      "No hace falta experiencia en informática ni en educación",
+      "La marca habla de una rentabilidad del 25 al 35 % desde el segundo año"
+    ],
+    "perfil": "Personas con experiencia en marketing, ventas o negociación. No es imprescindible saber de informática ni de educación.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "red_corta": "Más de 360 (mundo)",
+    "red_txt": "Más de 360 centros en 30 países",
+    "fundacion": 2014,
+    "internacional": true,
+    "web": "https://www.logiscool.com/es/franchise",
+    "fuentes": [
+      "https://www.logiscool.com/es/franchise"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "century-21",
+    "nombre": "Century 21",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Agencias inmobiliarias de una de las mayores redes del mundo.",
+    "descripcion": "Century 21 es una red inmobiliaria internacional presente en más de 80 países, con más de 11.000 agencias y 131.000 consultores. En España ofrece a sus franquiciados formación certificada en su propia universidad, herramientas de gestión y su CRM 21Online.",
+    "destaca": [
+      "Más de 11.000 agencias en más de 80 países",
+      "Formación certificada en la Universidad Century 21",
+      "CRM y herramientas de gestión propias"
+    ],
+    "perfil": "Personas que quieren crear su propia empresa inmobiliaria y dirigir su agencia.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "red_corta": "Más de 11.000 (mundo)",
+    "red_txt": "Más de 11.000 agencias en más de 80 países",
+    "internacional": true,
+    "empresa": "Century 21 España Red Global España, S.L.",
+    "web": "https://www.century21.es/unete-a-nosotros",
+    "fuentes": [
+      "https://www.century21.es/unete-a-nosotros"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "look-and-find",
+    "nombre": "Look & Find",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Red de agencias inmobiliarias que trabaja con franquiciados desde 1987.",
+    "descripcion": "Look & Find es una red española de agencias inmobiliarias que da servicio a sus oficinas franquiciadas desde 1987. Su royalty incluye todos los servicios, sin cuotas extra de tecnología ni de publicidad, y forma a cada franquiciado en su Escuela Inmobiliaria antes de abrir.",
+    "destaca": [
+      "El royalty incluye tecnología y publicidad",
+      "Formación en su Escuela Inmobiliaria antes de abrir",
+      "Admite agencias que ya funcionan o que vienen de otra marca"
+    ],
+    "perfil": "Profesionales del sector que quieren montar su propia agencia y agencias que ya funcionan, también las franquiciadas de otra marca.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "royalty": "Cuota única que incluye tecnología y publicidad",
+    "royalty_corto": "Cuota única",
+    "publicidad": "Incluida en el royalty",
+    "fundacion": 1987,
+    "pais": "España",
+    "web": "https://lookandfind.es/franquicias-inmobiliarias",
+    "fuentes": [
+      "https://lookandfind.es/franquicias-inmobiliarias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "nails-factory",
+    "nombre": "Nails Factory",
+    "sector": "estetica",
+    "subsector": "Uñas",
+    "color": "#963A66",
+    "lema": "Centros de manicura, uñas y pestañas.",
+    "descripcion": "Nails Factory es una red española de centros de manicura, uñas y pestañas que se presenta como la primera franquicia de uñas de España. Tiene más de 170 centros en casi todas las comunidades autónomas y forma a sus franquiciados, en presencial y en línea, en su propia academia.",
+    "destaca": [
+      "Más de 170 centros en España",
+      "Más de 20 años en el sector",
+      "Plan de formación presencial y en línea"
+    ],
+    "establecimientos": 170,
+    "red_corta": "Más de 170",
+    "red_txt": "Más de 170 centros en España",
+    "pais": "España",
+    "empresa": "NF Nails In Vogue, S.L.",
+    "web": "https://www.nailsfactory.es/unete-a-nails-factory/",
+    "fuentes": [
+      "https://www.nailsfactory.es/unete-a-nails-factory/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "b-the-travel-brand",
+    "nombre": "B the travel brand",
+    "sector": "agencias-de-viaje",
+    "subsector": "Agencias de viaje",
+    "color": "#136686",
+    "lema": "Agencias de viajes del grupo Ávoris con web de venta propia para cada franquicia.",
+    "descripcion": "B the travel brand es una red de agencias de viajes que pertenece a Ávoris, la división de viajes del Grupo Barceló. Tiene más de 450 puntos de venta en España y Portugal, da a cada franquicia su propia web de venta online y forma al franquiciado como agente de viajes antes de abrir.",
+    "destaca": [
+      "Más de 450 puntos de venta",
+      "Cada franquicia tiene su propia web de venta online",
+      "Según la marca, sus franquicias venden de media más de 900.000 € al año"
+    ],
+    "perfil": "Personas que quieren tener su propio negocio y ser su propio jefe.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "establecimientos": 450,
+    "red_corta": "Más de 450",
+    "red_txt": "Más de 450 agencias en España y Portugal",
+    "pais": "España",
+    "empresa": "Avoris Retail Division, S.L. (Grupo Barceló)",
+    "web": "https://www.btravel.com/paginas/franquicias",
+    "fuentes": [
+      "https://www.btravel.com/paginas/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "wikiup",
+    "nombre": "WikiUP",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Academias de idiomas para niños, jóvenes y adultos, con un formato sin local.",
+    "descripcion": "WikiUP es una red de academias de idiomas para niños, jóvenes y adultos ligada a KidsBrain. Tiene más de 80 franquicias en 14 países y ofrece tres formatos: academia para niños y jóvenes, escuela de idiomas y un programa de inglés infantil que no necesita local.",
+    "destaca": [
+      "Más de 80 franquicias en 14 países",
+      "Un formato que no necesita local",
+      "Zona de exclusividad"
+    ],
+    "perfil": "Personas con vocación empresarial, habilidades comerciales y capacidad de inversión acorde al formato elegido.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 30000,
+    "inversion_txt": "30.000 € + impuestos",
+    "inversion_nota": "Precio llave en mano.",
+    "royalty": "Mensual, según el número de alumnos",
+    "royalty_corto": "Según alumnos",
+    "superficie": "Desde 60 m² (niños y jóvenes) o más de 100 m² (escuela de idiomas)",
+    "poblacion": "Desde 20.000 habitantes",
+    "red_corta": "Más de 80 (mundo)",
+    "red_txt": "Más de 80 franquicias en 14 países",
+    "internacional": true,
+    "aviso": "Las cifras son de 2019: confirma las vigentes.",
+    "web": "https://wikiup.es/franquiciate/",
+    "fuentes": [
+      "https://wikiup.es/franquiciate/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "farmatural",
+    "nombre": "Farmatural",
+    "sector": "salud",
+    "subsector": "Parafarmacia",
+    "color": "#1F7A6B",
+    "lema": "Parafarmacias, dietéticas y herbolarios con asesoramiento farmacéutico.",
+    "descripcion": "Farmatural es una red de parafarmacias, dietéticas y herbolarios creada en 2003 con sede en Madrid. Aporta la marca, el software, un catálogo de más de 25.000 referencias servidas desde su almacén central y asesoramiento farmacéutico, y no cobra cuotas periódicas.",
+    "destaca": [
+      "Canon único de 6.000 €",
+      "No hay royalties ni cuotas periódicas",
+      "Contrato sin límite de tiempo"
+    ],
+    "perfil": "Personas con interés por el bienestar, la salud y la belleza.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion_nota": "Al canon de 6.000 € se suman el mobiliario y los rótulos (de 10.000 a 15.000 €) y el stock inicial (de 5.000 a 8.000 €).",
+    "canon_entrada": 6000,
+    "canon_txt": "6.000 € (pago único)",
+    "royalty": "No hay royalty",
+    "duracion": "Indefinida, mientras el franquiciado quiera",
+    "superficie": "Desde 30 m² recomendados (puede ser menor)",
+    "fundacion": 2003,
+    "pais": "España",
+    "empresa": "Farmatural Farmacéuticos, S.L.",
+    "web": "https://www.farmatural.com/Franquicias_Parafarmacia_o.php",
+    "fuentes": [
+      "https://www.farmatural.com/Franquicias_Parafarmacia_o.php"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "arganium-natural",
+    "nombre": "Arganium Natural",
+    "sector": "tiendas-especializadas",
+    "subsector": "Herbolarios",
+    "color": "#A62D73",
+    "lema": "Herbolarios con cosmética natural y alimentación ecológica.",
+    "descripcion": "Arganium Natural es una red de herbolarios y tiendas de productos naturales que venden cosmética natural, alimentación ecológica y productos de fisioterapia. Está en el sector desde 2009, ayuda a elegir el local y deja para el franquiciado las ventas de su tienda online hechas por clientes cercanos a su tienda.",
+    "destaca": [
+      "No hay royalty ni cuota mensual",
+      "El canon incluye un lote de productos de 8.000 €",
+      "Pedidos desde 60 € con pago a 30 días"
+    ],
+    "perfil": "Personas que quieren abrir su propio negocio.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 17000,
+    "canon_txt": "17.000 € + IVA (incluye un lote de productos de 8.000 €)",
+    "royalty": "No hay royalty",
+    "web": "https://arganiumnatural.com/franquicia-de-herbolarios/",
+    "fuentes": [
+      "https://arganiumnatural.com/franquicia-de-herbolarios/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-caseta-dolsa",
+    "nombre": "La Caseta Dolsa",
+    "sector": "tiendas-especializadas",
+    "subsector": "Golosinas",
+    "color": "#A62D73",
+    "lema": "Tiendas de golosinas con más de mil referencias.",
+    "descripcion": "La Caseta Dolsa es una cadena de tiendas de golosinas con más de mil referencias de chucherías, caramelos, chocolates y detalles dulces, y tiendas en Tarragona y Reus. Su inversión incluye el canon de entrada, el primer surtido, el punto de cobro, la rotulación y el mobiliario para un local de 50 m².",
+    "destaca": [
+      "Inversión desde 40.000 € con el canon incluido",
+      "Zona de exclusividad",
+      "Ayuda para buscar financiación"
+    ],
+    "perfil": "Personas activas, detallistas y con ganas de emprender; también familias y pequeños inversores.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 40000,
+    "inversion_txt": "Desde 40.000 €",
+    "inversion_nota": "Incluye el canon de entrada, el primer surtido, el punto de cobro, la rotulación y el mobiliario para un local de 50 m². Puede variar según el estado del local y las obras.",
+    "canon_corto": "Incluido",
+    "canon_txt": "Incluido en la inversión",
+    "superficie": "50 – 100 m², en zona comercial con mucho paso",
+    "poblacion": "Desde 50.000 habitantes",
+    "establecimientos": 2,
+    "red_txt": "2 tiendas, en Tarragona y Reus",
+    "pais": "España",
+    "web": "https://www.lacasetadolsa.com/content/29-quieres-abrir-una-franquicia",
+    "fuentes": [
+      "https://www.lacasetadolsa.com/content/29-quieres-abrir-una-franquicia"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "prevision-personal",
+    "nombre": "Previsión Personal",
+    "sector": "servicios-financieros",
+    "subsector": "Seguros",
+    "color": "#2C6E4E",
+    "lema": "Correduría de seguros que se puede abrir sin local.",
+    "descripcion": "Previsión Personal es una correduría de seguros nacida en 1993, con oficinas en Barcelona y Valencia, que amplía su red con licencias de su marca. El franquiciado no necesita local ni experiencia en seguros, y recibe formación inicial y una zona de exclusividad.",
+    "destaca": [
+      "Canon de entrada de 1.500 €",
+      "No necesita local",
+      "Zona de exclusividad"
+    ],
+    "perfil": "Personas con ganas de emprender, tengan o no experiencia en seguros.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 1500,
+    "inversion_txt": "1.500 €",
+    "inversion_nota": "Cubre la formación y los recursos iniciales.",
+    "canon_entrada": 1500,
+    "sin_local": true,
+    "fundacion": 1993,
+    "pais": "España",
+    "empresa": "Previsión Personal Correduría de Seguros, S.A.",
+    "web": "https://previsionpersonal.com/franquicia-correduria-de-seguros-rentable/",
+    "fuentes": [
+      "https://previsionpersonal.com/franquicia-correduria-de-seguros-rentable/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "olvido-sastre",
+    "nombre": "Olvido Sastre",
+    "sector": "servicios-financieros",
+    "subsector": "Seguros",
+    "color": "#2C6E4E",
+    "lema": "Correduría de seguros sin canon de entrada ni royalty.",
+    "descripcion": "Olvido Sastre es una correduría de seguros fundada en 1991 que franquicia su modelo desde 2018. No cobra canon de entrada ni royalty: el franquiciado se queda el 80 % de la comisión y conserva los derechos sobre su cartera de clientes.",
+    "destaca": [
+      "No hay canon de entrada ni royalty",
+      "El franquiciado se queda el 80 % de la comisión",
+      "No se pide aval bancario"
+    ],
+    "perfil": "Emprendedores con talento comercial, a ser posible con experiencia en seguros.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 0,
+    "royalty": "No hay royalty (el franquiciado se queda el 80 % de la comisión)",
+    "duracion": "5 años",
+    "fundacion": 1991,
+    "pais": "España",
+    "empresa": "Olvido Sastre, S.L.",
+    "zonas": [
+      "*"
+    ],
+    "web": "https://www.olvidosastre.com/franquicias.php",
+    "fuentes": [
+      "https://www.olvidosastre.com/franquicias.php"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "dyd-servicios",
+    "nombre": "D&D Servicios",
+    "sector": "consultoria",
+    "subsector": "Asesoría de empresas",
+    "color": "#3B4F7A",
+    "lema": "Gestoría y asesoría para autónomos y empresas, sin local.",
+    "descripcion": "D&D Servicios es una red de gestorías y asesorías para autónomos y sociedades que trabaja desde 1994, con la central en Sabadell (Barcelona). Su franquicia no necesita local y los clientes que consigue el franquiciado son siempre suyos.",
+    "destaca": [
+      "Inversión de 8.000 € + IVA",
+      "No necesita local",
+      "Los clientes son siempre del franquiciado"
+    ],
+    "perfil": "No hace falta ser titulado, pero sí saber de gestión y administración de empresas.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 8000,
+    "inversion_txt": "8.000 € + IVA",
+    "inversion_nota": "Incluye la formación inicial y continua, el equipo informático y las aplicaciones de la red; con dos o más módulos, también una web propia.",
+    "sin_local": true,
+    "fundacion": 1994,
+    "pais": "España",
+    "empresa": "D&D Servicios Empresariales",
+    "web": "https://dydservicios.es/franquicia-gestoria-asesoria-nueva-presentacion/",
+    "fuentes": [
+      "https://dydservicios.es/franquicia-gestoria-asesoria-nueva-presentacion/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "arroyoastur",
+    "nombre": "Arroyoastur",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Inmobiliaria y correduría de seguros en una misma franquicia.",
+    "descripcion": "Arroyoastur es una red que combina inmobiliaria y correduría de seguros, con presencia en Madrid y Asturias. Su canon incluye la documentación, los programas propios, el correo corporativo, la intranet y la centralita, y la cuota mensual cubre asesoramiento, formación, marketing y plataformas.",
+    "destaca": [
+      "Canon de entrada de 6.000 €",
+      "Cuota fija de 600 € al mes",
+      "Asesoramiento jurídico y contratos incluidos"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 6000,
+    "royalty": "Fijo de 600 € al mes",
+    "royalty_fijo": 600,
+    "pais": "España",
+    "empresa": "Grupo Arroyoastur",
+    "web": "https://arroyoastur.es/franquicia.html",
+    "fuentes": [
+      "https://arroyoastur.es/franquicia.html"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-casa-de-vending-24h",
+    "nombre": "La Casa de Vending 24H",
+    "sector": "vending",
+    "subsector": "Tiendas 24 horas",
+    "color": "#5E6A26",
+    "lema": "Tiendas de vending abiertas las 24 horas, llave en mano.",
+    "descripcion": "La Casa de Vending 24H monta tiendas automáticas de vending abiertas las 24 horas, llave en mano, con máquinas Jofemar y servicio técnico oficial. No cobra canon de entrada, publicidad ni royalties, ayuda a elegir el local y no exige experiencia previa.",
+    "destaca": [
+      "No hay canon de entrada, publicidad ni royalties",
+      "No hace falta experiencia previa",
+      "Servicio técnico oficial de las máquinas"
+    ],
+    "perfil": "Personas sin experiencia previa: el equipo de la marca guía cada paso.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "canon_entrada": 0,
+    "royalty": "No hay royalty",
+    "publicidad": "No hay canon de publicidad",
+    "pais": "España",
+    "web": "https://www.lacasadevending.com/franquicias-vending/",
+    "fuentes": [
+      "https://www.lacasadevending.com/franquicias-vending/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "juguetilandia",
+    "nombre": "Juguetilandia",
+    "sector": "tiendas-especializadas",
+    "subsector": "Jugueterías",
+    "color": "#A62D73",
+    "lema": "Jugueterías con compra directa a los grandes fabricantes.",
+    "descripcion": "Juguetilandia es una cadena española de jugueterías que abrió su primera tienda en 1987 y tiene su sede en Finestrat (Alicante). Suma más de 60 tiendas en España, vende en línea en 7 países y compra directamente a fabricantes como Playmobil, Lego, Famosa, Mattel o Hasbro.",
+    "destaca": [
+      "Canon de entrada de 5.000 €",
+      "Cuota fija de 600 € al mes",
+      "Más de 60 tiendas en España"
+    ],
+    "perfil": "Jugueteros, también los que ya pertenecen a otro grupo y quieren cambiar.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 5000,
+    "canon_txt": "5.000 € (bonificado si vienes de otro grupo juguetero)",
+    "royalty": "Fijo de 600 € al mes",
+    "royalty_fijo": 600,
+    "establecimientos": 60,
+    "red_corta": "Más de 60",
+    "red_txt": "Más de 60 tiendas en España",
+    "fundacion": 1987,
+    "pais": "España",
+    "empresa": "Pastor Toys Internacional, S.L.",
+    "web": "https://www.juguetilandia.com/informacion-franquicias-juguetilandia.htm",
+    "fuentes": [
+      "https://www.juguetilandia.com/informacion-franquicias-juguetilandia.htm"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "alfa-inmobiliaria",
+    "nombre": "Alfa Inmobiliaria",
+    "sector": "inmobiliarias",
+    "subsector": "Agencias inmobiliarias",
+    "color": "#962B2B",
+    "lema": "Agencias inmobiliarias con cuota plana y contrato indefinido.",
+    "descripcion": "Alfa Inmobiliaria es una red de agencias inmobiliarias que trabaja desde 1997, con sede en Madrid y oficinas en España, México y Bolivia. Cobra una cuota fija de tarifa plana, sin comisiones sobre las ventas, y su contrato es indefinido, sin permanencia ni penalizaciones.",
+    "destaca": [
+      "Cuota fija sin comisiones sobre las ventas",
+      "Contrato indefinido, sin permanencia",
+      "Puede funcionar desde un despacho profesional"
+    ],
+    "perfil": "Emprendedores, agentes inmobiliarios y comerciales con ganas de crecer.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "royalty": "Cuota fija de tarifa plana, sin comisiones sobre las ventas",
+    "royalty_corto": "Cuota fija",
+    "duracion": "Indefinida",
+    "red_corta": "Más de 225 (mundo)",
+    "red_txt": "Más de 225 agencias en el mundo",
+    "fundacion": 1997,
+    "internacional": true,
+    "web": "https://www.franquicia-alfa.com/concesion/",
+    "fuentes": [
+      "https://www.franquicia-alfa.com/concesion/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "copyrap",
+    "nombre": "Copyrap",
+    "sector": "papeleria",
+    "subsector": "Copisterías",
+    "color": "#9C3535",
+    "lema": "Imprenta, copistería, papelería y rotulación de Málaga.",
+    "descripcion": "Copyrap es una imprenta de Málaga que empezó como copistería en 1993 y hoy ofrece impresión, papelería y rotulación. Tiene más de 25 centros en Málaga y la Costa del Sol, algunos bajo la enseña PrintCorner.",
+    "destaca": [
+      "Más de 25 centros",
+      "Más de 30 años de experiencia",
+      "Impresión, papelería y rotulación"
+    ],
+    "establecimientos": 25,
+    "red_corta": "Más de 25",
+    "red_txt": "Más de 25 centros en Málaga y la Costa del Sol",
+    "fundacion": 1993,
+    "pais": "España",
+    "empresa": "Copyrap Franquicias, S.L.",
+    "web": "https://www.copyrap.com/franquiciados/",
+    "fuentes": [
+      "https://www.copyrap.com/franquiciados/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "equivalenza",
+    "nombre": "Equivalenza",
+    "sector": "perfumes",
+    "subsector": "Perfumes de equivalencia",
+    "color": "#A0416E",
+    "lema": "Perfumes, ambientadores y cosmética perfumada de marca propia.",
+    "descripcion": "Equivalenza es una cadena de tiendas de perfumes, ambientadores y cosmética perfumada con fragancias de marca propia. Nació en 2011, tiene la central en L'Hospitalet de Llobregat (Barcelona) y suma 700 tiendas en más de 30 países.",
+    "destaca": [
+      "700 tiendas en más de 30 países",
+      "Fragancias de marca propia",
+      "Nacida en 2011"
+    ],
+    "red_corta": "700 (mundo)",
+    "red_txt": "700 tiendas en más de 30 países",
+    "fundacion": 2011,
+    "internacional": true,
+    "web": "https://corporate.equivalenza.com/",
+    "fuentes": [
+      "https://corporate.equivalenza.com/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "kibuc",
+    "nombre": "Kibuc",
+    "sector": "decoracion",
+    "subsector": "Muebles",
+    "color": "#7A5A2E",
+    "lema": "Tiendas de muebles y decoración de diseño propio.",
+    "descripcion": "Kibuc es una cadena de tiendas de muebles y decoración que diseña sus muebles en Barcelona y tiene más de 40 puntos de venta en España. Busca locales de al menos 500 m² en ciudad o 1.000 m² en centros comerciales, y reúne a toda su red tres veces al año para formarse.",
+    "destaca": [
+      "Más de 40 tiendas en España",
+      "Muebles diseñados en Barcelona",
+      "Marketing conjunto de toda la red"
+    ],
+    "perfiles": [
+      "inversor"
+    ],
+    "superficie": "Desde 500 m² (tienda urbana) o 1.000 m² (centro comercial)",
+    "establecimientos": 40,
+    "red_corta": "Más de 40",
+    "red_txt": "Más de 40 tiendas en España",
+    "pais": "España",
+    "empresa": "Kibuc, S.L.",
+    "web": "https://www.kibuc.com/es/content/43-abre-tu-tienda",
+    "fuentes": [
+      "https://www.kibuc.com/es/content/43-abre-tu-tienda"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "devuelving",
+    "nombre": "Devuelving",
+    "sector": "online",
+    "subsector": "Comercio electrónico",
+    "color": "#2D5CA8",
+    "lema": "Tienda online con catálogo de marcas, sin local ni stock.",
+    "descripcion": "Devuelving es una red de tiendas online que el franquiciado gestiona desde casa, con un catálogo de más de 35.000 productos de marcas conocidas y sin local ni stock. Cobra un único canon inicial que incluye la tienda lista para vender, la formación y el soporte, y no tiene cuotas mensuales.",
+    "destaca": [
+      "Canon único de 3.695 € + IVA",
+      "No hay royalties ni cuotas mensuales",
+      "Más de 250 franquiciados"
+    ],
+    "perfil": "No hace falta experiencia previa: la marca forma al franquiciado y le da soporte continuo.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 3695,
+    "inversion_txt": "3.695 € + IVA",
+    "inversion_nota": "Es el canon inicial: incluye la tienda online, la formación y el soporte. El dominio se renueva aparte (12 – 14 € al año).",
+    "canon_entrada": 3695,
+    "canon_txt": "3.695 € + IVA",
+    "royalty": "No hay royalty",
+    "sin_local": true,
+    "red_corta": "Más de 250",
+    "red_txt": "Más de 250 franquiciados",
+    "pais": "España",
+    "empresa": "Grupo Devuelving",
+    "web": "https://grupodevuelving.com/franquicia-online-rentable/",
+    "fuentes": [
+      "https://grupodevuelving.com/franquicia-online-rentable/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "ambiseint",
+    "nombre": "Ambiseint",
+    "sector": "servicios",
+    "subsector": "Marketing olfativo",
+    "color": "#4A5D75",
+    "lema": "Aromatización profesional y marketing olfativo para empresas, sin local.",
+    "descripcion": "Ambiseint es una red de marketing olfativo que aromatiza negocios y espacios con difusores y recargas de fabricación propia en España, y se presenta como la primera franquiciadora de este sector en el país. No necesita local y ofrece tres paquetes de inversión con difusores, recargas, software de gestión, formación y un plan de comunicación.",
+    "destaca": [
+      "No hay canon de entrada ni royalties",
+      "No necesita local",
+      "La marca recompra por contrato el material de la inversión inicial"
+    ],
+    "perfil": "Personas con carácter comercial o dotes de organización.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 24900,
+    "inversion_txt": "24.900 – 49.500 €",
+    "inversion_nota": "Tres paquetes, de 24.900 €, 35.900 € y 49.500 €, con difusores, recargas, software, formación y plan de comunicación.",
+    "canon_entrada": 0,
+    "royalty": "No hay royalty",
+    "sin_local": true,
+    "red_corta": "Más de 100",
+    "red_txt": "Más de 100 puntos de servicio en España y otros países",
+    "pais": "España",
+    "internacional": true,
+    "web": "https://franquiciasambiseint.com/modelo-franquicia/",
+    "fuentes": [
+      "https://franquiciasambiseint.com/modelo-franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "club-pilates",
+    "nombre": "Club Pilates",
+    "sector": "gimnasios",
+    "subsector": "Pilates",
+    "color": "#B9352A",
+    "lema": "Estudios de pilates de una red con más de 1.500 centros en el mundo.",
+    "descripcion": "Club Pilates es una red internacional de estudios de pilates que forma parte de Xponential Fitness y tiene más de 1.500 estudios en 25 países. En España busca franquiciados para locales de 140 a 180 m², y sus franquiciados tienen de media casi tres estudios cada uno.",
+    "destaca": [
+      "Más de 1.500 estudios en 25 países",
+      "Aportación personal mínima de 150.000 €",
+      "Según la marca, un estudio puede facturar 550.000 € al tercer año"
+    ],
+    "perfil": "Personas apasionadas por el bienestar que quieran llevar la marca a su ciudad, como emprendedores o socios.",
+    "perfiles": [
+      "inversor",
+      "multifranquicia"
+    ],
+    "inversion": 300000,
+    "inversion_txt": "300.000 € + IVA",
+    "inversion_nota": "Es la inversión estimada para un local de 140 a 180 m². La marca pide una aportación personal mínima de 150.000 €.",
+    "canon_entrada": 40000,
+    "royalty": "7 % de la facturación",
+    "royalty_pct": 7,
+    "publicidad": "2 % de la facturación (fondo nacional de marketing)",
+    "publicidad_pct": 2,
+    "superficie": "140 – 180 m²",
+    "red_corta": "Más de 1.500 (mundo)",
+    "red_txt": "Más de 1.500 estudios en 25 países",
+    "internacional": true,
+    "empresa": "Xponential Fitness",
+    "web": "https://www.clubpilates.es/franchise",
+    "fuentes": [
+      "https://www.clubpilates.es/franchise"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "educomusica",
+    "nombre": "Educomusica",
+    "sector": "educacion",
+    "subsector": "Música y artes escénicas",
+    "color": "#1B5B99",
+    "lema": "Escuelas de música, danza y teatro que no necesitan local propio.",
+    "descripcion": "Educomusica es una red de escuelas de música, danza y teatro con más de dos décadas de trayectoria y presencia en las provincias de Sevilla, Cádiz, Córdoba y Huelva. Su franquicia no necesita local propio e incluye zona de exclusividad.",
+    "destaca": [
+      "Inversión desde 25.000 €",
+      "No necesita local",
+      "Zona de exclusividad"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 25000,
+    "canon_entrada": 12000,
+    "royalty": "Fijo de 500 € al mes",
+    "royalty_fijo": 500,
+    "publicidad": "2 % (marketing)",
+    "publicidad_pct": 2,
+    "duracion": "5 años",
+    "sin_local": true,
+    "pais": "España",
+    "aviso": "La información puede no estar actualizada: confirma las condiciones vigentes.",
+    "web": "https://educomusica.es/franquicia/",
+    "fuentes": [
+      "https://educomusica.es/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "jekes-kebabs",
+    "nombre": "Jekes Kebabs",
+    "sector": "hosteleria",
+    "subsector": "Kebabs",
+    "color": "#A8401A",
+    "lema": "Kebabs para tomar en el local o pedir a domicilio.",
+    "descripcion": "Jekes Kebabs es una cadena madrileña de kebabs con local y reparto a domicilio, con tres locales propios en Perón, Atocha y Majadahonda. Empieza ahora a franquiciar y forma a sus franquiciados trabajando en sus propios locales.",
+    "destaca": [
+      "Canon de entrada de 25.000 €",
+      "No hace falta experiencia en hostelería",
+      "Formación en los locales de la marca"
+    ],
+    "perfil": "Personas con o sin experiencia en hostelería: el concepto está pensado para ello.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 100000,
+    "inversion_txt": "Unos 100.000 €",
+    "inversion_nota": "Es la inversión aproximada por local; el plan definitivo depende del local.",
+    "canon_entrada": 25000,
+    "royalty": "5 % (explotación)",
+    "royalty_pct": 5,
+    "publicidad": "1 % (marketing)",
+    "publicidad_pct": 1,
+    "duracion": "10 años",
+    "establecimientos": 3,
+    "red_txt": "3 locales propios en Madrid",
+    "pais": "España",
+    "empresa": "Comilones Foods, S.L.",
+    "web": "http://jekeskebabs.com/franquicias/",
+    "fuentes": [
+      "http://jekeskebabs.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "sushicatessen",
+    "nombre": "Sushicatessen",
+    "sector": "hosteleria",
+    "subsector": "Asiáticos",
+    "color": "#A8401A",
+    "lema": "Tiendas de sushi para llevar y a domicilio, sin cocina ni salida de humos.",
+    "descripcion": "Sushicatessen es una cadena de sushi con sede en Segovia que trabaja en formato tienda, con reparto a domicilio y comida para llevar, y también con restaurante. Su formato tienda no necesita cocina ni salida de humos, y la marca da formación en línea y un software de gestión propio.",
+    "destaca": [
+      "Inversión desde 59.000 €",
+      "No necesita cocina ni salida de humos",
+      "Formación en línea y software de gestión propio"
+    ],
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 59000,
+    "inversion_txt": "Desde 59.000 € (obra civil aparte)",
+    "canon_entrada": 12000,
+    "royalty": "4 %",
+    "royalty_pct": 4,
+    "publicidad": "2 % (fondo de marketing)",
+    "publicidad_pct": 2,
+    "pais": "España",
+    "empresa": "Sin Tenedor Restauración Organizada, S.L.",
+    "web": "https://www.sushicatessen.es/franquicia-sushi/",
+    "fuentes": [
+      "https://www.sushicatessen.es/franquicia-sushi/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "lion-crep",
+    "nombre": "Lion Crep",
+    "sector": "hosteleria",
+    "subsector": "Cafeterías",
+    "color": "#A8401A",
+    "lema": "Cafetería y crepería leonesa en formato para llevar o local.",
+    "descripcion": "Lion Crep es una cafetería y crepería nacida en León en 2013, con tres locales en la ciudad. Ofrece dos formatos de franquicia, uno para llevar de unos 50 m² y un local de unos 180 m², ambos en zonas destacadas de ciudades de más de 130.000 habitantes.",
+    "destaca": [
+      "Dos formatos: para llevar o local",
+      "Formación propia para el franquiciado y su equipo",
+      "La marca estima recuperar la inversión en unos 3 años"
+    ],
+    "perfil": "Mejor con experiencia en restauración organizada. La marca pide una capacidad de inversión de 100.000 € (para llevar) o 250.000 € (local).",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 54000,
+    "inversion_txt": "Desde 54.000 € + obra civil + IVA",
+    "inversion_nota": "54.000 € en el formato para llevar y 120.000 € en el local, más obra civil e IVA.",
+    "canon_entrada": 18000,
+    "canon_txt": "18.000 – 24.000 € + IVA",
+    "royalty": "4 % anual",
+    "royalty_pct": 4,
+    "publicidad": "1 % (marketing y comunicación)",
+    "publicidad_pct": 1,
+    "duracion": "10 + 5 años",
+    "superficie": "50 m² (para llevar) o 180 m² (local)",
+    "poblacion": "Desde 130.000 habitantes",
+    "establecimientos": 3,
+    "red_txt": "3 locales en León",
+    "fundacion": 2013,
+    "pais": "España",
+    "web": "https://www.lioncrep.com/franquiciate-lion-crep/",
+    "fuentes": [
+      "https://www.lioncrep.com/franquiciate-lion-crep/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "eria-gourmet",
+    "nombre": "Eria Gourmet",
+    "sector": "alimentacion",
+    "subsector": "Productos gourmet",
+    "color": "#1C6687",
+    "lema": "Tiendas de productos gourmet andaluces, con bar o solo tienda.",
+    "descripcion": "Eria Gourmet es una red de tiendas de productos gourmet andaluces con sede en Torre del Mar (Málaga) y más de 15 años de experiencia. Ofrece un formato con bar y terraza y otro solo de tienda, con zona de exclusividad y formación inicial y continua.",
+    "destaca": [
+      "Inversión desde 49.900 € con el canon incluido",
+      "Formato solo tienda desde 30 m²",
+      "Según la marca, un local factura de media 272.000 € al año"
+    ],
+    "perfil": "Emprendedores que quieren independizarse profesionalmente.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 49900,
+    "inversion_txt": "Desde 49.900 €",
+    "inversion_nota": "Incluye el canon de entrada de 19.900 €.",
+    "canon_entrada": 19900,
+    "canon_txt": "19.900 € (incluido en la inversión)",
+    "royalty": "4 % de la facturación",
+    "royalty_pct": 4,
+    "publicidad": "1,5 % de la facturación",
+    "publicidad_pct": 1.5,
+    "superficie": "60 m² más terraza, o 30 m² solo tienda",
+    "pais": "España",
+    "web": "https://www.eriagourmet.com/franquicias/",
+    "fuentes": [
+      "https://www.eriagourmet.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "gourmet-gallego",
+    "nombre": "Gourmet Gallego",
+    "sector": "alimentacion",
+    "subsector": "Productos gourmet",
+    "color": "#1C6687",
+    "lema": "Venta y degustación de productos gallegos en dos formatos.",
+    "descripcion": "Gourmet Gallego es una red de tiendas de productos gallegos con dos formatos: Espacio Gourmet, con degustación y local desde 100 m², y Tienda Gourmet, más compacta y pensada para el autoempleo, desde 30 m². Ofrece zona de exclusividad y formación inicial y continua.",
+    "destaca": [
+      "Inversión desde 26.600 € en el formato tienda",
+      "Zona de exclusividad",
+      "Según la marca, una tienda factura de media 200.000 € al año"
+    ],
+    "perfil": "El formato tienda está pensado para el autoempleo.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 26600,
+    "inversion_txt": "26.600 – 55.000 €",
+    "inversion_nota": "Unos 26.600 € la Tienda Gourmet y 55.000 € el Espacio Gourmet, más IVA.",
+    "canon_entrada": 14900,
+    "canon_txt": "14.900 – 19.900 €",
+    "royalty": "2 % (tienda) o 4 % (espacio)",
+    "royalty_pct": 2,
+    "publicidad": "1 % (tienda) o 1,5 % (espacio)",
+    "publicidad_pct": 1,
+    "superficie": "Desde 30 m² (tienda) o 100 m² (espacio), a pie de calle",
+    "pais": "España",
+    "web": "https://gourmetgallego.com/franquicia/",
+    "fuentes": [
+      "https://gourmetgallego.com/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "limpiezas-a-la-carta",
+    "nombre": "Limpiezas a la Carta",
+    "sector": "servicios",
+    "subsector": "Limpieza",
+    "color": "#4A5D75",
+    "lema": "Limpieza profesional y doméstica sin necesidad de local.",
+    "descripcion": "Limpiezas a la Carta es una red de servicios de limpieza profesional y doméstica, con bonos de servicio para hogares, que tiene su central en Burgos y 12 años de experiencia. No necesita local para empezar y su canon incluye la entrada en la red, los manuales, la formación inicial y una zona de exclusividad.",
+    "destaca": [
+      "Canon de entrada de 9.000 €",
+      "No necesita local para empezar",
+      "No hace falta experiencia previa"
+    ],
+    "perfil": "Personas sin experiencia previa en limpieza ni en gestión de negocios.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 9000,
+    "royalty": "Fijo de 300 € al mes",
+    "royalty_fijo": 300,
+    "duracion": "5 años",
+    "sin_local": true,
+    "pais": "España",
+    "web": "https://www.limpiezasalacarta.es/franquicias/",
+    "fuentes": [
+      "https://www.limpiezasalacarta.es/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "higia",
+    "nombre": "HIGIA",
+    "sector": "servicios",
+    "subsector": "Control de plagas",
+    "color": "#4A5D75",
+    "lema": "Control de plagas, desinfección y tratamiento de legionela.",
+    "descripcion": "HIGIA es una red de control de plagas urbanas, desinfección y tratamiento de legionela nacida en 2012 en San Vicente del Raspeig (Alicante), con una división de ingeniería opcional. Forma a sus franquiciados aunque no conozcan el sector y les concede una zona de exclusividad.",
+    "destaca": [
+      "Royalty del 5 % solo sobre los proyectos propios",
+      "No hace falta conocer el sector",
+      "Zona de exclusividad"
+    ],
+    "perfil": "Personas emprendedoras con visión de negocio y ganas de aprender, con ordenador portátil, móvil y vehículo propio.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "royalty": "5 % de los proyectos del franquiciado, desde el tercer mes",
+    "royalty_pct": 5,
+    "fundacion": 2012,
+    "pais": "España",
+    "web": "https://www.higiaiberica.com/franquicias/higia-franquicia-control-plagas/",
+    "fuentes": [
+      "https://www.higiaiberica.com/franquicias/higia-franquicia-control-plagas/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "aventura-park",
+    "nombre": "Aventura Park",
+    "sector": "servicios",
+    "subsector": "Ocio infantil",
+    "color": "#4A5D75",
+    "lema": "Parques infantiles de interior con fiestas de cumpleaños.",
+    "descripcion": "Aventura Park es una red de parques infantiles temáticos de interior y parques de bolas con fiestas de cumpleaños, con más de 12 parques en ciudades como Barcelona, Badalona, Santander, Alicante, Terrassa y Granollers. Asesora sobre la ubicación, selecciona y forma al personal y se compromete a abrir en un máximo de dos meses desde la firma.",
+    "destaca": [
+      "Apertura en un máximo de 2 meses desde la firma",
+      "No hace falta experiencia en ocio infantil",
+      "Más de 12 parques en funcionamiento"
+    ],
+    "perfil": "Personas que vean el negocio a largo plazo; no hace falta experiencia en ocio infantil.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion_nota": "A los costes de la franquicia se suma la inversión en el local (obra, instalaciones y equipamiento), que se presupuesta según cada proyecto.",
+    "canon_entrada": 15000,
+    "canon_txt": "15.000 € + IVA",
+    "royalty": "Fijo de 750 € al mes + IVA, actualizado con el IPC",
+    "royalty_fijo": 750,
+    "publicidad": "1.600 € al año + IVA (fondo de publicidad)",
+    "establecimientos": 12,
+    "red_corta": "Más de 12",
+    "red_txt": "Más de 12 parques en España",
+    "pais": "España",
+    "web": "https://aventurapark.com/franquicias-parques-infantiles.html",
+    "fuentes": [
+      "https://aventurapark.com/franquicias-parques-infantiles.html"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "escuela-infantil-trastes",
+    "nombre": "Escuela Infantil Trastes",
+    "sector": "educacion",
+    "subsector": "Escuelas infantiles",
+    "color": "#1B5B99",
+    "lema": "Escuelas infantiles de 0 a 3 años con proyecto educativo propio.",
+    "descripcion": "Escuela Infantil Trastes es una red de escuelas infantiles de 0 a 3 años con proyecto educativo propio y sede central en Oroso (A Coruña). Tiene escuelas en Galicia, Madrid, Castilla y León, Castilla-La Mancha y la Comunidad Valenciana, y no exige experiencia en el sector.",
+    "destaca": [
+      "Zona de exclusividad",
+      "No hace falta experiencia en el sector",
+      "Según la marca, una escuela factura de media 298.423 € el primer año"
+    ],
+    "perfil": "Emprendedores con carácter comercial, inversores y personas dinámicas con capacidad de gestión.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 69127,
+    "inversion_txt": "Desde 69.127 € + obra civil",
+    "inversion_nota": "Incluye el canon de entrada.",
+    "canon_entrada": 15000,
+    "royalty": "5 % sobre ventas netas",
+    "royalty_pct": 5,
+    "publicidad": "2 % sobre ventas netas",
+    "publicidad_pct": 2,
+    "duracion": "10 años",
+    "superficie": "Desde 200 m²",
+    "pais": "España",
+    "web": "https://escuelainfantiltrastes.es/rentabilidad-escuela-infantil/",
+    "fuentes": [
+      "https://escuelainfantiltrastes.es/rentabilidad-escuela-infantil/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "frutas-zelaia",
+    "nombre": "Frutas Zelaia",
+    "sector": "alimentacion",
+    "subsector": "Fruterías",
+    "color": "#1C6687",
+    "lema": "Tiendas de frutas y verduras con productos exclusivos.",
+    "descripcion": "Frutas Zelaia es una red de tiendas de frutas y verduras con productos exclusivos y sede en Zaratamo (Bizkaia). No cobra canon de entrada y da mucha importancia a las características del local, que debe estar en una zona comercial urbana.",
+    "destaca": [
+      "No hay canon de entrada",
+      "Tiendas en zonas comerciales urbanas",
+      "Productos exclusivos de la marca"
+    ],
+    "canon_entrada": 0,
+    "pais": "España",
+    "web": "https://frutaszelaia.com/franquicias/",
+    "fuentes": [
+      "https://frutaszelaia.com/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "naelle",
+    "nombre": "Naëlle",
+    "sector": "ropa",
+    "subsector": "Moda mujer",
+    "color": "#5847A6",
+    "lema": "Moda de mujer con la mercancía en depósito.",
+    "descripcion": "Naëlle es una marca de moda de mujer con más de 200 puntos de venta repartidos por el mundo. Su franquicia trabaja con la mercancía en depósito, busca tiendas de 80 a 150 m² en el centro de poblaciones de más de 80.000 habitantes y pide un aval bancario. También vende a tiendas multimarca, que compran la ropa en firme.",
+    "destaca": [
+      "Mercancía en depósito",
+      "Canon de entrada de 6.000 €",
+      "Más de 200 puntos de venta en el mundo"
+    ],
+    "inversion_txt": "De 600 a 800 € por m²",
+    "canon_entrada": 6000,
+    "duracion": "5 años prorrogables",
+    "superficie": "De 80 a 150 m²",
+    "poblacion": "Más de 80.000 habitantes, en el núcleo urbano",
+    "red_corta": "Más de 200 (mundo)",
+    "red_txt": "Más de 200 puntos de venta en todo el mundo",
+    "internacional": true,
+    "web": "https://naelleshop.com/es/naelle/franquicias-y-multimarca",
+    "fuentes": [
+      "https://naelleshop.com/es/naelle/franquicias-y-multimarca"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "the-closet",
+    "nombre": "The Closet",
+    "sector": "ropa",
+    "subsector": "Moda mujer",
+    "color": "#5847A6",
+    "lema": "Moda de mujer en tiendas pequeñas con una inversión cerrada.",
+    "descripcion": "The Closet es una marca de moda de mujer que funciona desde 2013 y franquicia tiendas de hasta 80 m². Su inversión orientativa reúne el canon, el mobiliario, el paquete de apertura y el primer stock, sin contar la obra civil ni la licencia, y la central da formación completa al franquiciado.",
+    "destaca": [
+      "Inversión orientativa de 37.000 € + IVA",
+      "Royalty del 2 % de la facturación",
+      "Locales de hasta 80 m²"
+    ],
+    "inversion": 37000,
+    "inversion_txt": "37.000 € + IVA",
+    "inversion_nota": "Incluye el canon de 4.000 €, el mobiliario y el paquete de apertura (18.000 €) y el stock inicial (15.000 €); la obra civil y la licencia van aparte.",
+    "canon_entrada": 4000,
+    "royalty": "2 % de la facturación al mes",
+    "royalty_pct": 2,
+    "superficie": "Hasta 80 m²",
+    "fundacion": 2013,
+    "pais": "España",
+    "empresa": "Crazy Family, S.L.",
+    "web": "https://thecloset.es/franquicia/",
+    "fuentes": [
+      "https://thecloset.es/franquicia/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "dandara",
+    "nombre": "Dándara",
+    "sector": "ropa",
+    "subsector": "Moda mujer",
+    "color": "#5847A6",
+    "lema": "Moda de mujer de fabricación propia, con género nuevo cada semana.",
+    "descripcion": "Dándara es una marca de moda de mujer que lleva más de 30 años fabricando su propia ropa. Tiene 97 tiendas propias y otras franquiciadas en distintas ciudades de España, y renueva el género de sus tiendas al menos dos veces por semana.",
+    "destaca": [
+      "Más de 30 años fabricando moda de mujer",
+      "97 tiendas propias en España",
+      "Género nuevo al menos dos veces por semana"
+    ],
+    "establecimientos": 97,
+    "red_corta": "Más de 97",
+    "red_txt": "97 tiendas propias y otras franquiciadas en España",
+    "pais": "España",
+    "empresa": "Dándara Spanditex, S.L.",
+    "web": "https://dandara.es/es/content/9-abre-tu-franquicia",
+    "fuentes": [
+      "https://dandara.es/es/content/9-abre-tu-franquicia"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "panaria",
+    "nombre": "Panaria",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panaderías nacidas en Canarias, sin canon de publicidad.",
+    "descripcion": "Panaria es una cadena de panaderías nacida en 2010 en Canarias que suma 65 locales entre propios y franquiciados. Su inversión incluye la obra, el equipamiento, la formación, la búsqueda del local, el marketing de apertura y el acceso a su plataforma logística; no hace falta experiencia previa y la apertura lleva de 4 a 6 meses.",
+    "destaca": [
+      "65 locales entre propios y franquiciados",
+      "No cobra canon de publicidad",
+      "Apertura en 4 a 6 meses"
+    ],
+    "perfil": "No hace falta experiencia previa.",
+    "inversion": 150000,
+    "inversion_txt": "Desde 150.000 €",
+    "inversion_nota": "Incluye obra, equipamiento, formación, búsqueda de local, marketing de lanzamiento y plataforma logística.",
+    "canon_entrada": 18000,
+    "royalty": "3,5 %",
+    "royalty_pct": 3.5,
+    "publicidad": "No hay canon de publicidad",
+    "superficie": "Desde 100 m²",
+    "establecimientos": 65,
+    "red_corta": "65",
+    "red_txt": "65 locales entre propios y franquiciados",
+    "fundacion": 2010,
+    "pais": "España",
+    "empresa": "Compañía del Trópico",
+    "web": "https://franquiciapanaria.es/",
+    "fuentes": [
+      "https://franquiciapanaria.es/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "autius",
+    "nombre": "Autius",
+    "sector": "educacion",
+    "subsector": "Autoescuelas",
+    "color": "#1B5B99",
+    "lema": "Autoescuelas sin canon de entrada ni porcentaje sobre la facturación.",
+    "descripcion": "Autius es una red de autoescuelas presente en más de 12 ciudades. No cobra canon de entrada, pagos iniciales ni porcentajes sobre la facturación; la central se ocupa de la publicidad y garantiza que no habrá otra Autius en la zona. Plantea abrir el centro en unos tres meses y también admite autoescuelas que ya funcionan.",
+    "destaca": [
+      "Sin canon ni pagos iniciales",
+      "Sin porcentaje sobre la facturación",
+      "Centro abierto en unos 3 meses"
+    ],
+    "canon_entrada": 0,
+    "royalty": "No cobra porcentaje sobre la facturación",
+    "royalty_corto": "Sin porcentaje",
+    "publicidad": "La gestiona la central",
+    "poblacion": "Ciudades de más de 30.000 habitantes",
+    "red_corta": "Más de 12 ciudades",
+    "red_txt": "Más de 12 ciudades",
+    "pais": "España",
+    "empresa": "Autius Expansion, S.L.",
+    "aviso": "Pregunta qué cuotas cobra la central: no tenemos ese detalle.",
+    "web": "https://www.autius.com/franquicias",
+    "fuentes": [
+      "https://www.autius.com/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "audidat",
+    "nombre": "Audidat",
+    "sector": "consultoria",
+    "subsector": "Protección de datos",
+    "color": "#3B4F7A",
+    "lema": "Consultoría de protección de datos para empresas, sin local.",
+    "descripcion": "Audidat es una consultora de protección de datos para empresas, con sede en Madrid y más de 40 delegaciones y oficinas propias. Su franquicia funciona como una delegación sin local, no exige formación jurídica y la central da formación inicial y continua; la exclusividad de zona no va incluida de serie.",
+    "destaca": [
+      "Canon de 10.000 € + IVA en un solo pago",
+      "No necesita local",
+      "No hace falta formación jurídica"
+    ],
+    "perfil": "No hace falta formación jurídica.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 10000,
+    "canon_txt": "10.000 € + IVA (pago único)",
+    "royalty": "308,70 € + IVA al mes, actualizado con el IPC; sube si la central presta servicios al cliente",
+    "royalty_corto": "308,70 €/mes",
+    "royalty_fijo": 308.7,
+    "duracion": "5 años",
+    "sin_local": true,
+    "establecimientos": 40,
+    "red_corta": "Más de 40",
+    "red_txt": "Más de 40 delegaciones y oficinas propias",
+    "pais": "España",
+    "empresa": "Audidat 3.0, S.L.",
+    "web": "https://www.audidat.com/franquicia-audidat/",
+    "fuentes": [
+      "https://www.audidat.com/franquicia-audidat/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "miss-sushi",
+    "nombre": "Miss Sushi",
+    "sector": "hosteleria",
+    "subsector": "Asiáticos",
+    "color": "#A8401A",
+    "lema": "Restaurantes de sushi con más de 35 locales en España.",
+    "descripcion": "Miss Sushi es una cadena de restaurantes de sushi con más de 35 locales en España y más de 17 años de experiencia. Su inversión depende del local y de la ubicación.",
+    "destaca": [
+      "Más de 35 restaurantes en España",
+      "Más de 17 años de experiencia",
+      "Según la marca, la inversión se recupera desde 18 meses"
+    ],
+    "inversion": 280000,
+    "inversion_txt": "Desde 280.000 €",
+    "inversion_nota": "Depende del local y de la ubicación.",
+    "establecimientos": 35,
+    "red_corta": "Más de 35",
+    "red_txt": "Más de 35 restaurantes en España",
+    "aviso": "No tenemos el importe del canon de entrada.",
+    "web": "https://misssushi.es/franquicias-miss-sushi/",
+    "fuentes": [
+      "https://misssushi.es/franquicias-miss-sushi/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "boboli",
+    "nombre": "Bóboli",
+    "sector": "moda-infantil",
+    "subsector": "Ropa infantil",
+    "color": "#2B7286",
+    "lema": "Moda infantil con más de 30 años y presencia en más de 60 países.",
+    "descripcion": "Bóboli es una marca de moda infantil con más de 30 años de historia y presencia en más de 60 países. Busca locales de al menos 70 m² con almacén en calles comerciales destacadas o centros comerciales, da formación y asesoramiento a sus franquiciados y dedica el 5 % de su facturación al marketing de la marca.",
+    "destaca": [
+      "Presente en más de 60 países",
+      "Más de 30 años de historia",
+      "Formación y asesoramiento al franquiciado"
+    ],
+    "superficie": "Desde 70 m² más almacén, en calle comercial o centro comercial",
+    "poblacion": "Desde 50.000 habitantes",
+    "red_corta": "Más de 60 países",
+    "red_txt": "Presente en más de 60 países",
+    "internacional": true,
+    "web": "https://www.boboli.es/es/content/13-franquicias",
+    "fuentes": [
+      "https://www.boboli.es/es/content/13-franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "loida",
+    "nombre": "Loida",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías nacidas en La Coruña en 1982, hoy del grupo Provalliance.",
+    "descripcion": "Loida es una cadena de peluquerías que abrió su primer salón en La Coruña en 1982 y hoy forma parte del grupo Provalliance. El grupo acompaña al franquiciado desde la firma del contrato hasta la apertura del salón, que plantea en unos 30 días.",
+    "destaca": [
+      "Primer salón en 1982",
+      "Del grupo Provalliance",
+      "Apertura en unos 30 días desde la firma"
+    ],
+    "fundacion": 1982,
+    "pais": "España",
+    "empresa": "Grupo Provalliance",
+    "web": "https://franquicias.provalliance.com/loida",
+    "fuentes": [
+      "https://franquicias.provalliance.com/loida"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "openclean",
+    "nombre": "OpenClean",
+    "sector": "lavanderias",
+    "subsector": "Lavanderías autoservicio",
+    "color": "#1B71A6",
+    "lema": "Lavanderías autoservicio llave en mano, con cuota fija por máquina.",
+    "descripcion": "OpenClean es una red de lavanderías autoservicio con 26 locales en Francia y España, pensada para funcionar sin personal en plantilla. Entrega el local llave en mano, da exclusividad dentro de un radio, forma al franquiciado en su aplicación y en el día a día del local, y cobra una cuota fija por máquina que no cambia con las ventas.",
+    "destaca": [
+      "Cuota fija por máquina, que no sube con las ventas",
+      "Canon de entrada de 1.000 € + IVA",
+      "No hace falta experiencia en lavanderías"
+    ],
+    "perfil": "No hace falta experiencia en lavanderías.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 109920,
+    "inversion_txt": "109.920 € (local de referencia)",
+    "inversion_nota": "Llave en mano para un local de 70 m² con 5 lavadoras y 2 secadoras: maquinaria, obra e instalaciones, proyecto, licencias y puesta en marcha.",
+    "canon_entrada": 1000,
+    "canon_txt": "1.000 € + IVA",
+    "royalty": "Cuota fija por máquina y mes",
+    "royalty_corto": "Fija por máquina",
+    "superficie": "De 50 a 100 m² (referencia de 70 m²)",
+    "red_corta": "26 (mundo)",
+    "red_txt": "26 lavanderías en Francia y España",
+    "internacional": true,
+    "empresa": "VRJ Partners, S.L.",
+    "aviso": "No tenemos el importe de la cuota por máquina.",
+    "web": "https://openclean.club/",
+    "fuentes": [
+      "https://openclean.club/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-wash",
+    "nombre": "La Wash",
+    "sector": "lavanderias",
+    "subsector": "Lavanderías autoservicio",
+    "color": "#1B71A6",
+    "lema": "Lavanderías autoservicio en tres formatos, con más de 450 locales.",
+    "descripcion": "La Wash es una red de lavanderías autoservicio que empezó en 2011 y suma más de 450 locales en cinco países, entre ellos España, Portugal e Italia. Tiene tres formatos, desde uno modular hasta otro pensado para grandes inversores, con la maquinaria, el sistema de pago y la gestión del negocio incluidos, y ofrece recomprar los equipos para reducir el riesgo.",
+    "destaca": [
+      "Más de 450 lavanderías en 5 países",
+      "Tres formatos, desde uno modular",
+      "Según la marca, el EBITDA está entre el 40 % y el 45 %"
+    ],
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion": 46000,
+    "inversion_txt": "Desde 46.000 €",
+    "inversion_nota": "Según el formato (GO modular, Core o Prime); incluye maquinaria, plataforma de pago y gestión del negocio.",
+    "red_corta": "Más de 450 (mundo)",
+    "red_txt": "Más de 450 lavanderías en 5 países",
+    "fundacion": 2011,
+    "internacional": true,
+    "web": "https://lawash.es/franquicia-lavanderia-autoservicio/",
+    "fuentes": [
+      "https://lawash.es/franquicia-lavanderia-autoservicio/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "urbiteco",
+    "nombre": "Urbiteco",
+    "sector": "administracion-de-fincas",
+    "subsector": "Administración de comunidades",
+    "color": "#3D5A80",
+    "lema": "Administración de fincas sin local y con carencia al empezar.",
+    "descripcion": "Urbiteco es una red de administración de fincas en la que el franquiciado gestiona comunidades de propietarios sin necesidad de local. Da hasta seis meses de carencia al empezar, permite rescindir el contrato al primer año y forma para obtener la titulación que pide la profesión; la exclusividad de zona se paga aparte, con un suplemento en el canon.",
+    "destaca": [
+      "Canon desde 7.900 € + IVA",
+      "Hasta 6 meses de carencia al empezar",
+      "No necesita local"
+    ],
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 7900,
+    "canon_txt": "Desde 7.900 € + IVA",
+    "royalty": "Desde 95 € + IVA al mes, con un máximo de 495 € + IVA",
+    "royalty_corto": "95 – 495 €/mes",
+    "publicidad": "75 € + IVA al mes",
+    "duracion": "3 años renovables",
+    "sin_local": true,
+    "pais": "España",
+    "web": "https://urbiteco.com/franquicia-urbiteco/",
+    "fuentes": [
+      "https://urbiteco.com/franquicia-urbiteco/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "repaspan",
+    "nombre": "RepasPAN",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panadería y pastelería de Bizkaia en tres modelos, desde un despacho de pan.",
+    "descripcion": "RepasPAN es una panadería y pastelería de Bizkaia con 28 locales propios y una red de franquicias llamada Kurrusku. Ofrece tres modelos: despacho de pan, panadería con pastelería y cafetería con panadería y pastelería; forma al franquiciado en uno de sus locales y da zona de exclusividad en los dos modelos más grandes.",
+    "destaca": [
+      "Tres modelos, desde un despacho de 20 m²",
+      "No cobra canon de publicidad",
+      "Según la marca, la inversión se amortiza en 2 a 5 años según el modelo"
+    ],
+    "perfil": "Autoempleo en el despacho de pan; autoempleo o inversión en la panadería y en la cafetería.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion": 25000,
+    "inversion_txt": "Desde 25.000 €",
+    "inversion_nota": "25.000 € el despacho de pan, 60.000 € la panadería con pastelería y 100.000 € la cafetería con panadería y pastelería.",
+    "canon_entrada": 2000,
+    "canon_txt": "De 2.000 a 5.000 € según el modelo",
+    "royalty": "Del 0 al 2 % según el modelo",
+    "royalty_corto": "0 – 2 %",
+    "publicidad": "No hay canon de publicidad",
+    "duracion": "10 años",
+    "superficie": "Desde 20 m² (despacho), 50 m² (panadería) o 120 m² con terraza (cafetería)",
+    "poblacion": "Desde 3.000 habitantes (despacho), 10.000 (panadería) o 20.000 (cafetería)",
+    "establecimientos": 28,
+    "red_corta": "28",
+    "red_txt": "28 locales propios en Bizkaia",
+    "pais": "España",
+    "empresa": "RepasPAN, S.L.",
+    "web": "https://repaspan.es/franquicias/",
+    "fuentes": [
+      "https://repaspan.es/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "ele-usal",
+    "nombre": "ELE USAL",
+    "sector": "educacion",
+    "subsector": "Academias de idiomas",
+    "color": "#1B5B99",
+    "lema": "Escuelas de español para extranjeros de la Universidad de Salamanca.",
+    "descripcion": "ELE USAL es la red de escuelas de español para extranjeros de la Universidad de Salamanca, una iniciativa oficial de la universidad y de sus Cursos Internacionales. Sus escuelas son centros autorizados del examen SIELE, tienen exclusividad dentro de una zona de la ciudad y necesitan un jefe de estudios especializado en la enseñanza del español.",
+    "destaca": [
+      "Iniciativa oficial de la Universidad de Salamanca",
+      "Centros autorizados del examen SIELE",
+      "Exclusividad dentro de una zona de la ciudad"
+    ],
+    "perfil": "El jefe de estudios debe tener un posgrado en enseñanza del español como lengua extranjera o experiencia demostrada.",
+    "canon_entrada": 23000,
+    "royalty": "8 % de las ventas",
+    "royalty_pct": 8,
+    "publicidad": "1 % de las ventas",
+    "publicidad_pct": 1,
+    "duracion": "5 años renovables",
+    "superficie": "Desde 160 m², en zonas visibles y, a ser posible, en edificios representativos",
+    "pais": "España",
+    "empresa": "Escuelas de Lengua Española de la Universidad de Salamanca, S.L.",
+    "web": "https://www.eleusal.com/abre-tu-propia-franquicia-ele-usal/",
+    "fuentes": [
+      "https://www.eleusal.com/abre-tu-propia-franquicia-ele-usal/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "joyerias-by-queralt-ruiz",
+    "nombre": "Joyerías by Queralt Ruiz",
+    "sector": "bisuteria",
+    "subsector": "Joyería",
+    "color": "#93407F",
+    "lema": "Joyerías con diseño y taller propios, sin canon ni royalty.",
+    "descripcion": "Joyerías by Queralt Ruiz es una cadena de Salamanca que vende y repara joyas, relojes y complementos con diseño y taller propios. Nació en 2007, se expande desde 2015 y trabaja en locales pequeños con un empleado por turno; no cobra canon de entrada ni royalty.",
+    "destaca": [
+      "Sin canon de entrada ni royalty",
+      "Locales desde 14 m²",
+      "Según la marca, la inversión se recupera en dos años como máximo"
+    ],
+    "perfil": "Personas con ganas de trabajar y de luchar.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "inversion": 26000,
+    "inversion_txt": "26.000 €",
+    "canon_entrada": 0,
+    "royalty": "No hay royalty",
+    "publicidad": "1.000 € cuatro veces al año",
+    "duracion": "7 años, con opción de rescindir al año por causas de fuerza mayor",
+    "superficie": "Desde 14 m², en calle principal o secundaria",
+    "poblacion": "Desde 20.000 habitantes",
+    "establecimientos": 6,
+    "red_corta": "6 tiendas",
+    "red_txt": "5 tiendas propias y 1 franquicia en España, más 15 puntos de venta externos",
+    "fundacion": 2007,
+    "pais": "España",
+    "web": "https://unajoyaparati.es/franquicias-joyerias-by-queralt-ruiz/",
+    "fuentes": [
+      "https://unajoyaparati.es/franquicias-joyerias-by-queralt-ruiz/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "llongueras",
+    "nombre": "Llongueras",
+    "sector": "estetica",
+    "subsector": "Peluquerías",
+    "color": "#963A66",
+    "lema": "Peluquerías con más de 60 salones en España, del grupo Provalliance.",
+    "descripcion": "Llongueras es una cadena de peluquerías creada por Lluís Llongueras que forma parte del grupo Provalliance, con más de 60 salones en España y presencia en más de ocho países. Ayuda a buscar y negociar el local, cierra el presupuesto antes de la reforma y forma a los equipos en sus academias propias, con dos colecciones al año.",
+    "destaca": [
+      "Más de 60 salones en España",
+      "Presupuesto cerrado antes de la reforma",
+      "Apertura en unos 30 días desde la firma"
+    ],
+    "inversion_nota": "Salón tipo en España: canon y forfait de apertura 12.000 €, mobiliario 28.000 €, fachada 3.500 €, herramientas 3.700 € y stock de productos 7.500 €, más la reforma, que se estudia en cada local.",
+    "canon_entrada": 12000,
+    "canon_txt": "12.000 € (incluye el forfait de apertura)",
+    "royalty": "Cuota fija",
+    "royalty_corto": "Fija",
+    "establecimientos": 60,
+    "red_corta": "Más de 60",
+    "red_txt": "Más de 60 salones en España",
+    "internacional": true,
+    "empresa": "Grupo Provalliance",
+    "aviso": "Las cifras son de 2023 y no tenemos el importe del royalty fijo: confírmalos.",
+    "web": "https://www.llongueras.com/",
+    "fuentes": [
+      "https://www.llongueras.com/",
+      "https://franquicias.provalliance.com/wp-content/uploads/2023/04/Dossier_Llongueras_2023.pdf"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "the-barber-company",
+    "nombre": "The Barber Company",
+    "sector": "estetica",
+    "subsector": "Barberías",
+    "color": "#963A66",
+    "lema": "Barberías del grupo Provalliance con un método de corte propio.",
+    "descripcion": "The Barber Company es la cadena de barberías del grupo Provalliance, con un método propio de corte masculino que aplica desde 2002 y una escuela de barberos para formar a sus equipos. Sus salones ofrecen corte, afeitado, diseño de barba y terapia capilar con un posicionamiento medio y medio-alto.",
+    "destaca": [
+      "Royalty fijo de 500 € al mes",
+      "Local desde 30 m²",
+      "Según la marca, la inversión se amortiza en 2 a 3 años"
+    ],
+    "inversion": 40001,
+    "inversion_txt": "De 40.001 a 60.000 €",
+    "inversion_nota": "Unos 1.200 € por m² con la obra civil, canon de entrada incluido.",
+    "canon_entrada": 6000,
+    "canon_txt": "6.000 € (incluido en la inversión)",
+    "royalty": "500 € al mes",
+    "royalty_fijo": 500,
+    "publicidad": "100 €, sin periodicidad confirmada",
+    "duracion": "10 años, renovables por otros 5",
+    "superficie": "Desde 30 m², en zonas de paso, céntricas o centros comerciales",
+    "poblacion": "Desde 15.000 habitantes",
+    "empresa": "Grupo Provalliance",
+    "aviso": "Las cifras son de 2023: confirma las vigentes.",
+    "web": "https://franquicias.provalliance.com/",
+    "fuentes": [
+      "https://franquicias.provalliance.com/",
+      "https://franquicias.provalliance.com/wp-content/uploads/2023/03/TBC-THE-BARBER-COMPANY.pdf"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "la-molona-kids",
+    "nombre": "La Molona Kids",
+    "sector": "educacion",
+    "subsector": "Ocio educativo",
+    "color": "#1B5B99",
+    "lema": "Aulas, tienda educativa y cumpleaños para familias con niños de 0 a 12 años.",
+    "descripcion": "La Molona Kids combina aulas para niños de 0 a 12 años con tiendas de juguetes y material educativo, y organiza talleres, extraescolares, campamentos y cumpleaños. Trabaja con métodos como Montessori, Reggio Emilia o Waldorf y tiene cuatro formatos, desde un centro de ocio hasta un centro con sala Snoezelen y gabinete de especialistas.",
+    "destaca": [
+      "Cuatro formatos, desde 25.000 €",
+      "Los formatos pequeños no necesitan local en zona comercial",
+      "Talleres, extraescolares, campamentos y cumpleaños"
+    ],
+    "inversion": 25000,
+    "inversion_txt": "Desde 25.000 €",
+    "inversion_nota": "Unos 25.000 € el centro de ocio, 50.000 € el centro escuela, 70.000 € el Village y 95.000 € el Village con sala Snoezelen y gabinete, con impuestos y cánones incluidos.",
+    "canon_corto": "Incluido",
+    "canon_txt": "Incluido en la inversión",
+    "royalty": "De 250 a 500 € al mes más un porcentaje de las ventas (12 o 14 % de clases y ocio, y hasta un 3 % de la tienda), según el formato",
+    "royalty_corto": "Cuota + % de ventas",
+    "publicidad": "50 € al mes",
+    "duracion": "5 años como mínimo",
+    "superficie": "De 50 a 250 m² según el formato",
+    "poblacion": "Desde 20.000 habitantes (35.000 en los formatos Village)",
+    "pais": "España",
+    "aviso": "Las cifras son de 2024: confirma las vigentes.",
+    "web": "https://lamolonakids.com/",
+    "fuentes": [
+      "https://lamolonakids.com/",
+      "https://franquicias.lamolonakids.com/wp-content/uploads/2024/06/Franquicias-La-Molona-Kids.pdf"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "brooklyn-fitboxing",
+    "nombre": "Brooklyn Fitboxing",
+    "sector": "gimnasios",
+    "subsector": "Boutique fitness",
+    "color": "#B9352A",
+    "lema": "Clubes de fitboxing a pie de calle o dentro de un gimnasio que ya funciona.",
+    "descripcion": "Brooklyn Fitboxing es una red de clubes de fitboxing con más de 280 clubes en 8 países. Tiene dos formatos: el club independiente, en un local a pie de calle con territorio en exclusiva, y el studio, que se monta dentro de un centro deportivo, club o gimnasio que ya funciona.",
+    "destaca": [
+      "Más de 280 clubes en 8 países",
+      "Territorio en exclusiva para el club",
+      "Según la marca, el club llega a un EBITDA de hasta el 35 %"
+    ],
+    "perfil": "Emprendedores que quieran llevar el club o inversores con un gerente; el studio es para quien ya gestiona un centro deportivo.",
+    "perfiles": [
+      "autoempleo",
+      "inversor"
+    ],
+    "inversion_txt": "Menos de 200.000 €",
+    "inversion_nota": "Es la cifra del club, con la obra incluida; el studio, dentro de un centro deportivo, cuesta menos de 25.000 €.",
+    "superficie": "De 100 a 180 m² a pie de calle (club)",
+    "red_corta": "Más de 280 (mundo)",
+    "red_txt": "Más de 280 clubes en 8 países",
+    "internacional": true,
+    "aviso": "No tenemos el canon ni el importe de los royalties.",
+    "web": "https://franchise.brooklynfitboxing.com/es/bf-club/",
+    "fuentes": [
+      "https://franchise.brooklynfitboxing.com/es/bf-club/",
+      "https://franchise.brooklynfitboxing.com/es/bf-studio/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "zafiro-tours",
+    "nombre": "Zafiro Tours",
+    "sector": "agencias-de-viaje",
+    "subsector": "Agencias de viaje",
+    "color": "#136686",
+    "lema": "Agencias de viajes que se franquician desde el año 2000, sin experiencia previa.",
+    "descripcion": "Zafiro Tours es una red de agencias de viajes fundada en Alicante en 1989 que franquicia en España desde el año 2000, en México desde 2012 y después también en Colombia, y suma más de 460 agencias en España y México. Facilita las licencias, los avales obligatorios, el acceso a proveedores, el sistema de gestión y la web, y da un curso presencial de formación a franquiciados que no tienen experiencia en viajes.",
+    "destaca": [
+      "Más de 460 agencias en España y México",
+      "Franquicia desde el año 2000",
+      "No hace falta experiencia previa"
+    ],
+    "perfil": "Cualquier persona con ganas de emprender, aunque no tenga experiencia en viajes.",
+    "perfiles": [
+      "autoempleo"
+    ],
+    "canon_entrada": 4995,
+    "canon_txt": "4.995 € + IVA desde enero de 2027 (4.800 € + IVA si se firma antes del 31 de diciembre de 2026)",
+    "red_corta": "Más de 460 (mundo)",
+    "red_txt": "Más de 460 agencias en España y México",
+    "fundacion": 1989,
+    "pais": "España",
+    "internacional": true,
+    "empresa": "Zafiro Tours, S.A.",
+    "aviso": "Pregunta si hay cuota mensual: no tenemos ese dato.",
+    "web": "https://zafirotours.es/franquicia-de-agencia-de-viajes/",
+    "fuentes": [
+      "https://zafirotours.es/franquicia-de-agencia-de-viajes/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "promise",
+    "nombre": "Promise",
+    "sector": "moda-intima",
+    "subsector": "Lencería",
+    "color": "#B0385A",
+    "lema": "Lencería y moda íntima femenina en calles comerciales.",
+    "descripcion": "Promise es una marca de lencería y moda íntima femenina con sede en Sant Pol de Mar (Barcelona) y más de 50 puntos de venta propios y franquiciados en España, Francia, Italia, Bélgica y otros países. Da al franquiciado un software de gestión propio, un plan de marketing para la apertura y el apoyo de la central durante todo el proceso.",
+    "destaca": [
+      "Más de 50 puntos de venta en varios países",
+      "Software de gestión propio",
+      "Plan de marketing para la apertura"
+    ],
+    "perfil": "Personas emprendedoras y dinámicas a las que gusten los retos y la moda íntima.",
+    "inversion_txt": "Unos 500 € por m²",
+    "inversion_nota": "Incluye mobiliario, suelo, iluminación, material de escaparatismo y equipo y programas informáticos; la obra civil depende del local.",
+    "superficie": "Desde unos 50 m²; la tienda ideal ronda los 80 m²",
+    "poblacion": "Más de 30.000 habitantes, en plena calle comercial",
+    "red_corta": "Más de 50 (mundo)",
+    "red_txt": "Más de 50 puntos de venta propios y franquiciados en España, Francia, Italia, Bélgica y otros países",
+    "pais": "España",
+    "internacional": true,
+    "web": "https://promise.es/es/cms/5/la-franquicia-promise",
+    "fuentes": [
+      "https://promise.es/es/cms/5/la-franquicia-promise"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "infinit-fitness",
+    "nombre": "Infinit Fitness",
+    "sector": "gimnasios",
+    "subsector": "Gimnasios 24 horas",
+    "color": "#B9352A",
+    "lema": "Clubes de entrenamiento abiertos 24 horas, con tecnología de gestión propia.",
+    "descripcion": "Infinit Fitness es la marca de clubes de entrenamiento abiertos las 24 horas, los 7 días de la semana, de Infinit Group, que suma 15 centros en España y abrió su primer club hace más de 12 años. El grupo da asesoramiento, formación y una tecnología propia para gestionar socios, cobros y reservas.",
+    "destaca": [
+      "15 centros en España",
+      "Tecnología propia de gestión",
+      "Según la marca, la inversión se recupera en los primeros 18 meses"
+    ],
+    "establecimientos": 15,
+    "red_corta": "15",
+    "red_txt": "15 centros en España",
+    "pais": "España",
+    "empresa": "Sports Leaders Advisors, S.L. (Infinit Group)",
+    "web": "https://www.infinitgroup.es/franquicias",
+    "fuentes": [
+      "https://www.infinitgroup.es/franquicias"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
+  },
+  {
+    "slug": "tres-hileras-bakery",
+    "nombre": "Tres Hileras Bakery",
+    "sector": "panaderias",
+    "subsector": "Panaderías",
+    "color": "#93542A",
+    "lema": "Panadería artesanal con horno de piedra, nacida en Córdoba.",
+    "descripcion": "Tres Hileras Bakery es una panadería artesanal de Córdoba en la que cada tienda recibe las masas de masa madre y levadura natural que elabora el equipo de la marca y las hornea en hornos de piedra con arranque automático, sin turnos de noche. Desde 2022 ha abierto seis establecimientos y prepara aperturas en Madrid y Gandía; da formación al franquiciado o a su equipo.",
+    "destaca": [
+      "Seis establecimientos desde 2022",
+      "Masas que elabora la marca y hornos de piedra",
+      "Formación para el franquiciado o su equipo"
+    ],
+    "establecimientos": 6,
+    "red_corta": "6",
+    "red_txt": "6 establecimientos",
+    "fundacion": 2022,
+    "pais": "España",
+    "web": "https://treshileras.es/franquicias/",
+    "fuentes": [
+      "https://treshileras.es/franquicias/"
+    ],
+    "consultado": "2026-12-24",
+    "alta": "2026-12-24"
   }
 ]

@@ -18,15 +18,16 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 - **Publicado el 23 de diciembre de 2026**, con autorización del titular: la rama `rediseno-plataforma` se fusionó en `main` y se subió.
 - **Fusión con `main`:** antes de publicar, `main` tenía dos commits del 21 de diciembre: GA4 con Consent Mode v2 y el bloque «¿Quieres saber más sobre esta franquicia?» al final de cada ficha. Se conservaron enteros. El rediseño adoptó sus parámetros de enlace, que la landing de IA Franquicias ya lee, y sus eventos de GA4. Los suyos propios (`cf_*` en la URL) se descartaron para no tener dos contratos.
 - **Punto de recuperación:** la web anterior a la publicación es el commit `1710779` de `main`, que ya tenía GA4 y el bloque final. Para volver a ella sin perder historial, hay que ejecutar `git revert -m 2 0601542` en `main` y subirlo. La etiqueta local `antes-del-rediseno` (`1be88f2`) es anterior incluso a esos dos commits.
-- **Construcción:** 244 páginas en unos 2 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
+- **100 marcas nuevas (24 de diciembre de 2026)** en la rama `anade-100-marcas`, investigadas con el mismo método que las 91 anteriores y repartidas por todos los sectores. Pendiente de autorización para publicar.
+- **Construcción:** 345 páginas en unos 4 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
 
 | Auditoría | Resultado |
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
-| Datos | 91 marcas: 47 con inversión conocida; 23 sectores con marcas y 12 sin marcas (`noindex`) |
-| Enlaces internos | 245 páginas, 0 enlaces rotos, 0 restos de plantilla (24 de diciembre) |
+| Datos | 191 marcas: 87 con inversión conocida; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
+| Enlaces internos | 345 páginas, 0 enlaces rotos, 0 restos de plantilla (24 de diciembre, con las 100 marcas nuevas) |
 | SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 14 títulos de más de 70 caracteres: 13 títulos de artículos y la ficha de Viajes Eroski, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
 | Analítica | GA4 con consentimiento (desde el 21 de diciembre) más los eventos de uso del rediseño, sin datos personales ([docs/analitica.md](docs/analitica.md)) |
@@ -56,9 +57,10 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `motor/ui.py` | Enlace al asesoramiento con los parámetros de `main` (UTM, `franquicia`, `ficha`) también para varias marcas o ninguna, tarjetas, cabecera, pie, `recortar()` y títulos SEO |
 | `motor/sitio.py` | Sinónimos por sector y por actividad, fecha de alta, textos cortos con espacio de no separación |
 | `motor/seo.py`, `motor/imagenes.py` | Datos estructurados de colección y servicio, colores del manifiesto y de las imágenes |
-| `motor/pictos.py` | Nuevo: 64 pictogramas propios, color por sector, tono por marca y el sprite del comparador |
+| `motor/pictos.py` | Nuevo: 64 pictogramas propios, color por sector, tono por marca y el sprite del comparador. Pictograma para las actividades de las marcas nuevas |
 | `motor/base.py` | `euros()` y `porcentaje()` con espacio de no separación; `unir_unidades()` |
-| `datos/franquicias.json` | Campo `alta` |
+| `datos/franquicias.json` | Campo `alta`. 100 marcas nuevas el 24 de diciembre |
+| `datos/sectores.json` | 16 subsectores nuevos para las marcas nuevas (barberías, autoescuelas, pilates, kebabs…) |
 | `datos/servicios.json` | Planes para franquiciadores sin promesas que la web no cumple |
 | `datos/faqs.json` | «Te escribiremos» en lugar de «te llamaremos» |
 | `contenido/paginas/politica-de-privacidad.md` | Sin newsletter ni formularios que ya no existen; explica la derivación a IA Franquicias y lo que se guarda en el navegador |
@@ -132,6 +134,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 ## Siguiente paso exacto
 
-1. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
-2. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
-3. Decidir la calculadora (punto 1 de «Pendiente»).
+1. Publicar la rama `anade-100-marcas` (las 100 marcas nuevas) si el titular lo autoriza.
+2. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
+3. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
+4. Decidir la calculadora (punto 1 de «Pendiente»).

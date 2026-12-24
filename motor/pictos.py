@@ -155,6 +155,11 @@ ACTIVIDAD = {
     "papelerias": "lapiz", "cosmetica natural": "hoja", "droguerias": "burbujas", "segunda mano": "etiqueta",
     "cuidado de mayores": "corazon", "dietetica y nutricion": "manzana", "tiendas multioperador": "movil",
     "tes e infusiones": "tetera", "mensajeria urgente": "paquete",
+    "barberias": "tijeras", "autoescuelas": "coche", "escuelas infantiles": "osito", "ocio educativo": "osito",
+    "ocio infantil": "osito", "jugueterias": "osito", "musica y artes escenicas": "microfono", "kebabs": "brocheta",
+    "pilates": "pulso", "deportes de contacto": "pulso", "gimnasios de gama media": "pesa",
+    "mantenimiento de edificios": "edificio", "marketing olfativo": "perfume", "proteccion de datos": "maletin",
+    "fruterias": "manzana", "limpieza": "burbujas", "fotovoltaica": "rayo", "audiologia": "cruz", "herbolarios": "hoja",
 }
 
 CATEGORIA = {"noticias": "periodico", "entrevistas": "microfono", "reportajes": "grafica", "historias": "comillas",
