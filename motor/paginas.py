@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from urllib.parse import quote
 
 from . import pictos, seo, ui
@@ -964,9 +965,14 @@ def ficha_pagina(S, f):
         titulo_seo = f"Franquicia {f['nombre']}: {minuscula(f['_inv_txt'])}"
     else:
         titulo_seo = f"Franquicia {f['nombre']}: inversión {minuscula(f['_inv_txt'])}"
-    # Si el detalle de la inversión (varios formatos, notas) alarga demasiado el título, se usa solo la cifra
-    if len(titulo_seo) > 65 and f.get("inversion"):
-        titulo_seo = f"Franquicia {f['nombre']}: inversión desde {euros(f['inversion'])}"
+        # Si no cabe, primero se quitan las aclaraciones entre paréntesis y después lo que sigue a la primera coma.
+        # No se acorta si no hay cifras («Sin desembolso inicial (modalidad digital)» diría otra cosa) ni si el texto
+        # avisa de un coste que no entra en la cifra: sin ese aviso, la inversión parecería menor.
+        if re.search(r"\d", f["_inv_txt"]) and not re.search(r"aparte|sin contar|sin incluir|no incluye", f["_inv_txt"]):
+            breve = re.sub(r"\s*\([^)]*\)", "", f["_inv_txt"])
+            for corto in (breve, breve.split(", ")[0]):
+                if len(titulo_seo) > 70:
+                    titulo_seo = f"Franquicia {f['nombre']}: inversión {minuscula(corto)}"
     # El nombre del portal solo se añade si el título sigue cabiendo en los resultados de búsqueda
     if len(titulo_seo) + len(S.nombre) + 3 <= 65:
         titulo_seo += f" | {S.nombre}"

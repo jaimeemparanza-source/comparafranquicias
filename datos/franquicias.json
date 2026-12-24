@@ -5336,7 +5336,7 @@
     "lema": "Tiendas de sushi para llevar y a domicilio, sin cocina ni salida de humos.",
     "descripcion": "Sushicatessen es una cadena de sushi con sede en Segovia que trabaja en formato tienda, con reparto a domicilio y comida para llevar, y también con restaurante. Su formato tienda no necesita cocina ni salida de humos, y la marca da formación en línea y un software de gestión propio.",
     "destaca": [
-      "Inversión desde 59.000 €",
+      "Inversión desde 59.000 €, obra civil aparte",
       "No necesita cocina ni salida de humos",
       "Formación en línea y software de gestión propio"
     ],
@@ -7464,7 +7464,7 @@
       "inversor"
     ],
     "inversion": 35000,
-    "inversion_txt": "Unos 35.000 € todo incluido",
+    "inversion_txt": "Unos 35.000 €, todo incluido",
     "red_txt": "Centros en Madrid, Alcalá de Henares, Getafe, Valdemoro y Valladolid",
     "pais": "España",
     "web": "https://academiacartablanca.es/franquicias-baratas-exitosas-educativas/",
@@ -8754,10 +8754,10 @@
     "sector": "automovil",
     "subsector": "Alquiler de vehículos",
     "color": "#4A5B6B",
-    "lema": "Oficinas de alquiler de coches en franquicia, con inversión de 50.000 a 250.000 €.",
+    "lema": "Oficinas de alquiler de coches en franquicia, con flota inicial de 10 a 20 vehículos.",
     "descripcion": "Alquicoche es una marca de alquiler de coches que ofrece abrir oficinas en franquicia. La empresa conserva la marca y la infraestructura de apoyo, y el resto del negocio pertenece al franquiciado, que suele empezar con una flota de al menos 10 a 20 vehículos; la marca puede aportar esa flota inicial. La central da el software para gestionar el negocio y localizar los coches en tiempo real, y forma al franquiciado y a su equipo directivo con dos o tres días de trabajo intensivo en su sede.",
     "destaca": [
-      "Inversión de 50.000 a 250.000 €",
+      "Inversión de 50.000 a 250.000 € + montaje e instalaciones",
       "Flota inicial de 10 a 20 vehículos",
       "Software de gestión y localización de la flota"
     ],
@@ -8766,7 +8766,7 @@
       "inversor"
     ],
     "inversion": 50000,
-    "inversion_txt": "De 50.000 a 250.000 €, sin contar el montaje y las instalaciones",
+    "inversion_txt": "De 50.000 a 250.000 € + montaje e instalaciones",
     "canon_corto": "Según zona",
     "canon_txt": "Pago único según la ubicación y la población; 3.000 € para negocios de alquiler con más de 5 años y más de 50 vehículos (gratis si pertenecen a una asociación del sector)",
     "royalty": "Mensual, desde el 15 %",

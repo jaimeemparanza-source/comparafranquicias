@@ -432,10 +432,11 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .hero-comp-eyebrow { display: inline-flex; align-items: center; gap: 0.4rem; font: 700 0.72rem/1.2 var(--fuente); letter-spacing: 0.08em; text-transform: uppercase; color: var(--enlace); }
 .hero-comp-t { font: 800 1.15rem/1.3 var(--fuente-titulos); color: var(--titulos); }
 .hero-comp-tabla { overflow-x: auto; padding: 0 0.6rem; }
-.hero-comp table { font-size: 0.9rem; min-width: 420px; }
+.hero-comp table { font-size: 0.9rem; width: 100%; }
 .hero-comp th, .hero-comp td { padding: 0.65rem 0.6rem; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
-.hero-comp thead th { font-weight: 600; vertical-align: bottom; }
-.hero-comp thead a { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--titulos); text-decoration: none; font-weight: 700; }
+.hero-comp thead th { font-weight: 600; vertical-align: top; }
+/* El logotipo va encima del nombre: al lado, las tres marcas no caben en el panel */
+.hero-comp thead a { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; line-height: 1.3; color: var(--titulos); text-decoration: none; font-weight: 700; }
 .hero-comp thead a:hover span:last-child { text-decoration: underline; }
 .hero-comp-sub { display: block; font-size: 0.75rem; color: var(--texto-3); font-weight: 500; margin-top: 0.15rem; }
 .hero-comp tbody th { color: var(--texto-3); font-weight: 500; font-size: 0.82rem; white-space: nowrap; }
@@ -443,6 +444,14 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .hero-comp tbody tr:last-child th, .hero-comp tbody tr:last-child td { border-bottom: 0; }
 .hero-comp-pie { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.85rem 1.35rem; background: var(--superficie-2); font-size: 0.82rem; color: var(--texto-3); border-top: 1px solid var(--borde); }
 .hero-comp-pie > span { display: inline-flex; align-items: center; gap: 0.35rem; }
+@media (max-width: 1100px) { .hero-comp tbody th { white-space: normal; } }
+@media (max-width: 560px) {
+  .hero-comp-tabla { padding: 0 0.35rem; }
+  .hero-comp table { font-size: 0.82rem; }
+  .hero-comp th, .hero-comp td { padding: 0.6rem 0.35rem; }
+  .hero-comp thead a { font-size: 0.78rem; }
+  .hero-comp .marca-logo--xs { --logo-max: 60px; }
+}
 @media (max-width: 980px) {
   .hero-in { grid-template-columns: 1fr; }
   .buscador { grid-template-columns: 1fr 1fr; }
@@ -712,10 +721,12 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .ficha-cifras dd { font: 800 1.02rem/1.35 var(--fuente-titulos); color: var(--titulos); overflow-wrap: anywhere; }
 .cifra-fuente dd { font: 600 0.88rem/1.4 var(--fuente); }
 .cifra-fuente dd span { display: block; color: var(--texto-3); font-weight: 400; font-size: 0.8rem; }
-@media (max-width: 1000px) { .ficha-cab-in { grid-template-columns: auto minmax(0, 1fr); } .ficha-acciones { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: center; } }
+@media (max-width: 1000px) { .ficha-cab-in { grid-template-columns: auto minmax(0, 1fr); } .ficha-acciones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; } .ficha-acciones > * { flex: 1 1 auto; } }
 @media (max-width: 900px) { .ficha-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ficha-cifras > div { border-top: 1px solid var(--borde); } .ficha-cifras > div:nth-child(-n+2) { border-top: 0; } .ficha-cifras > div:nth-child(odd) { border-left: 0; } .cifra-fuente { grid-column: 1 / -1; border-left: 0 !important; } }
 @media (max-width: 560px) { .picto.ficha-logo { width: 64px; height: 64px; border-radius: 19px; } .ficha-cab-in { gap: 1rem; }
-  .marca-logo.ficha-logo { --logo-alto: 64px; --logo-max: 150px; --logo-pad: 8px; border-radius: 17px; } }
+  .marca-logo.ficha-logo { --logo-alto: 64px; --logo-max: 150px; --logo-pad: 8px; border-radius: 17px; }
+  /* Un logotipo ancho va encima del título: al lado dejaría el texto en una columna estrecha */
+  .ficha-cab-in:has(> .marca-logo--ancho) { grid-template-columns: minmax(0, 1fr); } }
 
 .ficha-nav-barra { position: sticky; top: var(--cabecera-h); z-index: 40; background: var(--cabecera-fondo); border-bottom: 1px solid var(--borde); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .ficha-nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
@@ -814,6 +825,7 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .comparativa thead td { background: var(--superficie-2); position: sticky; left: 0; }
 .comp-col { min-width: 200px; }
 .comp-cab { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center; }
+.comp-cab > :first-child { justify-self: start; }
 .comp-cab a { font: 800 1.02rem/1.25 var(--fuente-titulos); color: var(--titulos); text-decoration: none; }
 .comp-cab a:hover { color: var(--enlace); text-decoration: underline; }
 .comp-cab small { display: block; color: var(--texto-3); font-size: 0.78rem; font-weight: 500; }
@@ -830,6 +842,13 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .comp-sugeridas .chip .ico { width: 0.95em; height: 0.95em; color: var(--enlace); }
 .interruptor:disabled { opacity: 0.45; cursor: default; }
 .interruptor-fila:has(.interruptor:disabled) { color: var(--texto-3); cursor: default; }
+/* En tableta, el logotipo y la cruz van en una fila y el nombre debajo, a todo el ancho: así caben tres marcas */
+@media (max-width: 1000px) {
+  .comparativa thead th { vertical-align: top; }
+  .comp-col { min-width: 150px; }
+  .comp-cab { grid-template-columns: minmax(0, 1fr) auto; }
+  .comp-cab > div { grid-row: 2; grid-column: 1 / -1; }
+}
 /* En móvil cada fila muestra el dato y debajo las marcas lado a lado, cada valor con su marca */
 @media (max-width: 640px) {
   [data-comp-caja] { overflow: visible; position: static; }
@@ -840,11 +859,11 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
   .comparativa thead td { display: none; }
   .comparativa thead th { display: block; padding: 0.7rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
   .comp-col { min-width: 0; }
-  /* La cruz va arriba a la derecha, en la fila del emblema: el nombre tiene todo el ancho debajo */
-  .comp-cab { grid-template-columns: 1fr; gap: 0.35rem; position: relative; }
+  /* La cruz va arriba a la derecha, por encima del logotipo para no taparlo; el nombre tiene todo el ancho debajo */
+  .comp-cab { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; position: relative; padding-top: 1.45rem; }
   .comp-cab a { font-size: 0.9rem; overflow-wrap: break-word; hyphens: auto; }
   .comp-cab small { display: none; }
-  .comp-quitar { position: absolute; top: -0.25rem; right: -0.3rem; width: 30px; height: 30px; }
+  .comp-quitar { position: absolute; top: -0.4rem; right: -0.4rem; width: 28px; height: 28px; }
   .comparativa tbody { border: 1px solid var(--borde); border-radius: var(--radio-lg); background: var(--superficie); overflow: hidden; margin-bottom: 0.85rem; }
   .comparativa tbody th, .comparativa tr.grupo th { position: static; grid-column: 1 / -1; width: auto; min-width: 0; background: var(--superficie-2); padding: 0.5rem 0.75rem; border-bottom: 0; }
   .comparativa tr.grupo th { background: var(--superficie-3); }

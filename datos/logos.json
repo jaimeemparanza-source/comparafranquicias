@@ -29,15 +29,15 @@
  },
  "academia-carta-blanca": {
   "archivo": "academia-carta-blanca.png",
-  "ancho": 180,
-  "alto": 180,
-  "fuente": "https://academiacartablanca.es/wp-content/uploads/2025/12/cropped-Favicon-academia-carta-blanca-180x180.png",
+  "ancho": 1376,
+  "alto": 813,
+  "fuente": "https://academiacartablanca.es/wp-content/uploads/2019/09/cropped-logo-pequec3b1o4.png",
   "consultado": "2026-12-24"
  },
  "academia-quo-vadis": {
   "archivo": "academia-quo-vadis.png",
-  "ancho": 180,
-  "alto": 180,
+  "ancho": 153,
+  "alto": 97,
   "fuente": "https://academiaquovadis.es/wp-content/uploads/2026/09/cropped-isotipo-academia-quo-vadis-180x180.png",
   "consultado": "2026-12-24"
  },
@@ -162,9 +162,9 @@
  },
  "autoescuelas-torcal": {
   "archivo": "autoescuelas-torcal.png",
-  "ancho": 270,
-  "alto": 270,
-  "fuente": "https://uneteatorcal.es/wp-content/uploads/2024/12/cropped-logo-TORCAL-AUTOESCUELAS-1-270x270.png",
+  "ancho": 211,
+  "alto": 91,
+  "fuente": "https://uneteatorcal.es/wp-content/uploads/2024/12/images.png",
   "consultado": "2026-12-24"
  },
  "aventura-park": {
@@ -211,8 +211,8 @@
  },
  "best-house": {
   "archivo": "best-house.png",
-  "ancho": 400,
-  "alto": 201,
+  "ancho": 283,
+  "alto": 124,
   "fuente": "https://best-house.com/assets/logos/LOGO_BEST_HOUSE_RECTANGULAR.png",
   "consultado": "2026-12-24"
  },
@@ -315,6 +315,13 @@
   "fuente": "https://franquicias.caprabo.com/media/img/logo-caprabo.svg",
   "consultado": "2026-12-24"
  },
+ "carlos-conde": {
+  "archivo": "carlos-conde.jpg",
+  "ancho": 284,
+  "alto": 168,
+  "fuente": "https://franquicias.provalliance.com/wp-content/uploads/2025/03/logo-cc.jpg",
+  "consultado": "2026-12-24"
+ },
  "carls-jr": {
   "archivo": "carls-jr.png",
   "ancho": 180,
@@ -366,8 +373,8 @@
  },
  "cero-grados-sur": {
   "archivo": "cero-grados-sur.png",
-  "ancho": 300,
-  "alto": 300,
+  "ancho": 73,
+  "alto": 136,
   "fuente": "https://www.cerogradossur.es/wp-content/uploads/2024/05/favicon-300x300.png",
   "consultado": "2026-12-24"
  },
@@ -378,10 +385,17 @@
   "fuente": "https://www.change.com/apple-touch-icon.png",
   "consultado": "2026-12-24"
  },
+ "charter": {
+  "archivo": "charter.png",
+  "ancho": 135,
+  "alto": 136,
+  "fuente": "https://www.consum.es/cdn/catalogo-charter/castellano/files/extfile/appLogoIcon.png",
+  "consultado": "2026-12-24"
+ },
  "chocolaterias-valor": {
   "archivo": "chocolaterias-valor.png",
-  "ancho": 180,
-  "alto": 180,
+  "ancho": 158,
+  "alto": 101,
   "fuente": "https://www.valor.es/wp-content/uploads/2016/09/cropped-valor-logo-wp-new-web-180x180.png",
   "consultado": "2026-12-24"
  },
@@ -426,7 +440,7 @@
   "alto": 399,
   "fuente": "https://www.coldwellbanker.es/templates/images/logo.svg?v=1",
   "consultado": "2026-12-24",
-  "fondo": "#0a1f44"
+  "fondo": "#012169"
  },
  "condis": {
   "archivo": "condis.svg",
@@ -436,10 +450,10 @@
   "consultado": "2026-12-24"
  },
  "cool-accesorios": {
-  "archivo": "cool-accesorios.png",
-  "ancho": 16,
-  "alto": 16,
-  "fuente": "https://www.coolaccesorios.com/img/favicon.ico?1796117749",
+  "archivo": "cool-accesorios.svg",
+  "ancho": 161,
+  "alto": 80,
+  "fuente": "https://www.coolaccesorios.com/img/cool-accesorios.svg",
   "consultado": "2026-12-24"
  },
  "cool-nails": {
@@ -486,10 +500,11 @@
  },
  "d-unas": {
   "archivo": "d-unas.png",
-  "ancho": 50,
-  "alto": 50,
-  "fuente": "https://d-unas.com/es/wp-content/uploads/2024/12/isotipo-d-unas-50x50-1.png",
-  "consultado": "2026-12-24"
+  "ancho": 349,
+  "alto": 97,
+  "fuente": "https://d-unas.com/es/wp-content/uploads/2024/12/LOGO-D-UNAS.png",
+  "consultado": "2026-12-24",
+  "fondo": "#000000"
  },
  "dandara": {
   "archivo": "dandara.png",
@@ -754,7 +769,7 @@
  "franck-provost": {
   "archivo": "franck-provost.png",
   "ancho": 128,
-  "alto": 128,
+  "alto": 79,
   "fuente": "https://www.franckprovost.com/favicon.ico",
   "consultado": "2026-12-24"
  },
@@ -845,8 +860,8 @@
  },
  "grupo-pacc": {
   "archivo": "grupo-pacc.png",
-  "ancho": 180,
-  "alto": 180,
+  "ancho": 136,
+  "alto": 93,
   "fuente": "https://www.grupopacc.es/apple-touch-icon.png",
   "consultado": "2026-12-24"
  },
@@ -873,11 +888,10 @@
  },
  "happy-repair": {
   "archivo": "happy-repair.png",
-  "ancho": 175,
+  "ancho": 217,
   "alto": 136,
   "fuente": "https://www.happycash-group.com/wp-content/uploads/2023/06/franquicia-de-reparacion-de-alta-tecnologia.png",
-  "consultado": "2026-12-24",
-  "fondo": "#1a1a1a"
+  "consultado": "2026-12-24"
  },
  "helen-doron-english": {
   "archivo": "helen-doron-english.webp",
@@ -906,12 +920,12 @@
   "alto": 61,
   "fuente": "https://www.hiperoffice.es/wp-content/uploads/hipperoffice.png",
   "consultado": "2026-12-24",
-  "fondo": "#1a1a1a"
+  "fondo": "#c90008"
  },
  "infinit-fitness": {
   "archivo": "infinit-fitness.png",
-  "ancho": 256,
-  "alto": 256,
+  "ancho": 255,
+  "alto": 129,
   "fuente": "https://cdn.prod.website-files.com/65d4906e7fc9532b8ace4bf4/6712b7e7f3694072db111f87_web.png",
   "consultado": "2026-12-24"
  },
@@ -972,7 +986,7 @@
   "alto": 334,
   "fuente": "https://images.squarespace-cdn.com/content/v1/5b699e98365f028b8d461b1f/1533648631029-SNMTB1K00Z7XYEUXIQUQ/KellerWilliams_Espana_Logo_rev-W.png?format=1500w",
   "consultado": "2026-12-24",
-  "fondo": "#1a1a1a"
+  "fondo": "#b50000"
  },
  "kibuc": {
   "archivo": "kibuc.svg",
@@ -994,7 +1008,7 @@
   "alto": 265,
   "fuente": "https://www.kiron.es/img/logo_kirones_bianco_new.svg",
   "consultado": "2026-12-24",
-  "fondo": "#0f2a4d"
+  "fondo": "#253d80"
  },
  "kumon": {
   "archivo": "kumon.png",
@@ -1117,8 +1131,8 @@
  },
  "lateral": {
   "archivo": "lateral.png",
-  "ancho": 152,
-  "alto": 152,
+  "ancho": 126,
+  "alto": 46,
   "fuente": "https://www.lateral.com/apple-icon-152x152-v3.png?202111252053",
   "consultado": "2026-12-24"
  },
@@ -1135,7 +1149,7 @@
   "alto": 136,
   "fuente": "https://www.lemonteeclub.es/img/logo.png",
   "consultado": "2026-12-24",
-  "fondo": "#1a1a1a"
+  "fondo": "#163e32"
  },
  "levaduramadre": {
   "archivo": "levaduramadre.webp",
@@ -1213,7 +1227,7 @@
   "alto": 94,
   "fuente": "https://www.lolacasademunt.com/cdn/shop/files/lola_banner.svg?v=1783949306&width=400",
   "consultado": "2026-12-24",
-  "fondo": "#111111"
+  "fondo": "#181716"
  },
  "look-and-find": {
   "archivo": "look-and-find.png",
@@ -1259,8 +1273,8 @@
  },
  "medialia-group": {
   "archivo": "medialia-group.png",
-  "ancho": 180,
-  "alto": 180,
+  "ancho": 161,
+  "alto": 75,
   "fuente": "https://www.medialiagroup.es/wp-content/uploads/2026/02/cropped-fav-180x180.png",
   "consultado": "2026-12-24"
  },
@@ -1391,6 +1405,13 @@
   "fuente": "https://www.omammamia.com/wp-content/uploads/2023/07/cropped-la-mamma-rojo-e1690277554643-180x180.png",
   "consultado": "2026-12-24"
  },
+ "oh-my-cut": {
+  "archivo": "oh-my-cut.png",
+  "ancho": 345,
+  "alto": 64,
+  "fuente": "https://franquicias.provalliance.com/wp-content/uploads/2025/11/Logotipo_OMC.avif",
+  "consultado": "2026-12-24"
+ },
  "olvido-sastre": {
   "archivo": "olvido-sastre.png",
   "ancho": 424,
@@ -1490,6 +1511,13 @@
   "fuente": "https://perfumarte.com/cdn/shop/files/perfumarte-logo.webp?v=1779704637&width=500",
   "consultado": "2026-12-24"
  },
+ "perito-urgente": {
+  "archivo": "perito-urgente.webp",
+  "ancho": 136,
+  "alto": 136,
+  "fuente": "https://peritourgente.es/assets/img/logo-corporativo.png",
+  "consultado": "2026-12-24"
+ },
  "phone-house": {
   "archivo": "phone-house.webp",
   "ancho": 288,
@@ -1522,7 +1550,7 @@
  "pizzerias-carlos": {
   "archivo": "pizzerias-carlos.png",
   "ancho": 152,
-  "alto": 152,
+  "alto": 93,
   "fuente": "https://sources-sp001.s3.eu-south-2.amazonaws.com/produccion/recursos/430/imagenes/favicon.png",
   "consultado": "2026-12-24"
  },
@@ -1584,8 +1612,8 @@
  },
  "raffel-pages": {
   "archivo": "raffel-pages.png",
-  "ancho": 180,
-  "alto": 180,
+  "ancho": 164,
+  "alto": 116,
   "fuente": "https://www.raffelpages.com/favicon/favicon_package_blc/apple-touch-icon.png",
   "consultado": "2026-12-24"
  },
@@ -1704,8 +1732,8 @@
  },
  "snap-fitness": {
   "archivo": "snap-fitness.png",
-  "ancho": 180,
-  "alto": 180,
+  "ancho": 128,
+  "alto": 120,
   "fuente": "https://www.snapfitness.com/es/apple-touch-icon.png",
   "consultado": "2026-12-24"
  },
@@ -1768,7 +1796,7 @@
  },
  "tasty-poke-bar": {
   "archivo": "tasty-poke-bar.png",
-  "ancho": 136,
+  "ancho": 240,
   "alto": 136,
   "fuente": "https://tastypokebar.com/wp-content/uploads/2026/05/logo_tasty_web_512x512.png",
   "consultado": "2026-12-24"
@@ -1834,6 +1862,13 @@
   "ancho": 136,
   "alto": 136,
   "fuente": "https://tierragranel.es/wp-content/uploads/2023/11/Recurso-1-e1700926856147-300x300.png",
+  "consultado": "2026-12-24"
+ },
+ "tim-hortons": {
+  "archivo": "tim-hortons.png",
+  "ancho": 551,
+  "alto": 113,
+  "fuente": "https://cdn.cookielaw.org/logos/7ae425dd-1c76-46b0-a1b4-2422a364fae3/01971d93-716c-71e2-a64b-1deff4bcbb82/54c80743-3b86-462d-b050-5f6d04a3ecbb/tim_hortons_master_logo.png",
   "consultado": "2026-12-24"
  },
  "tipsa": {

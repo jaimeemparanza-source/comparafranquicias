@@ -19,8 +19,8 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 - **Fusión con `main`:** antes de publicar, `main` tenía dos commits del 21 de diciembre: GA4 con Consent Mode v2 y el bloque «¿Quieres saber más sobre esta franquicia?» al final de cada ficha. Se conservaron enteros. El rediseño adoptó sus parámetros de enlace, que la landing de IA Franquicias ya lee, y sus eventos de GA4. Los suyos propios (`cf_*` en la URL) se descartaron para no tener dos contratos.
 - **Punto de recuperación:** la web anterior a la publicación es el commit `1710779` de `main`, que ya tenía GA4 y el bloque final. Para volver a ella sin perder historial, hay que ejecutar `git revert -m 2 0601542` en `main` y subirlo. La etiqueta local `antes-del-rediseno` (`1be88f2`) es anterior incluso a esos dos commits.
 - **100 marcas nuevas, publicadas el 24 de diciembre de 2026** con autorización del titular (commit `d62125a`), investigadas con el mismo método que las 91 anteriores y repartidas por todos los sectores.
-- **100 marcas nuevas más (24 de diciembre de 2026), sin publicar:** el directorio pasa de 191 a 291 marcas, con el mismo método de investigación. Están en la rama `logos-y-100-marcas-mas`, junto con los logotipos.
-- **Logotipos oficiales (24 de diciembre de 2026, a petición del titular), sin publicar:** 284 de las 291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. Están en la rama `logos-y-100-marcas-mas`. Las otras 7 (Folder, Charter, Viajes Eroski, Tim Hortons, Carlos Conde, Oh My Cut y Perito Urgente) siguen con su pictograma, porque su web no se pudo leer o no tienen una web propia aparte de la del grupo.
+- **Otras 100 marcas nuevas, publicadas el 24 de diciembre de 2026** con autorización del titular (commit `757d9e6`): el directorio pasa de 191 a 291 marcas, con el mismo método de investigación.
+- **Logotipos oficiales, a petición del titular:** 289 de las 291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones están en la rama `logos-y-100-marcas-mas` hasta que el titular autorice publicarlas. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
 - **Construcción:** 445 páginas en unos 4 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
@@ -28,9 +28,9 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | Auditoría | Resultado |
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
-| Datos | 291 marcas: 136 con inversión conocida; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
+| Datos | 291 marcas: 126 con inversión conocida; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
 | Enlaces internos | 445 páginas, 0 enlaces rotos, 0 restos de plantilla (24 de diciembre, con las 200 marcas nuevas) |
-| SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 73 títulos de más de 70 caracteres: la mayoría de artículos, y las fichas de Viajes Eroski y Kurz & Gut, que se dejan así |
+| SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 17 títulos de más de 70 caracteres: 13 de artículos y las fichas de Viajes Eroski, Alquicoche, Escuela Infantil Trastes y La Ventana Natural, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
 | Analítica | GA4 con consentimiento (desde el 21 de diciembre) más los eventos de uso del rediseño, sin datos personales ([docs/analitica.md](docs/analitica.md)) |
 | Honestidad del contenido | Se quitaron promesas que la web no cumple: captación de candidatos, newsletter, llamadas y reuniones agendadas |
@@ -47,7 +47,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 8. **Analítica solo con consentimiento.** GA4 solo se carga si la persona acepta. Lo que se escribe en los buscadores no pasa a la URL si parece un dato personal, porque la URL llega a GA4.
 9. **Cifra y unidad nunca se separan** («54.000 €»).
 10. **Los datos se presentan como investigación propia** (decisión del titular, 23 de diciembre de 2026). La web no enlaza las fuentes ni dice que los datos vengan de las webs de las marcas. Cada ficha indica la fecha de revisión y que las cifras son orientativas y la marca no las ha validado. Lo que falta aparece como «Sin datos». Las fuentes siguen en `datos/franquicias.json` para revisar los datos.
-11. **Logotipo oficial de cada marca** (pedido del titular el 24 de diciembre de 2026). Cada marca muestra el logotipo o icono que publica en su propia web (o en la de su grupo), sin retocarlo, sobre una placa blanca o sobre su color si el logotipo es blanco. Si no lo tenemos, lleva el pictograma de su actividad. Los sectores y las publicaciones siguen con sus pictogramas propios ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)). El aviso legal y el pie indican que las marcas y los logotipos pertenecen a sus titulares. Si una marca pide que se retire el suyo, se borra su entrada de `datos/logos.json` y su archivo de `estaticos/logos/`.
+11. **Logotipo oficial de cada marca** (pedido del titular el 24 de diciembre de 2026). Cada marca muestra el logotipo o icono que publica en su propia web (o en la de su grupo), sin retocar el dibujo, sobre una placa blanca o sobre su color si el logotipo es blanco. Si no lo tenemos, lleva el pictograma de su actividad. Los sectores y las publicaciones siguen con sus pictogramas propios ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)). El aviso legal y el pie indican que las marcas y los logotipos pertenecen a sus titulares. Si una marca pide que se retire el suyo, se borra su entrada de `datos/logos.json` y su archivo de `estaticos/logos/`.
 
 ## Cambios por archivo
 
@@ -59,7 +59,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `motor/ui.py` | Enlace al asesoramiento con los parámetros de `main` (UTM, `franquicia`, `ficha`) también para varias marcas o ninguna, tarjetas, cabecera, pie, `recortar()` y títulos SEO |
 | `motor/sitio.py` | Sinónimos por sector y por actividad, fecha de alta, textos cortos con espacio de no separación |
 | `motor/seo.py`, `motor/imagenes.py` | Datos estructurados de colección y servicio, colores del manifiesto y de las imágenes |
-| `motor/pictos.py` | Nuevo: 64 pictogramas propios, color por sector, tono por marca y el sprite del comparador. Pictograma para las actividades de las marcas nuevas. `logo()` y `marca()` pintan el logotipo oficial y, si falta, el emblema |
+| `motor/pictos.py` | Nuevo: 65 pictogramas propios, color por sector, tono por marca y el sprite del comparador. Pictograma para las actividades de las marcas nuevas. `logo()` y `marca()` pintan el logotipo oficial y, si falta, el emblema |
 | `datos/logos.json`, `estaticos/logos/` | Nuevos: el logotipo de cada marca, con la URL de la que se tomó y la fecha |
 | `motor/base.py` | `euros()` y `porcentaje()` con espacio de no separación; `unir_unidades()` |
 | `datos/franquicias.json` | Campo `alta`. 100 marcas nuevas el 24 de diciembre |
