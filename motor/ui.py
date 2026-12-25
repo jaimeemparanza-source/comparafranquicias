@@ -618,6 +618,9 @@ def config_js(S) -> str:
         "email": S.cfg.get("contacto", {}).get("email", ""),
         "ga4": S.cfg.get("analitica", {}).get("ga4_id", ""),
         "pictos": getattr(S, "url_pictos", ""),
+        "marcas": getattr(S, "url_marcas", "") or S.url("/datos/franquicias.json"),
+        "asesoria": url_asesoria(S, origen="tarjeta"),
+        "consultora": S.asesoria.get("nombre") or "",
         "sectores": [{"id": s["id"], "nombre": s["nombre"], "url": S.url(s["url"]),
                       "subs": [{"n": x["nombre"], "s": x["slug"]} for x in s["subs"]]}
                      for s in sorted(S.sectores, key=lambda x: x["nombre"])],

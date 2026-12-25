@@ -227,7 +227,62 @@
     });
   }
 
+  /* ── Tarjeta de una marca ───────────────────────────────────────── */
+  /* Gemela de motor/ui.py: tarjeta. Los listados largos traen en la página las primeras; las demás, y las del
+     asistente, se pintan aquí con /datos/franquicias.json. Si cambia una, hay que cambiar la otra */
+  var ICO_DOC = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
+  function dato(v) { return v ? esc(v) : '<span class="no-pub">Sin datos</span>'; }
+  function htmlTarjeta(f) {
+    var nombre = esc(f.nombre), url = esc(f.url);
+    var insignias = [[f.canon === 0, "Sin canon"], [f.sinRoyalty, "Sin royalty"], [f.sinLocal, "Sin local"], [f.inter, "Internacional"]]
+      .filter(function (x) { return x[0]; }).slice(0, 3).map(function (x) { return '<span class="insignia">' + x[1] + "</span>"; }).join("");
+    var asesoria = CFG.asesoria ? '<a class="btn btn-linea btn-sm" href="' + esc(enlaceConMarcas(CFG.asesoria, [f])) +
+      '" target="_blank" rel="noopener" data-asesoria="tarjeta" data-franquicia="' + esc(f.slug) + '" data-franquicia-nombre="' + nombre +
+      '" data-franquicia-sector="' + esc(f.sectorNombre) + '">Asesoramiento<span class="sr"> para invertir en ' + nombre + " (en la web de " +
+      esc(CFG.consultora || "") + ", se abre en otra pestaña)</span></a>" : "";
+    return '<article class="tarjeta" data-slug="' + esc(f.slug) + '" data-sector="' + esc(f.sector) + '" style="--marca-f:' + esc(f.color) + '">' +
+      '<a class="tarjeta-logo" href="' + url + '" tabindex="-1" aria-hidden="true">' + emblema(f, f.logo ? "tarjeta" : "") + "</a>" +
+      '<div class="tarjeta-cab"><div class="tarjeta-tit"><h3 class="tarjeta-nombre"><a href="' + url + '">' + nombre + "</a></h3>" +
+      '<p class="tarjeta-sub">' + esc(f.subsector) + " · " + esc(f.sectorCorto) + "</p></div></div>" +
+      '<p class="tarjeta-lema">' + esc(f.lema) + "</p>" +
+      '<dl class="tarjeta-datos"><div><dt>Inversión desde</dt><dd>' + dato(f.inversion === null ? "" : euros(f.inversion)) + "</dd></div>" +
+      "<div><dt>Canon</dt><dd>" + dato(f.canonCorto) + "</dd></div><div><dt>Royalty</dt><dd>" + dato(f.royaltyCorto) + "</dd></div></dl>" +
+      (insignias ? '<p class="tarjeta-insignias">' + insignias + "</p>" : "") +
+      '<p class="tarjeta-linea">' + ICO_DOC + "<span>" + (f.revisado ? "Datos revisados el " + esc(f.revisado) : "Investigación propia") + "</span></p>" +
+      '<div class="tarjeta-acciones"><a class="btn btn-marca btn-sm" href="' + url + '">Ver ficha<span class="sr"> de ' + nombre + "</span></a>" + asesoria +
+      '<button type="button" class="btn-add btn-add--tarjeta" data-add="' + esc(f.slug) + '" data-nombre="' + nombre + '" aria-pressed="false">' +
+      ICO_MAS.replace('"ico"', '"ico ico-add"') + ICO_CHECK.replace('"ico"', '"ico ico-ok"') +
+      '<span class="t-off" aria-hidden="true">Comparar</span><span class="t-on" aria-hidden="true">Añadida</span><span class="sr">Comparar ' +
+      nombre + "</span></button></div></article>";
+  }
+  function crearTarjeta(f) {
+    var t = document.createElement("template");
+    t.innerHTML = htmlTarjeta(f);
+    return t.content.firstChild;
+  }
+  /* Los mismos datos que lleva en sus atributos data-* una tarjeta pintada por motor/ui.py */
+  function datosFiltro(f) {
+    var si = function (v) { return v ? "1" : ""; };
+    return { slug: f.slug, nombre: f.nombre, sector: f.sector, subsector: f.sub, perfiles: f.perfiles.join(" "), alta: f.alta,
+      inversion: f.inversion === null ? "" : f.inversion, establecimientos: f.locales === null ? "" : f.locales,
+      sinlocal: si(f.sinLocal), sincanon: si(f.canon === 0), sinroyalty: si(f.sinRoyalty), internacional: si(f.inter),
+      texto: norm([f.nombre, f.subsector, f.sectorNombre, f.sectorCorto, f.lema, f.claves].join(" ")) };
+  }
+  /* Marcas de un listado, en su orden: la regla de data-lista (motor/paginas.py: listado) o los slugs uno a uno */
+  function marcasDeLista(F, regla) {
+    var orden = function (a, b) { return a.orden - b.orden; }, p = regla.split(":"), por = {};
+    if (regla === "todas") return F.slice().sort(orden);
+    if (p[0] === "sector") return F.filter(function (f) { return f.sector === p[1]; }).sort(orden);
+    if (p[0] === "provincia") {
+      return F.filter(function (f) { return !f.zonas || f.zonas.indexOf("*") > -1 || f.zonas.indexOf(p[1]) > -1; })
+        .sort(function (a, b) { return (a.zonas ? 0 : 1) - (b.zonas ? 0 : 1) || orden(a, b); });
+    }
+    F.forEach(function (f) { por[f.slug] = f; });
+    return regla.split(" ").map(function (s) { return por[s]; }).filter(Boolean);
+  }
+
   /* ── Listados filtrables ────────────────────────────────────────── */
+  var POR_TANDA = 24;
   var CASILLAS = { "sin-local": "sinlocal", "sin-canon": "sincanon", "sin-royalty": "sinroyalty", "internacional": "internacional" };
   var VACIAS = ["de", "del", "la", "las", "el", "los", "y", "e", "en", "para", "con", "un", "una", "a", "o", "que", "por", "franquicia", "franquicias"];
   function palabras(q) { return norm(q).split(/[\s,.;:]+/).filter(function (t) { return t.length > 1 && VACIAS.indexOf(t) === -1; }); }
@@ -241,8 +296,12 @@
       var form = $("[data-filtros]", cont), rejilla = $("[data-rejilla]", cont);
       var conteo = $("[data-conteo]", cont), vacio = $("[data-vacio]", cont), activos = $("[data-activos]", cont);
       var toggle = $("[data-filtros-toggle]", cont), nFiltros = $("[data-filtros-n]", cont);
-      var tarjetas = $$(".tarjeta", rejilla);
-      tarjetas.forEach(function (t, i) { t.setAttribute("data-orden", i); });
+      var mas = $("[data-mas]", cont), masTexto = $("[data-mas-texto]", cont), masBoton = $("[data-mas-boton]", cont);
+      /* Cada marca es una pieza: sus datos para filtrar y ordenar y, si ya está pintada, su tarjeta. Si la página no las
+         trae todas, el resto se pide la primera vez que hace falta (al bajar, al filtrar o si la URL ya lleva filtros) */
+      var piezas = $$(".tarjeta", rejilla).map(function (t, i) { return { d: t.dataset, el: t, orden: i }; });
+      var regla = cont.getAttribute("data-lista"), listo = !regla, espera = null;
+      var visibles = piezas, limite = regla ? POR_TANDA : piezas.length;
       var limpiar = $$("[data-limpiar]", cont);
       var chips = $$("[data-chip-sub]", cont.parentNode);
       var el = form.elements;
@@ -265,13 +324,19 @@
       function rango(v) { if (!v) return null; var p = v.split("-"); return [parseFloat(p[0]) || 0, p[1] ? parseFloat(p[1]) : Infinity]; }
       /* Las marcas sin un dato llevan el atributo vacío y van al final al ordenar */
       function numero(v, defecto) { return v === "" || v === undefined ? defecto : +v; }
-      function porOrden(a, b) { return a.dataset.orden - b.dataset.orden; }
+      function porOrden(a, b) { return a.orden - b.orden; }
+      function porNumero(k, defecto, signo) {
+        return function (a, b) {
+          var x = numero(a.d[k], defecto), y = numero(b.d[k], defecto);
+          return (x === y ? 0 : (x < y ? -1 : 1) * signo) || porOrden(a, b);
+        };
+      }
       var comparadores = {
-        "recientes": function (a, b) { return (b.dataset.alta || "").localeCompare(a.dataset.alta || "") || porOrden(a, b); },
-        "inversion-asc": function (a, b) { return numero(a.dataset.inversion, Infinity) - numero(b.dataset.inversion, Infinity) || porOrden(a, b); },
-        "inversion-desc": function (a, b) { return numero(b.dataset.inversion, -Infinity) - numero(a.dataset.inversion, -Infinity) || porOrden(a, b); },
-        "establecimientos": function (a, b) { return numero(b.dataset.establecimientos, -1) - numero(a.dataset.establecimientos, -1) || porOrden(a, b); },
-        "nombre": function (a, b) { return a.dataset.nombre.localeCompare(b.dataset.nombre, "es"); }
+        "recientes": function (a, b) { return (b.d.alta || "").localeCompare(a.d.alta || "") || porOrden(a, b); },
+        "inversion-asc": porNumero("inversion", Infinity, 1),
+        "inversion-desc": porNumero("inversion", -Infinity, -1),
+        "establecimientos": porNumero("establecimientos", -1, -1),
+        "nombre": function (a, b) { return a.d.nombre.localeCompare(b.d.nombre, "es"); }
       };
       function estado() {
         return {
@@ -284,8 +349,8 @@
           casillas: casillas.filter(function (c) { return c.checked; }).map(function (c) { return c.name; })
         };
       }
-      function cumple(t, e, tokens, r) {
-        var d = t.dataset, inv = numero(d.inversion, NaN);
+      function cumple(d, e, tokens, r) {
+        var inv = numero(d.inversion, NaN);
         if (e.sector && d.sector !== e.sector) return false;
         if (e.subsector && d.subsector !== e.subsector) return false;
         if (r && (isNaN(inv) || !((inv > r[0] || r[0] === 0) && inv <= r[1]))) return false;
@@ -319,15 +384,49 @@
         if (nFiltros) { nFiltros.textContent = enPanel; nFiltros.hidden = enPanel === 0; }
         if (toggle) toggle.setAttribute("aria-label", enPanel ? "Filtros, " + enPanel + (enPanel === 1 ? " activo" : " activos") : "Filtros");
       }
-      var ordenActual = null;
+      /* Pide las marcas que no vienen en la página */
+      function completar() {
+        if (!espera) espera = cargarFranquicias().then(function (F) {
+          var pintadas = {}, sinTocar = visibles === piezas;
+          piezas.forEach(function (p) { pintadas[p.d.slug] = p.el; });
+          piezas = marcasDeLista(F, regla).map(function (f, i) { return { d: datosFiltro(f), f: f, el: pintadas[f.slug], orden: i }; });
+          if (sinTocar) visibles = piezas;
+          listo = true;
+        }).catch(function (err) { espera = null; throw err; });
+        return espera;
+      }
+      function ocupado(si) { rejilla.setAttribute("aria-busy", String(si)); cont.classList.toggle("listado--cargando", si); }
+      var cuentaPrevia = "";
+      function conTodas(fn) {
+        if (listo) { fn(); return; }
+        ocupado(true);
+        completar().then(function () {
+          ocupado(false);
+          if (cuentaPrevia) { conteo.innerHTML = cuentaPrevia; cuentaPrevia = ""; }
+          fn();
+        }, function () {
+          ocupado(false);
+          if (!cuentaPrevia) cuentaPrevia = conteo.innerHTML;
+          conteo.textContent = "No se ha podido cargar el listado completo. Comprueba la conexión y vuelve a intentarlo.";
+        });
+      }
+      function elemento(p) { if (!p.el) p.el = crearTarjeta(p.f); return p.el; }
+      function pintarMas() {
+        if (!mas) return;
+        var n = listo ? visibles.length : +cont.getAttribute("data-total"), vistas = Math.min(limite, n);
+        mas.hidden = n === 0;
+        masTexto.textContent = vistas < n ? "Ves " + miles(vistas) + " de " + miles(n) + " franquicias" : "Has llegado al final de la lista";
+        masBoton.hidden = vistas >= n;
+      }
       function aplicar(actualizarUrl) {
-        var e = estado(), r = rango(e.inversion), tokens = palabras(e.q), n = 0;
-        tarjetas.forEach(function (t) { var ok = cumple(t, e, tokens, r); t.hidden = !ok; if (ok) n++; });
-        if (e.orden !== ordenActual) {
-          ordenActual = e.orden;
-          tarjetas.slice().sort(comparadores[e.orden] || porOrden).forEach(function (t) { rejilla.appendChild(t); });
-        }
-        conteo.innerHTML = "<strong>" + n + "</strong> " + (n === 1 ? "franquicia" : "franquicias");
+        var e = estado(), r = rango(e.inversion), tokens = palabras(e.q);
+        visibles = piezas.filter(function (p) { return cumple(p.d, e, tokens, r); }).sort(comparadores[e.orden] || porOrden);
+        if (regla) limite = POR_TANDA;
+        var trozo = document.createDocumentFragment(), n = visibles.length;
+        visibles.slice(0, limite).forEach(function (p) { trozo.appendChild(elemento(p)); });
+        rejilla.textContent = ""; rejilla.appendChild(trozo);
+        marcarElegidas(); pintarMas();
+        conteo.innerHTML = "<strong>" + miles(n) + "</strong> " + (n === 1 ? "franquicia" : "franquicias");
         vacio.hidden = n > 0; rejilla.hidden = n === 0;
         pintarActivos(e);
         chips.forEach(function (c) { c.setAttribute("aria-pressed", String(e.subsector !== "" && c.dataset.chipSub === e.subsector)); });
@@ -358,21 +457,21 @@
 
       form.addEventListener("change", function (ev) {
         var t = ev.target; if (!t.name || t.name === "q") return;
-        var n = aplicar(true);
         /* Solo se miden los cambios que hace el visitante, no los que hace el propio script */
-        if (ev.isTrusted === false) return;
-        var valor = t.type === "checkbox" ? (t.checked ? "1" : "(quitado)") : (t.value || "(quitado)");
-        medir(t.name === "orden" ? "ordenar" : "filtrar", { filtro: t.name, valor: valor, resultados: n });
+        var suyo = ev.isTrusted !== false, valor = t.type === "checkbox" ? (t.checked ? "1" : "(quitado)") : (t.value || "(quitado)");
+        conTodas(function () {
+          var n = aplicar(true);
+          if (suyo) medir(t.name === "orden" ? "ordenar" : "filtrar", { filtro: t.name, valor: valor, resultados: n });
+        });
       });
       form.addEventListener("input", function (ev) {
         if (ev.target.name !== "q") return;
-        medirBusqueda(ev.target.value.trim(), aplicar(false));
+        conTodas(function () { medirBusqueda(el.q.value.trim(), aplicar(false)); });
         urlRetrasada();
       });
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        var q = el.q ? el.q.value.trim() : "", n = aplicar(true);
-        medirBusqueda(q, n);
+        conTodas(function () { var n = aplicar(true); medirBusqueda(el.q ? el.q.value.trim() : "", n); });
         if (anchoMovil() && document.activeElement) document.activeElement.blur();
       });
       activos.addEventListener("click", function (ev) {
@@ -381,26 +480,29 @@
         if (k === "sector") { campo.value = ""; cambio(campo); }
         else if (campo && campo.type === "checkbox") campo.checked = false;
         else if (campo) campo.value = "";
-        var n = aplicar(true);
-        medir("filtrar", { filtro: k, valor: "(quitado)", resultados: n });
-        var sig = $("button", activos);
-        (sig || conteo).focus();
+        conTodas(function () {
+          var n = aplicar(true);
+          medir("filtrar", { filtro: k, valor: "(quitado)", resultados: n });
+          ($("button", activos) || conteo).focus();
+        });
       });
       limpiar.forEach(function (b) {
         b.addEventListener("click", function () {
           ["subsector", "inversion", "perfil", "q"].forEach(function (k) { if (el[k]) el[k].value = ""; });
           casillas.forEach(function (c) { c.checked = false; });
           if (el.sector && !fijo) { el.sector.value = ""; cambio(el.sector); }
-          var n = aplicar(true);
-          medir("filtrar", { filtro: "todos", valor: "(quitado)", resultados: n });
-          conteo.focus();
+          conTodas(function () {
+            var n = aplicar(true);
+            medir("filtrar", { filtro: "todos", valor: "(quitado)", resultados: n });
+            conteo.focus();
+          });
         });
       });
       chips.forEach(function (c) {
         c.addEventListener("click", function () {
           el.subsector.value = el.subsector.value === c.dataset.chipSub ? "" : c.dataset.chipSub;
-          var n = aplicar(true);
-          medir("filtrar", { filtro: "subsector", valor: el.subsector.value || "(quitado)", resultados: n });
+          var valor = el.subsector.value || "(quitado)";
+          conTodas(function () { var n = aplicar(true); medir("filtrar", { filtro: "subsector", valor: valor, resultados: n }); });
         });
       });
       if (toggle) toggle.addEventListener("click", function () {
@@ -408,8 +510,37 @@
         toggle.setAttribute("aria-expanded", String(abierto));
         if (abierto) { var primero = $("select:not([disabled]), input", $("[data-filtros-mas]", form)); if (primero) primero.focus(); }
       });
-      aplicar(false);
+      if (listo) { aplicar(false); return; }
+      /* Listado largo: las primeras ya están pintadas. Con filtros en la URL se piden todas; si no, al acercarse al final */
+      var e0 = estado();
+      if (e0.q || e0.sector || e0.subsector || e0.inversion || e0.perfil || e0.casillas.length || e0.orden !== "relevancia") conTodas(function () { aplicar(false); });
+      else pintarMas();
+      masBoton.addEventListener("click", function () {
+        conTodas(function () {
+          var nuevas = visibles.slice(limite, limite + POR_TANDA), trozo = document.createDocumentFragment();
+          nuevas.forEach(function (p) { trozo.appendChild(elemento(p)); });
+          rejilla.appendChild(trozo); limite += POR_TANDA;
+          marcarElegidas(); pintarMas();
+          var a = nuevas.length ? $(".tarjeta-nombre a", nuevas[0].el) : null;
+          if (a) a.focus({ preventScroll: true });
+        });
+      });
+      form.addEventListener("focusin", function () { completar().catch(function () { /* se avisa al filtrar */ }); }, { once: true });
+      if ("IntersectionObserver" in window) {
+        var cerca = new IntersectionObserver(function (es) {
+          if (!es.some(function (x) { return x.isIntersecting; })) return;
+          cerca.disconnect(); completar().catch(function () { /* se avisa al pulsar */ });
+        }, { rootMargin: "900px 0px" });
+        cerca.observe(mas);
+      }
     });
+  }
+
+  /* El enlace al índice de marcas lo abre además de bajar hasta él */
+  function initIndice() {
+    var indice = $(".az"); if (!indice) return;
+    function abrir() { if (location.hash === "#" + indice.id) { indice.open = true; indice.scrollIntoView(); } }
+    window.addEventListener("hashchange", abrir); abrir();
   }
 
   /* ── Selección para comparar ────────────────────────────────────── */
@@ -463,11 +594,15 @@
         listaHumana(fs.map(function (x) { return x.nombre; })) + "." : "";
     });
   }
-  function pintarSeleccion() {
+  function marcarElegidas() {
     var s = seleccion();
     $$("[data-add]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(s.some(function (x) { return x.slug === b.dataset.add; })));
     });
+    return s;
+  }
+  function pintarSeleccion() {
+    var s = marcarElegidas();
     enlacesConSeleccion(s);
     var bandeja = $("#bandeja"); if (!bandeja) return;
     bandeja.hidden = s.length === 0;
@@ -776,7 +911,8 @@
   /* ── Datos de franquicias para las herramientas ─────────────────── */
   var promesaDatos = null;
   function cargarFranquicias() {
-    if (!promesaDatos) promesaDatos = fetch(BASE + "/datos/franquicias.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!promesaDatos) promesaDatos = fetch(CFG.marcas || BASE + "/datos/franquicias.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function (err) { promesaDatos = null; throw err; });
     return promesaDatos;
   }
   var PERFIL_TXT = { autoempleo: "autoempleo", inversor: "inversión", multifranquicia: "multifranquicia" };
@@ -786,8 +922,6 @@
     var cont = $("[data-asistente]"); if (!cont) return;
     var form = $("[data-asistente-form]", cont), lista = $("[data-asistente-lista]", cont);
     var resumen = $("[data-asistente-resumen]", cont), acciones = $("[data-asistente-acciones]", cont);
-    var plantillas = {};
-    $$(".tarjeta", $("#tpl-tarjetas").content).forEach(function (t) { plantillas[t.dataset.slug] = t; });
     var el = form.elements, params = new URLSearchParams(location.search);
     ["inversion", "provincia", "sector", "subsector", "prioridad"].forEach(function (k) {
       var v = params.get(k); if (v === null || !el[k]) return;
@@ -866,10 +1000,9 @@
         var top = res.slice(0, 6);
         lista.innerHTML = "";
         top.forEach(function (r) {
-          if (!plantillas[r.f.slug]) return;
           var encaje = Math.max(35, Math.min(99, Math.round(r.pts / posible * 100)));
           var li = document.createElement("li"); li.className = "resultado";
-          li.appendChild(plantillas[r.f.slug].cloneNode(true));
+          li.appendChild(crearTarjeta(r.f));
           var info = document.createElement("div"); info.className = "resultado-info";
           info.innerHTML = '<p class="encaje"><span class="encaje-num">' + encaje + ' %</span><span>de encaje con tus respuestas</span></p>' +
             '<div class="encaje-barra" aria-hidden="true"><span style="--v:' + (encaje / 100) + '"></span></div>' +
@@ -1233,7 +1366,7 @@
 
   /* ── Arranque ───────────────────────────────────────────────────── */
   // initMedicion va después de initSeleccion: así el botón «Comparar» ya se ve pulsado cuando se mide
-  [initCookies, initTema, initNav, initSelects, initBuscadorHero, initListados, initSeleccion, initMedicion, initModales, initForms,
+  [initCookies, initTema, initNav, initSelects, initBuscadorHero, initListados, initIndice, initSeleccion, initMedicion, initModales, initForms,
     initRegistro, initCarruseles, initCopiar, initBarraMovil, initFichaNav, initAsistente, initComparador, initCalculadora, initBuscar]
     .forEach(function (fn) { try { fn(); } catch (err) { if (window.console) console.error(fn.name, err); } });
 })();

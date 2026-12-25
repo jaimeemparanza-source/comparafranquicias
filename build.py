@@ -64,6 +64,9 @@ def main() -> int:
     escribir(salida / "assets" / "img" / "pictos.svg", sprite)
     S.url_pictos = f"{S.url('/assets/img/pictos.svg')}?v={hashlib.sha1(sprite.encode()).hexdigest()[:10]}"
     S.og = imagenes.imagenes_publicaciones(S, salida / "og")
+    marcas = paginas.json_franquicias(S)
+    escribir(salida / "datos" / "franquicias.json", marcas)
+    S.url_marcas = f"{S.url('/datos/franquicias.json')}?v={hashlib.sha1(marcas.encode()).hexdigest()[:10]}"
 
     lista = paginas.todas(S)
     for pg in lista:
@@ -75,7 +78,6 @@ def main() -> int:
     escribir(salida / "rss.xml", seo.rss(S, S.publicadas, S.contenidos))
     escribir(salida / "manifest.webmanifest", seo.manifest(S))
     escribir(salida / "llms.txt", seo.llms(S))
-    escribir(salida / "datos" / "franquicias.json", paginas.json_franquicias(S))
     escribir(salida / "datos" / "buscador.json", paginas.json_buscador(S))
     clave = S.cfg.get("publicacion", {}).get("indexnow_clave", "")
     if clave:

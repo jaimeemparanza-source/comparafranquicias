@@ -658,6 +658,24 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .listado-conteo { margin: 0; color: var(--texto-2); }
 .listado-conteo strong { color: var(--titulos); font-size: 1.1rem; }
 .activos { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+/* Listados largos: la página trae las primeras tarjetas y app.js añade el resto al bajar o al filtrar */
+.listado--cargando [data-rejilla] { opacity: 0.45; pointer-events: none; }
+.listado-mas { display: grid; justify-items: center; gap: 0.75rem; margin-top: 1.75rem; text-align: center; }
+.listado-mas[hidden] { display: none; }
+.listado-mas p { margin: 0; font-size: 0.9rem; color: var(--texto-2); }
+.listado-mas .btn { min-width: min(280px, 100%); }
+/* Índice alfabético: enlaces a todas las marcas del listado, también sin JavaScript */
+.az { margin-top: 2rem; border: 1px solid var(--borde); border-radius: var(--radio-lg); background: var(--superficie); scroll-margin-top: 90px; }
+.az > summary { display: flex; align-items: center; gap: 0.6rem; padding: 1rem 1.15rem; font: 700 1.02rem/1.35 var(--fuente-titulos); color: var(--titulos); cursor: pointer; list-style: none; }
+.az > summary::-webkit-details-marker { display: none; }
+.az > summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin: -0.25rem 0.25rem 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.az[open] > summary::after { margin-top: 0.25rem; transform: rotate(-135deg); }
+.az > summary:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: var(--radio-lg); }
+.az-n { padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--superficie-2); color: var(--texto-2); font: 600 0.8rem/1.5 var(--fuente); }
+.az-cuerpo { padding: 0 1.15rem 1.25rem; }
+.az-letra { margin: 1.1rem 0 0.35rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--borde); font-size: 1rem; }
+.az-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 1rem; margin: 0; padding: 0; list-style: none; }
+.az-lista a { display: block; padding: 0.35rem 0; font-size: 0.92rem; overflow-wrap: anywhere; }
 .activo-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.4rem 0.25rem 0.7rem; border-radius: 999px; border: 1px solid var(--azul-200); background: var(--azul-50); color: var(--enlace); font: 600 0.8rem/1.3 var(--fuente); cursor: pointer; }
 .activo-chip:hover { border-color: var(--senal); }
 .activo-chip .ico { width: 0.9rem; height: 0.9rem; }

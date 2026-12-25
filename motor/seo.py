@@ -59,11 +59,12 @@ def migas(S, items) -> dict:
                                 for i, (n, r) in enumerate(items, 1)]}
 
 
-def lista(S, nombre, franquicias) -> dict:
+def lista(S, nombre, franquicias, vistas=None) -> dict:
+    """Lista de marcas. vistas: las que van pintadas en la página, si no son todas."""
     return {"@context": "https://schema.org", "@type": "ItemList", "name": nombre,
             "numberOfItems": len(franquicias),
             "itemListElement": [{"@type": "ListItem", "position": i, "url": S.absoluta(f["_url"]), "name": f["nombre"]}
-                                for i, f in enumerate(franquicias, 1)]}
+                                for i, f in enumerate(vistas or franquicias, 1)]}
 
 
 def coleccion(S, nombre, ruta, descripcion, items) -> dict:

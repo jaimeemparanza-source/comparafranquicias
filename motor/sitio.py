@@ -327,11 +327,13 @@ class Sitio:
                 extras.append("sin royalty")
             if f["_internacional"]:
                 extras.append("internacional")
-            f["_texto"] = normalizar(" ".join([f["nombre"], f["subsector"], s["nombre"], s["corto"], f["lema"],
-                                               SINONIMOS.get(s["id"], ""), sinonimos_sub(f["subsector"]), " ".join(extras)]))
+            f["_claves"] = " ".join(x for x in (SINONIMOS.get(s["id"], ""), sinonimos_sub(f["subsector"]), *extras) if x)
+            f["_texto"] = normalizar(" ".join([f["nombre"], f["subsector"], s["nombre"], s["corto"], f["lema"], f["_claves"]]))
         self.franquicia = {f["slug"]: f for f in self.franquicias}
         # Orden por defecto del directorio: primero las marcas que publican más datos
         self.franquicias.sort(key=lambda x: (-x["_completo"], normalizar(x["nombre"])))
+        for i, f in enumerate(self.franquicias):
+            f["_orden"] = i
         fechas = [f["_consultado"] for f in self.franquicias if f["_consultado"]]
         self.consulta = max(fechas) if fechas else None
         self.consulta_min = min(fechas) if fechas else None

@@ -122,7 +122,32 @@ def buscador(S, pref) -> str:
 </form>'''
 
 
-def listado(S, lista, *, pref="ls", sector_fijo=None) -> str:
+# Tarjetas que un listado largo lleva ya en la página. Las demás las pinta app.js con /datos/franquicias.json al
+# bajar o al filtrar: con todas dentro, el directorio y las 52 provincias pesarían varios megas cada una.
+EN_PAGINA = 24
+
+
+def en_pagina(lista) -> list:
+    """Marcas que van pintadas en la página: todas si son pocas; si no, las primeras."""
+    return lista if len(lista) <= EN_PAGINA + 6 else lista[:EN_PAGINA]
+
+
+def indice_marcas(S, lista, titulo: str, *, letras: bool = False) -> str:
+    """Enlaces a todas las marcas de un listado largo, por orden alfabético: sirven sin JavaScript y a los buscadores."""
+    grupos = {}
+    for f in sorted(lista, key=lambda x: normalizar(x["nombre"])):
+        inicial = normalizar(f["nombre"])[:1].upper()
+        grupos.setdefault((inicial if inicial.isalpha() else "0-9") if letras else "", []).append(
+            f'<li><a href="{S.url(f["_url"])}">{esc(f["nombre"])}</a></li>')
+    bloques = "".join((f'<h3 class="az-letra">{k}</h3>' if k else "") + f'<ul class="az-lista">{"".join(v)}</ul>'
+                      for k, v in grupos.items())
+    return (f'<details class="az" id="de-la-a-a-la-z"><summary>{titulo} <span class="az-n">{miles(len(lista))}</span></summary>'
+            f'<div class="az-cuerpo">{bloques}</div></details>')
+
+
+def listado(S, lista, *, pref="ls", sector_fijo=None, regla="", indice="", letras=False) -> str:
+    """Listado con filtros. regla dice a app.js qué marcas son («todas», «sector:id» o «provincia:id»); si no se
+    da, la página lleva la lista de sus slugs. indice es el título del índice alfabético de los listados largos."""
     if sector_fijo:
         campo_sector = f'<input type="hidden" name="sector" value="{sector_fijo["id"]}">'
         subs = "".join(f'<option value="{x["slug"]}">{esc(x["nombre"])}</option>' for x in sector_fijo["subs"]
@@ -146,7 +171,14 @@ def listado(S, lista, *, pref="ls", sector_fijo=None) -> str:
     casillas_html = (f'<fieldset class="filtro filtro--casillas"><legend>Condiciones</legend><div class="chips-check">{casillas}</div></fieldset>'
                      if casillas else "")
     n = len(lista)
-    return f'''<div class="listado" data-listado>
+    vistas = en_pagina(lista)
+    resto = attrs = ""
+    if len(vistas) < n:
+        attrs = f' data-total="{n}" data-lista="{regla or " ".join(f["slug"] for f in lista)}"'
+        resto = (f'<div class="listado-mas" data-mas hidden><p data-mas-texto>Ves {len(vistas)} de {miles(n)} franquicias</p>'
+                 '<button class="btn btn-linea" type="button" data-mas-boton>Ver más franquicias</button></div>'
+                 + (indice_marcas(S, lista, indice, letras=letras) if indice else ""))
+    return f'''<div class="listado" data-listado{attrs}>
   <h2 class="sr">Listado de franquicias</h2>
   <form class="filtros" data-filtros aria-label="Buscar y filtrar franquicias">
     <div class="filtros-fila">
@@ -162,9 +194,10 @@ def listado(S, lista, *, pref="ls", sector_fijo=None) -> str:
       {casillas_html}
     </div>
   </form>
-  <div class="listado-barra"><p class="listado-conteo" data-conteo aria-live="polite"><strong>{n}</strong> {'franquicia' if n == 1 else 'franquicias'}</p><ul class="activos" data-activos aria-label="Filtros activos" hidden></ul><button class="btn-texto" type="button" data-limpiar hidden>Quitar filtros</button></div>
-  <div class="rejilla rejilla--tarjetas" data-rejilla>{"".join(ui.tarjeta(S, f) for f in lista)}</div>
+  <div class="listado-barra"><p class="listado-conteo" data-conteo aria-live="polite"><strong>{miles(n)}</strong> {'franquicia' if n == 1 else 'franquicias'}</p><ul class="activos" data-activos aria-label="Filtros activos" hidden></ul><button class="btn-texto" type="button" data-limpiar hidden>Quitar filtros</button></div>
+  <div class="rejilla rejilla--tarjetas" data-rejilla>{"".join(ui.tarjeta(S, f) for f in vistas)}</div>
   <div class="vacio" data-vacio hidden><p class="vacio-t">Ninguna franquicia cumple todos los filtros</p><p>Prueba con otra palabra u otro rango de inversión, o quita algún filtro. Si no sabes por dónde empezar, el asistente te propone marcas según tu inversión y tu zona.</p><div class="vacio-acciones"><button class="btn btn-marca btn-sm" type="button" data-limpiar>Quitar filtros</button><a class="btn btn-linea btn-sm" href="{S.url('/asistente/')}">Probar el asistente</a></div></div>
+  {resto}
 </div>'''
 
 
@@ -395,12 +428,12 @@ def directorio(S):
     tiles = "".join(ui.tile_sector(S, s, detalle=True) for s in S.sectores_activos)
     cuerpo = (ui.cabecera_pagina(S, titulo="Todas las franquicias", eyebrow="Directorio", ruta_migas=m,
                                  intro=f"{len(S.franquicias)} marcas investigadas una a una, con su inversión, su canon, su royalty y sus requisitos. Busca por marca o actividad, filtra por sector, inversión o condiciones y pulsa «Comparar» en las que te interesen.")
-              + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, S.franquicias, pref="dir")}</div></section>'
+              + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, S.franquicias, pref="dir", regla="todas", indice="Todas las marcas, de la A a la Z", letras=True)}</div></section>'
               + f'<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Explora por sector", "", ("Todos los sectores", S.url("/sectores/")))}<div class="rejilla-sectores">{tiles}</div></div></section>')
     html = _doc(S, ruta=ruta, titulo="Directorio de franquicias en España",
                 descripcion=f"Directorio con {len(S.franquicias)} franquicias en España: inversión, canon, royalty y requisitos de cada marca, con datos de investigación propia.",
                 cuerpo=cuerpo, datos_pagina={"tipo": "listado"},
-                jsonld=[seo.migas(S, m), seo.lista(S, "Directorio de franquicias", S.franquicias)])
+                jsonld=[seo.migas(S, m), seo.lista(S, "Directorio de franquicias", S.franquicias, en_pagina(S.franquicias))])
     return _pg(S, ruta, html)
 
 
@@ -424,7 +457,8 @@ def sector_pagina(S, s):
         chips = "".join(f'<li><button class="chip" type="button" data-chip-sub="{x["slug"]}" aria-pressed="false">{esc(x["nombre"])} <span>{conteo[x["slug"]]}</span></button></li>'
                         for x in s["subs"] if x["slug"] in conteo)
         chips_html = f'<ul class="chips chips--filtro" aria-label="Subsectores">{chips}</ul>' if len(conteo) > 1 else ""
-        bloque = chips_html + listado(S, marcas, pref="sec-l", sector_fijo=s)
+        bloque = chips_html + listado(S, marcas, pref="sec-l", sector_fijo=s, regla=f"sector:{s['id']}",
+                                      indice=f"Todas las marcas de {esc(s['corto'].lower())}, por orden alfabético")
     else:
         bloque = (f'<div class="vacio vacio--visible"><p class="vacio-t">Aún no hay marcas de {esc(s["corto"].lower())} en el directorio</p>'
                   '<p>Las incorporaremos cuando encontremos marcas del sector que publiquen sus condiciones. Mientras tanto, mira los sectores que ya tienen marcas. Si eres franquiciador de este sector, puedes registrar tu marca.</p>'
@@ -453,7 +487,7 @@ def sector_pagina(S, s):
                 + ". Compara su inversión, su canon y su royalty.")
     else:
         desc = f"{titulo}: claves del sector y cómo elegir marca. Aún no hay marcas de este sector en el directorio."
-    jsonld = [seo.migas(S, m)] + ([seo.lista(S, titulo, marcas)] if n else [])
+    jsonld = [seo.migas(S, m)] + ([seo.lista(S, titulo, marcas, en_pagina(marcas))] if n else [])
     # Un sector sin marcas es una página casi vacía: se puede visitar, pero no se indexa
     html = _doc(S, ruta=ruta, titulo=titulo, descripcion=desc, cuerpo=cuerpo, jsonld=jsonld, noindex=not n,
                 datos_pagina={"tipo": "sector", "sector": s["id"]})
@@ -501,11 +535,11 @@ def coleccion_pagina(S, c):
     extra = f'<details class="criterio"><summary>Cómo hacemos esta lista</summary><p>{esc(c["criterio"])}</p></details>'
     otras = "".join(f'<li><a class="chip" href="{S.url(x["ruta"])}">{x["titulo"]}</a></li>' for x in COLECCIONES if x["id"] != c["id"])
     cuerpo = (ui.cabecera_pagina(S, titulo=c["h1"], eyebrow="Dónde invertir", intro=esc(c["intro"]), ruta_migas=m, extra=extra)
-              + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="col")}</div></section>'
+              + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="col", indice="Todas las marcas de esta lista, por orden alfabético")}</div></section>'
               + f'<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Otras listas")}<ul class="chips chips--enlaces">{otras}</ul></div></section>')
     html = _doc(S, ruta=c["ruta"], titulo=c["h1"],
                 descripcion=f"{c['intro']} {len(lista)} marcas en el directorio.",
-                cuerpo=cuerpo, datos_pagina={"tipo": "listado"}, jsonld=[seo.migas(S, m), seo.lista(S, c["h1"], lista)])
+                cuerpo=cuerpo, datos_pagina={"tipo": "listado"}, jsonld=[seo.migas(S, m), seo.lista(S, c["h1"], lista, en_pagina(lista))])
     return _pg(S, c["ruta"], html)
 
 
@@ -518,10 +552,10 @@ def inversion_pagina(S, r):
     intro = (f"{len(lista)} franquicias cuya inversión inicial está en este rango, ordenadas de menor a mayor. "
              "Las marcas sin datos de inversión no aparecen. Recuerda sumar el alquiler, las fianzas y un colchón de tesorería para los primeros meses.")
     cuerpo = (ui.cabecera_pagina(S, titulo=titulo, eyebrow="Por inversión", intro=intro, ruta_migas=m)
-              + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="inv")}</div></section>'
+              + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="inv", indice="Todas las marcas de este rango, por orden alfabético")}</div></section>'
               + f'<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Otros rangos de inversión")}<ul class="chips chips--enlaces">{otras}</ul></div></section>')
     html = _doc(S, ruta=ruta, titulo=titulo, descripcion=f"{titulo}: {len(lista)} marcas con su inversión, su canon y su royalty.",
-                cuerpo=cuerpo, datos_pagina={"tipo": "listado"}, jsonld=[seo.migas(S, m), seo.lista(S, titulo, lista)])
+                cuerpo=cuerpo, datos_pagina={"tipo": "listado"}, jsonld=[seo.migas(S, m), seo.lista(S, titulo, lista, en_pagina(lista))])
     return _pg(S, ruta, html)
 
 
@@ -572,7 +606,7 @@ def provincia_pagina(S, p):
         titulo=f"¿Buscas franquicia en {esc(p['nombre'])}?",
         texto=f"{_consultora(S)} te ayuda a analizar las marcas que encajan con tu capital y a valorar tu zona antes de firmar.")
     cuerpo = f'''{ui.cabecera_pagina(S, titulo=titulo, eyebrow=esc(p["comunidad"]), intro=esc(intro), ruta_migas=m, extra=extra)}
-<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="prov")}</div></section>
+<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="prov", regla=f"provincia:{p['id']}")}<p class="nota mt">¿Buscas una marca concreta? Están todas en el <a href="{S.url("/franquicias/#de-la-a-a-la-z")}">índice de la A a la Z</a>.</p></div></section>
 <section class="seccion seccion--alt"><div class="contenedor dos-col dos-col--lead">
   <div><figure class="mapa-caja mapa-caja--mini">{ui.mapa(S, modo="provincia", marcada=p["id"], etiqueta="Ubicación de " + p["nombre"])}</figure>
   <h2>Otras provincias {"de " + esc(p["comunidad"]) if vecinas else "cercanas"}</h2><ul class="chips chips--enlaces">{otras_html}</ul></div>
@@ -581,7 +615,7 @@ def provincia_pagina(S, p):
     html = _doc(S, ruta=ruta, titulo=titulo,
                 descripcion=f"{titulo}: {len(lista)} marcas que no excluyen la provincia. Compara su inversión, su canon y su royalty.",
                 cuerpo=cuerpo, datos_pagina={"tipo": "provincia", "provincia": p["id"]},
-                jsonld=[seo.migas(S, m), seo.lista(S, titulo, lista)])
+                jsonld=[seo.migas(S, m), seo.lista(S, titulo, lista, en_pagina(lista))])
     return _pg(S, ruta, html)
 
 
@@ -1273,7 +1307,6 @@ def asistente_pagina(S):
                    ("sin_canon", "Pagar poco por entrar"), ("consolidada", "Una marca consolidada"),
                    ("sin_local", "Empezar sin local")]
     prio = "".join(f'<option value="{k}">{t}</option>' for k, t in prioridades)
-    tarjetas = "".join(ui.tarjeta(S, f) for f in S.franquicias)
     cuerpo = f'''{ui.cabecera_pagina(S, titulo="Asistente para elegir franquicia", eyebrow="Herramientas", ruta_migas=m,
                                   intro="Responde a cinco preguntas y verás al momento las marcas del directorio que mejor encajan, con el porcentaje de encaje y los motivos. Solo puntúan los datos que tenemos de cada marca.")}
 <section class="seccion"><div class="contenedor asistente" data-asistente>
@@ -1294,7 +1327,6 @@ def asistente_pagina(S):
     </div>
     <noscript><p class="nota">El asistente necesita JavaScript. Mientras tanto, puedes filtrar el <a href="{S.url('/franquicias/')}">directorio completo</a>.</p></noscript>
   </div>
-  <template id="tpl-tarjetas">{tarjetas}</template>
 </div></section>'''
     html = _doc(S, ruta=ruta, titulo="Asistente para elegir franquicia",
                 descripcion="Responde a cinco preguntas y descubre qué franquicias encajan con tu inversión, tu provincia y tu perfil, con los motivos de cada recomendación.",
@@ -1600,6 +1632,10 @@ def json_franquicias(S) -> str:
             "sinLocal": f["_sin_local"], "completo": f["_completo"],
             "consultado": fecha_larga(f["_consultado"]) if f["_consultado"] else "",
             "alta": f["_alta"].isoformat() if f["_alta"] else "",
+            # Para pintar su tarjeta y filtrar los listados (app.js: htmlTarjeta y datosFiltro)
+            "lema": f["lema"], "canonCorto": f["_canon_corto"] or "", "royaltyCorto": f["_royalty_corto"] or "",
+            "inter": f["_internacional"], "revisado": fecha_corta(f["_consultado"]) if f["_consultado"] else "",
+            "orden": f["_orden"], "claves": f["_claves"],
         })
     return json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
 
