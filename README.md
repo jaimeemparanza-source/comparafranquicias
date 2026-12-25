@@ -70,7 +70,7 @@ Dentro del texto se pueden insertar listas calculadas con los datos del director
 `datos/franquicias.json` tiene una entrada por marca. Reglas:
 
 - Cada dato sale de la web oficial de la marca, con la URL en `fuentes` y la fecha en `consultado`. Se escribe con palabras propias.
-- La web no muestra las fuentes ni dice de dónde salen los datos: los presenta como investigación propia, con la fecha de la última revisión (`consultado`). Así lo decidió el titular el 23 de diciembre de 2026. `fuentes` se guarda solo para poder revisar los datos.
+- La web no muestra las fuentes ni dice de dónde salen los datos, tampoco en los datos estructurados que leen los buscadores: los presenta como investigación propia, con la fecha de la última revisión (`consultado`). Así lo decidió el titular el 23 de diciembre de 2026. `fuentes` se guarda solo para poder revisar los datos.
 - En los textos de las fichas no se escribe «según su web», «su página» ni «no publica»: se usa «no tenemos el dato» o «hemos encontrado». Las afirmaciones de la marca sobre ventas, márgenes, plazos o tamaño de red mantienen «según la marca», para no presentarlas como datos propios.
 - Si la marca no publica un dato, se deja en `null` y la web muestra «Sin datos». Nunca se estima ni se completa con otras fuentes.
 - `alta` es la fecha en que la marca entró en el directorio.

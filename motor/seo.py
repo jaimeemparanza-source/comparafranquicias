@@ -90,9 +90,8 @@ def servicio_asesoria(S, ruta, titulo, descripcion) -> dict:
 
 
 def ficha(S, f) -> dict:
+    # Sin la web de la marca, por decisión del titular (README, «Datos de las marcas»)
     marca = {"@type": "Organization", "name": f["nombre"]}
-    if f.get("web"):
-        marca["url"] = f["web"]
     if f.get("_logo"):
         marca["logo"] = f["_logo"]["abs"]
     if f.get("fundacion"):
