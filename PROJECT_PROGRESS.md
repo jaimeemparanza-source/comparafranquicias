@@ -21,17 +21,18 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 - **100 marcas nuevas, publicadas el 24 de diciembre de 2026** con autorización del titular (commit `d62125a`), investigadas con el mismo método que las 91 anteriores y repartidas por todos los sectores.
 - **Otras 100 marcas nuevas, publicadas el 24 de diciembre de 2026** con autorización del titular (commit `757d9e6`): el directorio pasa de 191 a 291 marcas, con el mismo método de investigación.
 - **Tercer lote de 100 marcas, publicado el 25 de diciembre de 2026** con autorización del titular (commit `a6f9340`): el directorio pasa de 291 a 391 marcas y las 100 entran con su logotipo oficial. 58 tienen algún dato económico (37, la inversión) y 42 no tienen ninguno: salen con «Sin datos» y un aviso que recomienda pedirlo a la marca. Con ellas se publicaron otros cambios: el comparador y los rankings ya no ordenan por porcentaje a una marca que además cobra una cuota fija (Cuidabi), la calculadora carga las dos cuotas, los títulos dicen «inversión de unos 190.000 €» y el buscador entiende «guardería», «proteínas», «asistenta» o «bicicleta eléctrica». La versión anterior es el commit `b7c3519`.
-- **Logotipos oficiales, a petición del titular:** 389 de las 391 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
-- **Construcción:** 546 páginas en unos 10 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
+- **Cuarto lote, de 300 marcas, en la rama `cuarto-lote-300-marcas`** (25 de diciembre de 2026, pendiente de autorización para publicar): el directorio pasa de 391 a 691 marcas y las 300 entran con su logotipo oficial. 93 tienen algún dato económico (60, la inversión) y 207 no tienen ninguno: salen con «Sin datos» y un aviso que recomienda pedirlo a la marca. Diez redes no muestran actividad reciente y su aviso pide confirmar que siguen abriendo. Con ellas van otros cambios: el navegador solo maqueta las tarjetas que están a la vista, 19 subsectores nuevos con sus sinónimos en el buscador, 17 fichas antiguas dejan de decir de dónde salía un dato, Asasur indica que también se llama Asacook y el botón de ejemplo del comparador ya no se sale de la pantalla en móvil. La versión anterior es el commit `c0eb158`.
+- **Logotipos oficiales, a petición del titular:** 689 de las 691 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
+- **Construcción:** 846 páginas en unos 10 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
 
 | Auditoría | Resultado |
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
-| Datos | 391 marcas: 163 con inversión conocida; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
-| Enlaces internos | 546 páginas, 0 enlaces rotos, 0 restos de plantilla (25 de diciembre, con las 300 marcas nuevas) |
-| SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 17 títulos de más de 70 caracteres: 13 de artículos y las fichas de Viajes Eroski, Alquicoche, Escuela Infantil Trastes y La Ventana Natural, que se dejan así |
+| Datos | 691 marcas: 223 con inversión conocida y 347 sin ningún dato económico; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
+| Enlaces internos | 846 páginas, 0 enlaces rotos, 0 restos de plantilla (25 de diciembre, con el cuarto lote) |
+| SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 20 títulos de más de 70 caracteres: 13 de artículos y las fichas de Viajes Eroski, Alquicoche, Escuela Infantil Trastes, La Ventana Natural, La Boutique Trattoria Viajera, Ramen San y Perfect Visions, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
 | Analítica | GA4 con consentimiento (desde el 21 de diciembre) más los eventos de uso del rediseño, sin datos personales ([docs/analitica.md](docs/analitica.md)) |
 | Honestidad del contenido | Se quitaron promesas que la web no cumple: captación de candidatos, newsletter, llamadas y reuniones agendadas |
@@ -63,8 +64,8 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `motor/pictos.py` | Nuevo: 65 pictogramas propios, color por sector, tono por marca y el sprite del comparador. Pictograma para las actividades de las marcas nuevas. `logo()` y `marca()` pintan el logotipo oficial y, si falta, el emblema |
 | `datos/logos.json`, `estaticos/logos/` | Nuevos: el logotipo de cada marca, con la URL de la que se tomó y la fecha |
 | `motor/base.py` | `euros()` y `porcentaje()` con espacio de no separación; `unir_unidades()` |
-| `datos/franquicias.json` | Campo `alta`. 200 marcas nuevas el 24 de diciembre y 100 más el 25 |
-| `datos/sectores.json` | Subsectores nuevos para las marcas nuevas (barberías, autoescuelas, pilates, kebabs…); el 25 de diciembre, 12 más (empanadas, movilidad eléctrica, ferreterías, servicio doméstico…) |
+| `datos/franquicias.json` | Campo `alta`. 200 marcas nuevas el 24 de diciembre y 400 más el 25 |
+| `datos/sectores.json` | Subsectores nuevos para las marcas nuevas (barberías, autoescuelas, pilates, kebabs…); el 25 de diciembre, 12 más (empanadas, movilidad eléctrica, ferreterías, servicio doméstico…) y otros 19 con el cuarto lote (pádel, escape rooms, gasolineras, psicología, floristerías…) |
 | `datos/servicios.json` | Planes para franquiciadores sin promesas que la web no cumple |
 | `datos/faqs.json` | «Te escribiremos» en lugar de «te llamaremos» |
 | `contenido/paginas/politica-de-privacidad.md` | Sin newsletter ni formularios que ya no existen; explica la derivación a IA Franquicias y lo que se guarda en el navegador |
@@ -96,7 +97,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - Al aceptar salen en orden los eventos guardados: `view_franchise`, `cf_seleccion_anadir`, `franchise_interest` y `click_advisory`, uno por doble clic.
   - Al rechazar se descartan.
   - Al retirar el consentimiento se borran las cookies `_ga*` y se recarga la página.
-- **Enlaces a IA Franquicias:** unos 25.000 enlaces, todos en otra pestaña. El de cada ficha es idéntico al que estaba publicado. En el comparador y en la página de asesoramiento, el enlace lleva las marcas elegidas.
+- **Enlaces a IA Franquicias:** unos 44.000 enlaces, todos en otra pestaña. El de cada ficha es idéntico al que estaba publicado. En el comparador y en la página de asesoramiento, el enlace lleva las marcas elegidas.
 - **Buscadores:** lo escrito pasa a la URL al dejar de escribir y nunca si parece un email o un teléfono.
 
 ### Implementado, sin prueba completa
@@ -110,7 +111,8 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 - **Rendimiento:**
   - sin librerías, pero CSS (98 KB) y JS (75 KB) sin minificar;
-  - el directorio pesa 324 KB de HTML sin comprimir (GitHub Pages lo sirve comprimido);
+  - con 691 marcas, el directorio y cada página de provincia pesan 2,3 MB de HTML, unos 200 KB comprimidos, que es como los sirve GitHub Pages;
+  - `content-visibility` en las tarjetas de los listados: reordenar las 691 baja de unos 225 a 17 ms en un ordenador. No se ha medido en un móvil real;
   - no se ha medido con Lighthouse.
 - **Accesibilidad:** revisión automática y de teclado. Falta una prueba con lector de pantalla.
 

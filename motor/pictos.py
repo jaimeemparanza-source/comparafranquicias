@@ -163,6 +163,9 @@ ACTIVIDAD = {
     "mantenimiento de edificios": "edificio", "marketing olfativo": "perfume", "proteccion de datos": "maletin",
     "fruterias": "manzana", "limpieza": "burbujas", "fotovoltaica": "rayo", "audiologia": "cruz", "herbolarios": "hoja",
     "yoga": "pulso", "articulos de fiesta": "globos", "alquiler de trasteros": "paquete",
+    "coctelerias": "cerveza", "masajes y bienestar": "corazon", "padel": "trofeo", "articulos deportivos": "trofeo",
+    "floristerias": "hoja", "psicologia": "corazon", "terapia infantil": "osito", "bodas y eventos": "globos",
+    "librerias": "libro", "movilidad electrica": "rayo", "mercancia paletizada": "furgoneta",
 }
 
 CATEGORIA = {"noticias": "periodico", "entrevistas": "microfono", "reportajes": "grafica", "historias": "comillas",
