@@ -133,6 +133,15 @@ SINONIMOS_SUB = {
     "cuidado de mayores": "mayores ayuda a domicilio dependencia",
     "tiendas multioperador": "moviles",
     "tes e infusiones": "infusiones",
+    "movilidad electrica": "patinetes bicicletas scooters electricos",
+    "escuelas infantiles": "guarderia guarderias",
+    "nutricion deportiva": "proteinas suplementos deportivos",
+    "servicio domestico": "asistenta empleada de hogar limpieza del hogar",
+    "asadores de pollos": "pollo asado comida para llevar",
+    "ferreterias": "herramientas",
+    "bricolaje": "ferreteria herramientas",
+    "recambios y repuestos": "piezas electrodomesticos",
+    "fotografia": "fotos revelado",
 }
 
 
@@ -261,7 +270,9 @@ class Sitio:
             f["_inv_txt"] = f["inversion_txt"] or (f"Desde {euros(inv)}" if inv else None)
             f["_sin_royalty"] = normalizar(f["royalty"] or "").startswith("no hay")
             f["_sin_publicidad"] = normalizar(f["publicidad"] or "").startswith("no hay")
-            f["_royalty_num"] = 0 if f["_sin_royalty"] else f.get("royalty_pct")
+            # Si además del porcentaje hay una cuota fija, el porcentaje solo no vale para comparar ni para ordenar
+            mixto = f.get("royalty_pct") is not None and f.get("royalty_fijo")
+            f["_royalty_num"] = 0 if f["_sin_royalty"] else None if mixto else f.get("royalty_pct")
             if f.get("royalty_corto"):
                 f["_royalty_corto"] = f["royalty_corto"]
             elif f["_royalty_num"] is not None:

@@ -1144,7 +1144,7 @@
         if (!f) { calcular(); return; }
         var faltan = [];
         if (f.inversion !== null) fijar("inversion", f.inversion); else faltan.push("la inversión");
-        if (f.royaltyPct !== null && f.royaltyPct !== undefined) { fijar("royalty_pct", f.royaltyPct); fijar("royalty_fijo", 0); }
+        if (f.royaltyPct !== null && f.royaltyPct !== undefined) { fijar("royalty_pct", f.royaltyPct); fijar("royalty_fijo", f.royaltyFijo || 0); }
         else if (f.royaltyFijo) { fijar("royalty_fijo", f.royaltyFijo); fijar("royalty_pct", 0); }
         else if (f.sinRoyalty) { fijar("royalty_pct", 0); fijar("royalty_fijo", 0); }
         else faltan.push("el importe del royalty");

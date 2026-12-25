@@ -65,6 +65,12 @@ def minuscula(texto: str) -> str:
     return texto[0].lower() + texto[1:]
 
 
+def frase_inversion(texto: str) -> str:
+    """«inversión» seguida del importe, con la preposición que le corresponde: «inversión de unos 190.000 €»."""
+    importe = minuscula(texto)
+    return f"inversión {'de ' if re.match(r'(unos|unas|menos de|más de) ', importe) else ''}{importe}"
+
+
 def euros(n) -> str:
     return f"{miles(n)}\u00a0€"
 

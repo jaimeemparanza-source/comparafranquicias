@@ -7,7 +7,7 @@ import re
 from urllib.parse import quote
 
 from . import pictos, seo, ui
-from .base import DIAS, esc, euros, fecha_corta, fecha_larga, miles, minuscula, normalizar, porcentaje, tiempo_lectura
+from .base import DIAS, esc, euros, fecha_corta, fecha_larga, frase_inversion, miles, minuscula, normalizar, porcentaje, tiempo_lectura
 from .md import markdown
 from .sitio import CATEGORIAS, COLECCIONES, PASOS_UNIRSE, PERFILES, RANGOS, SINONIMOS, sinonimos_sub
 from .ui import dato, icono
@@ -944,10 +944,12 @@ def ficha_pagina(S, f):
 
     detalles = []
     if f["_inv_txt"]:
-        detalles.append(f"inversión {minuscula(f['_inv_txt'])}")
+        detalles.append(frase_inversion(f["_inv_txt"]))
     if f["canon_entrada"] == 0:
         detalles.append("sin canon de entrada")
-    elif f["_canon_corto"]:
+    elif f["_canon_corto"] == "Sí":
+        detalles.append("con canon de entrada")
+    elif f["_canon_corto"] and not (f["_canon_corto"] == "Incluido" and "canon" in (f["_inv_txt"] or "")):
         detalles.append(f"canon {minuscula(f['_canon_corto'])}")
     if f["_sin_royalty"]:
         detalles.append("sin royalty")
@@ -964,7 +966,7 @@ def ficha_pagina(S, f):
         # Textos como «Sin inversión en local…»: no se antepone otra vez la palabra
         titulo_seo = f"Franquicia {f['nombre']}: {minuscula(f['_inv_txt'])}"
     else:
-        titulo_seo = f"Franquicia {f['nombre']}: inversión {minuscula(f['_inv_txt'])}"
+        titulo_seo = f"Franquicia {f['nombre']}: {frase_inversion(f['_inv_txt'])}"
         # Si no cabe, primero se quitan las aclaraciones entre paréntesis y después lo que sigue a la primera coma.
         # No se acorta si no hay cifras («Sin desembolso inicial (modalidad digital)» diría otra cosa) ni si el texto
         # avisa de un coste que no entra en la cifra: sin ese aviso, la inversión parecería menor.
@@ -972,7 +974,7 @@ def ficha_pagina(S, f):
             breve = re.sub(r"\s*\([^)]*\)", "", f["_inv_txt"])
             for corto in (breve, breve.split(", ")[0]):
                 if len(titulo_seo) > 70:
-                    titulo_seo = f"Franquicia {f['nombre']}: inversión {minuscula(corto)}"
+                    titulo_seo = f"Franquicia {f['nombre']}: {frase_inversion(corto)}"
     # El nombre del portal solo se añade si el título sigue cabiendo en los resultados de búsqueda
     if len(titulo_seo) + len(S.nombre) + 3 <= 65:
         titulo_seo += f" | {S.nombre}"
@@ -1605,7 +1607,7 @@ def json_franquicias(S) -> str:
 def json_buscador(S) -> str:
     items = []
     for f in S.franquicias:
-        inversion = f"inversión {minuscula(f['_inv_txt'])}" if f["_inv_txt"] else "sin datos de inversión"
+        inversion = frase_inversion(f["_inv_txt"]) if f["_inv_txt"] else "sin datos de inversión"
         items.append({"t": "Franquicia", "n": f["nombre"], "u": S.url(f["_url"]),
                       "d": f"{f['subsector']} · {inversion}",
                       "k": f"{f['_sector']['nombre']} {f['lema']} {SINONIMOS.get(f['sector'], '')} {sinonimos_sub(f['subsector'])}"})
