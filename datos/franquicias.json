@@ -1230,7 +1230,7 @@
     "pais": "España",
     "empresa": null,
     "zonas": null,
-    "aviso": "En 2022 la marca indicaba una cuota del 15 % de la facturación a partir del segundo año; no tenemos las cuotas actuales.",
+    "aviso": "El último dato de cuota que tenemos es de 2022, un 15 % de la facturación a partir del segundo año: pide a la marca las cuotas actuales.",
     "contacto": {
       "email": "expansion@redpiso.es",
       "telefono": "919 600 650"
@@ -7697,7 +7697,7 @@
     "red_txt": "Más de 100 centros montados",
     "fundacion": 1992,
     "internacional": true,
-    "aviso": "No tenemos la inversión ni las condiciones: pide el dossier antes de decidir.",
+    "aviso": "No tenemos la inversión ni las condiciones: pídelas a la marca antes de decidir.",
     "web": "https://greenwash.es/es/inicio/",
     "fuentes": [
       "https://greenwash.es/es/inicio/"
@@ -13266,10 +13266,10 @@
       "autoempleo"
     ],
     "inversion": 1990,
-    "inversion_txt": "Desde 1.990 €; el proyecto a medida, desde 5.990 €",
+    "inversion_txt": "Desde 1.990 € (a medida, desde 5.990 €)",
     "sin_local": true,
     "pais": "España",
-    "aviso": "No tenemos las condiciones de compra del producto: pídelas a la marca antes de decidir.",
+    "aviso": "Confirma el precio de cada versión y las condiciones de compra del producto antes de decidir.",
     "web": "https://donbubble.com/",
     "fuentes": [
       "https://donbubble.com/"
@@ -13370,9 +13370,9 @@
       "autoempleo",
       "inversor"
     ],
-    "inversion": 25000,
-    "inversion_txt": "Desde 25.000 €; en total, unos 45.000 € con canon, mobiliario y equipamiento",
-    "inversion_nota": "La marca recomienda reservar 10.000 € más para imprevistos.",
+    "inversion": 45000,
+    "inversion_txt": "Unos 45.000 € (con canon, mobiliario y equipamiento)",
+    "inversion_nota": "Puede partir de 25.000 €, y conviene reservar otros 10.000 € para imprevistos.",
     "canon_entrada": 10000,
     "superficie": "Al menos 60 m²",
     "pais": "España",
@@ -15896,7 +15896,7 @@
       "multifranquicia"
     ],
     "inversion": 435000,
-    "inversion_txt": "435.000 € de referencia: obra, primera carga de combustible y canon",
+    "inversion_txt": "435.000 € de referencia (obra, primera carga de combustible y canon)",
     "canon_entrada": 15000,
     "canon_txt": "15.000 €, incluido en la inversión",
     "royalty": "0,01 € por litro comprado",
@@ -16379,7 +16379,7 @@
       "autoempleo"
     ],
     "inversion": 8990,
-    "inversion_txt": "Licencia de 8.990 € + IVA, en un solo pago",
+    "inversion_txt": "8.990 € + IVA (licencia, en un solo pago)",
     "inversion_nota": "No incluye el local.",
     "superficie": "De 40 a 65 m²",
     "pais": "España",
