@@ -596,6 +596,9 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
   background: var(--superficie); border: 1px solid var(--borde); box-shadow: var(--sombra-1); transition: border-color 0.15s, box-shadow 0.15s;
 }
 .tarjeta:hover { border-color: var(--borde-fuerte); box-shadow: var(--sombra-2); }
+/* En los listados largos el navegador solo maqueta las tarjetas que están a la vista. Las demás siguen en la página (filtros,
+   buscadores y Ctrl+F) y reservan su altura media (unos 500 px con el relleno) para que la barra no salte. */
+[data-rejilla] .tarjeta { content-visibility: auto; contain-intrinsic-height: auto 461px; }
 .tarjeta-cab { display: flex; gap: 0.8rem; align-items: center; }
 .tarjeta-tit { min-width: 0; }
 .tarjeta-nombre { font-size: 1.08rem; margin: 0; line-height: 1.25; }
@@ -662,6 +665,8 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .vacio-t { font: 800 1.2rem/1.3 var(--fuente-titulos); color: var(--titulos); margin-bottom: 0.5rem; }
 .vacio p { color: var(--texto-2); }
 .vacio-acciones { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+/* El ejemplo del comparador lleva tres nombres de marca: en móvil el botón parte la línea en vez de salirse */
+.vacio-acciones .btn { max-width: 100%; white-space: normal; text-wrap: balance; }
 .vacio-linea { padding: 0.9rem 1rem; border-radius: var(--radio-sm); background: var(--superficie-2); color: var(--texto-2); margin: 0; }
 @media (max-width: 760px) {
   .js .filtros-toggle { display: inline-flex; }
