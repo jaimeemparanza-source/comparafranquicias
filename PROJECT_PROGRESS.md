@@ -107,7 +107,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - el estado se guarda en la URL y se recupera al abrirla;
   - comprobado: `?q=pizza&sector=hosteleria&orden=inversion-asc` da 9 marcas ordenadas, y sector más rango sin resultados muestra el estado vacío.
 - **Ficha:** cifras clave, índice fijo, barra inferior en móvil, botón Comparar con estado, sección «Sobre estos datos», botones de asesoramiento y bloque «¿Quieres saber más sobre esta franquicia?» al final.
-- **Formulario de la ficha:** probado con un servidor local que imita a Google y, el 26 de diciembre de 2026, con un envío real desde la ficha de Kumon, que el programa confirmó en unos 2 segundos y el titular recibió.
+- **Formulario de la ficha:** probado con un servidor local que imita a Google y, el 26 de diciembre de 2026, con un envío real desde la ficha de Kumon, que el programa confirmó en unos 2 segundos y el titular recibió. Repetido después en la web publicada, en pantalla de móvil, con la ficha de Alquicoche y con el formulario de contacto.
   - Las 1.291 fichas llevan uno, con su marca y su dirección; los enlaces de asesoramiento son los mismos que antes.
   - Avisa del campo que falta o está mal, y tres clics seguidos hacen un solo envío.
   - Si el servidor falla, rechaza los datos o no contesta, lo dice y no borra lo escrito. Solo confirma cuando el programa confirma.
@@ -132,7 +132,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 - Asistente y calculadora: cargan y calculan sin errores. No se probaron todas las combinaciones.
 - Llegada real de los eventos a GA4: se comprueba en el informe «Tiempo real» con la web publicada.
-- Envío real de los formularios de contacto, registro y anunciantes: usan el mismo programa que el de las fichas, pero solo se han probado con el servidor que imita a Google.
+- Envío real de los formularios de registro y anunciantes: usan el mismo programa que los de las fichas y contacto, pero solo se han probado con el servidor que imita a Google.
 - Estilos de impresión y movimiento reducido.
 
 ### Parcialmente implementado
