@@ -28,6 +28,8 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - los totales se escriben siempre con punto de millar («1.291»);
   - los rankings y las medias por sector ya no cuentan las redes de las que solo conocemos el total con otros países, y la página de rankings ya no se sale de la pantalla en móvil;
   - las tablas de los artículos que listaban sectores enteros se quedan en 20 marcas con un enlace al resto, y el artículo de franquicias sin local deja de decir que solo hay una;
+  - el asistente vuelve a funcionar con la prioridad «Empezar sin local», que fallaba si una marca no tenía superficie anotada;
+  - el comparador no destaca ningún valor si el de otra marca no se puede comparar (una cuota fija, un total mundial);
   - la ficha de Ecofincas deja de mencionar un dossier.
 
   La versión anterior es el commit `de5a095`. Cinco marcas ya escritas se quedaron fuera por falta de logotipo oficial, de web accesible o de información reciente.

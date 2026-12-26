@@ -991,8 +991,9 @@
             if (!red && !f.fundacion) no.push("Sin datos del tamaño de su red ni de su año de fundación.");
           }
           if (prio === "sin_local") {
-            if (f.sinLocal) si.push("Puede empezar sin local (" + f.superficie.charAt(0).toLowerCase() + f.superficie.slice(1) + ").");
-            else no.push(f.superficie ? "Necesita local: " + f.superficie.charAt(0).toLowerCase() + f.superficie.slice(1) + "." : "Necesita local.");
+            var sup = f.superficie ? f.superficie.charAt(0).toLowerCase() + f.superficie.slice(1) : "";
+            if (f.sinLocal) si.push("Puede empezar sin local" + (sup ? " (" + sup + ")." : "."));
+            else no.push(sup ? "Necesita local: " + sup + "." : "Sin datos sobre si necesita local.");
           }
           if (prio === "equilibrio") si.push("Tenemos " + f.completo + " de los 9 datos clave que recogemos en cada ficha.");
           res.push({ f: f, pts: pts, si: si, no: no });
@@ -1012,7 +1013,7 @@
           li.appendChild(info); lista.appendChild(li);
         });
         resumen.innerHTML = res.length
-          ? "<p><strong>" + res.length + (res.length === 1 ? " franquicia encaja" : " franquicias encajan") + "</strong> con tus respuestas." + (res.length > top.length ? " Te mostramos las " + top.length + " con más encaje." : "") +
+          ? "<p><strong>" + miles(res.length) + (res.length === 1 ? " franquicia encaja" : " franquicias encajan") + "</strong> con tus respuestas." + (res.length > top.length ? " Te mostramos las " + top.length + " con más encaje." : "") +
             " El encaje solo mide cuánto coinciden tus respuestas con los datos que tenemos de cada marca: no es una previsión de rentabilidad.</p>"
           : "<p><strong>Ninguna franquicia cumple todos los criterios.</strong> Prueba con otra provincia, otro sector o un rango de inversión mayor.</p>";
         acciones.hidden = top.length < 2;
@@ -1113,9 +1114,11 @@
             var vals = fs.map(function (f) { return valor(fila, f); });
             var nums = fila[2] ? fs.map(function (f) { var v = f[fila[2]]; return v === null || v === undefined ? null : v; }) : null;
             /* Se destaca un valor solo entre las marcas con ese dato, y solo si una sobresale.
-               La etiqueta describe el dato («Más baja»); no es una recomendación */
+               La etiqueta describe el dato («Más baja»); no es una recomendación.
+               Si una marca tiene un dato que no se puede comparar («Más de 5.000 (mundo)», «300 € al mes»), no se destaca ninguna */
             var mejor = null;
-            if (nums && n > 1) {
+            var comparables = nums && !nums.some(function (v, i) { return v === null && !NO_PUB.test(vals[i]); });
+            if (comparables && n > 1) {
               var con = nums.filter(function (v) { return v !== null; });
               if (con.length > 1) {
                 var obj = fila[3] === "min" ? Math.min.apply(null, con) : Math.max.apply(null, con);
@@ -1343,7 +1346,7 @@
       }
       var grupos = {};
       hallados.forEach(function (d) { (grupos[d.t] = grupos[d.t] || []).push(d); });
-      var h = '<p class="nota">' + hallados.length + (hallados.length === 1 ? " resultado" : " resultados") + " para «" + esc(q) + "»</p>";
+      var h = '<p class="nota">' + miles(hallados.length) + (hallados.length === 1 ? " resultado" : " resultados") + " para «" + esc(q) + "»</p>";
       Object.keys(NOMBRES).forEach(function (t) {
         if (!grupos[t]) return;
         h += '<div class="res-grupo"><h2>' + NOMBRES[t] + '</h2><ul class="res-lista">' + grupos[t].slice(0, 12).map(function (d) {
