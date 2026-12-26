@@ -34,7 +34,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - la ficha de Ecofincas deja de mencionar un dossier.
 
   La versión anterior es el commit `de5a095`. Cinco marcas ya escritas se quedaron fuera por falta de logotipo oficial, de web accesible o de información reciente.
-- **Enlaces entre fichas, en la rama `enlaces-entre-fichas`, sin publicar:** para que los buscadores lleguen a todas las fichas.
+- **Enlaces entre fichas, publicados el 26 de diciembre de 2026** con autorización del titular (commit `4f37409`), para que los buscadores lleguen a todas las fichas. La versión anterior es el commit `c94e3c5`.
   - Hasta ahora, las tres «Franquicias relacionadas» de cada ficha eran siempre las primeras de su sector: 1.152 de las 1.291 fichas no recibían ningún enlace desde otra ficha.
   - Ahora son dos de su misma actividad y otra de su sector con inversión conocida, si la hay, repartidas en rueda. Todas las fichas reciben enlaces desde otras fichas, y al menos 3 páginas de la web enlazan cada una.
   - Comprobado: 1.447 páginas sin enlaces rotos y las 1.291 fichas en pantalla, con tres marcas distintas, sus logotipos y sin desbordes. Respecto a lo publicado solo cambian ese bloque y una frase del asistente.
