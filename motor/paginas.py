@@ -286,7 +286,7 @@ def inicio(S):
     <div class="hero-texto">
       <p class="hero-eyebrow">Directorio y comparador de franquicias en España</p>
       <h1 class="hero-titulo">Compara franquicias con datos que investigamos marca a marca</h1>
-      <p class="hero-sub">{miles(len(F))} franquicias investigadas una a una, con su inversión, su canon y su royalty. Busca, filtra y compara gratis, sin registrarte.</p>
+      <p class="hero-sub">{miles(len(F))} franquicias investigadas una a una, con la inversión, el canon y el royalty cuando los conocemos. Busca, filtra y compara gratis, sin registrarte.</p>
       {buscador(S, "h")}
       <ul class="hero-atajos" aria-label="Búsquedas rápidas">{atajos_html}</ul>
     </div>
@@ -446,11 +446,11 @@ def directorio(S):
     m = [("Inicio", "/"), ("Franquicias", ruta)]
     tiles = "".join(ui.tile_sector(S, s, detalle=True) for s in S.sectores_activos)
     cuerpo = (ui.cabecera_pagina(S, titulo="Todas las franquicias", eyebrow="Directorio", ruta_migas=m,
-                                 intro=f"{miles(len(S.franquicias))} marcas investigadas una a una, con su inversión, su canon, su royalty y sus requisitos. Busca por marca o actividad, filtra por sector, inversión o condiciones y pulsa «Comparar» en las que te interesen.")
+                                 intro=f"{miles(len(S.franquicias))} marcas investigadas una a una, con la inversión, el canon, el royalty y los requisitos cuando los conocemos. Busca por marca o actividad, filtra por sector, inversión o condiciones y pulsa «Comparar» en las que te interesen.")
               + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, S.franquicias, pref="dir", regla="todas", indice="Todas las marcas, de la A a la Z", letras=True)}</div></section>'
               + f'<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Explora por sector", "", ("Todos los sectores", S.url("/sectores/")))}<div class="rejilla-sectores">{tiles}</div></div></section>')
     html = _doc(S, ruta=ruta, titulo="Directorio de franquicias en España",
-                descripcion=f"Directorio con {miles(len(S.franquicias))} franquicias en España: inversión, canon, royalty y requisitos de cada marca, con datos de investigación propia.",
+                descripcion=f"Directorio de {miles(len(S.franquicias))} franquicias en España: la inversión, el canon, el royalty y los requisitos que conocemos de cada marca, con investigación propia.",
                 cuerpo=cuerpo, datos_pagina={"tipo": "listado"},
                 jsonld=[seo.migas(S, m), seo.lista(S, "Directorio de franquicias", S.franquicias, en_pagina(S.franquicias))])
     return _pg(S, ruta, html)
@@ -503,7 +503,7 @@ def sector_pagina(S, s):
     if n:
         desc = (f"{titulo} en España: {n} {'marca' if n == 1 else 'marcas'}"
                 + (f" con inversión desde {euros(s['inv_min'])}" if s["inv_min"] is not None else "")
-                + ". Compara su inversión, su canon y su royalty.")
+                + ". Compara la inversión, el canon y el royalty que conocemos.")
     else:
         desc = f"{titulo}: claves del sector y cómo elegir marca. Aún no hay marcas de este sector en el directorio."
     jsonld = [seo.migas(S, m)] + ([seo.lista(S, titulo, marcas, en_pagina(marcas))] if n else [])
@@ -573,7 +573,7 @@ def inversion_pagina(S, r):
     cuerpo = (ui.cabecera_pagina(S, titulo=titulo, eyebrow="Por inversión", intro=intro, ruta_migas=m)
               + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="inv", indice="Todas las marcas de este rango, por orden alfabético")}</div></section>'
               + f'<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Otros rangos de inversión")}<ul class="chips chips--enlaces">{otras}</ul></div></section>')
-    html = _doc(S, ruta=ruta, titulo=titulo, descripcion=f"{titulo}: {miles(len(lista))} marcas con su inversión, su canon y su royalty.",
+    html = _doc(S, ruta=ruta, titulo=titulo, descripcion=f"{titulo}: {miles(len(lista))} marcas, con el canon y el royalty cuando los conocemos.",
                 cuerpo=cuerpo, datos_pagina={"tipo": "listado"}, jsonld=[seo.migas(S, m), seo.lista(S, titulo, lista, en_pagina(lista))])
     return _pg(S, ruta, html)
 
@@ -632,7 +632,7 @@ def provincia_pagina(S, p):
   {asesoria}
 </div></section>'''
     html = _doc(S, ruta=ruta, titulo=titulo,
-                descripcion=f"{titulo}: {miles(len(lista))} marcas que no excluyen la provincia. Compara su inversión, su canon y su royalty.",
+                descripcion=f"{titulo}: {miles(len(lista))} marcas que no excluyen la provincia. Compara la inversión, el canon y el royalty que conocemos.",
                 cuerpo=cuerpo, datos_pagina={"tipo": "provincia", "provincia": p["id"]},
                 jsonld=[seo.migas(S, m), seo.lista(S, titulo, lista, en_pagina(lista))])
     return _pg(S, ruta, html)
