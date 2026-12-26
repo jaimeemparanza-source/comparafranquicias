@@ -848,9 +848,6 @@ def ficha_pagina(S, f):
         mapa = ui.mapa(S, modo="zonas", activas=activas, etiqueta="Provincias donde " + f["nombre"] + " busca franquiciados")
         zonas_html = f'<div class="zonas"><figure class="mapa-caja mapa-caja--mini">{mapa}</figure><p>{esc(zonas_txt)}</p></div>'
 
-    relacionadas = [x for x in s["marcas"] if x["slug"] != f["slug"]]
-    if len(relacionadas) < 3:
-        relacionadas += [x for x in S.franquicias if x["slug"] != f["slug"] and x not in relacionadas][:3 - len(relacionadas)]
     noticias = posts_relacionados(S, f["sector"], n=2)
     noticias_html = "".join(ui.tarjeta_post(S, p) for p in noticias)
     faqs = _faqs_ficha(S, f)
@@ -991,7 +988,7 @@ def ficha_pagina(S, f):
 </div>
 <section class="seccion seccion--alt"><div class="contenedor">
   {ui.seccion_cab("Franquicias relacionadas", "", ("Ver todas las de " + s["corto"].lower(), S.url(s["url"])))}
-  {ui.rejilla(S, relacionadas[:3])}
+  {ui.rejilla(S, f["_relacionadas"])}
 </div></section>
 <div class="barra-movil" data-barra-movil><div class="barra-movil-dato">{movil_dato}</div>{movil_btn}</div>'''
 

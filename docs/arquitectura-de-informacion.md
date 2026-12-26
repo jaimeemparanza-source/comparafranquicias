@@ -47,6 +47,7 @@ El directorio guarda en la URL la búsqueda (`q`), el sector, el subsector, la i
 - Un listado de más de 30 marcas lleva en la página las 24 primeras (`EN_PAGINA` en `motor/paginas.py`). `app.js` pide las demás a `/datos/franquicias.json` al bajar, al filtrar u ordenar, o con el botón «Ver más franquicias». Si la descarga falla, lo dice y deja volver a intentarlo.
 - Debajo hay un índice alfabético plegado con enlaces a todas las marcas de la lista. Sirve sin JavaScript y a los buscadores.
 - La tarjeta se dibuja en dos sitios: `tarjeta` en `motor/ui.py` y `htmlTarjeta` en `estaticos/js/app.js`. Un cambio en una hay que hacerlo también en la otra.
+- Cada ficha termina con tres franquicias relacionadas: dos de su misma actividad y otra de su sector con inversión conocida, si la hay. Salen de una rueda con orden fijo (`_emparejar_fichas` en `motor/sitio.py`), de modo que todas las fichas reciben enlaces desde otras fichas.
 
 ## Búsqueda
 

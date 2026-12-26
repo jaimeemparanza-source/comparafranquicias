@@ -992,7 +992,7 @@
           }
           if (prio === "sin_local") {
             var sup = f.superficie ? f.superficie.charAt(0).toLowerCase() + f.superficie.slice(1) : "";
-            if (f.sinLocal) si.push("Puede empezar sin local" + (sup ? " (" + sup + ")." : "."));
+            if (f.sinLocal) si.push("Puede empezar sin local.");
             else no.push(sup ? "Necesita local: " + sup + "." : "Sin datos sobre si necesita local.");
           }
           if (prio === "equilibrio") si.push("Tenemos " + f.completo + " de los 9 datos clave que recogemos en cada ficha.");

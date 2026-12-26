@@ -238,6 +238,7 @@ class Sitio:
             s["inv_min"] = min(invs) if invs else None
             s["inv_max"] = max(invs) if invs else None
             s["con_inv"] = len(invs)
+        self._emparejar_fichas()
         # Sectores con marcas, de más a menos, para la portada, el menú y la página de sectores
         self.sectores_activos = sorted([s for s in self.sectores if s["marcas"]],
                                        key=lambda x: (-len(x["marcas"]), normalizar(x["nombre"])))
@@ -352,6 +353,37 @@ class Sitio:
         self.consulta_min = min(fechas) if fechas else None
         # Últimas incorporaciones: por fecha de alta y, el mismo día, por nombre
         self.nuevas = sorted(self.franquicias, key=lambda x: (-(x["_alta"] or dt.date.min).toordinal(), normalizar(x["nombre"])))
+
+    def _emparejar_fichas(self) -> None:
+        """Las tres franquicias relacionadas de cada ficha: dos de su misma actividad y una de su sector con inversión.
+
+        Cada grupo se recorre en círculo, en un orden fijo: una ficha enlaza a las que le siguen y recibe enlaces
+        de las que van delante. Así todas reciben alguno, que es lo que ayuda a los buscadores a encontrarlas.
+        """
+        ruedas: dict = {}
+        for f in sorted(self.franquicias, key=lambda x: hashlib.sha1(x["slug"].encode("utf-8")).hexdigest()):
+            for clave in ((f["sector"], f["_sub_slug"]), f["sector"], None):
+                ruedas.setdefault(clave, []).append(f)
+        puesto = {clave: {f["slug"]: i for i, f in enumerate(rueda)} for clave, rueda in ruedas.items()}
+
+        def siguientes(f, clave) -> list:
+            i = puesto[clave][f["slug"]]
+            return ruedas[clave][i + 1:] + ruedas[clave][:i]
+
+        def tercera(x) -> bool:
+            # Con inversión conocida; o la única de su actividad, que no recibe enlaces de otro modo
+            return x["inversion"] is not None or len(ruedas[(x["sector"], x["_sub_slug"])]) == 1
+
+        for f in self.franquicias:
+            del_sector = siguientes(f, f["sector"])
+            elegidas = {x["slug"]: x for x in siguientes(f, (f["sector"], f["_sub_slug"]))[:2]}
+            otra = next((x for x in del_sector if tercera(x) and x["slug"] not in elegidas), None)
+            resto = del_sector if len(del_sector) >= 3 else del_sector + siguientes(f, None)
+            for x in ([otra] if otra else []) + resto:
+                if len(elegidas) == 3:
+                    break
+                elegidas.setdefault(x["slug"], x)
+            f["_relacionadas"] = list(elegidas.values())
 
     def coleccion(self, cid: str) -> list:
         F = self.franquicias

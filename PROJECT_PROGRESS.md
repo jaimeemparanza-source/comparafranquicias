@@ -34,6 +34,12 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - la ficha de Ecofincas deja de mencionar un dossier.
 
   La versión anterior es el commit `de5a095`. Cinco marcas ya escritas se quedaron fuera por falta de logotipo oficial, de web accesible o de información reciente.
+- **Enlaces entre fichas, en la rama `enlaces-entre-fichas`, sin publicar:** para que los buscadores lleguen a todas las fichas.
+  - Hasta ahora, las tres «Franquicias relacionadas» de cada ficha eran siempre las primeras de su sector: 1.152 de las 1.291 fichas no recibían ningún enlace desde otra ficha.
+  - Ahora son dos de su misma actividad y otra de su sector con inversión conocida, si la hay, repartidas en rueda. Todas las fichas reciben enlaces desde otras fichas, y al menos 3 páginas de la web enlazan cada una.
+  - Comprobado: 1.447 páginas sin enlaces rotos y las 1.291 fichas en pantalla, con tres marcas distintas, sus logotipos y sin desbordes. Respecto a lo publicado solo cambian ese bloque y una frase del asistente.
+  - El asistente ya no repite la idea en «Puede empezar sin local (no necesita local)».
+- **Google Search Console, 26 de diciembre de 2026:** sitemap reenviado y rastreo pedido de las 11 páginas que enlazan más fichas nuevas, hasta agotar el límite diario de Google. Queda pedir Panaderías y Automóvil.
 - **Logotipos oficiales, a petición del titular:** 1.289 de las 1.291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
 - **Construcción:** 1.447 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
