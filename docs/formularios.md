@@ -21,14 +21,16 @@ La web es estática y no puede mandar correos por sí misma. Lo hace un programa
 - **No guarda nada.** Lo único que queda es el correo en el buzón. No interviene ninguna otra empresa.
 - **Un permiso.** Solo pide «Enviar correo electrónico en tu nombre». No puede leer el buzón.
 
+Está instalado desde el 26 de diciembre de 2026, con el nombre «Formularios de Compara Franquicias». En <https://script.google.com>, dentro del proyecto, «Ejecuciones» muestra cada uso. Si un correo no se pudo mandar, el aviso está en el registro de esa ejecución, sin los datos de la persona.
+
 El código está en [integraciones/google-apps-script](../integraciones/google-apps-script). Si se cambia ahí, hay que copiarlo también en el editor de Google: no se actualiza solo.
 
 ### Instalación
 
 1. Con la cuenta de Google que recibirá los correos, abrir <https://script.google.com> y crear un proyecto.
-2. Pegar `Codigo.gs`. En Configuración del proyecto, activar «Mostrar el archivo de manifiesto appsscript.json» y pegar `appsscript.json`.
-3. Elegir la función `probar`, pulsar «Ejecutar» y dar permiso. Google avisa de que no ha verificado la aplicación: es normal, porque el programa es del propio titular y no está publicado en ningún catálogo. Se sigue desde las opciones avanzadas de ese aviso. Debe llegar un correo de «Marca de prueba».
-4. «Implementar» > «Nueva implementación» > «Aplicación web», ejecutar como la propia cuenta y con acceso para cualquier usuario. Copiar la dirección que termina en `/exec`.
+2. Pegar `Codigo.gs`. En «Configuración del proyecto», activar «Mostrar el archivo de manifiesto "appsscript.json" en el editor» y pegar `appsscript.json`.
+3. Elegir la función `probar`, pulsar «Ejecutar» y, en el aviso que sale, «Revisar permisos». Se abre otra ventana, que puede quedar tapada, y ahí el titular da el permiso. Google avisa de que no ha verificado la aplicación: es normal, porque el programa es del propio titular y no está publicado en ningún catálogo. Se sigue desde las opciones avanzadas de ese aviso. Debe llegar un correo de «Marca de prueba».
+4. «Implementar» > «Nueva implementación». Con el manifiesto pegado, ya aparece como «Aplicación web», se ejecuta como la propia cuenta y da acceso a cualquier usuario. Pulsar «Implementar» y copiar la dirección que termina en `/exec`.
 5. Ponerla en `formularios.endpoint` de `config.json` y generar la web.
 
 Al abrir esa dirección en el navegador debe leerse «Formularios de Compara Franquicias: en marcha.».
