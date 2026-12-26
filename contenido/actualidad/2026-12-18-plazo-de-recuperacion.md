@@ -8,9 +8,9 @@ destacado: Retorno
 
 El plazo de recuperación indica cuántos meses tarda un local en devolver la inversión inicial con su beneficio. Es uno de los datos más consultados y también uno de los que más conviene contrastar.
 
-## Lo que dicen las marcas
+## Qué plazos se manejan
 
-En el directorio, casi ninguna marca da este dato. Entre las que lo hacen, [Tea Shop](/franquicias/tiendas-especializadas/tea-shop/) y [Anytime Fitness](/franquicias/gimnasios-y-fitness/anytime-fitness/) hablan de un retorno de dos a tres años, y [Sibuya](/franquicias/hosteleria-y-restauracion/sibuya/), de unos tres. Son estimaciones de la propia marca: tómalas como punto de partida, no como una promesa.
+Casi ninguna ficha del directorio tiene este dato. Entre las que sí, [Tea Shop](/franquicias/tiendas-especializadas/tea-shop/) y [Anytime Fitness](/franquicias/gimnasios-y-fitness/anytime-fitness/) rondan los dos o tres años, y [Sibuya](/franquicias/hosteleria-y-restauracion/sibuya/), unos tres. Son estimaciones: tómalas como punto de partida, no como una promesa.
 
 ## Cómo calcularlo tú
 

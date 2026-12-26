@@ -2,7 +2,7 @@
 titulo: Nace Compara Franquicias, el portal para comparar franquicias con datos
 fecha: 2026-11-24
 categoria: noticias
-resumen: Abrimos un directorio de franquicias con fichas homogéneas e investigadas una a una, herramientas de cálculo y una publicación nueva cada día.
+resumen: Abrimos un directorio de franquicias con fichas homogéneas, herramientas de cálculo y una publicación nueva cada día.
 gancho: Elegir franquicia sin poder comparar datos es como firmar un alquiler sin ver el local.
 destacado: Día 1
 ---
@@ -13,7 +13,7 @@ Hoy abrimos **Compara Franquicias**, un portal para quien está decidiendo en qu
 
 - **Un directorio por sectores**, con más de treinta categorías: de la hostelería a los servicios a domicilio.
 - **Fichas comparables.** Todas las marcas muestran los mismos campos: inversión, canon de entrada, royalty, canon de publicidad, duración del contrato, superficie, población mínima y tamaño de la red. Si no tenemos un dato, lo verás como «Sin datos».
-- **Investigación propia.** Revisamos cada marca una a una y en su ficha indicamos la fecha de la última revisión.
+- **Datos con fecha.** En cada ficha indicamos cuándo la revisamos por última vez.
 - **Herramientas.** Un comparador de hasta tres marcas, una calculadora de rentabilidad y un asistente que te propone franquicias según tu inversión, tu provincia y tu perfil.
 
 ## Una publicación nueva cada día

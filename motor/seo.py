@@ -180,7 +180,7 @@ def llms(S) -> str:
               f"- [Preguntas frecuentes]({S.absoluta('/preguntas-frecuentes/')})"]
     lineas += [f"- [{c['titulo']}]({S.absoluta(c['ruta'])}): {c['intro']}" for c in COLECCIONES]
     lineas += ["", "## Cómo leer los datos",
-               f"- Los datos de las fichas son investigación propia de {S.nombre}; cada ficha indica la fecha de su última revisión.",
+               f"- Cada ficha indica la fecha de la última revisión de sus datos.",
                "- «Sin datos» significa que no tenemos ese dato: no es un cero ni una estimación.",
                "- Son datos orientativos que las marcas no han validado, y no son una previsión de rentabilidad.",
                f"- Datos en bruto: {S.absoluta('/datos/franquicias.json')}"]

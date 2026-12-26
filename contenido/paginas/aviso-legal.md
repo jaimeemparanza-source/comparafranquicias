@@ -18,7 +18,7 @@ El acceso a este sitio web es gratuito y supone la aceptación de estas condicio
 
 ## Información sobre franquicias
 
-Los datos de las fichas son fruto de la investigación propia de Compara Franquicias, y en cada ficha se indica la fecha de su última revisión. Las marcas no los han verificado y tienen carácter orientativo: no constituyen una oferta ni asesoramiento financiero o jurídico. Antes de cualquier decisión de inversión, solicita a la marca la información precontractual y consulta a profesionales independientes.
+Los datos de las fichas tienen carácter orientativo y las marcas no los han verificado. En cada ficha se indica la fecha de su última revisión. No constituyen una oferta ni asesoramiento financiero o jurídico. Antes de cualquier decisión de inversión, solicita a la marca la información precontractual y consulta a profesionales independientes.
 
 Este sitio no tiene relación comercial con las marcas del directorio, salvo que se indique expresamente, ni tramita solicitudes en su nombre.
 

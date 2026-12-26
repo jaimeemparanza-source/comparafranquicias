@@ -248,7 +248,7 @@
       '<dl class="tarjeta-datos"><div><dt>Inversión desde</dt><dd>' + dato(f.inversion === null ? "" : euros(f.inversion)) + "</dd></div>" +
       "<div><dt>Canon</dt><dd>" + dato(f.canonCorto) + "</dd></div><div><dt>Royalty</dt><dd>" + dato(f.royaltyCorto) + "</dd></div></dl>" +
       (insignias ? '<p class="tarjeta-insignias">' + insignias + "</p>" : "") +
-      '<p class="tarjeta-linea">' + ICO_DOC + "<span>" + (f.revisado ? "Datos revisados el " + esc(f.revisado) : "Investigación propia") + "</span></p>" +
+      '<p class="tarjeta-linea">' + ICO_DOC + "<span>" + (f.revisado ? "Datos revisados el " + esc(f.revisado) : "Datos orientativos") + "</span></p>" +
       '<div class="tarjeta-acciones"><a class="btn btn-marca btn-sm" href="' + url + '">Ver ficha<span class="sr"> de ' + nombre + "</span></a>" + asesoria +
       '<button type="button" class="btn-add btn-add--tarjeta" data-add="' + esc(f.slug) + '" data-nombre="' + nombre + '" aria-pressed="false">' +
       ICO_MAS.replace('"ico"', '"ico ico-add"') + ICO_CHECK.replace('"ico"', '"ico ico-ok"') +
@@ -1018,7 +1018,7 @@
             if (f.sinLocal) si.push("Puede empezar sin local.");
             else no.push(sup ? "Necesita local: " + sup + "." : "Sin datos sobre si necesita local.");
           }
-          if (prio === "equilibrio") si.push("Tenemos " + f.completo + " de los 9 datos clave que recogemos en cada ficha.");
+          if (prio === "equilibrio") si.push("Tenemos " + f.completo + " de los 9 datos clave de su ficha.");
           res.push({ f: f, pts: pts, si: si, no: no });
         });
         res.sort(function (a, b) { return b.pts - a.pts; });

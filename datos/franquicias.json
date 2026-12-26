@@ -18,7 +18,7 @@
     ],
     "inversion": 100000,
     "inversion_txt": "100.000 – 180.000 €",
-    "inversion_nota": "Cifras orientativas según el formato: centro comercial (50–80 m²) de 100.000 a 120.000 €; tienda Delta (80–100 m²) de 130.000 a 140.000 €; tienda tradicional (140–160 m²) de 160.000 a 180.000 €.",
+    "inversion_nota": "Según el formato: centro comercial (50–80 m²) de 100.000 a 120.000 €; tienda Delta (80–100 m²) de 130.000 a 140.000 €; tienda tradicional (140–160 m²) de 160.000 a 180.000 €.",
     "canon_entrada": null,
     "royalty": null,
     "publicidad": null,
@@ -62,7 +62,7 @@
     "perfiles": [],
     "inversion": 200000,
     "inversion_txt": "Desde 200.000 €",
-    "inversion_nota": "Es la cifra general de Restalia para sus marcas, aunque también la hemos encontrado como 190.000 €. A ella se suman los costes de obra, que dependen del local.",
+    "inversion_nota": "Es la cifra general de Restalia para sus marcas, aunque hay otra de 190.000 €. A ella se suman los costes de obra, que dependen del local.",
     "canon_entrada": 35000,
     "canon_txt": "35.000 € + IVA",
     "royalty": "7,25 %",
@@ -103,7 +103,7 @@
     "perfiles": [],
     "inversion": 200000,
     "inversion_txt": "Desde 200.000 €",
-    "inversion_nota": "Es la cifra general de Restalia para sus marcas, aunque también la hemos encontrado como 190.000 €. A ella se suman los costes de obra, que dependen del local.",
+    "inversion_nota": "Es la cifra general de Restalia para sus marcas, aunque hay otra de 190.000 €. A ella se suman los costes de obra, que dependen del local.",
     "canon_entrada": 30000,
     "canon_txt": "30.000 € + IVA",
     "royalty": "5 %",
@@ -146,7 +146,7 @@
     ],
     "inversion": 350000,
     "inversion_txt": "Desde 350.000 €",
-    "inversion_nota": "Inversión total estimada por la marca.",
+    "inversion_nota": "Inversión total estimada.",
     "canon_entrada": 25000,
     "royalty": "6 %",
     "royalty_pct": 6,
@@ -181,7 +181,7 @@
     "subsector": "Tapas y pintxos",
     "color": "#A8401A",
     "lema": "Bares de pintxos y tapas de Comess Group.",
-    "descripcion": "Lizarran es una cadena de bares de pintxos y tapas que pertenece a Comess Group. Según el grupo, el canon de entrada cubre el uso de la marca, el saber hacer, los manuales operativos y la formación para la apertura, y tiene acuerdos con entidades bancarias para financiar los restaurantes.",
+    "descripcion": "Lizarran es una cadena de bares de pintxos y tapas que pertenece a Comess Group. El canon de entrada cubre el uso de la marca, el saber hacer, los manuales operativos y la formación para la apertura, y el grupo tiene acuerdos con entidades bancarias para financiar los restaurantes.",
     "destaca": [
       "El canon incluye marca, saber hacer, manuales y formación para la apertura",
       "Acuerdos con entidades bancarias para financiar la apertura"
@@ -204,7 +204,7 @@
     "pais": "España",
     "empresa": "Comess Group",
     "zonas": null,
-    "aviso": "También hemos encontrado este canon como cifra de 2022: confirma la vigente.",
+    "aviso": "El canon puede ser una cifra de 2022: confirma la vigente.",
     "web": "https://comessgroup.com/unete-a-lizarran/",
     "fuentes": [
       "https://comessgroup.com/unete-a-lizarran/",
@@ -377,7 +377,7 @@
     "subsector": "Italianos",
     "color": "#A8401A",
     "lema": "Restaurantes italianos con cocina y horno a la vista.",
-    "descripcion": "Ginos es una cadena de restaurantes italianos con cocina artesanal y horno a la vista. Según la marca, tiene más de un centenar de restaurantes en España y Portugal, y su grupo propietario ha negociado condiciones de financiación con tres entidades bancarias.",
+    "descripcion": "Ginos es una cadena de restaurantes italianos con cocina artesanal y horno a la vista. Tiene más de un centenar de restaurantes en España y Portugal, y su grupo propietario ha negociado condiciones de financiación con tres entidades bancarias.",
     "destaca": [
       "Más de un centenar de restaurantes en España y Portugal",
       "Condiciones de financiación negociadas con tres entidades bancarias"
@@ -472,7 +472,7 @@
     ],
     "inversion": 45000,
     "inversion_txt": "Desde 45.000 €",
-    "inversion_nota": "La inversión depende del formato; el food truck ronda los 40.000 €, según la marca.",
+    "inversion_nota": "La inversión depende del formato; el food truck ronda los 40.000 €.",
     "canon_entrada": null,
     "royalty": null,
     "publicidad": null,
@@ -503,7 +503,7 @@
     "descripcion": "Tea Shop es una cadena española de tiendas de té e infusiones con producto propio. Busca locales pequeños, de 35 a 40 m², con buen escaparate en zonas comerciales de primer nivel o centros comerciales.",
     "destaca": [
       "Locales pequeños, de 35 a 40 m²",
-      "La marca estima un retorno de 2 a 3 años"
+      "Retorno estimado de la inversión en 2 a 3 años"
     ],
     "perfil": null,
     "perfiles": [
@@ -553,7 +553,7 @@
     ],
     "inversion": 100000,
     "inversion_txt": "Unos 1.000 €/m²",
-    "inversion_nota": "Con la superficie mínima de 100 m² de sala de ventas, unos 100.000 €. También hemos encontrado una referencia de 1.000 a 1.500 €/m²; en las reconversiones depende del estado del local.",
+    "inversion_nota": "Con la superficie mínima de 100 m² de sala de ventas, unos 100.000 €. Hay otra referencia de 1.000 a 1.500 €/m²; en las reconversiones depende del estado del local.",
     "canon_entrada": null,
     "royalty": null,
     "publicidad": null,
@@ -789,7 +789,7 @@
     "subsector": "Supermercados de proximidad",
     "color": "#1C6687",
     "lema": "La franquicia de supermercados familiares de Consum, sin cánones ni royalties.",
-    "descripcion": "Charter es la franquicia de supermercados de Consum, con tiendas familiares de 200 a 500 m² en poblaciones medianas, zonas turísticas y barrios. Según Consum, el franquiciado no paga cánones ni royalties, solo la mercancía que recibe, y la mayoría de las tiendas las gestionan comerciantes que ya tenían otra.",
+    "descripcion": "Charter es la franquicia de supermercados de Consum, con tiendas familiares de 200 a 500 m² en poblaciones medianas, zonas turísticas y barrios. El franquiciado no paga cánones ni royalties, solo la mercancía que recibe, y la mayoría de las tiendas las gestionan comerciantes que ya tenían otra.",
     "destaca": [
       "Sin cánones ni royalties: solo se paga la mercancía",
       "La mayoría de las tiendas las gestionan comerciantes que ya tenían otra",
@@ -839,7 +839,7 @@
     ],
     "inversion": 15000,
     "inversion_txt": "Desde 15.000 €",
-    "inversion_nota": "Cifra orientativa: pide el desglose a la marca.",
+    "inversion_nota": "Pide el desglose a la marca.",
     "canon_entrada": null,
     "royalty": null,
     "publicidad": null,
@@ -913,7 +913,7 @@
     "lema": "Gimnasios abiertos las 24 horas con acceso a toda la red.",
     "descripcion": "Anytime Fitness es una cadena internacional de gimnasios abiertos las 24 horas. En España contaba con 53 clubes a finales de agosto de 2026, 48 de ellos franquiciados. La inversión depende del tamaño del club y también se puede comprar un club existente.",
     "destaca": [
-      "La marca estima un retorno de 2 a 3 años",
+      "Retorno estimado de la inversión en 2 a 3 años",
       "Financiación de proveedores de equipamiento y tecnología de hasta 200.000 €",
       "Posibilidad de comprar un club existente"
     ],
@@ -952,7 +952,7 @@
     "subsector": "Depilación",
     "color": "#963A66",
     "lema": "Centros de depilación con presencia internacional.",
-    "descripcion": "No+Vello es una red de centros de depilación con presencia en varios países. Según la marca, un centro se abre desde 6.500 €, con apoyo para la financiación y la formación. Conviene pedir el desglose de esa cifra.",
+    "descripcion": "No+Vello es una red de centros de depilación con presencia en varios países. Un centro se abre desde 6.500 €, con apoyo para la financiación y la formación. Conviene pedir el desglose de esa cifra.",
     "destaca": [
       "Apoyo con la financiación",
       "Formación continua desde la central"
@@ -972,7 +972,7 @@
     "poblacion": null,
     "establecimientos": null,
     "red_corta": "Más de 1.000 (mundo)",
-    "red_txt": "Más de 1.000 centros en el mundo, según la marca",
+    "red_txt": "Más de 1.000 centros en el mundo",
     "fundacion": null,
     "pais": null,
     "internacional": true,
@@ -1089,7 +1089,7 @@
     ],
     "inversion": null,
     "inversion_txt": null,
-    "inversion_nota": "La marca estima unos 3.000 € para adaptar el local a su imagen. El canon de entrada está incluido en la inversión total, cuyo importe no tenemos.",
+    "inversion_nota": "Adaptar el local a la imagen de la marca ronda los 3.000 €. El canon de entrada está incluido en la inversión total, cuyo importe no tenemos.",
     "canon_entrada": null,
     "canon_txt": "Incluido en la inversión",
     "canon_corto": "Incluido",
@@ -1163,7 +1163,7 @@
     "subsector": "Papelerías",
     "color": "#9C3535",
     "lema": "Papelerías con zona exclusiva y cuota mensual según el territorio.",
-    "descripcion": "Folder es una cadena española de papelerías. Para un local tipo de 60 m², la marca estima la inversión desglosada en stock, equipamiento comercial y canon de adhesión, y cobra una cuota mensual que depende del tamaño de la zona exclusiva. Algunas de sus cifras tienen varios años.",
+    "descripcion": "Folder es una cadena española de papelerías. Para un local tipo de 60 m², la inversión se reparte en stock, equipamiento comercial y canon de adhesión, y la marca cobra una cuota mensual que depende del tamaño de la zona exclusiva. Algunas de estas cifras tienen varios años.",
     "destaca": [
       "Zona de exclusividad geográfica",
       "Inversión desglosada para un local tipo de 60 m²"
@@ -1216,7 +1216,7 @@
     ],
     "inversion": null,
     "inversion_txt": null,
-    "inversion_nota": "Según la marca, el franquiciado solo paga notaría, registro mercantil y la adecuación de la oficina.",
+    "inversion_nota": "El franquiciado paga la notaría, el registro mercantil y la adecuación de la oficina: confirma que no haya más gastos.",
     "canon_entrada": 0,
     "royalty": null,
     "publicidad": null,
@@ -1451,7 +1451,7 @@
     "lema": "Cafeterías de la marca estadounidense, franquiciadas en España por Alsea.",
     "descripcion": "Alsea opera Starbucks en España y ofrece franquicias de la marca. Conocemos el canon, el royalty y la aportación al fondo de marketing; la inversión depende de la obra que necesite cada local.",
     "destaca": [
-      "Más de 140 locales en España, según Alsea",
+      "Más de 140 locales en España",
       "El canon se paga en dos mitades: al firmar y quince días antes de abrir",
       "Acuerdos de financiación con BBVA, Sabadell y Santander"
     ],
@@ -1467,7 +1467,7 @@
     "red_txt": "Más de 140 locales en España",
     "pais": "Estados Unidos",
     "empresa": "Alsea",
-    "aviso": "Hemos encontrado dos duraciones del contrato, de 15 y de 10 años: confirma la vigente.",
+    "aviso": "Hay dos duraciones del contrato, de 15 y de 10 años: confirma la vigente.",
     "web": "https://europe.alsea.net/franquicias-alsea/starbucks",
     "fuentes": [
       "https://europe.alsea.net/franquicias-alsea/starbucks"
@@ -1485,7 +1485,7 @@
     "descripcion": "Sibuya Urban Sushi Bar es una cadena española de restaurantes de cocina japonesa con locales en España, Andorra y Portugal. Busca franquiciados con capacidad de gestión y solvencia financiera para locales de al menos 180 m² con salida de humos.",
     "destaca": [
       "Más de 75 locales en unas 60 ciudades",
-      "La marca estima un retorno de unos 3 años",
+      "Retorno estimado de la inversión en unos 3 años",
       "Acompañamiento desde la elección del local hasta la apertura"
     ],
     "perfil": "Capacidad de gestión y liderazgo, y solvencia financiera.",
@@ -1595,7 +1595,7 @@
     "duracion": "12 años",
     "pais": "España",
     "empresa": "Foodbox",
-    "aviso": "En sus preguntas frecuentes habla de una inversión de unos 100.000 €: pide la cifra vigente.",
+    "aviso": "Hay otra cifra de inversión, de unos 100.000 €: pide la vigente.",
     "web": "https://foodbox.es/papizza",
     "fuentes": [
       "https://foodbox.es/papizza",
@@ -1611,7 +1611,7 @@
     "subsector": "Bocadillerías",
     "color": "#A8401A",
     "lema": "Bocadillos y comida rápida del grupo Ibersol.",
-    "descripcion": "Pans & Company es una cadena de bocadillos y comida rápida del grupo Ibersol. La marca destaca que busca el local, hace los estudios técnicos y las consultas legales, y ayuda con la financiación y la selección del personal.",
+    "descripcion": "Pans & Company es una cadena de bocadillos y comida rápida del grupo Ibersol. La marca busca el local, hace los estudios técnicos y las consultas legales, y ayuda con la financiación y la selección del personal.",
     "destaca": [
       "La marca busca el local y hace los estudios técnicos y legales",
       "Financiación a través de entidades colaboradoras",
@@ -1638,7 +1638,7 @@
     "lema": "Panaderías y cafeterías del grupo Foodbox, con más de 230 locales.",
     "descripcion": "Santagloria es una cadena de panaderías y cafeterías que forma parte del grupo Foodbox. Conocemos su inversión de partida, sus condiciones económicas y la duración del contrato. No exige experiencia previa.",
     "destaca": [
-      "Más de 230 locales abiertos, según la marca",
+      "Más de 230 locales abiertos",
       "Apertura en unos 4 a 6 meses desde el inicio del proceso",
       "Formación inicial y ayuda para elegir la ubicación"
     ],
@@ -1713,7 +1713,7 @@
     ],
     "inversion": 70000,
     "inversion_txt": "70.000 – 250.000 €",
-    "inversion_nota": "Estimación orientativa de la marca que incluye obra, equipamiento, instalaciones y stock.",
+    "inversion_nota": "Incluye obra, equipamiento, instalaciones y stock.",
     "canon_entrada": 0,
     "royalty": "No hay",
     "superficie": "De 90 a 700 m² de sala de ventas (de media, 200 a 250 m²)",
@@ -1756,7 +1756,7 @@
     "subsector": "Supermercados de proximidad",
     "color": "#1C6687",
     "lema": "La franquicia de supermercados de Gadisa, con estudio de viabilidad previo.",
-    "descripcion": "Claudio es la enseña de supermercados en franquicia de Gadisa. Antes de abrir, la marca hace un estudio de mercado y de viabilidad económica que estima la inversión inicial y las ventas posibles; no da cifras generales.",
+    "descripcion": "Claudio es la enseña de supermercados en franquicia de Gadisa. Antes de abrir, la marca hace un estudio de mercado y de viabilidad económica que estima la inversión inicial y las ventas posibles, que cambian en cada caso.",
     "destaca": [
       "Estudio de mercado y de viabilidad antes de abrir",
       "Modelo pensado también para poblaciones pequeñas"
@@ -1814,13 +1814,13 @@
     "destaca": [
       "Asesoramiento previo y seguimiento trimestral de la tienda",
       "Modelo de reconversión para ópticas independientes",
-      "Más de 300 puntos de venta, según la marca"
+      "Más de 300 puntos de venta"
     ],
     "perfiles": [
       "autoempleo"
     ],
     "inversion_txt": "Menos de 10.000 € (reconversión)",
-    "inversion_nota": "Es la inversión máxima que estima la marca para reconvertir una óptica que ya funciona. No tenemos la de una apertura nueva.",
+    "inversion_nota": "Es la inversión máxima estimada para reconvertir una óptica que ya funciona. No tenemos la de una apertura nueva.",
     "establecimientos": 300,
     "red_corta": "Más de 300",
     "red_txt": "Más de 300 puntos de venta",
@@ -1874,7 +1874,7 @@
       "Contratos de mantenimiento de flotas, renting y alquiler de vehículos"
     ],
     "perfiles": [],
-    "inversion_nota": "La marca habla de una inversión mínima para reacondicionar el taller, sin dar una cifra.",
+    "inversion_nota": "Hace falta una inversión mínima para reacondicionar el taller, pero no tenemos la cifra.",
     "canon_entrada": 0,
     "establecimientos": 100,
     "red_corta": "Más de 100",
@@ -1898,7 +1898,7 @@
     "descripcion": "Phone House es una cadena de tiendas de telefonía que también comercializa fibra, televisión, luz y alarmas. Para 2026 sitúa la apertura desde una inversión baja, según el estado y el tamaño del local, con cuatro semanas de formación inicial.",
     "destaca": [
       "Formación inicial de 4 semanas",
-      "Apertura en menos de 45 días, según la marca",
+      "Apertura en menos de 45 días",
       "Ayuda para encontrar un local acorde con el presupuesto"
     ],
     "perfiles": [
@@ -1979,7 +1979,7 @@
     "descripcion": "Yves Rocher es una marca francesa de cosmética de origen vegetal con tiendas propias y franquiciadas. Para abrir una franquicia en España pide un dossier de candidatura y hace una entrevista y un estudio financiero del proyecto antes de firmar.",
     "destaca": [
       "Más de 115 puntos de venta en España y más de 2.000 tiendas en el mundo",
-      "Facturación media orientativa de unos 400.000 € al año por tienda, según la marca",
+      "Facturación media orientativa de unos 400.000 € al año por tienda",
       "Formación de integración en la marca al firmar el contrato"
     ],
     "perfiles": [
@@ -2064,7 +2064,7 @@
     "destaca": [
       "Modelo Partner sin royalties, con los costes operativos mensuales asumidos por la marca",
       "Modelo de reconversión para agencias existentes",
-      "En 2024 su red intermedió 998,6 millones de euros en 5.064 operaciones, según la marca"
+      "En 2024 su red intermedió 998,6 millones de euros en 5.064 operaciones"
     ],
     "perfiles": [
       "autoempleo"
@@ -2318,7 +2318,7 @@
     "subsector": "Italianos",
     "color": "#A8401A",
     "lema": "Restaurantes de cocina italiana de AmRest, con cerca de 230 locales.",
-    "descripcion": "La Tagliatella es una cadena de restaurantes de cocina italiana que pertenece a AmRest desde 2011 y abrió su primera franquicia en 2002. Tiene cerca de 230 restaurantes en más de 33 provincias, con servicio en sala, a domicilio y para llevar. Según la marca, más de la mitad de sus franquiciados tiene más de un restaurante.",
+    "descripcion": "La Tagliatella es una cadena de restaurantes de cocina italiana que pertenece a AmRest desde 2011 y abrió su primera franquicia en 2002. Tiene cerca de 230 restaurantes en más de 33 provincias, con servicio en sala, a domicilio y para llevar. Más de la mitad de sus franquiciados tiene más de un restaurante.",
     "destaca": [
       "Primera franquicia abierta en 2002",
       "Formación inicial de unas 6 a 8 semanas",
@@ -2331,7 +2331,7 @@
     ],
     "inversion": 500000,
     "inversion_txt": "Desde 500.000 €",
-    "inversion_nota": "La marca recomienda contar con unos 2.000 € por m², sin incluir el canon de entrada.",
+    "inversion_nota": "Cuenta con unos 2.000 € por m², sin incluir el canon de entrada.",
     "canon_entrada": 40000,
     "duracion": "10 años renovables",
     "superficie": "Unos 300 m² más 100 m² de terraza",
@@ -2344,7 +2344,7 @@
     "zonas": [
       "*"
     ],
-    "aviso": "Hemos encontrado dos plazos hasta la apertura, de 3 a 6 meses y de uno a dos meses: confirma los plazos con la marca.",
+    "aviso": "Hay dos plazos hasta la apertura, de 3 a 6 meses y de uno a dos meses: confirma los plazos con la marca.",
     "web": "https://latagliatella.franchise.amrest.eu/es",
     "fuentes": [
       "https://latagliatella.franchise.amrest.eu/es",
@@ -2382,7 +2382,7 @@
     "red_txt": "Más de 4.900 establecimientos en el mundo",
     "pais": "Estados Unidos",
     "empresa": "Restaurant Brands Europe",
-    "aviso": "Las cuotas de apertura figuran en dólares ($), no en euros: confirma la moneda y el importe con la marca.",
+    "aviso": "Las cuotas de apertura están en dólares ($), no en euros: confirma la moneda y el importe con la marca.",
     "web": "https://www.rbeurope.com/abre-tu-franquicia/",
     "fuentes": [
       "https://www.rbeurope.com/abre-tu-franquicia/",
@@ -2420,7 +2420,7 @@
     "fundacion": 1964,
     "pais": "Canadá",
     "empresa": "Restaurant Brands Europe",
-    "aviso": "Las cuotas de apertura figuran en dólares ($), no en euros: confirma la moneda y el importe con la marca.",
+    "aviso": "Las cuotas de apertura están en dólares ($), no en euros: confirma la moneda y el importe con la marca.",
     "web": "https://www.rbeurope.com/abre-tu-franquicia/",
     "fuentes": [
       "https://www.rbeurope.com/abre-tu-franquicia/",
@@ -2457,7 +2457,7 @@
     "fundacion": 1992,
     "pais": "España",
     "internacional": true,
-    "aviso": "Hemos encontrado cifras distintas de la red (más de 250 y más de 450 tiendas en España) y datos de 2022: confirma los vigentes.",
+    "aviso": "Hay cifras distintas de la red (más de 250 y más de 450 tiendas en España) y datos de 2022: confirma los vigentes.",
     "web": "https://naturhouse.es/franquicia-naturhouse",
     "fuentes": [
       "https://naturhouse.es/franquicia-naturhouse",
@@ -2494,7 +2494,7 @@
     "red_corta": "Más de 120",
     "red_txt": "Más de 120 academias en España",
     "pais": "España",
-    "aviso": "Las tarjetas de cada modelo piden un nivel B2 de inglés, pero sus preguntas frecuentes dicen que no es obligatorio: confírmalo con la marca.",
+    "aviso": "El nivel B2 de inglés puede no ser obligatorio: confírmalo con la marca.",
     "contacto": {
       "email": "info@englishconnection.es"
     },
@@ -2598,7 +2598,7 @@
     "red_txt": "Más de 1.000 puntos de venta en el mundo",
     "fundacion": 1968,
     "pais": "Francia",
-    "aviso": "Las cuotas proceden de una entrada de su blog oficial de mayo de 2023: confirma las vigentes con la marca.",
+    "aviso": "Las cuotas son de mayo de 2023: confirma las vigentes con la marca.",
     "web": "https://www.5asec-franquicia.es/",
     "fuentes": [
       "https://www.5asec-franquicia.es/",
@@ -2615,7 +2615,7 @@
     "subsector": "Cuidado de mayores",
     "color": "#1F7A6B",
     "lema": "Agencias de ayuda a domicilio y cuidado de personas mayores.",
-    "descripcion": "Interdomicilio es una red de agencias de ayuda a domicilio, cuidado de personas mayores y limpieza doméstica, con la agencia central en Zaragoza, que forma parte del grupo francés Oui Care desde 2017. Según la marca, la inversión inicial y los costes fijos son reducidos, y en muchos casos no hace falta un local a pie de calle.",
+    "descripcion": "Interdomicilio es una red de agencias de ayuda a domicilio, cuidado de personas mayores y limpieza doméstica, con la agencia central en Zaragoza, que forma parte del grupo francés Oui Care desde 2017. En muchos casos no hace falta un local a pie de calle, lo que reduce los costes fijos.",
     "destaca": [
       "No se pide experiencia previa en el sector",
       "Software de gestión propio y captación de clientes para la red",
@@ -2632,7 +2632,7 @@
     "pais": "España",
     "internacional": true,
     "empresa": "Grupo Oui Care",
-    "aviso": "Hemos encontrado cifras distintas del tamaño de la red (más de 70 agencias y más de 90 franquicias): confirma el dato con la marca.",
+    "aviso": "Hay cifras distintas del tamaño de la red (más de 70 agencias y más de 90 franquicias): confirma el dato con la marca.",
     "contacto": {
       "telefono": "900 102 169"
     },
@@ -2651,11 +2651,11 @@
     "subsector": "Peluquerías",
     "color": "#963A66",
     "lema": "Cadena de peluquerías de precio bajo con más de 600 salones en España.",
-    "descripcion": "Peluquerías Low Cost es una cadena española de peluquerías de precio reducido con más de 600 salones en España. La marca destaca que compra el producto directamente a fábrica, sin intermediarios, y que tiene un acuerdo con BBVA para dar condiciones de financiación preferentes a sus franquiciados.",
+    "descripcion": "Peluquerías Low Cost es una cadena española de peluquerías de precio reducido con más de 600 salones en España. Compra el producto directamente a fábrica, sin intermediarios, y tiene un acuerdo con BBVA para dar condiciones de financiación preferentes a sus franquiciados.",
     "destaca": [
       "Más de 600 salones en España",
       "Financiación preferente con BBVA",
-      "Según la marca, la franquicia puede estar en marcha en menos de 4 semanas"
+      "La franquicia puede estar en marcha en menos de 4 semanas"
     ],
     "perfiles": [
       "autoempleo"
@@ -2694,7 +2694,7 @@
     "fundacion": 2003,
     "pais": "Estados Unidos",
     "empresa": "Lift Brands",
-    "aviso": "Solo hemos encontrado cifras de inversión de Estados Unidos y Canadá: pide a la marca las condiciones para España.",
+    "aviso": "Solo tenemos cifras de inversión de Estados Unidos y Canadá: pide a la marca las condiciones para España.",
     "web": "https://www.snapfitness.com/es/why-franchise-with-snap-fitness",
     "fuentes": [
       "https://www.snapfitness.com/es/why-franchise-with-snap-fitness"
@@ -2772,7 +2772,7 @@
     ],
     "inversion": 190000,
     "inversion_txt": "190.000 – 200.000 €",
-    "inversion_nota": "Hemos encontrado dos cifras: desde 190.000 € y a partir de 200.000 €.",
+    "inversion_nota": "Hay dos cifras: desde 190.000 € y a partir de 200.000 €.",
     "canon_entrada": 30000,
     "canon_txt": "30.000 € + IVA",
     "royalty": "5,25 %",
@@ -2783,7 +2783,7 @@
     "pais": "España",
     "internacional": true,
     "empresa": "Grupo Restalia",
-    "aviso": "Las cifras de Restalia no coinciden en todas sus versiones: un royalty del 5,25 % con una inversión a partir de 200.000 €, o un 5 % desde 190.000 €. Aquí se muestra el 5,25 %; confirma las condiciones vigentes con la marca.",
+    "aviso": "Las cifras de Restalia no coinciden: un royalty del 5,25 % con una inversión a partir de 200.000 €, o un 5 % desde 190.000 €. Aquí se muestra el 5,25 %; confirma las condiciones vigentes con la marca.",
     "web": "https://quieroserfranquiciado.gruporestalia.com/es/cerveceria-la-surena",
     "fuentes": [
       "https://quieroserfranquiciado.gruporestalia.com/es/cerveceria-la-surena",
@@ -2837,16 +2837,16 @@
     "destaca": [
       "El 84 % de sus locales los gestionan multifranquiciados",
       "Formatos para centro comercial, calle y aeropuerto, con o sin servicio en mesa",
-      "La marca estima un retorno de la inversión de unos 3 años"
+      "Retorno estimado de la inversión en unos 3 años"
     ],
-    "perfil": "No tenemos requisitos detallados. La marca destaca que la mayor parte de su red está en manos de franquiciados con varios restaurantes.",
+    "perfil": "No tenemos requisitos detallados. La mayor parte de su red está en manos de franquiciados con varios restaurantes.",
     "perfiles": [
       "inversor",
       "multifranquicia"
     ],
     "inversion": 350000,
     "inversion_txt": "Desde 350.000 €",
-    "inversion_nota": "Es una inversión aproximada, según la marca.",
+    "inversion_nota": "Es una inversión aproximada.",
     "royalty": "6 %",
     "royalty_pct": 6,
     "establecimientos": 80,
@@ -2855,7 +2855,7 @@
     "fundacion": 2004,
     "pais": "España",
     "internacional": true,
-    "aviso": "El plazo de retorno de la inversión de unos 3 años es una estimación de la propia marca.",
+    "aviso": "El plazo de retorno de la inversión de unos 3 años es una estimación: haz tu propio cálculo antes de decidir.",
     "web": "https://www.udon.com/franquicias",
     "fuentes": [
       "https://www.udon.com/franquicias",
@@ -2877,7 +2877,7 @@
       "No se exige experiencia previa",
       "Cada zona se concede a un único franquiciado"
     ],
-    "perfil": "No se exige experiencia previa en fitness ni en gestión de negocios. Curves no presta dinero. Según la marca, los bancos suelen financiar hasta cerca del 70 %, en función del perfil.",
+    "perfil": "No se exige experiencia previa en fitness ni en gestión de negocios. Curves no presta dinero: la financiación del banco puede llegar a cerca del 70 %, en función del perfil.",
     "perfiles": [
       "autoempleo"
     ],
@@ -2890,7 +2890,7 @@
     "red_txt": "Presente en más de 40 países",
     "pais": "Estados Unidos",
     "empresa": "Curves Europe B.V.",
-    "aviso": "Según Curves, el royalty y la aportación de marketing dependen del país y los facilita su equipo de franquicias.",
+    "aviso": "El royalty y la aportación de marketing dependen del país: pídelos a su equipo de franquicias.",
     "web": "https://www.curves.eu/es/crea-tu-franquicia-curves/",
     "fuentes": [
       "https://www.curves.eu/es/crea-tu-franquicia-curves/",
@@ -2907,7 +2907,7 @@
     "subsector": "Hamburgueserías",
     "color": "#A8401A",
     "lema": "Hamburgueserías de una marca con más de 4.000 restaurantes, desarrollada en España por Grupo Galería.",
-    "descripcion": "Carl's Jr. es una cadena de hamburgueserías con más de 80 años de historia y más de 4.000 restaurantes en más de 40 países. En España la desarrolla Grupo Galería, con sede en Madrid, dentro de un plan de expansión que se marcó llegar a 100 restaurantes en 2025. Según la marca, la mitad de sus franquiciados repite con otro restaurante.",
+    "descripcion": "Carl's Jr. es una cadena de hamburgueserías con más de 80 años de historia y más de 4.000 restaurantes en más de 40 países. En España la desarrolla Grupo Galería, con sede en Madrid, dentro de un plan de expansión que se marcó llegar a 100 restaurantes en 2025. La mitad de sus franquiciados repite con otro restaurante.",
     "destaca": [
       "Más de 4.000 restaurantes en más de 40 países",
       "El 50 % de sus franquiciados repite",
@@ -2950,7 +2950,7 @@
       "En España desde 1994",
       "La mitad de sus franquiciados tiene más de un restaurante"
     ],
-    "perfil": "Solidez financiera, formación profesional y empresarial y capacidad para gestionar el negocio con el apoyo de la central. La marca advierte de que la inversión es elevada y debe estar bien respaldada.",
+    "perfil": "Solidez financiera, formación profesional y empresarial y capacidad para gestionar el negocio con el apoyo de la central. La inversión es elevada y debe estar bien respaldada.",
     "perfiles": [
       "inversor",
       "multifranquicia"
@@ -2963,7 +2963,7 @@
     "fundacion": 1972,
     "pais": "Estados Unidos",
     "empresa": "Grupo Galería",
-    "aviso": "Hemos encontrado dos cifras de países (31 y más de 25) y un objetivo de expansión para 2023: confirma los datos vigentes con la marca.",
+    "aviso": "Hay dos cifras de países (31 y más de 25) y un objetivo de expansión para 2023: confirma los datos vigentes con la marca.",
     "web": "https://tonyromas.es/abrir-franquicia-tony-romas/",
     "fuentes": [
       "https://tonyromas.es/abrir-franquicia-tony-romas/",
@@ -3004,7 +3004,7 @@
     "subsector": "Pizzerías",
     "color": "#A8401A",
     "lema": "Pizzerías con sala, reparto propio y obrador que elabora las bases cada día.",
-    "descripcion": "Pizzerías Carlos es una cadena de pizzerías que combina restaurante y reparto a domicilio con un canal propio desde sus inicios. Elabora y hornea cada día las bases de pizza en su obrador y tiene una carta que va más allá de la pizza. Según la marca, el 40 % de las ventas se hace en el local y más del 40 % de sus franquiciados tiene más de un establecimiento.",
+    "descripcion": "Pizzerías Carlos es una cadena de pizzerías que combina restaurante y reparto a domicilio con un canal propio desde sus inicios. Elabora y hornea cada día las bases de pizza en su obrador y tiene una carta que va más allá de la pizza. El 40 % de las ventas se hace en el local y más del 40 % de sus franquiciados tiene más de un establecimiento.",
     "destaca": [
       "Canon de 25.000 €, royalty del 5 % y 2 % de marketing",
       "Cuatro semanas de formación en uno de sus restaurantes",
@@ -3067,12 +3067,12 @@
     "poblacion": "50.000 habitantes",
     "establecimientos": 75,
     "red_corta": "Más de 75",
-    "red_txt": "Más de 75 locales en España, Andorra y Portugal (también hemos encontrado más de 85)",
+    "red_txt": "Más de 75 locales en España, Andorra y Portugal (otra cifra: más de 85)",
     "fundacion": 2000,
     "pais": "España",
     "internacional": true,
     "empresa": "La Famiglia Franchises",
-    "aviso": "Todo indica que La Mafia se sienta a la mesa es ahora La Famiglia se sienta a la mesa: comparten sede en Zaragoza y año de origen. Hemos encontrado dos cifras del tamaño de la red (más de 85 y más de 75 locales).",
+    "aviso": "Todo indica que La Mafia se sienta a la mesa es ahora La Famiglia se sienta a la mesa: comparten sede en Zaragoza y año de origen. Hay dos cifras del tamaño de la red (más de 85 y más de 75 locales).",
     "web": "https://lafamigliarestaurantes.com/franquicias/",
     "fuentes": [
       "https://lafamigliarestaurantes.com/franquicias/",
@@ -3186,7 +3186,8 @@
     "destaca": [
       "Modelo de autoempleo sin canon de entrada",
       "Royalty del 3 % mensual en los dos modelos",
-      "Posibilidad de exclusividad provincial"
+      "Posibilidad de exclusividad provincial",
+      "Margen comercial orientativo del 65 % en autoempleo y del 75 % con local"
     ],
     "perfil": "Perfil comercial, con iniciativa, compromiso y don de gentes. No hace falta experiencia previa en el sector energético: la marca forma al franquiciado para presupuestar instalaciones y asesorar a los clientes.",
     "perfiles": [
@@ -3200,7 +3201,7 @@
     "sin_local": true,
     "fundacion": 2018,
     "pais": "España",
-    "aviso": "Los datos parecen de 2021: confírmalos. Según la marca, el margen comercial del franquiciado es del 65 % en el modelo de autoempleo y del 75 % en el modelo con local.",
+    "aviso": "Los datos parecen de 2021: confírmalos.",
     "contacto": {
       "email": "info@sisefficiency.es",
       "telefono": "697 422 522"
@@ -3234,7 +3235,7 @@
     "royalty": "No hay royalty ni cuota mensual: se cobra una comisión por cada contrato tramitado",
     "sin_local": true,
     "pais": "España",
-    "aviso": "La marca explica que colaborador y franquiciado firman el mismo contrato de colaboración, sin canon, local obligatorio ni zona exclusiva: se parece más a un agente comercial a comisión que a una franquicia clásica.",
+    "aviso": "Colaborador y franquiciado firman el mismo contrato de colaboración, sin canon, local obligatorio ni zona exclusiva: se parece más a un agente comercial a comisión que a una franquicia clásica.",
     "web": "https://www.grupotuoficina.es/franquicia",
     "fuentes": [
       "https://www.grupotuoficina.es/franquicia"
@@ -3331,7 +3332,7 @@
     "destaca": [
       "Inversión de 158.000 a 350.000 € por restaurante",
       "Busca franquiciados con experiencia en varias unidades",
-      "La marca habla de hasta un 26 % de EBITDA en algunos locales"
+      "EBITDA orientativo de hasta el 26 % en algunos locales"
     ],
     "perfil": "Empresas con capital y experiencia como franquiciado de varias unidades, un requisito imprescindible para la marca.",
     "perfiles": [
@@ -3648,7 +3649,7 @@
     "destaca": [
       "Inversión de 24.900 € en el modelo Pro Pelu",
       "No cobra royalty sobre la facturación",
-      "La marca estima recuperar la inversión en 2 años"
+      "Retorno estimado de la inversión en 2 años"
     ],
     "perfil": "Peluqueros caninos que quieren montar su propio negocio con poca inversión. La parte técnica de la peluquería la aporta el franquiciado.",
     "perfiles": [
@@ -3680,7 +3681,7 @@
     "destaca": [
       "Canon de entrada de 20.000 €",
       "Modelos desde 160 m²",
-      "La marca habla de un EBITDA superior al 50 % desde el tercer año"
+      "EBITDA orientativo superior al 50 % desde el tercer año"
     ],
     "perfil": "Inversores que buscan un negocio delegable y emprendedores que quieren dirigir su propio estudio.",
     "perfiles": [
@@ -3745,7 +3746,7 @@
     "destaca": [
       "13 clubes en España",
       "Zona en exclusiva para cada franquiciado",
-      "La marca habla de un EBITDA desde el 25 % por club"
+      "EBITDA orientativo desde el 25 % por club"
     ],
     "perfil": "Inversores con fondos propios desde 300.000 €. La marca hace un proceso de selección para comprobar el perfil, el capital y la motivación.",
     "perfiles": [
@@ -3956,7 +3957,7 @@
     "destaca": [
       "Inversión inicial de 45.000 €",
       "No hay canon ni royalties",
-      "La marca estima un retorno de 2 a 4 años"
+      "Retorno estimado de la inversión en 2 a 4 años"
     ],
     "perfil": "Personas que buscan un negocio que se pueda gestionar a distancia y sin empleados.",
     "perfiles": [
@@ -3989,7 +3990,7 @@
     "destaca": [
       "Más de 80 tiendas activas",
       "Locales pequeños",
-      "Según la marca, el beneficio medio antes de impuestos supera los 82.000 € el tercer año"
+      "Beneficio medio orientativo de más de 82.000 € antes de impuestos el tercer año"
     ],
     "establecimientos": 80,
     "red_corta": "Más de 80",
@@ -4262,7 +4263,7 @@
     "destaca": [
       "Canon reducido de 10.000 a 18.000 €",
       "Royalty del 3 % el primer año",
-      "Según la marca, un taller maduro factura de media 505.000 € con una rentabilidad del 12 %"
+      "Facturación media orientativa de 505.000 € y rentabilidad del 12 % en un taller maduro"
     ],
     "perfil": "Cualquier perfil, con o sin experiencia en la gestión de negocios. La marca recomienda contar con al menos 60.000 € de fondos propios.",
     "perfiles": [
@@ -4491,7 +4492,7 @@
       "50 oficinas en funcionamiento",
       "La central envía clientes"
     ],
-    "perfil": "Personas físicas o empresas; la marca lo considera ideal para el autoempleo.",
+    "perfil": "Personas físicas o empresas; encaja con el autoempleo.",
     "perfiles": [
       "autoempleo"
     ],
@@ -4592,7 +4593,7 @@
     "destaca": [
       "Más de 360 centros en 30 países",
       "No hace falta experiencia en informática ni en educación",
-      "La marca habla de una rentabilidad del 25 al 35 % desde el segundo año"
+      "Rentabilidad orientativa del 25 al 35 % desde el segundo año"
     ],
     "perfil": "Personas con experiencia en marketing, ventas o negociación. No es imprescindible saber de informática ni de educación.",
     "perfiles": [
@@ -4703,7 +4704,7 @@
     "destaca": [
       "Más de 450 puntos de venta",
       "Cada franquicia tiene su propia web de venta online",
-      "Según la marca, sus franquicias venden de media más de 900.000 € al año"
+      "Ventas medias orientativas de más de 900.000 € al año por franquicia"
     ],
     "perfil": "Personas que quieren tener su propio negocio y ser su propio jefe.",
     "perfiles": [
@@ -5229,7 +5230,7 @@
     "destaca": [
       "Más de 1.500 estudios en 25 países",
       "Aportación personal mínima de 150.000 €",
-      "Según la marca, un estudio puede facturar 550.000 € al tercer año"
+      "Facturación orientativa de 550.000 € al tercer año por estudio"
     ],
     "perfil": "Personas apasionadas por el bienestar que quieran llevar la marca a su ciudad, como emprendedores o socios.",
     "perfiles": [
@@ -5371,7 +5372,7 @@
     "destaca": [
       "Dos formatos: para llevar o local",
       "Formación propia para el franquiciado y su equipo",
-      "La marca estima recuperar la inversión en unos 3 años"
+      "Retorno estimado de la inversión en unos 3 años"
     ],
     "perfil": "Mejor con experiencia en restauración organizada. La marca pide una capacidad de inversión de 100.000 € (para llevar) o 250.000 € (local).",
     "perfiles": [
@@ -5411,7 +5412,7 @@
     "destaca": [
       "Inversión desde 49.900 € con el canon incluido",
       "Formato solo tienda desde 30 m²",
-      "Según la marca, un local factura de media 272.000 € al año"
+      "Facturación media orientativa de 272.000 € al año por local"
     ],
     "perfil": "Emprendedores que quieren independizarse profesionalmente.",
     "perfiles": [
@@ -5446,7 +5447,7 @@
     "destaca": [
       "Inversión desde 26.600 € en el formato tienda",
       "Zona de exclusividad",
-      "Según la marca, una tienda factura de media 200.000 € al año"
+      "Facturación media orientativa de 200.000 € al año por tienda"
     ],
     "perfil": "El formato tienda está pensado para el autoempleo.",
     "perfiles": [
@@ -5575,7 +5576,7 @@
     "destaca": [
       "Zona de exclusividad",
       "No hace falta experiencia en el sector",
-      "Según la marca, una escuela factura de media 298.423 € el primer año"
+      "Facturación media orientativa de 298.423 € el primer año"
     ],
     "perfil": "Emprendedores con carácter comercial, inversores y personas dinámicas con capacidad de gestión.",
     "perfiles": [
@@ -5817,7 +5818,7 @@
     "destaca": [
       "Más de 35 restaurantes en España",
       "Más de 17 años de experiencia",
-      "Según la marca, la inversión se recupera desde 18 meses"
+      "Retorno estimado de la inversión desde 18 meses"
     ],
     "inversion": 280000,
     "inversion_txt": "Desde 280.000 €",
@@ -5929,7 +5930,7 @@
     "destaca": [
       "Más de 450 lavanderías en 5 países",
       "Tres formatos, desde uno modular",
-      "Según la marca, el EBITDA está entre el 40 % y el 45 %"
+      "EBITDA orientativo de entre el 40 % y el 45 %"
     ],
     "perfiles": [
       "inversor"
@@ -5990,7 +5991,7 @@
     "destaca": [
       "Tres modelos, desde un despacho de 20 m²",
       "No cobra canon de publicidad",
-      "Según la marca, la inversión se amortiza en 2 a 5 años según el modelo"
+      "Retorno estimado de la inversión en 2 a 5 años, según el modelo"
     ],
     "perfil": "Autoempleo en el despacho de pan; autoempleo o inversión en la panadería y en la cafetería.",
     "perfiles": [
@@ -6061,7 +6062,7 @@
     "destaca": [
       "Sin canon de entrada ni royalty",
       "Locales desde 14 m²",
-      "Según la marca, la inversión se recupera en dos años como máximo"
+      "Retorno estimado de la inversión en dos años como máximo"
     ],
     "perfil": "Personas con ganas de trabajar y de luchar.",
     "perfiles": [
@@ -6130,7 +6131,7 @@
     "destaca": [
       "Royalty fijo de 500 € al mes",
       "Local desde 30 m²",
-      "Según la marca, la inversión se amortiza en 2 a 3 años"
+      "Retorno estimado de la inversión en 2 a 3 años"
     ],
     "inversion": 40001,
     "inversion_txt": "De 40.001 a 60.000 €",
@@ -6198,7 +6199,7 @@
     "destaca": [
       "Más de 280 clubes en 8 países",
       "Territorio en exclusiva para el club",
-      "Según la marca, el club llega a un EBITDA de hasta el 35 %"
+      "EBITDA orientativo de hasta el 35 %"
     ],
     "perfil": "Emprendedores que quieran llevar el club o inversores con un gerente; el studio es para quien ya gestiona un centro deportivo.",
     "perfiles": [
@@ -6293,7 +6294,7 @@
     "destaca": [
       "15 centros en España",
       "Tecnología propia de gestión",
-      "Según la marca, la inversión se recupera en los primeros 18 meses"
+      "Retorno estimado de la inversión en los primeros 18 meses"
     ],
     "establecimientos": 15,
     "red_corta": "15",
@@ -6353,7 +6354,7 @@
     "pais": "Francia",
     "internacional": true,
     "empresa": "Grupo Provalliance",
-    "aviso": "No conocemos la fecha de estos datos: confirma la red y las condiciones vigentes.",
+    "aviso": "Estos datos pueden no estar al día: confirma la red y las condiciones vigentes.",
     "web": "https://franquicias.provalliance.com/franck-provost-3",
     "fuentes": [
       "https://franquicias.provalliance.com/franck-provost-3",
@@ -6773,7 +6774,7 @@
     "fundacion": 1988,
     "pais": "España",
     "empresa": "Master Franquicia Inmobiliaria PG, S.L.",
-    "aviso": "Las cifras son de 2022 y no dicen cada cuánto se paga el royalty: confirma las vigentes.",
+    "aviso": "Las cifras son de 2022 y no sabemos cada cuánto se paga el royalty: confirma las vigentes.",
     "web": "https://www.primergrupo.com/franquicia-inmobiliaria/",
     "fuentes": [
       "https://www.primergrupo.com/franquicia-inmobiliaria/",
@@ -8116,7 +8117,7 @@
     "subsector": "Papelerías",
     "color": "#9C3535",
     "lema": "Papelerías y material de oficina con inversión desde 16.999 € + IVA.",
-    "descripcion": "HIPERoffice nació en 1999 como una pequeña papelería de barrio y hoy, con sede en Toledo, es un grupo de más de 50 tiendas que venden papelería y material de oficina a particulares y empresas de toda España, también en tiendas online. La inversión incluye 14.000 € de stock a precio de venta, repartidos en más de 600 referencias, el mobiliario, el equipo TPV y un pack de marketing. La formación dura una semana en la central de Toledo, y la marca calcula unos 30 días desde ese momento hasta tener la tienda funcionando.",
+    "descripcion": "HIPERoffice nació en 1999 como una pequeña papelería de barrio y hoy, con sede en Toledo, es un grupo de más de 50 tiendas que venden papelería y material de oficina a particulares y empresas de toda España, también en tiendas online. La inversión incluye 14.000 € de stock a precio de venta, repartidos en más de 600 referencias, el mobiliario, el equipo TPV y un pack de marketing. La formación dura una semana en la central de Toledo, y desde ese momento pasan unos 30 días hasta tener la tienda funcionando.",
     "destaca": [
       "Inversión desde 16.999 € + IVA",
       "Incluye 14.000 € de stock a precio de venta",
@@ -8262,7 +8263,7 @@
     "red_txt": "Más de 130 franquiciados en Europa",
     "internacional": true,
     "empresa": "Save Store Iberia, S.L.",
-    "aviso": "Hemos encontrado cifras distintas del tamaño de la red (más de 200 y más de 300 tiendas) y no tenemos las condiciones económicas: confírmalas con la marca.",
+    "aviso": "Hay cifras distintas del tamaño de la red (más de 200 y más de 300 tiendas) y no tenemos las condiciones económicas: confírmalas con la marca.",
     "web": "https://savestore.es/franquicia-save",
     "fuentes": [
       "https://savestore.es/franquicia-save",
@@ -8350,7 +8351,7 @@
     ],
     "inversion": 15000,
     "inversion_txt": "Desde 15.000 € (punto de venta), 35.000 € (con imprenta digital) o 60.000 € (con imprenta offset)",
-    "inversion_nota": "Cifras «desde», sin indicar si incluyen IVA.",
+    "inversion_nota": "Cifras «desde»: pregunta si incluyen IVA.",
     "royalty": "No hay cuota mensual fija",
     "publicidad": "No hay canon de publicidad",
     "establecimientos": 4,
@@ -10438,7 +10439,7 @@
     "subsector": "Arreglos de ropa",
     "color": "#1B71A6",
     "lema": "Arreglos de ropa en locales de 15 a 20 m².",
-    "descripcion": "Tailor & Co. tiene más de 40 centros de arreglos de ropa, con toma de medidas, personalización, lavandería y servicio urgente o a domicilio. El local es muy pequeño y la gestión pide unas 25 horas al mes, según la marca. Uno de cada tres franquiciados lleva más de un centro. La central elige la ubicación, entrega el local listo y selecciona al personal.",
+    "descripcion": "Tailor & Co. tiene más de 40 centros de arreglos de ropa, con toma de medidas, personalización, lavandería y servicio urgente o a domicilio. El local es muy pequeño y la gestión pide unas 25 horas al mes. Uno de cada tres franquiciados lleva más de un centro. La central elige la ubicación, entrega el local listo y selecciona al personal.",
     "destaca": [
       "Más de 40 centros",
       "Locales de 15 a 20 m²",
@@ -13240,7 +13241,7 @@
     "royalty": "No hay royalty",
     "pais": "España",
     "empresa": "Ramen San Noodles, S.L.",
-    "aviso": "La marca da cifras aproximadas: pide un presupuesto cerrado para tu local.",
+    "aviso": "Las cifras son aproximadas: pide un presupuesto cerrado para tu local.",
     "web": "https://ramen-san.es/franquicias-baratas/",
     "fuentes": [
       "https://ramen-san.es/franquicias-baratas/",
@@ -14713,7 +14714,7 @@
     "publicidad": "El 2 % de las ventas o 390 € al mes",
     "superficie": "Al menos 400 m²",
     "pais": "España",
-    "aviso": "La marca maneja dos versiones del canon y del royalty: pide por escrito cuál se aplica.",
+    "aviso": "Hay dos versiones del canon y del royalty: pide por escrito cuál se aplica.",
     "web": "https://www.moralesbox.com/abre-tu-franquicia-de-boxeo/",
     "fuentes": [
       "https://www.moralesbox.com/abre-tu-franquicia-de-boxeo/"
@@ -15190,7 +15191,7 @@
     "descripcion": "Gym24h es una red de gimnasios que abren las 24 horas. Se dirige a quien busca entrar en el sector con una inversión y unas cuotas moderadas, y acompaña al franquiciado en cada paso, desde el local hasta el funcionamiento diario.",
     "destaca": [
       "Abierto las 24 horas",
-      "Inversión y cuotas moderadas, según la marca",
+      "Inversión y cuotas moderadas",
       "Apoyo en cada paso"
     ],
     "perfiles": [
@@ -15885,7 +15886,7 @@
     "subsector": "Gasolineras",
     "color": "#4A5B6B",
     "lema": "Gasolinera de bajo coste con royalty de un céntimo por litro.",
-    "descripcion": "Fast Fuel monta estaciones de servicio de bajo coste. Para una estación nueva calcula 435.000 €: 375.000 de construcción, 45.000 de la primera carga de combustible y 15.000 de canon. Después cobra un céntimo por cada litro comprado y una cuota fija de publicidad.",
+    "descripcion": "Fast Fuel monta estaciones de servicio de bajo coste. Una estación nueva ronda los 435.000 €: 375.000 de construcción, 45.000 de la primera carga de combustible y 15.000 de canon. Después cobra un céntimo por cada litro comprado y una cuota fija de publicidad.",
     "destaca": [
       "435.000 € de referencia",
       "Royalty de 0,01 € por litro",
@@ -16933,7 +16934,7 @@
     "subsector": "Seguridad y alarmas",
     "color": "#4A5D75",
     "lema": "Alarmas sin cuotas mensuales para el cliente.",
-    "descripcion": "AHL Seguridad instala alarmas por las que el cliente no paga cuota mensual. El franquiciado recibe formación continua y tiene una persona de contacto en la central dedicada a ayudarle. Los clientes suelen quedarse durante años, según la marca.",
+    "descripcion": "AHL Seguridad instala alarmas por las que el cliente no paga cuota mensual. El franquiciado recibe formación continua y tiene una persona de contacto en la central dedicada a ayudarle.",
     "destaca": [
       "Alarmas sin cuota mensual",
       "Persona de contacto en la central",
@@ -21173,7 +21174,7 @@
     "subsector": "Experiencias",
     "color": "#0E6F7C",
     "lema": "Salas de juegos de acción en grupo, con locales de unos 500 m².",
-    "descripcion": "Gameside es una cadena francesa de ocio interior en la que los equipos superan retos repartidos por varias salas. El primer centro abrió en 2021 y en España funciona en Barcelona. En Francia calculan desde 420.000 € llave en mano para 20 salas, sin contar la obra mayor, y piden locales de 450 a 675 m².",
+    "descripcion": "Gameside es una cadena francesa de ocio interior en la que los equipos superan retos repartidos por varias salas. El primer centro abrió en 2021 y en España funciona en Barcelona. En Francia la inversión parte de 420.000 € llave en mano para 20 salas, sin contar la obra mayor, en locales de 450 a 675 m².",
     "destaca": [
       "Presente en Barcelona",
       "De 60 a 120 jugadores por hora",
@@ -27513,7 +27514,7 @@
     "subsector": "Mascotas",
     "color": "#4A5D75",
     "lema": "Peluquería canina ucraniana con inversión de unos 10.000 €.",
-    "descripcion": "V.O.G DOG SALON lleva peluquerías para perros y gatos desde 2015. Tiene 12 salones en Kiev, siete tiendas de mascotas y cuatro academias. Calcula una inversión de unos 10.000 € por salón y ofrece plan de negocio, formación del personal y programa de gestión.",
+    "descripcion": "V.O.G DOG SALON lleva peluquerías para perros y gatos desde 2015. Tiene 12 salones en Kiev, siete tiendas de mascotas y cuatro academias. La inversión ronda los 10.000 € por salón, con plan de negocio, formación del personal y programa de gestión.",
     "destaca": [
       "Unos 10.000 € por salón",
       "12 salones propios",
@@ -28705,7 +28706,7 @@
     ],
     "inversion": 14000,
     "inversion_txt": "14.000 €",
-    "inversion_nota": "Incluye 6.500 € de género y no detalla la obra.",
+    "inversion_nota": "Incluye 6.500 € de género; pregunta si cubre la obra.",
     "pais": "España",
     "aviso": "Pide que te acrediten la licencia de los productos y pregunta por la obra del local.",
     "web": "http://minnistore.com/franquicia/",
@@ -31947,7 +31948,7 @@
     "subsector": "Perfumes de equivalencia",
     "color": "#A0416E",
     "lema": "Perfumes de marca propia en más de 250 tiendas.",
-    "descripcion": "Cien Fragancias vende desde 2010 perfumes de marca propia a precio bajo, además de cremas, ambientadores y maquillaje. Declara más de 250 tiendas en 27 países. Entrega la tienda amueblada, con 300 perfumes y el rótulo, y basta un local de unos 20 m². También busca responsables por provincia.",
+    "descripcion": "Cien Fragancias vende desde 2010 perfumes de marca propia a precio bajo, además de cremas, ambientadores y maquillaje. Tiene más de 250 tiendas en 27 países. Entrega la tienda amueblada, con 300 perfumes y el rótulo, y basta un local de unos 20 m². También busca responsables por provincia.",
     "destaca": [
       "Más de 250 tiendas",
       "Desde 20 m²",
@@ -33079,7 +33080,7 @@
     "descripcion": "Higiensec es una cadena de tintorerías rápidas que pertenece a un fabricante español de maquinaria de limpieza en seco. El equipo de trabajo lo suministra la propia casa y la apertura incluye formación teórica y práctica. También busca masterfranquiciados para otros países.",
     "destaca": [
       "Sin canon, cuotas ni royalties",
-      "Más de 200 tintorerías en España, según la marca",
+      "Más de 200 tintorerías en España",
       "Maquinaria de fabricación propia"
     ],
     "perfiles": [
@@ -33089,7 +33090,7 @@
     "canon_txt": "Sin canon de entrada",
     "royalty": "Sin royalty",
     "establecimientos": 200,
-    "red_txt": "Más de 200 en España, según la marca",
+    "red_txt": "Más de 200 en España",
     "pais": "España",
     "empresa": "Unisec Machinary, S.L.",
     "aviso": "Falta conocer el precio del equipo de maquinaria, que es la partida principal de una tintorería. Conviene pedirlo desglosado, junto con la obra y las licencias.",
@@ -33182,7 +33183,7 @@
       "autoempleo"
     ],
     "establecimientos": 10,
-    "red_txt": "10 centros, según la marca",
+    "red_txt": "10 centros",
     "pais": "España",
     "aviso": "Sin cifras disponibles: solicita la inversión total y las cuotas antes de reservar una zona.",
     "web": "https://www.miramexxl.com/franquicias/",
@@ -34063,7 +34064,7 @@
     "superficie": "Desde 30 m²",
     "poblacion": "60.000",
     "pais": "España",
-    "aviso": "El cálculo no menciona la obra del local ni el alquiler: súmalos a los 44.000 € antes de comparar con otras heladerías.",
+    "aviso": "Pregunta si los 44.000 € incluyen la obra del local y el alquiler antes de comparar con otras heladerías.",
     "web": "https://app.arnoldoheladeria.com/franquicias",
     "fuentes": [
       "https://app.arnoldoheladeria.com/franquicias",

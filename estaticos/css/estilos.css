@@ -748,8 +748,6 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .ficha-cifras > div + div { border-left: 1px solid var(--borde); }
 .ficha-cifras dt { font-size: 0.75rem; font-weight: 600; color: var(--texto-3); margin-bottom: 0.2rem; }
 .ficha-cifras dd { font: 800 1.02rem/1.35 var(--fuente-titulos); color: var(--titulos); overflow-wrap: anywhere; }
-.cifra-fuente dd { font: 600 0.88rem/1.4 var(--fuente); }
-.cifra-fuente dd span { display: block; color: var(--texto-3); font-weight: 400; font-size: 0.8rem; }
 /* Formulario para pedir información de la marca: en ordenador, junto al nombre; en móvil, después de las cifras */
 .caja-info { min-width: 0; padding: 1.35rem 1.4rem 1.2rem; background: var(--azul-50); border: 1px solid var(--azul-200); border-top: 4px solid var(--senal); border-radius: var(--radio-lg); box-shadow: var(--sombra-2); scroll-margin-top: 0.25rem; }
 .caja-info:target { box-shadow: 0 0 0 4px color-mix(in srgb, var(--senal) 28%, transparent), var(--sombra-2); }
@@ -762,7 +760,6 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .caja-info .form-estado:empty { display: none; }
 .caja-info:has(.form-exito) .caja-info-sub { display: none; }
 .caja-info .form-exito { margin-top: 0.8rem; }
-.caja-info-nota { margin: 0.8rem 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--texto-3); }
 @media (min-width: 1001px) {
   /* Al lado del formulario, las cifras van en dos filas: tres y dos */
   .ficha-cifras { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -771,7 +768,7 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
   .ficha-cifras > div:nth-child(4) { border-left: 0; }
 }
 @media (max-width: 1000px) { .ficha-cab-rejilla { grid-template-columns: minmax(0, 1fr); } .ficha-ir-info { display: inline-flex; } .ficha-acciones > * { flex: 1 1 auto; } }
-@media (max-width: 900px) { .ficha-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ficha-cifras > div { border-top: 1px solid var(--borde); } .ficha-cifras > div:nth-child(-n+2) { border-top: 0; } .ficha-cifras > div:nth-child(odd) { border-left: 0; } .cifra-fuente { grid-column: 1 / -1; border-left: 0 !important; } }
+@media (max-width: 900px) { .ficha-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ficha-cifras > div { border-top: 1px solid var(--borde); } .ficha-cifras > div:nth-child(-n+2) { border-top: 0; } .ficha-cifras > div:nth-child(odd) { border-left: 0; } .cifra-fecha { grid-column: 1 / -1; border-left: 0 !important; } }
 @media (max-width: 560px) { .picto.ficha-logo { width: 64px; height: 64px; border-radius: 19px; } .ficha-cab-in { gap: 1rem; } .ficha-ir-info { flex-basis: 100%; }
   .marca-logo.ficha-logo { --logo-alto: 64px; --logo-max: 150px; --logo-pad: 8px; border-radius: 17px; }
   /* Un logotipo ancho va encima del título: al lado dejaría el texto en una columna estrecha */

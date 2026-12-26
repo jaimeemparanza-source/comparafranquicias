@@ -241,7 +241,7 @@ def tarjeta(S, f, nivel: int = 3, nota: str | None = None) -> str:
     locales = "" if f["establecimientos"] is None else f["establecimientos"]
     inv_html = euros(f["inversion"]) if f["inversion"] is not None else no_pub()
     if nota is None:
-        nota = f"Datos revisados el {fecha_corta(f['_consultado'])}" if f["_consultado"] else "Investigación propia"
+        nota = f"Datos revisados el {fecha_corta(f['_consultado'])}" if f["_consultado"] else "Datos orientativos"
     alta = f["_alta"].isoformat() if f["_alta"] else ""
     marca_si = lambda v: "1" if v else ""  # noqa: E731
     accion = enlace_asesoria(S, "Asesoramiento", clase="btn btn-linea btn-sm", origen="tarjeta",
@@ -444,7 +444,6 @@ def formulario_info(S, f) -> str:
         <p class="form-estado" role="status" aria-live="polite"></p>
         <button class="btn btn-senal btn-bloque" type="submit">Quiero más información</button>
       </form>
-      <p class="caja-info-nota">Te responde {esc(S.nombre)}, no {nombre}. Usaremos tus datos solo para informarte sobre esta franquicia.</p>
     </section>'''
 
 
@@ -582,13 +581,13 @@ def pie(S) -> str:
     marcas = [("Anuncia tu franquicia", "/anunciate/"), ("Registra tu franquicia", "/registra-tu-franquicia/"),
               ("Quiénes somos", "/quienes-somos/"), ("Contacto", "/contacto/")]
     demo = ('<div class="contenedor"><p class="pie-demo">Versión de prueba: los formularios todavía no envían datos. '
-            'Los datos de cada marca son investigación propia, con la fecha de revisión en su ficha, y la marca no los ha validado.</p></div>'
+            'Los datos de cada marca son orientativos, llevan la fecha de revisión en su ficha y la marca no los ha validado.</p></div>'
             if S.demo else "")
     return f'''<footer class="pie">
   <div class="contenedor pie-in">
     <div class="pie-marca">
       {logo(S, "logo logo--pie")}
-      <p>Directorio y comparador de franquicias en España, con datos de investigación propia revisados marca a marca. Publicamos una novedad cada día.</p>
+      <p>Directorio y comparador de franquicias en España. Publicamos una novedad cada día.</p>
       <ul class="pie-contacto">
         {linea_contacto('correo', c.get('email'), 'li')}{linea_contacto('telefono', c.get('telefono'), 'li')}{linea_contacto('pin', c.get('direccion'), 'li')}
       </ul>
@@ -694,7 +693,7 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
     robots = ('<meta name="robots" content="noindex, follow">\n' if noindex or S.demo
               else '<meta name="robots" content="index, follow, max-image-preview:large">\n')
     ld = "".join('<script type="application/ld+json">' + json_seguro(x) + "</script>\n" for x in jsonld if x)
-    aviso = ('<div class="aviso-demo"><div class="contenedor">Versión de prueba · Datos orientativos de investigación propia, sin validar por las marcas</div></div>'
+    aviso = ('<div class="aviso-demo"><div class="contenedor">Versión de prueba · Datos orientativos, sin validar por las marcas</div></div>'
              if S.demo else "")
     # Datos de la página para la analítica (tipo de página, marca, sector); nunca datos personales
     pagina = f' data-pagina="{esc(json.dumps(datos_pagina, ensure_ascii=False))}"' if datos_pagina else ""

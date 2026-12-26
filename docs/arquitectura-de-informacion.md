@@ -59,6 +59,6 @@ El directorio guarda en la URL la búsqueda (`q`), el sector, el subsector, la i
 
 ## Datos
 
-- `datos/franquicias.json`: 1.291 marcas. Cada dato sale de la web oficial de la marca, con `fuentes` y la fecha de `consultado`. Lo que la marca no publica queda en `null` y se muestra como «Sin datos». La web presenta los datos como investigación propia y no muestra `fuentes`: solo la fecha de revisión.
+- `datos/franquicias.json`: 1.291 marcas. Cada una guarda sus enlaces de comprobación en `fuentes` y la fecha en `consultado`. Lo que falta queda en `null` y se muestra como «Sin datos». La web no dice de dónde salen los datos: solo muestra la fecha de revisión.
 - `alta`: fecha en que la marca entró en el directorio. Ordena «Más recientes» y no cambia cuando se vuelve a consultar la web.
 - `datos/sectores.json`: 35 sectores, todos con marcas, y sus subsectores. Si un sector se queda sin marcas, aparece como «sin marcas todavía» y su página no se indexa.

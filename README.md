@@ -2,7 +2,7 @@
 
 Directorio y comparador de franquicias en España: https://www.comparafranquicias.es
 
-- **Directorio** de 1.291 marcas investigadas una a una (inversión, canon, royalty, local, contrato, red), con la fecha de la última revisión. Lo que no sabemos aparece como «Sin datos».
+- **Directorio** de 1.291 marcas (inversión, canon, royalty, local, contrato, red), con la fecha de la última revisión. Lo que no sabemos aparece como «Sin datos».
 - **Búsqueda, filtros y orden** con el estado guardado en la URL.
 - **Comparador** de hasta tres marcas.
 - **Sectores, provincias, rangos de inversión y listas** con el criterio de cada una a la vista.
@@ -72,10 +72,10 @@ Una lista sin `limite` ni `max` que pase de 30 marcas se queda en las 20 primera
 
 `datos/franquicias.json` tiene una entrada por marca. Reglas:
 
-- Cada dato sale de la web oficial de la marca, con la URL en `fuentes` y la fecha en `consultado`. Se escribe con palabras propias.
-- La web no muestra las fuentes ni dice de dónde salen los datos, tampoco en los datos estructurados que leen los buscadores: los presenta como investigación propia, con la fecha de la última revisión (`consultado`). Así lo decidió el titular el 23 de diciembre de 2026. `fuentes` se guarda solo para poder revisar los datos.
-- En los textos de las fichas no se escribe «según su web», «su página» ni «no publica»: se usa «no tenemos el dato» o «hemos encontrado». Las afirmaciones de la marca sobre ventas, márgenes, plazos o tamaño de red mantienen «según la marca», para no presentarlas como datos propios.
-- Si la marca no publica un dato, se deja en `null` y la web muestra «Sin datos». Nunca se estima ni se completa con otras fuentes.
+- Cada marca guarda sus enlaces de comprobación en `fuentes` y la fecha en `consultado`. Los textos se escriben con palabras propias y nunca se copian otros directorios.
+- La web no dice de dónde salen los datos ni quién los da: ni fuentes, ni «investigación propia», ni «según la marca», tampoco en las descripciones para buscadores, en los datos estructurados ni en los JSON públicos. Solo muestra la fecha de la última revisión (`consultado`) y avisa de que las cifras son orientativas y la marca no las ha validado. Así lo decidió el titular el 26 de diciembre de 2026.
+- En los textos de las fichas no se escribe «según la marca», «según su web», «su página», «no publica» ni «hemos encontrado»: se usa «no tenemos el dato» o «hay dos cifras». Las promesas de la marca sobre ventas, márgenes o plazos de recuperación van solo en `destaca` («Lo que destaca la marca») y siempre como cifra orientativa o estimada, para no presentarlas como datos propios.
+- Si falta un dato, se deja en `null` y la web muestra «Sin datos». Nunca se estima.
 - `establecimientos` solo lleva cifras de España (alguna incluye Portugal o Andorra), porque con ellas se calculan los rankings, las medias por sector y el orden «Más locales». Si solo conocemos el total con otros países, se deja en `null` y la cifra va en `red_txt` y `red_corta` («Más de 5.000 (mundo)»).
 - `alta` es la fecha en que la marca entró en el directorio.
 - El logotipo de cada marca está en `estaticos/logos/` y su origen (URL y fecha) en `datos/logos.json`. Sale de la web oficial de la marca o de su grupo y el dibujo no se retoca: como mucho se recorta el margen vacío que lo rodea. Sin entrada en `datos/logos.json`, la marca muestra el pictograma de su actividad ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)).
