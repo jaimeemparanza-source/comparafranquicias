@@ -405,8 +405,47 @@ def opciones_rangos(seleccion="") -> str:
 
 
 def check_privacidad(S, pref) -> str:
-    return (f'<div class="campo-check"><input type="checkbox" id="{pref}-priv" name="privacidad" required>'
-            f'<label for="{pref}-priv">He leído y acepto la <a href="{S.url("/politica-de-privacidad/")}">política de privacidad</a>.</label></div>')
+    """Aceptación de la política y, oculta, la trampa para robots: una persona no ve ese campo."""
+    return (f'<div class="campo-check"><input type="checkbox" id="{pref}-priv" name="privacidad" value="Sí" required>'
+            f'<label for="{pref}-priv">He leído y acepto la <a href="{S.url("/politica-de-privacidad/")}">política de privacidad</a>.</label></div>'
+            '<div class="trampa" aria-hidden="true"><label>No rellenes este campo '
+            '<input name="no_rellenar" tabindex="-1" autocomplete="off"></label></div>')
+
+
+def destino_form(S, asunto: str) -> str:
+    """Destino del formulario cuando app.js no llega a ejecutarse. Sin esto, el navegador lo enviaría
+    a la propia página y el nombre, el teléfono y el email acabarían en la URL."""
+    endpoint = S.cfg.get("formularios", {}).get("endpoint", "")
+    if endpoint:
+        return f'method="post" action="{esc(endpoint)}"'
+    email = S.cfg.get("contacto", {}).get("email", "")
+    return f'method="post" enctype="text/plain" action="mailto:{esc(email)}?subject={quote(asunto, safe="")}"'
+
+
+def formulario_info(S, f) -> str:
+    """Formulario de la ficha para pedir información de la marca. Llega al correo del portal con el
+    nombre de la marca (docs/formularios.md): no pasa por IA Franquicias ni por la propia marca."""
+    nombre = esc(f["nombre"])
+    destino = destino_form(S, f"Quiero más información sobre {f['nombre']}")
+    return f'''<section class="caja-info" id="informacion" aria-labelledby="info-t">
+      <h2 class="caja-info-t" id="info-t">Recibe más información sobre {nombre}</h2>
+      <p class="caja-info-sub">Déjanos tus datos y te contactamos.</p>
+      <form class="form" data-form="informacion" {destino} novalidate>
+        <input type="hidden" name="tipo" value="informacion">
+        <input type="hidden" name="franquicia" value="{nombre}">
+        <input type="hidden" name="sector" value="{esc(f['_sector']['nombre'])}">
+        <input type="hidden" name="ficha" value="{esc(S.absoluta(f['_url']))}">
+        <div class="campos">
+          <div class="campo"><label for="info-nombre">Nombre</label><input id="info-nombre" name="nombre" autocomplete="name" maxlength="120" required></div>
+          <div class="campo"><label for="info-tel">Teléfono</label><input id="info-tel" name="telefono" type="tel" autocomplete="tel" maxlength="30" pattern="(?:[^0-9]*[0-9]){{9,}}[^0-9]*" required></div>
+          <div class="campo"><label for="info-email">Email</label><input id="info-email" name="email" type="email" autocomplete="email" maxlength="160" pattern="[^@]+@[^@]+[.][^@.]+" required></div>
+        </div>
+        {check_privacidad(S, "info")}
+        <p class="form-estado" role="status" aria-live="polite"></p>
+        <button class="btn btn-senal btn-bloque" type="submit">Quiero más información</button>
+      </form>
+      <p class="caja-info-nota">Te responde {esc(S.nombre)}, no {nombre}. Usaremos tus datos solo para informarte sobre esta franquicia.</p>
+    </section>'''
 
 
 # ── Mapa de provincias ───────────────────────────────────────────────────

@@ -36,7 +36,9 @@
     "youtube": ""
   },
   "formularios": {
+    "_nota": "endpoint: dirección del programa que recibe los formularios y los manda por correo (cómo se crea: docs/formularios.md). Vacío, el formulario abre el programa de correo del visitante con el mensaje escrito. proveedor: quién hace el envío; sale en la política de privacidad cuando hay endpoint",
     "endpoint": "",
+    "proveedor": "Google Ireland Limited, que también aloja nuestro buzón de correo",
     "endpoint_newsletter": ""
   },
   "analitica": {

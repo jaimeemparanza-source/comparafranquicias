@@ -1,6 +1,8 @@
 # Integración con IA Franquicias
 
-Compara Franquicias no recoge solicitudes de inversores. Cuando alguien quiere que le ayuden a analizar una marca, la web le lleva al servicio de asesoramiento para inversores de IA Franquicias, en su propia web. Allí, IA Franquicias recoge y trata los datos con su formulario y su política de privacidad.
+Cuando alguien quiere que le ayuden a analizar una marca, la web le lleva al servicio de asesoramiento para inversores de IA Franquicias, en su propia web. Allí, IA Franquicias recoge y trata los datos con su formulario y su política de privacidad.
+
+Es un camino distinto del formulario «Recibe más información sobre…» de cada ficha, que llega al correo de Compara Franquicias y no pasa por IA Franquicias ([formularios.md](formularios.md)).
 
 Este documento fija qué información viaja en ese enlace. Son los parámetros que la landing de IA Franquicias lee y adjunta a cada solicitud desde el 21 de diciembre de 2026.
 
@@ -79,4 +81,5 @@ Cada web tiene su propia propiedad de GA4. Compara Franquicias mide en «Compara
 ## Historial
 
 - 21 de diciembre de 2026: enlaces de fichas y tarjetas con `utm_content` (slug), `franquicia` y `ficha`, y el bloque del final de la ficha.
+- 26 de diciembre de 2026: cada ficha tiene su propio formulario de información y los botones de asesoramiento pasan a ser secundarios. No cambian su destino, sus parámetros ni sus `button_location`.
 - 23 de diciembre de 2026: el rediseño lleva los mismos parámetros al comparador, a la página de asesoramiento y a las páginas sin una marca concreta. Su primer borrador usaba otros parámetros (`cf_*`). No se llegó a publicar y se descartó para no tener dos contratos.

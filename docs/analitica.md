@@ -13,7 +13,7 @@
 
 - Todos los eventos salen por `enviarGA()` de `estaticos/js/app.js`. Los de uso de la web pasan antes por `medir()`, que añade el prefijo `cf_` y `tipo_pagina`. Ningún otro código llama a `gtag`.
 - Los parámetros vacíos no se envían.
-- **Sin datos personales.** Lo que se escribe en un buscador pasa por `limpiarTermino()`: minúsculas, máximo 50 caracteres y `(omitido)` si parece un email, un teléfono o un DNI (una arroba o 7 cifras seguidas, aunque lleven espacios o puntos). Ese texto tampoco se escribe en la URL (`terminoEnUrl()`), porque la URL de cada página llega a GA4. Los formularios solo registran el tipo y el modo de envío, nunca el contenido.
+- **Sin datos personales.** Lo que se escribe en un buscador pasa por `limpiarTermino()`: minúsculas, máximo 50 caracteres y `(omitido)` si parece un email, un teléfono o un DNI (una arroba o 7 cifras seguidas, aunque lleven espacios o puntos). Ese texto tampoco se escribe en la URL (`terminoEnUrl()`), porque la URL de cada página llega a GA4. Los formularios solo registran el tipo, el modo de envío y, en el de las fichas, la marca: nunca el contenido.
 - **Sin duplicados.** Las búsquedas se miden cuando la persona deja de escribir 1,5 segundos. Los filtros y la ordenación solo se miden cuando los cambia una persona (`event.isTrusted`), no cuando la página los aplica al cargar desde la URL. Un doble clic en un botón de asesoramiento cuenta una vez.
 
 ## Eventos de fichas y asesoramiento
@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | `view_franchise` | Visita a una ficha | `franchise_slug`, `franchise_name`, `franchise_sector` |
 | `click_advisory` | Clic en cualquier enlace al asesoramiento de IA Franquicias, también con la rueda del ratón | Los de la marca (si el enlace es de una o varias) y `button_location` (valores en [integracion-ia-franquicias.md](integracion-ia-franquicias.md#atributos-de-los-botones)) |
-| `franchise_interest` | Primera vez en la visita a una ficha que se usa cada acción de interés | Los de la ficha e `interest_action`: `asesoramiento`, `comparar` (solo al añadirla), `calculadora`, `email`, `telefono`; sin asesoramiento configurado, también `web_oficial` y `como_contactar` |
+| `franchise_interest` | Primera vez en la visita a una ficha que se usa cada acción de interés | Los de la ficha e `interest_action`: `asesoramiento`, `informacion` (al enviar el formulario de la ficha), `comparar` (solo al añadirla), `calculadora`, `email`, `telefono`; sin asesoramiento configurado, también `web_oficial` y `como_contactar` |
 
 En GA4 están creadas las dimensiones personalizadas de evento «Franquicia slug», «Franquicia nombre», «Franquicia sector», «Accion de interes» y «Ubicacion del boton». `click_advisory` debe marcarse como evento clave cuando aparezca en Administrar > Eventos.
 
@@ -43,7 +43,7 @@ Todos llevan además `tipo_pagina` (ficha, listado, comparador…), si la págin
 | `cf_comparador_quitar` | Quitar una marca del comparador | `franquicia` |
 | `cf_comparador_diferencias` | Interruptor «Solo diferencias» | `activo` (1 o 0) |
 | `cf_copiar_enlace` | Botón «Copiar enlace» | `origen` |
-| `cf_formulario` | Envío de un formulario (anunciante, registro, contacto) | `tipo`, `modo` |
+| `cf_formulario` | Envío de un formulario (`informacion`, el de las fichas; `anunciante`, `registro`, `contacto`) | `tipo`, `modo` (`enviado` si el servicio ha confirmado que lo manda por correo; `correo` si se abrió el programa de correo del visitante) y, en `informacion`, `franquicia` |
 | `cf_asistente_resultado` | El asistente muestra resultados (1,5 s después del último cambio) | `inversion`, `provincia`, `sector`, `perfil`, `prioridad` (opciones de las preguntas, nunca texto libre), `resultados` |
 | `cf_calculadora_marca` | Se cargan en la calculadora los datos de una marca | `franquicia`, `sector` |
 

@@ -8,6 +8,7 @@ Directorio y comparador de franquicias en España: https://www.comparafranquicia
 - **Sectores, provincias, rangos de inversión y listas** con el criterio de cada una a la vista.
 - **Actualidad:** una publicación nueva cada día.
 - **Herramientas:** asistente, calculadora de rentabilidad con valores de ejemplo marcados, guía del franquiciado y preguntas frecuentes.
+- **Formulario en cada ficha:** quien quiere saber más de una marca deja su nombre, su teléfono y su email, y le contacta el portal ([cómo se envía](docs/formularios.md)).
 - **Asesoramiento:** los botones de asesoramiento y el bloque «¿Quieres saber más sobre esta franquicia?» de cada ficha llevan al servicio para inversores de IA Franquicias, con la marca que se estaba mirando en la URL ([parámetros](docs/integracion-ia-franquicias.md)).
 - **Medición:** Google Analytics 4, solo si la persona acepta las cookies analíticas.
 
@@ -89,7 +90,8 @@ Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/provincia
 | `titular` | Datos del titular para el aviso legal y la privacidad. Vacíos ahora: `build.py` avisa porque la LSSI y el RGPD los exigen. |
 | `contacto` | Email y horario que aparecen en la web. |
 | `asesoria` | Nombre, URL y UTM del servicio de asesoramiento: destino de los botones de asesoramiento y del bloque «¿Quieres saber más sobre esta franquicia?» del final de cada ficha. Si `url` queda vacía, los botones vuelven a la web oficial de cada marca y el bloque desaparece. |
-| `formularios.endpoint` | Dirección a la que enviar los formularios (JSON por POST). Vacía: el formulario abre el programa de correo con el mensaje preparado. |
+| `formularios.endpoint` | Dirección del programa que recibe los formularios y los manda por correo ([docs/formularios.md](docs/formularios.md)). Vacía: el formulario abre el programa de correo del visitante con el mensaje preparado. |
+| `formularios.proveedor` | Quién hace ese envío. Sale en la política de privacidad cuando hay `endpoint`. |
 | `analitica.ga4_id` | Google Analytics 4. Solo se carga si la persona acepta las cookies analíticas (ver «Medición y asesoramiento»). Vacío: no se mide nada ni aparece el aviso de cookies. |
 | `analitica.*_site_verification` | Verificación de Google Search Console y Bing Webmaster Tools. |
 | `publicacion` | Hora de publicación, aviso de cola e IndexNow. |
@@ -111,6 +113,7 @@ Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/provincia
 ## Documentación
 
 - [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md): estado del proyecto, decisiones y siguientes pasos.
+- [docs/formularios.md](docs/formularios.md): formularios de la web y el programa que los manda por correo.
 - [docs/integracion-ia-franquicias.md](docs/integracion-ia-franquicias.md): parámetros del enlace al asesoramiento.
 - [docs/analitica.md](docs/analitica.md): eventos y privacidad.
 - [docs/sistema-de-diseno.md](docs/sistema-de-diseno.md): tokens, componentes y accesibilidad.
@@ -130,5 +133,6 @@ contenido/actualidad/    publicaciones (una por archivo y día)
 contenido/paginas/       guía, quiénes somos y textos legales
 estaticos/               estilos, JavaScript e imágenes
 motor/                   plantillas y lógica del generador
+integraciones/           programa de Google que manda los formularios por correo (no forma parte de la web)
 docs/                    documentación
 ```

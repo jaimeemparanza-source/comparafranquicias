@@ -868,21 +868,20 @@ def ficha_pagina(S, f):
     # Los botones llevan al asesoramiento para inversores con el contexto de la ficha.
     # data-asesoria indica el botón (evento click_advisory) y data-interes, el interés en la ficha (franchise_interest).
     interes = ' data-interes="asesoramiento"'
-    analizar = ui.enlace_asesoria(S, f'{icono("escudo")}Analizar esta franquicia', clase="btn btn-senal", origen="ficha",
+    analizar = ui.enlace_asesoria(S, f'{icono("escudo")}Analizar esta franquicia', clase="btn btn-linea", origen="ficha",
                                   ubicacion="cabecera", f=f, sr=f": {f['nombre']}", extra_attr=interes)
     caja_asesoria = ""
     if analizar:
         cab_principal = analizar
-        lateral_btn = ui.enlace_asesoria(S, "Solicitar asesoramiento", clase="btn btn-senal btn-bloque", origen="ficha",
+        lateral_btn = ui.enlace_asesoria(S, "Solicitar asesoramiento", clase="btn btn-linea btn-bloque", origen="ficha",
                                          ubicacion="lateral", f=f, sr=f" para invertir en {f['nombre']}", extra_attr=interes)
         caja_lead = (f'<h2 class="caja-lead-titulo">Analízala antes de invertir</h2>'
                      f'<p class="caja-lead-sub">{consultora}, consultora de franquicias, revisa contigo la marca, los números, '
                      f'la red, el contrato y tu zona antes de que firmes. El asesoramiento lo presta {consultora}, no {nombre}.</p>'
                      f'{lateral_btn}')
         if lineas:
-            caja_lead += (f'<p class="caja-lead-sub">{esc(S.nombre)} no tramita solicitudes para {nombre}. Si prefieres '
-                          f'escribir a la marca, este es su contacto para candidatos:</p>{contacto_html}')
-        movil_btn = ui.enlace_asesoria(S, "Recibir asesoramiento", clase="btn btn-senal", origen="ficha",
+            caja_lead += f'<p class="caja-lead-sub">¿Prefieres escribir a la marca? Su contacto para candidatos:</p>{contacto_html}'
+        movil_btn = ui.enlace_asesoria(S, "Recibir asesoramiento", clase="btn btn-linea", origen="ficha",
                                        ubicacion="barra_movil", f=f, sr=f" sobre {f['nombre']}", externo=False, extra_attr=interes)
         final_btn = ui.enlace_asesoria(S, f'Quiero saber más {icono("flecha")}', clase="btn btn-marca", origen="ficha",
                                        ubicacion="final", f=f, sr=f" sobre {f['nombre']}", externo=False, extra_attr=interes)
@@ -899,14 +898,14 @@ def ficha_pagina(S, f):
     else:
         via = ("Este es su contacto para candidatos:" if lineas
                else "Usa el contacto para candidatos que indica su web oficial.")
-        boton_web = (f'<a class="btn btn-senal btn-bloque" href="{esc(web)}"{externo} data-interes="web_oficial">'
+        boton_web = (f'<a class="btn btn-linea btn-bloque" href="{esc(web)}"{externo} data-interes="web_oficial">'
                      f'Ir a la web oficial {icono("flecha")}</a>') if web else ""
-        cab_principal = (f'<a class="btn btn-senal" href="{esc(web)}"{externo} data-interes="web_oficial">'
+        cab_principal = (f'<a class="btn btn-linea" href="{esc(web)}"{externo} data-interes="web_oficial">'
                          f'{icono("enlace")} Web oficial</a>') if web else ""
         caja_lead = (f'<h2 class="caja-lead-titulo">Pide las condiciones a la marca</h2>'
                      f'<p class="caja-lead-sub">{esc(S.nombre)} no tramita solicitudes para {nombre}. {via}</p>'
                      f'{contacto_html}{boton_web}')
-        movil_btn = '<a class="btn btn-senal" href="#contactar" data-interes="como_contactar">Cómo contactar</a>'
+        movil_btn = '<a class="btn btn-linea" href="#contactar" data-interes="como_contactar">Cómo contactar</a>'
         etiqueta_lateral = f"Cómo contactar con {nombre}"
     cifra_clase = "caja-lead-cifra" if f["_inv_txt"] else "caja-lead-cifra caja-lead-cifra--np"
     cifra = esc(f["_inv_txt"]) if f["_inv_txt"] else "Sin datos de inversión"
@@ -931,27 +930,33 @@ def ficha_pagina(S, f):
     cuerpo = f'''<section class="ficha-cab" style="--marca-f:{f['color']}" data-ficha="{esc(f['slug'])}" data-ficha-nombre="{nombre}" data-ficha-sector="{esc(s['nombre'])}">
   <div class="contenedor">
     {ui.migas(S, m)}
-    <div class="ficha-cab-in">
-      {pictos.marca(f, "xl", " ficha-logo", diferida=False)}
-      <div class="ficha-titulos">
-        <p class="eyebrow"><a href="{S.url(s['url'])}">{esc(s['nombre'])}</a> · {esc(f['subsector'])}</p>
-        <h1><span class="ficha-h1-pre">Franquicia </span>{nombre}</h1>
-        <p class="ficha-lema">{esc(f['lema'])}</p>
-        {insig_html}
+    <div class="ficha-cab-rejilla">
+    <div class="ficha-cab-datos">
+      <div class="ficha-cab-in">
+        {pictos.marca(f, "xl", " ficha-logo", diferida=False)}
+        <div class="ficha-titulos">
+          <p class="eyebrow"><a href="{S.url(s['url'])}">{esc(s['nombre'])}</a> · {esc(f['subsector'])}</p>
+          <h1><span class="ficha-h1-pre">Franquicia </span>{nombre}</h1>
+          <p class="ficha-lema">{esc(f['lema'])}</p>
+          {insig_html}
+        </div>
       </div>
       <div class="ficha-acciones">
+        <a class="btn btn-senal ficha-ir-info" href="#informacion">Quiero más información</a>
         {cab_principal}
         {ui.boton_comparar(f, "btn btn-linea btn-add", ' data-interes="comparar"')}
         <a class="btn-texto" href="{calc}" data-interes="calculadora">{icono('calculadora')} Calcular rentabilidad</a>
       </div>
+      <dl class="ficha-cifras">
+        <div><dt>Inversión</dt><dd>{dato(f['_inv_txt'])}</dd></div>
+        <div><dt>Canon de entrada</dt><dd>{dato(f['_canon_corto'])}</dd></div>
+        <div><dt>Royalty</dt><dd>{dato(f['_royalty_corto'])}</dd></div>
+        <div><dt>Red</dt><dd>{dato(f['_red_corta'])}</dd></div>
+        <div class="cifra-fuente"><dt>Datos</dt><dd><a href="#sobre-los-datos">Investigación propia</a><span>{revision_corta}</span></dd></div>
+      </dl>
     </div>
-    <dl class="ficha-cifras">
-      <div><dt>Inversión</dt><dd>{dato(f['_inv_txt'])}</dd></div>
-      <div><dt>Canon de entrada</dt><dd>{dato(f['_canon_corto'])}</dd></div>
-      <div><dt>Royalty</dt><dd>{dato(f['_royalty_corto'])}</dd></div>
-      <div><dt>Red</dt><dd>{dato(f['_red_corta'])}</dd></div>
-      <div class="cifra-fuente"><dt>Datos</dt><dd><a href="#sobre-los-datos">Investigación propia</a><span>{revision_corta}</span></dd></div>
-    </dl>
+    {ui.formulario_info(S, f)}
+    </div>
   </div>
 </section>
 <div class="ficha-nav-barra"><div class="contenedor">{nav}</div></div>
@@ -981,8 +986,8 @@ def ficha_pagina(S, f):
     <div class="caja-lead caja-lead--fija">
       <p class="eyebrow">Invertir en {nombre}</p>
       <p class="{cifra_clase}">{cifra}</p>
+      <a class="btn btn-senal btn-bloque caja-lead-info" href="#informacion">Quiero más información</a>
       {caja_lead}
-      <p class="nota">Antes de firmar o pagar nada, la marca debe entregarte por escrito la información precontractual, al menos 20 días hábiles antes.</p>
     </div>
   </aside>
 </div>
@@ -990,7 +995,7 @@ def ficha_pagina(S, f):
   {ui.seccion_cab("Franquicias relacionadas", "", ("Ver todas las de " + s["corto"].lower(), S.url(s["url"])))}
   {ui.rejilla(S, f["_relacionadas"])}
 </div></section>
-<div class="barra-movil" data-barra-movil><div class="barra-movil-dato">{movil_dato}</div>{movil_btn}</div>'''
+<div class="barra-movil" data-barra-movil><div class="barra-movil-dato">{movil_dato}</div>{movil_btn}<a class="btn btn-senal" href="#informacion">Más información</a></div>'''
 
     detalles = []
     if f["_inv_txt"]:
@@ -1102,8 +1107,9 @@ def asesoramiento_pagina(S):
     faqs = [{"p": "¿Quién presta el asesoramiento?",
              "r": f"{nombre_c}, una consultora de franquicias. No lo prestan las marcas del directorio ni {S.nombre}."},
             {"p": f"¿{S.nombre} recibe mis datos?",
-             "r": f"No. El formulario está en la web de {nombre_c}, que trata tus datos según su política de privacidad. "
-                  "El enlace solo indica desde qué página llegas y qué marcas mirabas, sin datos personales."},
+             "r": f"Al pedir asesoramiento, no: el formulario está en la web de {nombre_c}, que trata tus datos según su política de "
+                  "privacidad. El enlace solo indica desde qué página llegas y qué marcas mirabas, sin datos personales. "
+                  f"{S.nombre} recibe solo lo que envías en sus propios formularios, como el de cada ficha."},
             {"p": "¿Necesito el asesoramiento para usar el comparador?",
              "r": f"No. Buscar, comparar y usar las herramientas de {S.nombre} es gratis y no necesita registro."},
             {"p": "¿Qué información debe darme la marca antes de firmar?",
@@ -1447,7 +1453,7 @@ def anunciate_pagina(S):
     filas = "".join(f'<tr><th scope="row">{esc(f[0])}</th>{"".join(celda(v) for v in f[1:])}</tr>' for f in sv["comparativa"])
     cab = "".join(f'<th scope="col">{esc(p["nombre"])}</th>' for p in sv["planes"])
     extras = "".join(f'<div class="extra"><h3>{esc(x["nombre"])}</h3><p>{esc(x["texto"])}</p></div>' for x in sv["extras"])
-    # Solo se ofrece lo que el portal hace: no recoge solicitudes de inversores ni tiene newsletter
+    # Solo se ofrece lo que el portal hace: las peticiones de información de las fichas las atiende el portal, no la marca
     valor = [
         ("usuario", "Inversores que comparan", "Quien llega a tu ficha está comparando marcas y condiciones: ve tus datos junto a los de tu sector."),
         ("columnas", "Fichas que generan confianza", "Datos homogéneos y comparables: quien te contacta ya sabe lo que cuesta tu franquicia."),
@@ -1475,12 +1481,12 @@ def anunciate_pagina(S):
 <section class="seccion seccion--alt"><div class="contenedor dos-col">
   <div><h2>Cómo funciona</h2><ol class="pasos">{pasos_html}</ol></div>
   <div class="caja-lead" id="contacto-marcas"><p class="eyebrow">Respuesta en 24 horas laborables</p><h2 class="caja-lead-titulo">Cuéntanos tu proyecto</h2>
-  <form class="form" data-form="anunciante" novalidate>
+  <form class="form" data-form="anunciante" {ui.destino_form(S, "Quiero anunciar mi franquicia")} novalidate>
     <input type="hidden" name="tipo" value="anunciante">
     <div class="campos">
       <div class="campo"><label for="an-marca">Marca</label><input id="an-marca" name="marca" required></div>
       <div class="campo"><label for="an-nombre">Tu nombre</label><input id="an-nombre" name="nombre" autocomplete="name" required></div>
-      <div class="campo"><label for="an-email">Email</label><input id="an-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="campo"><label for="an-email">Email</label><input id="an-email" name="email" type="email" autocomplete="email" pattern="[^@]+@[^@]+[.][^@.]+" required></div>
       <div class="campo"><label for="an-tel">Teléfono</label><input id="an-tel" name="telefono" type="tel" autocomplete="tel"></div>
       <div class="campo campo--ancho"><label for="an-plan">Plan que te interesa</label><select id="an-plan" name="plan" data-plan-select><option value="">Aún no lo sé</option>{opciones_plan}</select></div>
       <div class="campo campo--ancho"><label for="an-msg">Mensaje <span class="opcional">(opcional)</span></label><textarea id="an-msg" name="mensaje" rows="3" maxlength="800"></textarea></div>
@@ -1504,7 +1510,7 @@ def registra_pagina(S):
 <section class="seccion"><div class="contenedor dos-col dos-col--lead">
   <div><h2>Qué necesitamos</h2><ul class="lista-check"><li>Inversión total, canon de entrada, royalty y canon de publicidad</li><li>Número de locales propios y franquiciados</li><li>Zonas en las que buscas franquiciados</li><li>Perfil de franquiciado ideal</li></ul>
   <p class="nota">Si tu marca ya está en el directorio, revisaremos contigo los datos de su ficha.</p></div>
-  <div class="caja-lead"><form class="form" data-form="registro" novalidate>
+  <div class="caja-lead"><form class="form" data-form="registro" {ui.destino_form(S, "Ficha de mi franquicia")} novalidate>
     <input type="hidden" name="tipo" value="registro">
     <div class="campos">
       <div class="campo"><label for="rg-marca">Nombre de la marca</label><input id="rg-marca" name="marca" required></div>
@@ -1514,7 +1520,7 @@ def registra_pagina(S):
       <div class="campo"><label for="rg-loc">Establecimientos</label><input id="rg-loc" name="establecimientos" type="number" min="0" inputmode="numeric"></div>
       <div class="campo"><label for="rg-nombre">Persona de contacto</label><input id="rg-nombre" name="nombre" autocomplete="name" required></div>
       <div class="campo"><label for="rg-cargo">Cargo</label><input id="rg-cargo" name="cargo" autocomplete="organization-title"></div>
-      <div class="campo"><label for="rg-email">Email</label><input id="rg-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="campo"><label for="rg-email">Email</label><input id="rg-email" name="email" type="email" autocomplete="email" pattern="[^@]+@[^@]+[.][^@.]+" required></div>
       <div class="campo"><label for="rg-tel">Teléfono</label><input id="rg-tel" name="telefono" type="tel" autocomplete="tel" required></div>
     </div>
     {ui.check_privacidad(S, "rg")}
@@ -1539,11 +1545,11 @@ def contacto_pagina(S):
     <div class="contacto-caja"><p class="contacto-t">Si eres franquiciador</p>{ui.linea_contacto('correo', c['email_marcas'])}</div>
     <div class="contacto-caja"><p class="contacto-t">Prensa</p>{ui.linea_contacto('correo', c['email_prensa'])}{ui.linea_contacto('pin', c.get('direccion'))}</div>
   </div>
-  <div class="caja-lead"><h2 class="caja-lead-titulo">Escríbenos</h2><form class="form" data-form="contacto" novalidate>
+  <div class="caja-lead"><h2 class="caja-lead-titulo">Escríbenos</h2><form class="form" data-form="contacto" {ui.destino_form(S, "Consulta desde la web")} novalidate>
     <input type="hidden" name="tipo" value="contacto">
     <div class="campos">
       <div class="campo"><label for="ct-nombre">Nombre</label><input id="ct-nombre" name="nombre" autocomplete="name" required></div>
-      <div class="campo"><label for="ct-email">Email</label><input id="ct-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="campo"><label for="ct-email">Email</label><input id="ct-email" name="email" type="email" autocomplete="email" pattern="[^@]+@[^@]+[.][^@.]+" required></div>
       <div class="campo campo--ancho"><label for="ct-asunto">Asunto</label><select id="ct-asunto" name="asunto"><option>Busco franquicia</option><option>Soy franquiciador</option><option>Prensa</option><option>Corrección de datos</option><option>Otro</option></select></div>
       <div class="campo campo--ancho"><label for="ct-msg">Mensaje</label><textarea id="ct-msg" name="mensaje" rows="5" maxlength="1500" required></textarea></div>
     </div>
@@ -1581,7 +1587,18 @@ def _rellenar_legales(S, texto: str) -> str:
                  "Solo si las aceptas"
                  if S.cfg.get("analitica", {}).get("ga4_id") else
                  "Ahora no usamos cookies analíticas. Si las activamos, te pediremos permiso antes")
-    return texto.replace("%ANALITICA%", analitica)
+    form, email = S.cfg.get("formularios", {}), valores["%EMAIL%"][1]
+    if form.get("endpoint"):
+        envio = (f"Al pulsar el botón de envío de un formulario, lo que has escrito nos llega por correo electrónico a {email}. "
+                 f"Del envío se encarga {form.get('proveedor') or 'nuestro proveedor de correo'}. La web no guarda ninguna copia.")
+        medios = ("En el envío de los mensajes interviene Google, que puede tratar datos en Estados Unidos con las garantías "
+                  "del Marco de Privacidad de Datos UE-EE. UU."
+                  if "google" in form.get("proveedor", "").lower() else "En el envío interviene nuestro proveedor de correo.")
+    else:
+        envio = ("Esta web no guarda en ningún servidor lo que escribes en sus formularios. Al pulsar el botón de envío se abre tu "
+                 f"programa de correo con el mensaje preparado, y eres tú quien decide enviarlo a {email}.")
+        medios = "En el envío de los mensajes intervienen tu proveedor de correo y el nuestro."
+    return texto.replace("%ANALITICA%", analitica).replace("%ENVIO%", envio).replace("%MEDIOS_ENVIO%", medios)
 
 
 def pagina_md(S, clave, ruta, *, indexable=True, lateral=""):

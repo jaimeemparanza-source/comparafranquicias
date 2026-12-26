@@ -11,6 +11,7 @@ resumen: Compara Franquicias es un portal para elegir franquicia con datos de in
 - Investigamos cada marca una a una y en su ficha indicamos la fecha de la última revisión.
 - Publicamos cada día guías, análisis de sectores y rankings.
 - Ofrecemos herramientas gratuitas para comparar marcas y calcular la rentabilidad.
+- Si quieres saber más sobre una marca, déjanos tus datos en el formulario de su ficha y te contactamos nosotros, no la marca.
 - Si quieres ayuda para analizar una marca antes de firmar, los botones de asesoramiento de las fichas llevan al servicio para inversores de IA Franquicias, una consultora de franquicias. Ese servicio no lo presta la marca.
 
 ## Cómo elaboramos las fichas

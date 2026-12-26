@@ -14,10 +14,11 @@ El responsable del tratamiento de los datos es el titular de %WEB%:
 
 ## Cómo nos llegan tus datos
 
-Esta web no guarda en ningún servidor lo que escribes en sus formularios. Al pulsar el botón de envío se abre tu programa de correo con el mensaje preparado, y eres tú quien decide enviarlo a %EMAIL%.
+%ENVIO%
 
 ## Qué datos tratamos y para qué
 
+- **Información sobre una franquicia:** tu nombre, tu teléfono, tu email y la marca que te interesa, cuando rellenas el formulario de su ficha, para contactarte y darte más información sobre ella.
 - **Consultas:** tu nombre, tu email y lo que nos cuentes en el formulario de contacto, para responderte.
 - **Marcas y anunciantes:** los datos de contacto y de la marca, para responderte y, en su caso, actualizar su ficha o prepararte una propuesta.
 
@@ -33,11 +34,11 @@ Las marcas que eliges para comparar, el tema de color y tu elección sobre las c
 
 ## Base jurídica
 
-Tu consentimiento al escribirnos y, en el caso de marcas y anunciantes, la aplicación de medidas precontractuales a petición tuya.
+Tu consentimiento al enviarnos un formulario o escribirnos y, en el caso de marcas y anunciantes, la aplicación de medidas precontractuales a petición tuya.
 
 ## Destinatarios
 
-No cedemos tus datos a terceros salvo obligación legal, y no los comunicamos a las franquicias del directorio: si te interesa una marca, contacta directamente con ella. En el envío de los mensajes intervienen tu proveedor de correo y el nuestro.
+No cedemos tus datos a terceros salvo obligación legal. Tampoco los comunicamos a las franquicias del directorio, ni siquiera a la marca por la que preguntas: te respondemos nosotros. %MEDIOS_ENVIO%
 
 ## Datos técnicos de la navegación
 
@@ -45,7 +46,7 @@ La web se aloja en GitHub Pages (GitHub, Inc.), que registra datos técnicos de 
 
 ## Medición de visitas
 
-Si aceptas las cookies analíticas, usamos Google Analytics 4, de Google Ireland Limited, para saber de forma agregada qué páginas y fichas se visitan, desde dónde llegan las visitas y qué botones se pulsan, como los de asesoramiento. No enviamos a Google Analytics tu nombre, tu email ni lo que escribes en los formularios de contacto y de registro. De las herramientas solo medimos cómo se usan: lo que se busca en el buscador (nunca algo que parezca un email o un teléfono), los filtros, las opciones del asistente y las marcas que se comparan. Google puede tratar datos en Estados Unidos con las garantías del Marco de Privacidad de Datos UE-EE. UU. Puedes retirar el consentimiento cuando quieras desde **Configurar cookies**, en el pie de página.
+Si aceptas las cookies analíticas, usamos Google Analytics 4, de Google Ireland Limited, para saber de forma agregada qué páginas y fichas se visitan, desde dónde llegan las visitas y qué botones se pulsan, como los de asesoramiento. No enviamos a Google Analytics tu nombre, tu teléfono, tu email ni nada de lo que escribes en los formularios: solo que se ha enviado uno y, si es el de una ficha, de qué marca. De las herramientas solo medimos cómo se usan: lo que se busca en el buscador (nunca algo que parezca un email o un teléfono), los filtros, las opciones del asistente y las marcas que se comparan. Google puede tratar datos en Estados Unidos con las garantías del Marco de Privacidad de Datos UE-EE. UU. Puedes retirar el consentimiento cuando quieras desde **Configurar cookies**, en el pie de página.
 
 ## Conservación
 

@@ -689,9 +689,11 @@
   var MENSAJES = {
     anunciante: ["Mensaje enviado", "Te responderemos en 24 horas laborables."],
     registro: ["Registro recibido", "Te escribiremos para completar la ficha de tu franquicia."],
-    contacto: ["Mensaje enviado", "Te responderemos lo antes posible."]
+    contacto: ["Mensaje enviado", "Te responderemos lo antes posible."],
+    informacion: ["Hemos recibido tus datos", "Te contactaremos para darte más información sobre {marca}."]
   };
-  var ASUNTOS = { anunciante: "Quiero anunciar mi franquicia", registro: "Ficha de mi franquicia", contacto: "Consulta desde la web" };
+  var ASUNTOS = { anunciante: "Quiero anunciar mi franquicia", registro: "Ficha de mi franquicia", contacto: "Consulta desde la web",
+    informacion: "Quiero más información sobre" };
   function etiqueta(el) {
     var l = el.id && document.querySelector('label[for="' + el.id + '"]');
     return l ? l.textContent.replace(/\(.*?\)/g, "").trim() : el.name;
@@ -701,31 +703,33 @@
     if (el.validity.valueMissing) return "Completa el campo «" + etiqueta(el) + "».";
     if (el.validity.typeMismatch && el.type === "email") return "Revisa el email: parece incompleto.";
     if (el.validity.typeMismatch && el.type === "url") return "Escribe la web completa, empezando por https://";
-    if (el.validity.patternMismatch) return "Revisa el teléfono: escribe al menos 9 cifras.";
+    if (el.validity.patternMismatch) return el.type === "email" ? "Revisa el email: parece incompleto." : "Revisa el teléfono: escribe al menos 9 cifras.";
     return "Revisa el campo «" + etiqueta(el) + "».";
   }
   /* modo: "enviado" (servicio de formularios), "correo" (se abrió el correo del visitante) o "demo" */
   function exito(f, tipo, modo) {
     var m = MENSAJES[tipo] || MENSAJES.contacto, email = esc(CFG.email || "");
+    var marca = tipo === "informacion" && f.elements.franquicia ? f.elements.franquicia.value : "";
     var div = document.createElement("div");
-    div.className = "form-exito"; div.setAttribute("role", "status"); div.setAttribute("tabindex", "-1");
+    div.className = "form-exito" + (modo === "enviado" ? " form-exito--ok" : ""); div.setAttribute("role", "status"); div.setAttribute("tabindex", "-1");
     if (modo === "correo") {
       div.innerHTML = "<strong>Tu mensaje está listo en tu correo</strong><p>Hemos abierto tu programa de correo con el mensaje preparado para " +
         '<a href="mailto:' + email + '">' + email + "</a>. Revísalo y pulsa Enviar para que nos llegue.</p>" +
         '<p class="nota">Si no se ha abierto ningún programa de correo, escríbenos directamente a esa dirección.</p>';
     } else {
-      div.innerHTML = "<strong>" + m[0] + "</strong><p>" + m[1] + "</p>" +
+      div.innerHTML = "<strong>" + m[0] + "</strong><p>" + m[1].replace("{marca}", function () { return esc(marca); }) + "</p>" +
         (modo === "enviado" ? "" : '<p class="nota">Modo demostración: este formulario aún no está conectado, así que no se ha enviado nada.</p>');
       f.reset();
     }
     f.hidden = true; f.parentNode.insertBefore(div, f.nextSibling); div.focus();
-    medir("formulario", { tipo: tipo, modo: modo });
+    medir("formulario", { tipo: tipo, modo: modo, franquicia: marca ? PAGINA.franquicia : "" });
+    if (marca) registrarInteres("informacion");
   }
   /* Sin servicio de formularios: se abre el correo del visitante con el mensaje ya escrito */
   function abrirCorreo(f, tipo) {
     var lineas = [];
     $$("input, select, textarea", f).forEach(function (el) {
-      if (!el.name || el.type === "hidden" || el.name === "privacidad") return;
+      if (!el.name || el.type === "hidden" || el.name === "privacidad" || el.name === "no_rellenar") return;
       if (el.type === "checkbox" || el.type === "radio") { if (el.checked) lineas.push(etiqueta(el)); return; }
       var v = el.tagName === "SELECT" ? (el.value ? el.options[el.selectedIndex].text : "") : el.value.trim();
       if (v) lineas.push(etiqueta(el) + ": " + v);
@@ -733,8 +737,20 @@
     var asunto = ASUNTOS[tipo] || ASUNTOS.contacto;
     if (tipo === "contacto" && f.elements.asunto) asunto = f.elements.asunto.value;
     else if (tipo === "registro" && f.elements.marca && f.elements.marca.value) asunto += ": " + f.elements.marca.value;
+    else if (tipo === "informacion") asunto += " " + f.elements.franquicia.value;
     lineas.push("", "Enviado desde: " + location.href.split("?")[0]);
     location.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(lineas.join("\n"));
+  }
+  /* Entrega los datos al servicio que los manda por correo (docs/formularios.md). Van como texto plano porque
+     Google Apps Script no admite la consulta previa (CORS) que exigiría application/json. Solo se da por
+     enviado si el servicio lo confirma con {"ok": true} */
+  function enviarDatos(url, datos) {
+    var corte = window.AbortController ? new AbortController() : null;
+    var reloj = setTimeout(function () { if (corte) corte.abort(); }, 25000);
+    return fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos), signal: corte ? corte.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (r) { clearTimeout(reloj); return r.ok === true; },
+        function () { clearTimeout(reloj); return false; });
   }
   function initForms() {
     document.addEventListener("submit", function (e) {
@@ -753,10 +769,11 @@
       new FormData(f).forEach(function (v, k) { datos[k] = k in datos ? [].concat(datos[k], v) : v; });
       datos.pagina = location.href; datos.enviado = new Date().toISOString();
       var url = CFG.endpoint;
-      var boton = $("button[type=submit]", f); if (boton) boton.disabled = true;
+      var boton = $("button[type=submit]", f), textoBoton = boton ? boton.textContent : "";
+      if (boton) { boton.disabled = true; if (url) boton.textContent = "Enviando…"; }
       if (est) { est.textContent = ""; est.className = "form-estado"; }
       function fin(ok) {
-        if (boton) boton.disabled = false;
+        if (boton) { boton.disabled = false; boton.textContent = textoBoton; }
         if (ok) exito(f, tipo, url ? "enviado" : "demo");
         else if (est) { est.textContent = "No hemos podido enviar el formulario. Revisa tu conexión y vuelve a intentarlo, o escríbenos a " + (CFG.email || "nuestro correo") + "."; est.className = "form-estado error"; }
       }
@@ -764,8 +781,7 @@
         if (!CFG.demo && CFG.email) { abrirCorreo(f, tipo); if (boton) boton.disabled = false; exito(f, tipo, "correo"); return; }
         setTimeout(function () { fin(true); }, 350); return;
       }
-      fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(datos) })
-        .then(function (r) { fin(r.ok); }).catch(function () { fin(false); });
+      enviarDatos(url, datos).then(fin);
     });
   }
 
@@ -797,14 +813,24 @@
 
   /* ── Medición de fichas y del asesoramiento (GA4) ───────────────── */
   // view_franchise: visita a una ficha (data-ficha).
-  // franchise_interest: primera vez en la página que se usa cada acción de interés de la ficha (data-interes).
+  // franchise_interest: primera vez en la página que se usa cada acción de interés de la ficha (data-interes o el
+  // envío del formulario de información).
   // click_advisory: clic en un enlace al asesoramiento de IA Franquicias (data-asesoria), en cualquier página.
   // Sin datos personales: solo la franquicia, su sector y el botón pulsado.
+  var registrarInteres = function () {};   // la prepara initMedicion en las fichas
   function initMedicion() {
     if (!CFG.ga4) return;
     var ficha = $("[data-ficha]"), usadas = {}, ultimoClic = 0;
     var datosFicha = ficha ? { franchise_slug: ficha.dataset.ficha, franchise_name: ficha.dataset.fichaNombre, franchise_sector: ficha.dataset.fichaSector } : null;
-    if (datosFicha) enviarGA("view_franchise", datosFicha);
+    if (datosFicha) {
+      enviarGA("view_franchise", datosFicha);
+      registrarInteres = function (accion) {
+        if (usadas[accion]) return;
+        usadas[accion] = true;
+        enviarGA("franchise_interest", { franchise_slug: datosFicha.franchise_slug, franchise_name: datosFicha.franchise_name,
+          franchise_sector: datosFicha.franchise_sector, interest_action: accion });
+      };
+    }
     function alPulsar(e) {
       var a = e.target.closest("[data-asesoria]");
       if (a && Date.now() - ultimoClic > 1500) {   // un doble clic cuenta una vez
@@ -826,10 +852,7 @@
       var el = e.target.closest("[data-interes]"); if (!el) return;
       var accion = el.dataset.interes;
       if (accion === "comparar" && el.getAttribute("aria-pressed") !== "true") return;   // solo cuenta al añadirla
-      if (usadas[accion]) return;
-      usadas[accion] = true;
-      enviarGA("franchise_interest", { franchise_slug: datosFicha.franchise_slug, franchise_name: datosFicha.franchise_name,
-        franchise_sector: datosFicha.franchise_sector, interest_action: accion });
+      registrarInteres(accion);
     }
     document.addEventListener("click", alPulsar);
     // El clic con la rueda abre el enlace en otra pestaña sin pasar por «click»
@@ -869,11 +892,11 @@
       copiarTexto(b.dataset.copiar, function () { toast("Enlace copiado"); medir("copiar_enlace", { origen: PAGINA.tipo || "pagina" }); });
     });
   }
-  /* La barra inferior de la ficha (móvil) se aparta cuando ya se ven los botones de arriba o la caja lateral */
+  /* La barra inferior de la ficha (móvil) se aparta cuando ya se ven los botones de arriba, el formulario o la caja lateral */
   function initBarraMovil() {
     var barra = $("[data-barra-movil]");
     if (!barra || !("IntersectionObserver" in window)) return;
-    var vistos = {}, objetivos = [$(".ficha-acciones"), $("#contactar")].filter(Boolean);
+    var vistos = {}, objetivos = [$(".ficha-acciones"), $("#informacion"), $("#contactar")].filter(Boolean);
     var obs = new IntersectionObserver(function (es) {
       es.forEach(function (e) { vistos[objetivos.indexOf(e.target)] = e.isIntersecting; });
       barra.classList.toggle("oculta", Object.keys(vistos).some(function (k) { return vistos[k]; }));

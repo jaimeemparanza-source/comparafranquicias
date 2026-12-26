@@ -21,6 +21,7 @@
   --ambar: #b45309;
   --ambar-fondo: #fff7ed;
   --verde: #047857;
+  --rojo: #b91c1c;
 
   --fondo: #f5f7fb;
   --superficie: #ffffff;
@@ -85,6 +86,7 @@
     --ambar: #fbbf24;
     --ambar-fondo: #2a1d08;
     --verde: #34d399;
+    --rojo: #fca5a5;
     color-scheme: dark;
   }
 }
@@ -112,6 +114,7 @@
   --ambar: #fbbf24;
   --ambar-fondo: #2a1d08;
   --verde: #34d399;
+  --rojo: #fca5a5;
   color-scheme: dark;
 }
 
@@ -730,13 +733,16 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 
 /* ── 11. Ficha de franquicia ──────────────────────────────────────────── */
 .ficha-cab { background: var(--superficie); border-top: 4px solid var(--marca-f, var(--senal)); border-bottom: 1px solid var(--borde); padding: 1.5rem 0 1.75rem; }
-.ficha-cab-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem 1.75rem; align-items: start; }
+.ficha-cab-rejilla { display: grid; grid-template-columns: minmax(0, 1fr) clamp(310px, 28vw, 360px); gap: 1.75rem 2.25rem; align-items: start; }
+.ficha-cab-datos { min-width: 0; }
+.ficha-cab-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem 1.75rem; align-items: start; }
 .ficha-titulos h1 { font-size: clamp(1.9rem, 1.3rem + 2.3vw, 3rem); letter-spacing: -0.03em; margin: 0 0 0.4rem; }
 .ficha-h1-pre { display: block; font: 700 0.8rem/1.4 var(--fuente); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-3); }
 .ficha-lema { font-size: 1.08rem; color: var(--texto-2); margin: 0 0 0.75rem; max-width: 60ch; }
 .ficha-insignias { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
-.ficha-acciones { display: grid; gap: 0.6rem; justify-items: stretch; min-width: 240px; }
+.ficha-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-top: 1.5rem; }
 .ficha-acciones .btn-texto { justify-content: center; }
+.ficha-ir-info { display: none; }
 .ficha-cifras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 1.5rem; border: 1px solid var(--borde); border-radius: var(--radio-lg); background: var(--superficie-2); overflow: hidden; }
 .ficha-cifras > div { padding: 0.9rem 1.1rem; min-width: 0; }
 .ficha-cifras > div + div { border-left: 1px solid var(--borde); }
@@ -744,9 +750,29 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .ficha-cifras dd { font: 800 1.02rem/1.35 var(--fuente-titulos); color: var(--titulos); overflow-wrap: anywhere; }
 .cifra-fuente dd { font: 600 0.88rem/1.4 var(--fuente); }
 .cifra-fuente dd span { display: block; color: var(--texto-3); font-weight: 400; font-size: 0.8rem; }
-@media (max-width: 1000px) { .ficha-cab-in { grid-template-columns: auto minmax(0, 1fr); } .ficha-acciones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; } .ficha-acciones > * { flex: 1 1 auto; } }
+/* Formulario para pedir información de la marca: en ordenador, junto al nombre; en móvil, después de las cifras */
+.caja-info { min-width: 0; padding: 1.35rem 1.4rem 1.2rem; background: var(--azul-50); border: 1px solid var(--azul-200); border-top: 4px solid var(--senal); border-radius: var(--radio-lg); box-shadow: var(--sombra-2); scroll-margin-top: 0.25rem; }
+.caja-info:target { box-shadow: 0 0 0 4px color-mix(in srgb, var(--senal) 28%, transparent), var(--sombra-2); }
+.caja-info-t { font-size: 1.25rem; line-height: 1.3; margin: 0 0 0.25rem; overflow-wrap: anywhere; text-wrap: balance; }
+.caja-info-sub { margin: 0 0 0.9rem; font-size: 0.95rem; color: var(--texto-2); }
+.caja-info .form { gap: 0.85rem; }
+.caja-info .campos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.65rem 0.85rem; }
+.caja-info .campo { gap: 0.25rem; align-content: start; }
+.caja-info .campo input { font-size: 1rem; }   /* con menos de 16 px, el iPhone amplía la página al tocar el campo */
+.caja-info .form-estado:empty { display: none; }
+.caja-info:has(.form-exito) .caja-info-sub { display: none; }
+.caja-info .form-exito { margin-top: 0.8rem; }
+.caja-info-nota { margin: 0.8rem 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--texto-3); }
+@media (min-width: 1001px) {
+  /* Al lado del formulario, las cifras van en dos filas: tres y dos */
+  .ficha-cifras { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ficha-cifras > div { grid-column: span 2; }
+  .ficha-cifras > div:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--borde); }
+  .ficha-cifras > div:nth-child(4) { border-left: 0; }
+}
+@media (max-width: 1000px) { .ficha-cab-rejilla { grid-template-columns: minmax(0, 1fr); } .ficha-ir-info { display: inline-flex; } .ficha-acciones > * { flex: 1 1 auto; } }
 @media (max-width: 900px) { .ficha-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ficha-cifras > div { border-top: 1px solid var(--borde); } .ficha-cifras > div:nth-child(-n+2) { border-top: 0; } .ficha-cifras > div:nth-child(odd) { border-left: 0; } .cifra-fuente { grid-column: 1 / -1; border-left: 0 !important; } }
-@media (max-width: 560px) { .picto.ficha-logo { width: 64px; height: 64px; border-radius: 19px; } .ficha-cab-in { gap: 1rem; }
+@media (max-width: 560px) { .picto.ficha-logo { width: 64px; height: 64px; border-radius: 19px; } .ficha-cab-in { gap: 1rem; } .ficha-ir-info { flex-basis: 100%; }
   .marca-logo.ficha-logo { --logo-alto: 64px; --logo-max: 150px; --logo-pad: 8px; border-radius: 17px; }
   /* Un logotipo ancho va encima del título: al lado dejaría el texto en una columna estrecha */
   .ficha-cab-in:has(> .marca-logo--ancho) { grid-template-columns: minmax(0, 1fr); } }
@@ -802,6 +828,7 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .caja-lead-sub { font-size: 0.9rem; color: var(--texto-2); }
 .caja-lead .nota { margin: 1rem 0 0; }
 .btn-bloque + .caja-lead-sub { margin-top: 1.1rem; }
+.caja-lead-info + .caja-lead-titulo { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid var(--borde); }
 .contacto-marca { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.4rem; font-size: 0.92rem; }
 .contacto-marca li { display: flex; align-items: center; gap: 0.5rem; overflow-wrap: anywhere; }
 /* Bloque «¿Quieres saber más sobre esta franquicia?» del final de la ficha (asesoramiento de IA Franquicias) */
@@ -821,13 +848,19 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
   }
   .barra-movil.oculta { transform: translateY(110%); visibility: hidden; }
   .barra-movil .btn { flex: 0 1 auto; }
-  .barra-movil-dato { display: grid; line-height: 1.25; min-width: 0; }
+  .barra-movil-dato { display: grid; line-height: 1.25; min-width: 0; margin-right: auto; }
   .barra-movil-dato span { font-size: 0.72rem; color: var(--texto-3); }
   .barra-movil-dato strong { font: 800 1rem/1.25 var(--fuente-titulos); color: var(--titulos); }
   .pagina-ficha { padding-bottom: 72px; }
   .pagina-ficha.con-bandeja .barra-movil { bottom: var(--bandeja-h, 60px); }
   .pagina-ficha.con-bandeja { padding-bottom: calc(var(--bandeja-h, 60px) + 72px); }
 }
+@media (max-width: 640px) {   /* En el móvil, la barra es para los dos botones; la inversión ya está arriba */
+  .barra-movil { gap: 0.5rem; }
+  .barra-movil-dato { display: none; }
+  .barra-movil .btn { flex: 1 1 auto; padding-inline: 0.7rem; font-size: 0.9rem; }
+}
+@media (max-width: 359px) { .barra-movil .btn { padding-inline: 0.45rem; font-size: 0.8rem; } }
 
 /* ── 12. Comparador ───────────────────────────────────────────────────── */
 .comp-barra { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
@@ -1070,8 +1103,11 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .form-exito { display: grid; gap: 0.4rem; padding: 1.25rem; border-radius: var(--radio-lg); background: var(--azul-50); border: 1px solid var(--azul-100); }
 .form-exito strong { font: 800 1.05rem/1.3 var(--fuente-titulos); color: var(--titulos); }
 .form-exito p { margin: 0; color: var(--texto-2); }
+.form-exito--ok { background: var(--superficie); border: 2px solid var(--verde); }
+.form-exito--ok strong { color: var(--verde); }
 .form-estado.ok { color: var(--verde); }
-.form-estado.error { color: #dc2626; }
+.form-estado.error { color: var(--rojo); }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .campo input[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-color: #dc2626; }
 @media (max-width: 560px) { .campos { grid-template-columns: 1fr; } }
 .paso-n { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: 0.5rem; border-radius: 50%; background: var(--btn-marca); color: #fff; font-size: 0.78rem; font-weight: 700; }

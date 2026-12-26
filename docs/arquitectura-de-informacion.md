@@ -1,6 +1,6 @@
 # Arquitectura de la información
 
-Compara Franquicias tiene cuatro funciones: **directorio** de marcas con sus datos oficiales, **comparador**, **medio** con una publicación al día y **puerta al asesoramiento** de IA Franquicias para quien quiere ayuda antes de invertir.
+Compara Franquicias tiene cuatro funciones: **directorio** de marcas con sus datos oficiales, **comparador**, **medio** con una publicación al día y **puerta al asesoramiento** de IA Franquicias para quien quiere ayuda antes de invertir. Quien quiere saber más de una marca concreta deja sus datos en la ficha y le contacta el portal ([formularios.md](formularios.md)).
 
 ## Navegación principal
 
@@ -23,7 +23,7 @@ Las direcciones no cambian con el rediseño. GitHub Pages no permite redireccion
 | `/` | Portada |
 | `/franquicias/` | Directorio con búsqueda, filtros y orden |
 | `/franquicias/{sector}/` | Sector |
-| `/franquicias/{sector}/{marca}/` | Ficha de la marca |
+| `/franquicias/{sector}/{marca}/` | Ficha de la marca, con el formulario para recibir más información sobre ella (`#informacion`) |
 | `/sectores/` | Todos los sectores |
 | `/franquicias-por-inversion/` | Rangos de inversión |
 | `/franquicias-por-provincias/`, `/franquicias-en/{provincia}/` | Provincias |
