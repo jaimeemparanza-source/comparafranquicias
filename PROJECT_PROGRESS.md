@@ -40,7 +40,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - Comprobado: 1.447 páginas sin enlaces rotos y las 1.291 fichas en pantalla, con tres marcas distintas, sus logotipos y sin desbordes. Respecto a lo publicado solo cambian ese bloque y una frase del asistente.
   - El asistente ya no repite la idea en «Puede empezar sin local (no necesita local)».
 - **Google Search Console, 26 de diciembre de 2026:** sitemap reenviado y rastreo pedido de las 11 páginas que enlazan más fichas nuevas, hasta agotar el límite diario de Google. Queda pedir Panaderías y Automóvil.
-- **Formulario en cada ficha, 26 de diciembre de 2026, sin publicar** (rama `formulario-en-fichas`), a petición del titular. Quien quiere saber más de una marca deja su nombre, su teléfono y su email, y le contacta el portal. Está junto al nombre de la marca en ordenador y después de las cifras en móvil, por encima del asesoramiento, que no cambia de destino y pasa a botón secundario. Los datos llegan al correo del portal con un programa propio que se ejecuta en la cuenta de Google del titular ([docs/formularios.md](docs/formularios.md)), instalado y autorizado por el titular ese mismo día.
+- **Formulario en cada ficha, publicado el 26 de diciembre de 2026** con autorización del titular (commit `5ef94ee`), a petición suya. La versión anterior es el commit `e50f967`. Quien quiere saber más de una marca deja su nombre, su teléfono y su email, y le contacta el portal. Está junto al nombre de la marca en ordenador y después de las cifras en móvil, por encima del asesoramiento, que no cambia de destino y pasa a botón secundario. Los datos llegan al correo del portal con un programa propio que se ejecuta en la cuenta de Google del titular ([docs/formularios.md](docs/formularios.md)), instalado y autorizado por el titular ese mismo día.
 - **Logotipos oficiales, a petición del titular:** 1.289 de las 1.291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
 - **Construcción:** 1.447 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
@@ -107,7 +107,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - el estado se guarda en la URL y se recupera al abrirla;
   - comprobado: `?q=pizza&sector=hosteleria&orden=inversion-asc` da 9 marcas ordenadas, y sector más rango sin resultados muestra el estado vacío.
 - **Ficha:** cifras clave, índice fijo, barra inferior en móvil, botón Comparar con estado, sección «Sobre estos datos», botones de asesoramiento y bloque «¿Quieres saber más sobre esta franquicia?» al final.
-- **Formulario de la ficha:** probado con un servidor local que imita a Google y, el 26 de diciembre de 2026, con un envío real desde la ficha de Kumon, que el programa confirmó en unos 2 segundos.
+- **Formulario de la ficha:** probado con un servidor local que imita a Google y, el 26 de diciembre de 2026, con un envío real desde la ficha de Kumon, que el programa confirmó en unos 2 segundos y el titular recibió.
   - Las 1.291 fichas llevan uno, con su marca y su dirección; los enlaces de asesoramiento son los mismos que antes.
   - Avisa del campo que falta o está mal, y tres clics seguidos hacen un solo envío.
   - Si el servidor falla, rechaza los datos o no contesta, lo dice y no borra lo escrito. Solo confirma cuando el programa confirma.
@@ -167,7 +167,6 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 ## Siguiente paso exacto
 
-1. Cuando el titular confirme que le han llegado los correos de prueba, publicar la rama `formulario-en-fichas`.
-2. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
-3. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
-4. Decidir la calculadora (punto 1 de «Pendiente»).
+1. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
+2. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
+3. Decidir la calculadora (punto 1 de «Pendiente»).
