@@ -57,7 +57,7 @@ COLECCIONES = [
     {"id": "exito", "ruta": "/franquicias-de-exito/", "titulo": "Franquicias de éxito", "corto": "De éxito",
      "h1": "Franquicias de éxito con modelo probado", "lema": "Más de 50 locales o 15 años de historia",
      "intro": "Redes consolidadas: tienen al menos 50 establecimientos o 15 años de historia.",
-     "criterio": "Incluimos las marcas con al menos 50 establecimientos o que se fundaron hace 15 años o más. Ordenadas por el tamaño de su red."},
+     "criterio": "Incluimos las marcas con al menos 50 establecimientos o que se fundaron hace 15 años o más. Ordenadas por el tamaño de su red en España."},
     {"id": "internacionales", "ruta": "/franquicias-internacionales/", "titulo": "Franquicias internacionales", "corto": "Internacionales",
      "h1": "Franquicias internacionales", "lema": "Marcas extranjeras o presentes en varios países",
      "intro": "Marcas de origen extranjero o que operan en varios países.",
@@ -161,6 +161,19 @@ SINONIMOS_SUB = {
     "mercancia paletizada": "palets transporte de mercancias",
     "librerias": "libros libreria",
     "reformas": "obras albanileria piscinas",
+    "carnicerias": "carniceria carne charcuteria embutidos",
+    "congelados": "congelado alimentos congelados",
+    "escuelas y eventos deportivos": "escuela deportiva campus torneos carreras futbol",
+    "pickleball": "pistas palas raquetas",
+    "escalada": "rocodromo boulder escalar",
+    "ortopedias": "ortopedia sillas de ruedas scooters movilidad reducida",
+    "reconocimientos medicos": "psicotecnico certificado medico carnet de conducir",
+    "ecografias 5d": "ecografia embarazo embarazadas",
+    "galerias de arte": "galeria arte cuadros",
+    "construccion de viviendas": "constructora casas prefabricadas modulares",
+    "centros de negocios": "coworking oficinas despachos oficina virtual",
+    "aparcamientos": "parking garaje aparcamiento",
+    "maquinas expendedoras": "maquina expendedora",
 }
 
 

@@ -29,6 +29,6 @@ El local suele ser la partida más pesada de una franquicia: alquiler, fianzas y
 
 ## Franquicias sin local en el directorio
 
-De momento, en el directorio solo hay una marca con la que se puede empezar sin local: Redpiso, que permite arrancar como oficina virtual mientras se desarrolla la zona.
+Con estas marcas se puede empezar sin local, al menos en una de sus modalidades. Algunas, como Redpiso, permiten arrancar como oficina virtual mientras se desarrolla la zona.
 
 {{franquicias filtro=sin-local orden=inversion}}

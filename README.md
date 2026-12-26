@@ -2,7 +2,7 @@
 
 Directorio y comparador de franquicias en España: https://www.comparafranquicias.es
 
-- **Directorio** de 691 marcas investigadas una a una (inversión, canon, royalty, local, contrato, red), con la fecha de la última revisión. Lo que no sabemos aparece como «Sin datos».
+- **Directorio** de 1.291 marcas investigadas una a una (inversión, canon, royalty, local, contrato, red), con la fecha de la última revisión. Lo que no sabemos aparece como «Sin datos».
 - **Búsqueda, filtros y orden** con el estado guardado en la URL.
 - **Comparador** de hasta tres marcas.
 - **Sectores, provincias, rangos de inversión y listas** con el criterio de cada una a la vista.
@@ -65,6 +65,8 @@ Dentro del texto se pueden insertar listas calculadas con los datos del director
 {{franquicias filtro=sin-canon}}
 ```
 
+Una lista sin `limite` ni `max` que pase de 30 marcas se queda en las 20 primeras con ese dato y enlaza al listado completo del directorio.
+
 ## Datos de las marcas
 
 `datos/franquicias.json` tiene una entrada por marca. Reglas:
@@ -73,6 +75,7 @@ Dentro del texto se pueden insertar listas calculadas con los datos del director
 - La web no muestra las fuentes ni dice de dónde salen los datos, tampoco en los datos estructurados que leen los buscadores: los presenta como investigación propia, con la fecha de la última revisión (`consultado`). Así lo decidió el titular el 23 de diciembre de 2026. `fuentes` se guarda solo para poder revisar los datos.
 - En los textos de las fichas no se escribe «según su web», «su página» ni «no publica»: se usa «no tenemos el dato» o «hemos encontrado». Las afirmaciones de la marca sobre ventas, márgenes, plazos o tamaño de red mantienen «según la marca», para no presentarlas como datos propios.
 - Si la marca no publica un dato, se deja en `null` y la web muestra «Sin datos». Nunca se estima ni se completa con otras fuentes.
+- `establecimientos` solo lleva cifras de España (alguna incluye Portugal o Andorra), porque con ellas se calculan los rankings, las medias por sector y el orden «Más locales». Si solo conocemos el total con otros países, se deja en `null` y la cifra va en `red_txt` y `red_corta` («Más de 5.000 (mundo)»).
 - `alta` es la fecha en que la marca entró en el directorio.
 - El logotipo de cada marca está en `estaticos/logos/` y su origen (URL y fecha) en `datos/logos.json`. Sale de la web oficial de la marca o de su grupo y el dibujo no se retoca: como mucho se recorta el margen vacío que lo rodea. Sin entrada en `datos/logos.json`, la marca muestra el pictograma de su actividad ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)).
 

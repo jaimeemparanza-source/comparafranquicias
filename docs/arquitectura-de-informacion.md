@@ -42,6 +42,12 @@ Las direcciones no cambian con el rediseño. GitHub Pages no permite redireccion
 
 El directorio guarda en la URL la búsqueda (`q`), el sector, el subsector, la inversión, el perfil, el orden y las casillas (`sin-local=1`, `sin-canon=1`…), sin recargar la página. Un enlace copiado abre el mismo listado. Los valores que no existen se ignoran.
 
+## Listados
+
+- Un listado de más de 30 marcas lleva en la página las 24 primeras (`EN_PAGINA` en `motor/paginas.py`). `app.js` pide las demás a `/datos/franquicias.json` al bajar, al filtrar u ordenar, o con el botón «Ver más franquicias». Si la descarga falla, lo dice y deja volver a intentarlo.
+- Debajo hay un índice alfabético plegado con enlaces a todas las marcas de la lista. Sirve sin JavaScript y a los buscadores.
+- La tarjeta se dibuja en dos sitios: `tarjeta` en `motor/ui.py` y `htmlTarjeta` en `estaticos/js/app.js`. Un cambio en una hay que hacerlo también en la otra.
+
 ## Búsqueda
 
 - Cada marca tiene un texto de búsqueda con su nombre, actividad, sector, lema y dos listas de sinónimos (`motor/sitio.py`):
@@ -52,6 +58,6 @@ El directorio guarda en la URL la búsqueda (`q`), el sector, el subsector, la i
 
 ## Datos
 
-- `datos/franquicias.json`: 691 marcas. Cada dato sale de la web oficial de la marca, con `fuentes` y la fecha de `consultado`. Lo que la marca no publica queda en `null` y se muestra como «Sin datos». La web presenta los datos como investigación propia y no muestra `fuentes`: solo la fecha de revisión.
+- `datos/franquicias.json`: 1.291 marcas. Cada dato sale de la web oficial de la marca, con `fuentes` y la fecha de `consultado`. Lo que la marca no publica queda en `null` y se muestra como «Sin datos». La web presenta los datos como investigación propia y no muestra `fuentes`: solo la fecha de revisión.
 - `alta`: fecha en que la marca entró en el directorio. Ordena «Más recientes» y no cambia cuando se vuelve a consultar la web.
-- `datos/sectores.json`: sectores y subsectores. 23 sectores tienen marcas; los que no, aparecen como «sin marcas todavía» y no se indexan como páginas vacías.
+- `datos/sectores.json`: 35 sectores, todos con marcas, y sus subsectores. Si un sector se queda sin marcas, aparece como «sin marcas todavía» y su página no se indexa.

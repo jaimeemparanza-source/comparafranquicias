@@ -5,7 +5,7 @@ import hashlib
 import json
 from urllib.parse import quote
 
-from .base import esc, euros, fecha_corta
+from .base import esc, euros, fecha_corta, miles
 from . import pictos
 from .sitio import CATEGORIAS, COLECCIONES, RANGOS
 
@@ -465,7 +465,7 @@ def _menu(S) -> str:
     franq = (f'<div class="mega"><div><p class="mega-titulo">Dónde invertir</p><ul class="panel-lista panel-lista--desc panel-lista--dos">{donde}</ul></div>'
              f'<div class="mega-lado"><p class="mega-titulo">Por inversión</p><ul class="mega-rangos">{rangos}</ul>'
              f'<p class="mega-titulo">Más formas de buscar</p><ul class="mega-rangos">{mas}</ul>'
-             f'<a class="btn btn-marca btn-sm" href="{S.url("/franquicias/")}">Ver las {total} franquicias</a></div></div>')
+             f'<a class="btn btn-marca btn-sm" href="{S.url("/franquicias/")}">Ver las {miles(total)} franquicias</a></div></div>')
     lis = "".join(
         f'<li><a href="{S.url(s["url"])}">{pictos.mini(s)}<span class="mega-nombre">{esc(s["nombre"])}</span><span class="mega-num">{len(s["marcas"])}</span></a></li>'
         for s in S.sectores_activos)

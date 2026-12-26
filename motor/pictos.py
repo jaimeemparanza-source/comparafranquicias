@@ -166,6 +166,10 @@ ACTIVIDAD = {
     "coctelerias": "cerveza", "masajes y bienestar": "corazon", "padel": "trofeo", "articulos deportivos": "trofeo",
     "floristerias": "hoja", "psicologia": "corazon", "terapia infantil": "osito", "bodas y eventos": "globos",
     "librerias": "libro", "movilidad electrica": "rayo", "mercancia paletizada": "furgoneta",
+    "carnicerias": "muslo", "escuelas y eventos deportivos": "trofeo", "pickleball": "trofeo", "escalada": "trofeo",
+    "ortopedias": "corazon", "reconocimientos medicos": "pulso", "ecografias 5d": "osito",
+    "construccion de viviendas": "casa", "centros de negocios": "edificio", "aparcamientos": "coche",
+    "maquinas expendedoras": "vending",
 }
 
 CATEGORIA = {"noticias": "periodico", "entrevistas": "microfono", "reportajes": "grafica", "historias": "comillas",

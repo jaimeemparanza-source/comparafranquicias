@@ -801,6 +801,7 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .caja-lead-titulo { font-size: 1.15rem; margin-bottom: 0.4rem; }
 .caja-lead-sub { font-size: 0.9rem; color: var(--texto-2); }
 .caja-lead .nota { margin: 1rem 0 0; }
+.btn-bloque + .caja-lead-sub { margin-top: 1.1rem; }
 .contacto-marca { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.4rem; font-size: 0.92rem; }
 .contacto-marca li { display: flex; align-items: center; gap: 0.5rem; overflow-wrap: anywhere; }
 /* Bloque «¿Quieres saber más sobre esta franquicia?» del final de la ficha (asesoramiento de IA Franquicias) */
@@ -898,7 +899,7 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 }
 
 /* ── 13. Rankings, provincias y mapas ─────────────────────────────────── */
-.rankings { display: grid; gap: 2.5rem; }
+.rankings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 .bloque-ranking h2 { margin-bottom: 0.3rem; }
 .bloque-ranking > p { color: var(--texto-2); }
 .ranking { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-lg); border-collapse: separate; border-spacing: 0; font-size: 0.92rem; min-width: 560px; }

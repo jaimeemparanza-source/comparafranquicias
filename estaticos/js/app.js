@@ -985,9 +985,10 @@
             else no.push("Sin datos del canon de entrada.");
           }
           if (prio === "consolidada") {
-            if (f.locales) si.push("Red: " + f.redTxt.charAt(0).toLowerCase() + f.redTxt.slice(1) + ".");
+            var red = f.redTxt !== "Sin datos";
+            if (red) si.push("Red: " + f.redTxt.charAt(0).toLowerCase() + f.redTxt.slice(1) + ".");
             if (f.fundacion) si.push("En el mercado desde " + f.fundacion + ".");
-            if (!f.locales && !f.fundacion) no.push("Sin datos del tamaño de su red ni de su año de fundación.");
+            if (!red && !f.fundacion) no.push("Sin datos del tamaño de su red ni de su año de fundación.");
           }
           if (prio === "sin_local") {
             if (f.sinLocal) si.push("Puede empezar sin local (" + f.superficie.charAt(0).toLowerCase() + f.superficie.slice(1) + ").");
