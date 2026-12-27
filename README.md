@@ -78,9 +78,18 @@ Una lista sin `limite` ni `max` que pase de 30 marcas se queda en las 20 primera
 - Si falta un dato, se deja en `null` y la web muestra «Sin datos». Nunca se estima.
 - `establecimientos` solo lleva cifras de España (alguna incluye Portugal o Andorra), porque con ellas se calculan los rankings, las medias por sector y el orden «Más locales». Si solo conocemos el total con otros países, se deja en `null` y la cifra va en `red_txt` y `red_corta` («Más de 5.000 (mundo)»).
 - `alta` es la fecha en que la marca entró en el directorio.
+- `sede` es la provincia donde nació la marca o tiene su sede, y `locales_en`, otras en las que sabemos que ya trabaja (los identificadores están en `datos/provincias.json`). Alimentan las páginas de provincia y la frase «Nació en…» de la ficha. En caso de duda se dejan sin poner.
+- Una ficha se puede ampliar con campos opcionales, que solo se ven si están:
+  - texto: `historia`, `modelo`, `publico`;
+  - costes: `capital_propio`, `financiacion`, `garantias`, `otros_costes`;
+  - negocio: `local_txt` (¿necesita local?), `tipo`, `ubicacion`, `personal`, `requisitos`, `formacion`, `apoyo`;
+  - contrato: `exclusividad`, `renovacion`;
+  - bloques propios: `formatos` (tipos de franquicia, con los datos de cada uno), `pasos` y `plazo` (cómo abrir, paso a paso) y `preguntas` (`p` y `r`, que se suman a las automáticas);
+  - buscadores: `titulo_seo`, si el título automático no dice lo importante.
+- `actualizado` se usa cuando cambia el texto de una ficha pero no se han podido revisar todas sus cifras: mueve la fecha del mapa del sitio y deja intacta la de la última revisión.
 - El logotipo de cada marca está en `estaticos/logos/` y su origen (URL y fecha) en `datos/logos.json`. Sale de la web oficial de la marca o de su grupo y el dibujo no se retoca: como mucho se recorta el margen vacío que lo rodea. Sin entrada en `datos/logos.json`, la marca muestra el pictograma de su actividad ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)).
 
-Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/provincias.json`, `datos/servicios.json` (planes para franquiciadores, con precio «A consultar») y `datos/faqs.json`.
+Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/tipos.json` (tipos de negocio con página propia: qué actividades agrupa cada uno, su texto y sus preguntas), `datos/provincias.json` (un párrafo propio por provincia y sus municipios con la población), `datos/servicios.json` (planes para franquiciadores, con precio «A consultar») y `datos/faqs.json`.
 
 ## Configuración (`config.json`)
 

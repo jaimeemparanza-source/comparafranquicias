@@ -237,7 +237,7 @@
     var insignias = [[f.canon === 0, "Sin canon"], [f.sinRoyalty, "Sin royalty"], [f.sinLocal, "Sin local"], [f.inter, "Internacional"]]
       .filter(function (x) { return x[0]; }).slice(0, 3).map(function (x) { return '<span class="insignia">' + x[1] + "</span>"; }).join("");
     var asesoria = CFG.asesoria ? '<a class="btn btn-linea btn-sm" href="' + esc(enlaceConMarcas(CFG.asesoria, [f])) +
-      '" target="_blank" rel="noopener" data-asesoria="tarjeta" data-franquicia="' + esc(f.slug) + '" data-franquicia-nombre="' + nombre +
+      '" target="_blank" rel="sponsored noopener" data-asesoria="tarjeta" data-franquicia="' + esc(f.slug) + '" data-franquicia-nombre="' + nombre +
       '" data-franquicia-sector="' + esc(f.sectorNombre) + '">Asesoramiento<span class="sr"> para invertir en ' + nombre + " (en la web de " +
       esc(CFG.consultora || "") + ", se abre en otra pestaña)</span></a>" : "";
     return '<article class="tarjeta" data-slug="' + esc(f.slug) + '" data-sector="' + esc(f.sector) + '" style="--marca-f:' + esc(f.color) + '">' +
@@ -389,7 +389,12 @@
         if (!espera) espera = cargarFranquicias().then(function (F) {
           var pintadas = {}, sinTocar = visibles === piezas;
           piezas.forEach(function (p) { pintadas[p.d.slug] = p.el; });
-          piezas = marcasDeLista(F, regla).map(function (f, i) { return { d: datosFiltro(f), f: f, el: pintadas[f.slug], orden: i }; });
+          /* Las que ya se ven siguen delante y en su orden: así la página puede abrir con las que elija */
+          var puesto = {}, n = piezas.length;
+          piezas.forEach(function (p, i) { puesto[p.d.slug] = i; });
+          piezas = marcasDeLista(F, regla).map(function (f, i) {
+            return { d: datosFiltro(f), f: f, el: pintadas[f.slug], orden: f.slug in puesto ? puesto[f.slug] : n + i };
+          }).sort(function (a, b) { return a.orden - b.orden; });
           if (sinTocar) visibles = piezas;
           listo = true;
         }).catch(function (err) { espera = null; throw err; });
@@ -1347,7 +1352,7 @@
   function initBuscar() {
     var cont = $("[data-buscar]"); if (!cont) return;
     var form = $("[data-buscar-form]", cont), input = form.elements.q, res = $("[data-buscar-res]", cont), datos = null;
-    var NOMBRES = { "Franquicia": "Franquicias", "Sector": "Sectores", "Provincia": "Provincias", "Publicación": "Publicaciones", "Página": "Páginas" };
+    var NOMBRES = { "Tipo de negocio": "Tipos de negocio", "Franquicia": "Franquicias", "Sector": "Sectores", "Provincia": "Provincias", "Publicación": "Publicaciones", "Página": "Páginas" };
     var ultimo = null;
     var medirla = retrasar(function (q, n) { if (!q || q === ultimo) return; ultimo = q; medir("buscar", { origen: "buscador", termino: limpiarTermino(q), resultados: n }); }, 1500);
     /* Igual que en el directorio: la búsqueda pasa a la URL al dejar de escribir y nunca si parece un dato personal */

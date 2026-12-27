@@ -6,7 +6,7 @@ import json
 from email.utils import format_datetime
 from urllib.parse import urlsplit
 
-from .base import esc
+from .base import esc, euros
 from .sitio import CATEGORIAS, COLECCIONES
 
 
@@ -179,6 +179,10 @@ def llms(S) -> str:
               f"- [Guía del franquiciado]({S.absoluta('/guia-del-franquiciado/')}): cómo elegir, financiar y abrir una franquicia.",
               f"- [Preguntas frecuentes]({S.absoluta('/preguntas-frecuentes/')})"]
     lineas += [f"- [{c['titulo']}]({S.absoluta(c['ruta'])}): {c['intro']}" for c in COLECCIONES]
+    lineas += ["", "## Franquicias por tipo de negocio"]
+    lineas += [f"- [{t['titulo']}]({S.absoluta(t['url'])}): {len(t['marcas'])} marcas"
+               + (f", con inversión conocida desde {euros(t['inv_min'])}" if t["inv_min"] is not None else "")
+               + ", qué mirar antes de elegir y preguntas frecuentes." for t in S.tipos_por_marcas]
     lineas += ["", "## Cómo leer los datos",
                f"- Cada ficha indica la fecha de la última revisión de sus datos.",
                "- «Sin datos» significa que no tenemos ese dato: no es un cero ni una estimación.",

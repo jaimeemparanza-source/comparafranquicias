@@ -32,6 +32,7 @@ Contraste (WCAG AA pide 4,5:1 para texto normal), calculado el 23 de diciembre d
 - **Inter** para texto, cifras y formularios. Las cifras usan `font-variant-numeric: tabular-nums` para que se alineen en tablas.
 - **Manrope** para titulares y nombres de marca.
 - Ahora se cargan de Google Fonts. Alojarlas en la propia web (más rápido y sin enviar la IP a Google) requiere descargar los archivos: pendiente de autorización.
+- **Letra de respaldo:** mientras llegan, se ve la letra del sistema (Arial o Roboto) estirada con `size-adjust`, `ascent-override` y `descent-override` para que ocupe lo mismo, y la página no salta al cambiar. Son las fuentes «Inter Respaldo» y «Manrope Respaldo», al principio de `estilos.css`. Los valores se midieron con un texto en español: si se cambia de tipografía hay que volver a medirlos.
 - Entre una cifra y su unidad va un espacio de no separación («54.000 €», «6 %»), con `unir_unidades()` en Python y `euros()`/`pct()` en JavaScript, para que no se partan al final de una línea.
 
 ## Temas
@@ -49,6 +50,11 @@ Contraste (WCAG AA pide 4,5:1 para texto normal), calculado el 23 de diciembre d
 | Tarjeta de marca | `.tarjeta`, `.picto--marca`, `.tarjeta-datos`, `.tarjeta-insignias` | Emblema con el pictograma de la actividad, cifras en filas dato/valor |
 | Filtros | `.filtros`, `.filtros-mas`, `.filtros--abiertos`, `.vacio` | En móvil los filtros se pliegan tras un botón con el número de filtros activos |
 | Ficha | `.ficha-cab`, `.ficha-cifras`, `.ficha-nav-barra`, `.bloque`, `.caja-lead`, `.barra-movil` | Índice fijo bajo la cabecera y barra inferior en móvil |
+| Bloques de la ficha | `.tabla-datos`, `.formatos`, `.pasos`, `.faq`, `.ficha-presencia` | «Tipos de franquicia» y «paso a paso» solo salen si la marca tiene esos datos |
+| Marcas en pequeño | `.marcas-mini`, `.marca-mini`, `.marcas-mas` | Logotipo, actividad e inversión en una línea. En las provincias; a partir de 12, el resto va plegado |
+| Precios por sector | `.precios` | Las más baratas de cada sector, de menor a mayor |
+| Municipios | `.ranking--municipios` | Tabla en ordenador; en móvil, dos líneas por municipio |
+| Datos de cabecera | `.pcab-datos` | Cajas en ordenador; por debajo de 560px, una fila por dato |
 | Comparador | `.comparativa`, `.comp-cab`, `.mejor`, `.mejor-tag`, `.interruptor` | En móvil cada fila pasa a columnas por marca con su nombre encima de cada valor |
 | Asesoramiento | `.asesoria`, `.asesoria--compacta`, `.pcab--asesoria`, `.caja-asesoria` (final de la ficha), `.reparto`, `.ley` | Siempre dice quién presta el servicio |
 | Bandeja | `.bandeja` | Selección de marcas para comparar, fija abajo. Ajusta `--bandeja-h` |
@@ -96,4 +102,5 @@ Desde el 24 de diciembre de 2026, a petición del titular, cada marca muestra su
 - 980px: la portada pasa a una columna.
 - 760px: los filtros se pliegan.
 - 640px: comparador apilado y cabecera de 60px.
+- 560px: los datos de cabecera de sectores, tipos y provincias pasan a filas.
 - 520px: el buscador de la portada pasa a una columna.

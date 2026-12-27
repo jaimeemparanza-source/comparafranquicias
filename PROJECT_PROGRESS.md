@@ -1,6 +1,6 @@
 # Estado del proyecto: rediseño de Compara Franquicias
 
-Última actualización: 26 de diciembre de 2026.
+Última actualización: 27 de diciembre de 2026.
 
 ## Objetivo
 
@@ -42,8 +42,16 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 - **Google Search Console, 26 de diciembre de 2026:** sitemap reenviado y rastreo pedido de las 11 páginas que enlazan más fichas nuevas, hasta agotar el límite diario de Google. Queda pedir Panaderías y Automóvil.
 - **Formulario en cada ficha, publicado el 26 de diciembre de 2026** con autorización del titular (commit `5ef94ee`), a petición suya. La versión anterior es el commit `e50f967`. Quien quiere saber más de una marca deja su nombre, su teléfono y su email, y le contacta el portal. Está junto al nombre de la marca en ordenador y después de las cifras en móvil, por encima del asesoramiento, que no cambia de destino y pasa a botón secundario. Los datos llegan al correo del portal con un programa propio que se ejecuta en la cuenta de Google del titular ([docs/formularios.md](docs/formularios.md)), instalado y autorizado por el titular ese mismo día.
 - **La web deja de decir de dónde salen los datos, publicado el 26 de diciembre de 2026** con autorización del titular (commit `c69a23c`), a petición suya. Se quitan «Investigación propia» y las frases parecidas de la portada, las fichas, los listados, los artículos, «Quiénes somos», el aviso legal, las descripciones para buscadores y `llms.txt`. También se quitan «según la marca» o «hemos encontrado» de los textos de 86 fichas, sin cambiar ninguna cifra. Se mantienen la fecha de la última revisión y el aviso de que las cifras son orientativas y la marca no las ha validado. Desaparece además la nota de debajo del formulario («Te responde Compara Franquicias…»): lo mismo se explica en la política de privacidad, que hay que aceptar para enviarlo. La versión anterior es el commit `4b9465b`.
+- **Mejoras para Google, preparadas el 27 de diciembre de 2026 en la rama `mejoras-para-google`, sin publicar.** El titular pidió prepararlas después de la auditoría del 26 de diciembre y las verá antes de decidir si se publican. La versión publicada es el commit `9c52e2e`.
+  - **53 páginas por tipo de negocio** (`/franquicias-de/cafeterias/`, `/franquicias-de/heladerias/`…), con texto, consejos y preguntas propias, enlazadas desde el menú, la portada, los sectores y las fichas. Además, la lista «Franquicias sin local».
+  - **Provincias:** cada página empieza por las marcas nacidas en ella y las que ya tienen locales, y añade un párrafo propio y sus municipios. El parecido medio entre dos páginas de provincia baja del 92 % al 19 %.
+  - **Franquicias baratas:** las más económicas de cada sector, en lugar de repetir la lista de «hasta 60.000 €».
+  - **Enlaces a IA Franquicias marcados como comerciales** (`rel="sponsored noopener"`). No cambian el destino, los parámetros, el texto ni los eventos de GA4.
+  - **Salto de la cabecera al cargar:** letra de respaldo con las mismas medidas. De 60 mediciones en móvil (30 páginas a dos anchos), las que saltaban pasan de 27 a 6.
+  - **Ocho fichas ampliadas:** Dia, Rodilla, Charter, Suma, Ginos, Telepizza, Starbucks y TIPSA. En Dia se quitan dos cifras (el aval de 12.000 a 25.000 € y los 1.000 €/m²) que ya no se pueden confirmar, y la inversión de Ginos pasa de 432.000 a 485.000 €.
+  - Comprobado frente a la versión publicada: no desaparece ninguna página, los formularios de las fichas y los enlaces al asesoramiento son los mismos y no hay enlaces rotos ni títulos repetidos.
 - **Logotipos oficiales, a petición del titular:** 1.289 de las 1.291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
-- **Construcción:** 1.447 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
+- **Construcción:** 1.502 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
 
@@ -51,7 +59,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
 | Datos | 1.291 marcas: 325 con inversión conocida y 802 sin ningún dato económico; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
-| Enlaces internos | 1.447 páginas, 0 enlaces rotos, 0 restos de plantilla (26 de diciembre, con el quinto lote) |
+| Enlaces internos | 1.502 páginas, 0 enlaces rotos, 0 restos de plantilla (27 de diciembre, en la rama `mejoras-para-google`) |
 | SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 20 títulos de más de 70 caracteres: 13 de artículos y las fichas de Viajes Eroski, Alquicoche, Escuela Infantil Trastes, La Ventana Natural, La Boutique Trattoria Viajera, Ramen San y Perfect Visions, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
 | Analítica | GA4 con consentimiento (desde el 21 de diciembre) más los eventos de uso del rediseño, sin datos personales ([docs/analitica.md](docs/analitica.md)) |
@@ -72,6 +80,8 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 9. **Cifra y unidad nunca se separan** («54.000 €»).
 10. **La web no dice de dónde salen los datos** (decisión del titular, 23 y 26 de diciembre de 2026). No enlaza fuentes ni escribe «investigación propia» o «según la marca», tampoco en las descripciones para buscadores, en los datos estructurados ni en los JSON públicos. Cada ficha indica la fecha de la última revisión y que las cifras son orientativas y la marca no las ha validado. Lo que falta aparece como «Sin datos». Las promesas de cada marca sobre ventas, márgenes o plazos están solo en «Lo que destaca la marca», como cifras orientativas o estimadas.
 11. **Logotipo oficial de cada marca** (pedido del titular el 24 de diciembre de 2026). Cada marca muestra el logotipo o icono que publica en su propia web (o en la de su grupo), sin retocar el dibujo, sobre una placa blanca o sobre su color si el logotipo es blanco. Si no lo tenemos, lleva el pictograma de su actividad. Los sectores y las publicaciones siguen con sus pictogramas propios ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)). El aviso legal y el pie indican que las marcas y los logotipos pertenecen a sus titulares. Si una marca pide que se retire el suyo, se borra su entrada de `datos/logos.json` y su archivo de `estaticos/logos/`.
+12. **Los enlaces a IA Franquicias se marcan como comerciales** (`rel="sponsored noopener"`), como pide Google. Lo aprobó el titular el 26 de diciembre de 2026. La web sigue sin decir que compartan dueño (decisión 4).
+13. **Cada página aporta algo que las demás no tienen.** Las que solo cambiaban el nombre (provincias, «Franquicias baratas») se rehicieron. Un tipo de negocio nuevo necesita su texto, sus consejos y sus preguntas en `datos/tipos.json` ([criterio](docs/arquitectura-de-informacion.md#páginas-que-no-se-repiten)).
 
 ## Cambios por archivo
 
@@ -88,6 +98,8 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `motor/base.py` | `euros()` y `porcentaje()` con espacio de no separación; `unir_unidades()` |
 | `datos/franquicias.json` | Campo `alta`. 200 marcas nuevas el 24 de diciembre, 400 más el 25 y 600 más el 26 |
 | `datos/sectores.json` | Subsectores nuevos para las marcas nuevas (barberías, autoescuelas, pilates, kebabs…); el 25 de diciembre, 12 más (empanadas, movilidad eléctrica, ferreterías, servicio doméstico…) y otros 19 con el cuarto lote (pádel, escape rooms, gasolineras, psicología, floristerías…); 13 más con el quinto (carnicerías, ortopedias, escalada, centros de negocios…) |
+| `datos/tipos.json` | Nuevo: 53 tipos de negocio con página propia |
+| `datos/provincias.json` | Un párrafo propio por provincia y 390 municipios con su población |
 | `datos/servicios.json` | Planes para franquiciadores sin promesas que la web no cumple |
 | `datos/faqs.json` | «Te escribiremos» en lugar de «te llamaremos» |
 | `contenido/paginas/politica-de-privacidad.md` | Sin newsletter ni formularios que ya no existen; explica la derivación a IA Franquicias y lo que se guarda en el navegador. Con el formulario de las fichas, también qué datos recoge y quién hace el envío |
@@ -140,15 +152,15 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 - **Rendimiento:**
   - sin librerías, pero CSS (104 KB) y JS (88 KB) sin minificar;
-  - con 1.291 marcas, el directorio pesa 259 KB de HTML (44 KB comprimido, que es como lo sirve GitHub Pages) y cada página de provincia, unos 139 KB (22 KB). Antes de cargar las marcas a demanda eran 2,3 MB por página con 691 marcas. Los datos de todas las marcas (206 KB comprimidos) solo se descargan al bajar, filtrar u ordenar;
+  - con 1.291 marcas, el directorio pesa 259 KB de HTML (44 KB comprimido, que es como lo sirve GitHub Pages) y cada página de provincia, unos 150 KB (25 KB). Antes de cargar las marcas a demanda eran 2,3 MB por página con 691 marcas. Los datos de todas las marcas (206 KB comprimidos) solo se descargan al bajar, filtrar u ordenar;
   - `content-visibility` en las tarjetas de los listados, para que el navegador solo maquete las que están a la vista. No se ha medido en un móvil real;
-  - no se ha medido con Lighthouse.
+  - medido con PageSpeed Insights en móvil el 26 de diciembre de 2026, con la versión publicada: portada 98, Kumon 96, Rodilla 95 y Dia 78, por el salto de la cabecera que corrige la rama `mejoras-para-google`. Falta repetirlo cuando se publique.
 - **Accesibilidad:** revisión automática y de teclado. Falta una prueba con lector de pantalla.
 
 ## Pendiente
 
 1. **Calculadora:** con una marca cargada, las ventas de ejemplo pueden mostrar «No se recupera» en rojo junto al nombre de la marca. Propuesta: no mostrar resultados hasta que la persona escriba sus ventas, o rotular el bloque como «Escenario de ejemplo».
-2. **Enlaces a IA Franquicias:** si hay acuerdo comercial, Google pide marcarlos con `rel="sponsored"`. Decisión del titular.
+2. **408 fichas sin ningún dato clave:** ampliarlas o pedir a Google que no las tenga en cuenta. Decisión del titular.
 3. **Coincidencias con franquiciashoy.es:** tramos de inversión, nombres de sector y listas, heredados de la estructura que se tomó como referencia al crear el portal (ver [docs/investigacion-competencia.md](docs/investigacion-competencia.md)). Decisión del titular. Los tramos se pueden cambiar sin perder posicionamiento; las URL no.
 4. **Títulos largos:** acortar los títulos de los 13 artículos de más de 70 caracteres si se quiere que Google no los corte.
 5. **Minificar CSS y JS** en `build.py`.

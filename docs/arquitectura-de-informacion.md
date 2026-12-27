@@ -6,8 +6,8 @@ Compara Franquicias tiene cuatro funciones: **directorio** de marcas con sus dat
 
 | Menú | Contenido |
 | --- | --- |
-| Franquicias | Directorio completo, búsqueda por inversión, por provincia, listas con criterio explicado (condiciones publicadas, sin canon, hasta 60.000 €, consolidadas, internacionales) |
-| Sectores | Los sectores con marcas y sus actividades (subsectores) |
+| Franquicias | Directorio completo, búsqueda por inversión, por provincia, listas con criterio explicado (condiciones publicadas, sin canon, sin local, baratas, consolidadas, internacionales) |
+| Sectores | Los sectores con marcas y los tipos de negocio con página propia |
 | Comparador | Hasta tres marcas lado a lado |
 | Actualidad | Noticias, guías, reportajes, rankings, entrevistas e historias |
 | Guías | Guía del franquiciado, preguntas frecuentes, asistente y calculadora |
@@ -24,10 +24,11 @@ Las direcciones no cambian con el rediseño. GitHub Pages no permite redireccion
 | `/franquicias/` | Directorio con búsqueda, filtros y orden |
 | `/franquicias/{sector}/` | Sector |
 | `/franquicias/{sector}/{marca}/` | Ficha de la marca, con el formulario para recibir más información sobre ella (`#informacion`) |
-| `/sectores/` | Todos los sectores |
+| `/sectores/` | Todos los sectores y los tipos de negocio (`#tipos-de-negocio`) |
+| `/franquicias-de/{tipo}/` | Tipo de negocio: cafeterías, heladerías, peluquerías… Son 53 y salen de `datos/tipos.json` |
 | `/franquicias-por-inversion/` | Rangos de inversión |
 | `/franquicias-por-provincias/`, `/franquicias-en/{provincia}/` | Provincias |
-| `/franquicias-con-condiciones-publicadas/`, `/franquicias-sin-canon/`, `/franquicias-baratas/`, `/franquicias-de-exito/`, `/franquicias-internacionales/` | Listas, cada una con su criterio a la vista |
+| `/franquicias-con-condiciones-publicadas/`, `/franquicias-sin-canon/`, `/franquicias-sin-local/`, `/franquicias-baratas/`, `/franquicias-de-exito/`, `/franquicias-internacionales/` | Listas, cada una con su criterio a la vista |
 | `/comparador/?f=a,b,c` | Comparador (estado en la URL; `dif=1` activa «Solo diferencias») |
 | `/asistente/` | Asistente que ordena las marcas según tus respuestas |
 | `/calculadora-de-rentabilidad/?franquicia={marca}` | Calculadora con los datos de una marca y valores de ejemplo marcados |
@@ -49,6 +50,14 @@ El directorio guarda en la URL la búsqueda (`q`), el sector, el subsector, la i
 - La tarjeta se dibuja en dos sitios: `tarjeta` en `motor/ui.py` y `htmlTarjeta` en `estaticos/js/app.js`. Un cambio en una hay que hacerlo también en la otra.
 - Cada ficha termina con tres franquicias relacionadas: dos de su misma actividad y otra de su sector con inversión conocida, si la hay. Salen de una rueda con orden fijo (`_emparejar_fichas` en `motor/sitio.py`), de modo que todas las fichas reciben enlaces desde otras fichas.
 
+## Páginas que no se repiten
+
+Google descarta las páginas casi iguales, así que cada una tiene que aportar algo que las demás no tengan:
+
+- **Tipo de negocio** (`tipo_pagina`): texto propio, qué mirar antes de decidir, los costes de sus marcas y dos preguntas propias. La mediana solo se da con cinco marcas o más. Los subsectores «Otros…» y los que tienen pocas marcas no tienen página.
+- **Provincia** (`provincia_pagina`): primero las marcas nacidas en ella y las que ya tienen locales; después un párrafo propio, los municipios con las marcas que caben por población y, al final, todas las marcas. Las 24 primeras tarjetas se reparten por turnos entre las provincias (`para_provincia`). La página no promete que una marca busque franquiciados allí si no lo sabemos.
+- **Franquicias baratas** (`baratas_pagina`): las seis más económicas de cada sector y qué hay detrás de un precio bajo. La lista completa con filtros está en `/franquicias-por-inversion/hasta-60000-euros/`.
+
 ## Búsqueda
 
 - Cada marca tiene un texto de búsqueda con su nombre, actividad, sector, lema y dos listas de sinónimos (`motor/sitio.py`):
@@ -60,5 +69,7 @@ El directorio guarda en la URL la búsqueda (`q`), el sector, el subsector, la i
 ## Datos
 
 - `datos/franquicias.json`: 1.291 marcas. Cada una guarda sus enlaces de comprobación en `fuentes` y la fecha en `consultado`. Lo que falta queda en `null` y se muestra como «Sin datos». La web no dice de dónde salen los datos: solo muestra la fecha de revisión.
+- `datos/tipos.json`: 53 tipos de negocio, que cubren 845 marcas. Un subsector solo puede estar en uno: si se repite, la construcción se para.
+- `datos/provincias.json`: 52 provincias, con su párrafo y 390 municipios con la población redondeada.
 - `alta`: fecha en que la marca entró en el directorio. Ordena «Más recientes» y no cambia cuando se vuelve a consultar la web.
 - `datos/sectores.json`: 35 sectores, todos con marcas, y sus subsectores. Si un sector se queda sin marcas, aparece como «sin marcas todavía» y su página no se indexa.

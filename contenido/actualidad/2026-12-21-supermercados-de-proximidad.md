@@ -11,7 +11,7 @@ Comprar cerca de casa, varias veces por semana y en poco tiempo: ese hábito sos
 
 ## Cómo gana dinero el franquiciado
 
-El franquiciado compra la mercancía a la central y la vende con un margen. En muchos casos no hay canon ni royalty, porque la central gana con el suministro. Por eso el margen bruto es más ajustado que en otros sectores y el negocio depende del volumen. En el directorio, Eroski, Charter y Suma indican que no cobran canon de entrada, y Dia cobra 300 € de entrada y un 2 % sobre las ventas.
+El franquiciado compra la mercancía a la central y la vende con un margen. En muchos casos no hay canon ni royalty, porque la central gana con el suministro. Por eso el margen bruto es más ajustado que en otros sectores y el negocio depende del volumen. En el directorio, [Eroski](/franquicias/alimentacion-y-supermercados/eroski/), [Charter](/franquicias/alimentacion-y-supermercados/charter/) y [Suma](/franquicias/alimentacion-y-supermercados/suma/) no cobran canon de entrada, y [Dia](/franquicias/alimentacion-y-supermercados/dia/) cobra 300 € de entrada y un 2 % sobre las ventas.
 
 ## Las claves del modelo
 

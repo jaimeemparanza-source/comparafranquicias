@@ -6,7 +6,9 @@
     "subsector": "Pizzerías",
     "color": "#A8401A",
     "lema": "Pizzería de reparto y recogida con tres formatos de tienda según el local.",
-    "descripcion": "Telepizza es una cadena española de pizzerías centrada en el reparto a domicilio y la comida para llevar. En España ofrece franquicias en tres formatos: tienda tradicional, tienda Delta para zonas residenciales y local en centro comercial. La marca acompaña al franquiciado en la búsqueda del local, el proyecto de obra y la formación del personal.",
+    "descripcion": "Telepizza es una cadena española de pizzerías centrada en el reparto a domicilio y la comida para llevar, con más de 700 tiendas en España. Ofrece franquicias en tres formatos: centro comercial, tienda Delta para zonas residenciales y tienda tradicional. La marca acompaña en la búsqueda del local, el proyecto de obra y la formación del personal.",
+    "historia": "Telepizza nació en 1987. Es la marca principal de Food Delivery Brands y suma casi cuatro décadas de actividad.",
+    "modelo": "El cliente compra en la tienda, pide para llevar o recibe la pizza en casa, también a través de las principales plataformas de reparto. El royalty cubre el uso de la marca, el marketing nacional y el apoyo continuo en la operativa.",
     "destaca": [
       "Asesoramiento en la búsqueda del local, el proyecto de obra y la formación del personal",
       "Tres formatos de tienda según el local y la zona",
@@ -16,32 +18,94 @@
     "perfiles": [
       "autoempleo"
     ],
+    "formatos": [
+      {
+        "nombre": "Centro comercial",
+        "texto": "El formato más pequeño, para galerías y centros comerciales.",
+        "datos": [
+          [
+            "Superficie",
+            "De 50 a 80 m²"
+          ],
+          [
+            "Inversión",
+            "De 100.000 a 120.000 €"
+          ]
+        ]
+      },
+      {
+        "nombre": "Tienda Delta",
+        "texto": "Un tamaño intermedio para zonas residenciales.",
+        "datos": [
+          [
+            "Superficie",
+            "De 80 a 100 m²"
+          ],
+          [
+            "Inversión",
+            "De 130.000 a 140.000 €"
+          ]
+        ]
+      },
+      {
+        "nombre": "Tienda tradicional",
+        "texto": "El formato con más superficie.",
+        "datos": [
+          [
+            "Superficie",
+            "De 140 a 160 m²"
+          ],
+          [
+            "Inversión",
+            "De 160.000 a 180.000 €"
+          ]
+        ]
+      }
+    ],
     "inversion": 100000,
     "inversion_txt": "100.000 – 180.000 €",
-    "inversion_nota": "Según el formato: centro comercial (50–80 m²) de 100.000 a 120.000 €; tienda Delta (80–100 m²) de 130.000 a 140.000 €; tienda tradicional (140–160 m²) de 160.000 a 180.000 €.",
+    "inversion_nota": "Depende del formato: centro comercial, de 100.000 a 120.000 €; tienda Delta, de 130.000 a 140.000 €; tienda tradicional, de 160.000 a 180.000 €.",
     "canon_entrada": null,
     "royalty": null,
     "publicidad": null,
     "duracion": null,
     "superficie": "De 50 a 160 m² según el formato",
     "poblacion": null,
-    "establecimientos": null,
-    "red_txt": null,
+    "formacion": "A cargo de la marca, para el franquiciado y el personal",
+    "apoyo": "Búsqueda del local, proyecto de obra y apoyo continuo del equipo de operaciones",
+    "establecimientos": 700,
+    "red_corta": "Más de 700",
+    "red_txt": "Más de 700 tiendas en España",
     "fundacion": 1987,
     "pais": "España",
-    "empresa": null,
+    "empresa": "Food Delivery Brands",
     "zonas": [
       "*"
     ],
     "contacto": {
       "email": "franquicias@fooddeliverybrands.com"
     },
-    "web": "http://franchise.telepizza.com/es/abrir-una-franquicia-requisitos/",
+    "preguntas": [
+      {
+        "p": "¿Cuál es el formato más barato de Telepizza?",
+        "r": "El de centro comercial: de 50 a 80 m² y entre 100.000 y 120.000 €. La tienda tradicional, de 140 a 160 m², llega a 180.000 €."
+      },
+      {
+        "p": "¿Qué incluye el royalty de Telepizza?",
+        "r": "El uso de la marca, el marketing nacional y el apoyo del equipo de operaciones. No tenemos el dato del porcentaje: pídelo por escrito."
+      },
+      {
+        "p": "¿De quién es Telepizza?",
+        "r": "De Food Delivery Brands, que la tiene como marca principal."
+      }
+    ],
+    "web": "https://www.telepizza.es/info/franquicias",
     "fuentes": [
-      "http://franchise.telepizza.com/es/abrir-una-franquicia-requisitos/",
-      "https://www.telepizza.es/info/franquicias"
+      "https://www.telepizza.es/info/franquicias",
+      "http://franchise.telepizza.com/es/abrir-una-franquicia-requisitos/"
     ],
     "consultado": "2026-12-02",
+    "actualizado": "2026-12-26",
     "alta": "2026-12-02"
   },
   {
@@ -335,39 +399,106 @@
     "subsector": "Cafeterías",
     "color": "#A8401A",
     "lema": "Sándwiches y cafetería con una operativa sencilla y sin salida de humos.",
-    "descripcion": "Rodilla es una cadena madrileña de sándwiches y cafetería. Su modelo no necesita locales grandes ni salida de humos, y la operativa está estandarizada, por lo que no exige conocimientos culinarios. La marca asesora en la búsqueda y negociación del local y supervisa la obra.",
+    "descripcion": "Rodilla es una cadena madrileña de sándwiches y cafetería con más de 150 locales en España. Trabaja en locales de 120 a 200 m² sin salida de humos y con una operativa estandarizada, así que no exige conocimientos de cocina. La central ayuda a buscar y negociar el local, y acompaña la obra y la apertura.",
+    "historia": "Rodilla nació en Madrid en 1939 y abrió allí su primera franquicia en 1995. Grupo Damm entró en la compañía en 2012. De sus más de 150 locales, 134 están en Madrid, y más de la mitad de la red es franquiciada.",
+    "modelo": "Los sándwiches son la base de la carta, junto a focaccias, ensaladas, bollería y bebidas, para vender desde el desayuno hasta la cena. El producto se prepara cada día en la tienda. El franquiciado paga la inversión, firma el alquiler y compra a proveedores homologados; la central aporta la marca, la logística, los sistemas y el control de calidad.",
     "destaca": [
-      "No necesita salida de humos ni locales grandes",
-      "Operativa estandarizada, sin necesidad de conocimientos culinarios",
-      "Asesoramiento en la búsqueda y negociación del local"
+      "No necesita salida de humos",
+      "Operativa estandarizada, sin necesidad de saber de cocina",
+      "Ayuda para buscar y negociar el local",
+      "Asesor de operaciones antes y después de abrir"
     ],
-    "perfil": "No se requiere experiencia culinaria: los procesos están estandarizados.",
+    "perfil": "No hace falta saber de cocina: los procesos están estandarizados. Sí hay que demostrar capacidad de inversión y contar con recursos propios.",
     "perfiles": [
       "autoempleo"
     ],
     "inversion": 250000,
     "inversion_txt": "250.000 – 300.000 €",
-    "inversion_nota": "Incluye el canon de entrada. Parte puede financiarse con bancos, que suelen pedir recursos propios.",
+    "inversion_nota": "Incluye el canon de entrada. Una parte puede financiarse con el banco, que suele pedir recursos propios.",
     "canon_entrada": 24000,
     "canon_txt": "24.000 € + IVA",
     "royalty": "5 % de la facturación neta mensual",
     "royalty_pct": 5,
     "publicidad": "4 % de la facturación neta mensual",
     "publicidad_pct": 4,
+    "financiacion": "Una parte puede ser bancaria; hacen falta recursos propios",
     "duracion": "10 años",
-    "superficie": "No necesita un local grande",
+    "superficie": "De 120 a 200 m², más una terraza de 30 a 60 m² si se puede",
     "poblacion": null,
-    "establecimientos": null,
-    "red_txt": null,
+    "tipo": "Tienda completa. El quiosco y el córner solo se abren ligados a una tienda principal",
+    "ubicacion": "Calles comerciales con mucho paso de las ciudades principales y centros comerciales",
+    "requisitos": "Capacidad de inversión y recursos propios",
+    "formacion": "El equipo empieza a formarse unas 10 semanas antes de abrir",
+    "apoyo": "Local, proyecto de obra, selección de personal, compras, sistemas, calidad y plan de lanzamiento",
+    "pasos": [
+      [
+        "Contacto y reunión",
+        "Una primera conversación y una cita en persona."
+      ],
+      [
+        "Estudio de la candidatura",
+        "Se valoran tu perfil y tu capacidad de inversión."
+      ],
+      [
+        "Visita a una tienda",
+        "Ves cómo se trabaja en un local abierto. Aprovecha para preguntar por turnos y horas punta."
+      ],
+      [
+        "Zona, local y plan de negocio",
+        "Se elige dónde abrir y se hacen los números de ese local."
+      ],
+      [
+        "Contrato de franquicia",
+        "Se firma con una reserva. Léelo antes con un abogado."
+      ],
+      [
+        "Alquiler",
+        "Lo firmas tú, con ayuda para negociarlo."
+      ],
+      [
+        "Formación y obra",
+        "El equipo se forma mientras se prepara el local."
+      ],
+      [
+        "Apertura",
+        "Con plan de lanzamiento y un asesor de operaciones a tu lado."
+      ]
+    ],
+    "establecimientos": 150,
+    "red_corta": "Más de 150",
+    "red_txt": "Más de 150 en España, 134 de ellos en Madrid",
     "fundacion": 1939,
     "pais": "España",
-    "empresa": null,
+    "empresa": "Grupo Damm",
+    "sede": "madrid",
     "zonas": null,
+    "preguntas": [
+      {
+        "p": "¿Cuánto dinero propio hace falta para abrir un Rodilla?",
+        "r": "No tenemos el dato de la cantidad mínima. La inversión total va de 250.000 a 300.000 €, con el canon de 24.000 € incluido, y el banco solo cubre una parte."
+      },
+      {
+        "p": "¿Un Rodilla necesita salida de humos?",
+        "r": "No. Tampoco hace falta un local muy grande: bastan de 120 a 200 m², y suma puntos tener sitio para una terraza de 30 a 60 m²."
+      },
+      {
+        "p": "¿Se puede abrir un Rodilla fuera de Madrid?",
+        "r": "Hay locales en otras provincias, pero la red está muy concentrada: 134 de sus más de 150 locales están en Madrid. Pregunta si tu ciudad entra en sus planes y cómo se organiza el suministro."
+      },
+      {
+        "p": "¿Se puede abrir solo un quiosco o un córner de Rodilla?",
+        "r": "No por separado. Los quioscos y los córneres se abren ligados a una tienda principal."
+      },
+      {
+        "p": "¿De quién es Rodilla?",
+        "r": "Grupo Damm entró en la compañía en 2012. La marca nació en Madrid en 1939."
+      }
+    ],
     "web": "https://www.rodilla.es/franquicias",
     "fuentes": [
       "https://www.rodilla.es/franquicias"
     ],
-    "consultado": "2026-12-02",
+    "consultado": "2026-12-26",
     "alta": "2026-12-02"
   },
   {
@@ -377,40 +508,100 @@
     "subsector": "Italianos",
     "color": "#A8401A",
     "lema": "Restaurantes italianos con cocina y horno a la vista.",
-    "descripcion": "Ginos es una cadena de restaurantes italianos con cocina artesanal y horno a la vista. Tiene más de un centenar de restaurantes en España y Portugal, y su grupo propietario ha negociado condiciones de financiación con tres entidades bancarias.",
+    "descripcion": "Ginos es una cadena de restaurantes italianos de Alsea, con cocina y horno a la vista del cliente y más de 115 restaurantes en España. No pide experiencia en hostelería, pero sí capacidad para dirigir un equipo y demostrar los recursos económicos antes de firmar. El contrato dura 10 años desde la apertura.",
+    "historia": "La marca nació a finales de los años ochenta. Hoy la gestiona Alsea, que también lleva en España VIPS, Foster's Hollywood, Domino's Pizza y Starbucks.",
+    "modelo": "La carta reúne entrantes, pasta, pizza, carne, ensaladas y postres, con opciones sin gluten, y se sirve en el restaurante, a domicilio y para recoger. El franquiciado compra a proveedores homologados y encarga la obra con el asesoramiento del grupo, que tiene acuerdos con las plataformas de reparto.",
     "destaca": [
-      "Más de un centenar de restaurantes en España y Portugal",
-      "Condiciones de financiación negociadas con tres entidades bancarias"
+      "Más de 115 restaurantes en España",
+      "No hace falta experiencia en hostelería",
+      "Condiciones de financiación negociadas con tres bancos",
+      "Equipo de operaciones en el local los días previos y en la apertura"
     ],
-    "perfil": null,
+    "perfil": "No hace falta experiencia en hostelería. Se valoran el espíritu emprendedor, la capacidad de gestión, el liderazgo y el sentido comercial.",
     "perfiles": [
       "inversor"
     ],
-    "inversion": 432000,
-    "inversion_txt": "Unos 432.000 €",
-    "inversion_nota": null,
+    "inversion": 485000,
+    "inversion_txt": "Desde 485.000 €",
+    "inversion_nota": "La obra cambia con cada local: pregunta si entra en esa cifra o se suma aparte.",
     "canon_entrada": 30000,
     "royalty": "5 % sobre ventas",
     "royalty_pct": 5,
-    "publicidad": "2 % más entre un 0,5 % y un 1,5 % para el Club VIPS",
-    "publicidad_pct": 2,
+    "publicidad": "2,3 % sobre ventas",
+    "publicidad_pct": 2.3,
+    "financiacion": "Condiciones especiales con BBVA, Banco Sabadell y Banco Santander",
+    "otros_costes": "El canon se paga en dos mitades: al reservar o firmar y quince días antes de abrir",
     "duracion": "10 años desde la apertura",
     "superficie": null,
+    "local_txt": "Sí, y se busca entre las dos partes",
     "poblacion": null,
-    "establecimientos": 100,
-    "red_corta": "Más de 100",
-    "red_txt": "Más de 100 restaurantes en España y Portugal",
+    "requisitos": "Demostrar los recursos económicos antes de firmar",
+    "formacion": "El equipo se forma mientras se hace la obra",
+    "apoyo": "Búsqueda del local, asesoramiento en la obra y soporte en operaciones, marketing, compras, logística y calidad",
+    "pasos": [
+      [
+        "Primer contacto",
+        "Cuentas qué buscas y en qué ciudad quieres abrir."
+      ],
+      [
+        "Reunión y visita",
+        "Una cita en persona y la visita a un restaurante abierto."
+      ],
+      [
+        "Aprobación y local",
+        "Con el visto bueno del grupo, se busca el local entre las dos partes."
+      ],
+      [
+        "Plan de negocio",
+        "Se preparan los números de ese restaurante. Contrástalos con tu asesor."
+      ],
+      [
+        "Contrato",
+        "Se firma cuando demuestras los recursos económicos, y se paga la mitad del canon."
+      ],
+      [
+        "Obra y formación",
+        "El equipo se forma mientras avanza la obra."
+      ],
+      [
+        "Apertura",
+        "El equipo de operaciones trabaja en el local los días previos y en el lanzamiento."
+      ],
+      [
+        "Seguimiento",
+        "Hay apoyo durante toda la vida de la franquicia."
+      ]
+    ],
+    "establecimientos": 115,
+    "red_corta": "Más de 115",
+    "red_txt": "Más de 115 restaurantes en España",
     "fundacion": null,
     "pais": "España",
     "internacional": true,
     "empresa": "Alsea",
     "zonas": null,
+    "aviso": "Hay dos cifras de publicidad: un 2,3 % y un 2 % más entre un 0,5 % y un 1,5 % para el Club VIPS. Confirma cuál se aplica.",
+    "preguntas": [
+      {
+        "p": "¿Quién hace la obra de un restaurante Ginos?",
+        "r": "La encarga y la paga el franquiciado. El departamento de construcción del grupo asesora y revisa que se respete el diseño de la marca, pero no ejecuta la obra."
+      },
+      {
+        "p": "¿Cómo se paga el canon de Ginos?",
+        "r": "En dos mitades: 15.000 € al reservar o firmar el contrato y otros 15.000 € quince días antes de abrir."
+      },
+      {
+        "p": "¿De quién es Ginos?",
+        "r": "De Alsea, que también gestiona en España VIPS, Foster's Hollywood, Domino's Pizza y Starbucks."
+      }
+    ],
     "web": "https://www.ginos.es/franquicias",
     "fuentes": [
       "https://www.ginos.es/franquicias",
-      "https://europe.alsea.net/franquicias-alsea/ginos"
+      "https://europe.alsea.net/franquicias-alsea/ginos",
+      "https://europe.alsea.net/franquicias-alsea"
     ],
-    "consultado": "2026-12-03",
+    "consultado": "2026-12-26",
     "alta": "2026-12-03"
   },
   {
@@ -581,38 +772,166 @@
     "subsector": "Supermercados de proximidad",
     "color": "#1C6687",
     "lema": "Supermercados de proximidad, con tiendas en funcionamiento listas para gestionar.",
-    "descripcion": "Dia ofrece dos vías de franquicia: gestionar una tienda en funcionamiento, que se entrega equipada, o abrir un supermercado en un local propio. El franquiciado paga la mercancía una vez vendida y tiene una zona de exclusividad geográfica.",
+    "titulo_seo": "Franquicia Dia: tipos, requisitos y condiciones",
+    "descripcion": "Dia es una cadena de supermercados de proximidad con más de 2.400 tiendas en España, más de 1.600 de ellas franquiciadas. Se entra de dos formas: gestionar una tienda de Dia, que se entrega equipada, o convertir en Dia un local o un supermercado propio. El franquiciado paga la mercancía a medida que la vende y tiene una zona de exclusividad geográfica.",
+    "historia": "Dia lleva unos 40 años trabajando con franquicias. Hoy tiene más de 1.000 franquiciados en España, y más del 30 % gestiona más de una tienda.",
+    "modelo": "Dia decide el surtido, sirve los pedidos desde 12 plataformas logísticas, normalmente a diario, y fija unos precios máximos que el franquiciado puede bajar. No se puede comprar a otros proveedores, salvo producto fresco tradicional, como el de carnicería o pescadería. El franquiciado contrata a su equipo, organiza la tienda y asume el riesgo del negocio.",
+    "publico": "Vecinos que hacen la compra cerca de casa. El programa Club Dia ronda los 6 millones de clientes.",
     "destaca": [
-      "La tienda en funcionamiento se entrega equipada y lista para operar",
-      "Pago de la mercancía una vez vendida",
-      "Zona de exclusividad geográfica"
+      "La tienda se entrega equipada y con la mercancía puesta",
+      "El stock inicial se paga según se vende, sin intereses",
+      "Zona de exclusividad geográfica",
+      "Campañas nacionales y folletos sin coste"
     ],
-    "perfil": "No exige experiencia previa en supermercados; se valora la atención al cliente.",
+    "perfil": "No hace falta haber trabajado en supermercados, aunque se valora la experiencia de cara al público. Sí se pide dedicación completa: no es un negocio para delegar toda la gestión.",
     "perfiles": [
-      "autoempleo"
+      "autoempleo",
+      "multifranquicia"
+    ],
+    "formatos": [
+      {
+        "nombre": "Una tienda de Dia",
+        "texto": "Puede ser una que ya funciona o una apertura nueva. Se entrega equipada y con la mercancía en las estanterías.",
+        "datos": [
+          [
+            "Obra y equipamiento",
+            "No los pagas tú"
+          ],
+          [
+            "Lo que aportas",
+            "Avales y fondo de maniobra"
+          ],
+          [
+            "Stock inicial",
+            "Lo financia Dia sin intereses"
+          ]
+        ]
+      },
+      {
+        "nombre": "Tu local o tu supermercado",
+        "texto": "Conviertes en Dia un local vacío o un supermercado que ya llevas, con asesoramiento para la reforma.",
+        "datos": [
+          [
+            "Obra y equipamiento",
+            "Según el estado del local"
+          ],
+          [
+            "Lo que aportas",
+            "El local, la reforma y los avales"
+          ],
+          [
+            "Stock inicial",
+            "Lo financia Dia sin intereses"
+          ]
+        ]
+      }
     ],
     "inversion": null,
     "inversion_txt": "Según el modelo",
-    "inversion_nota": "En una tienda en funcionamiento no hace falta invertir en equipamiento, pero sí un fondo de maniobra y un aval de 12.000 a 25.000 €. Con local propio, unos 1.000 €/m² de obra y equipamiento.",
+    "inversion_nota": "En una tienda de Dia no pagas obra ni equipamiento, pero necesitas avales y un fondo de maniobra para las primeras semanas. Si conviertes tu propio local, el coste depende de cómo esté: pide un presupuesto antes de decidir.",
     "canon_entrada": 300,
     "royalty": "2 % sobre ventas",
     "royalty_pct": 2,
-    "publicidad": null,
+    "publicidad": "No hay: campañas nacionales y folletos sin coste",
+    "financiacion": "Stock inicial financiado por Dia sin intereses; el resto se estudia caso por caso",
+    "garantias": "Aval por el 50 % del valor del stock inicial y aval de contrato",
     "duracion": "1 año, prorrogable automáticamente",
+    "exclusividad": "Sí, una zona geográfica fijada en el contrato",
+    "renovacion": "Automática cada año, salvo que una de las partes renuncie",
     "superficie": null,
+    "local_txt": "No: puedes llevar una tienda de Dia",
     "poblacion": null,
-    "establecimientos": null,
-    "red_txt": null,
+    "ubicacion": "Zonas concretas de España. Si aportas local, se estudian su situación, su tamaño y sus costes",
+    "personal": "Lo contrata el franquiciado; el número de personas depende de las ventas de la tienda",
+    "requisitos": "Dedicación completa, sociedad limitada y avales",
+    "formacion": "Tienda-escuela, cursos en línea y prácticas en tienda, para el franquiciado y su equipo",
+    "apoyo": "Jefe de zona con visitas casi semanales, ayuda el día de la apertura y aplicación para pedidos e indicadores",
+    "plazo": "El proceso dura unos tres meses, desde la solicitud hasta la apertura.",
+    "pasos": [
+      [
+        "Solicitud",
+        "Dejas tus datos y la zona en la que quieres trabajar."
+      ],
+      [
+        "Perfil y zona",
+        "Se analiza si encajas y qué posibilidades hay donde quieres abrir."
+      ],
+      [
+        "Test de competencias",
+        "Una prueba sobre aptitudes comerciales y de gestión."
+      ],
+      [
+        "Entrevistas",
+        "Lleva tus dudas por escrito: tienda concreta, plantilla, horarios y gastos fijos."
+      ],
+      [
+        "Contrato",
+        "Antes de firmar, revísalo con un abogado y pide las cuentas de la tienda que te ofrecen."
+      ],
+      [
+        "Formación",
+        "Gestión, surtido, equipo y herramientas digitales."
+      ],
+      [
+        "Apertura",
+        "Ese día te acompañan el jefe de zona y los equipos de montaje e informática."
+      ],
+      [
+        "Seguimiento",
+        "El jefe de zona revisa contigo los indicadores de la tienda."
+      ]
+    ],
+    "establecimientos": 2400,
+    "red_corta": "Más de 2.400",
+    "red_txt": "Más de 2.400 supermercados en España, más de 1.600 de ellos franquiciados",
     "fundacion": null,
     "pais": "España",
-    "empresa": null,
+    "empresa": "Grupo Dia",
     "zonas": null,
+    "preguntas": [
+      {
+        "p": "¿Qué compromisos tiene el franquiciado de Dia?",
+        "r": "Crear una sociedad limitada, aportar los avales, contratar a su equipo y dedicarse por completo a la tienda. También vender el surtido de Dia sin pasar de los precios máximos. El contrato dura un año y se prorroga cada año, salvo que una de las partes renuncie."
+      },
+      {
+        "p": "¿Hace falta tener un local para abrir un Dia?",
+        "r": "No. Puedes llevar una tienda de Dia ya equipada. Si tienes un local o un supermercado, también puedes convertirlo en Dia."
+      },
+      {
+        "p": "¿En qué zonas se puede abrir un Dia?",
+        "r": "En zonas concretas de España, no en cualquiera. La tuya se estudia al principio del proceso, así que indícala en el primer contacto."
+      },
+      {
+        "p": "¿Es rentable una franquicia de Dia?",
+        "r": "Depende de cada tienda: de sus ventas, de la plantilla y de los gastos fijos. Nadie puede garantizarte el resultado. Pide las cuentas de la tienda que te ofrezcan, resta sueldos, suministros, alquiler y royalty, y habla con franquiciados de tu zona antes de decidir."
+      },
+      {
+        "p": "¿Cuánto se tarda en abrir un Dia?",
+        "r": "Unos tres meses desde la solicitud, con la prueba, las entrevistas y la formación incluidas."
+      },
+      {
+        "p": "¿Puede el franquiciado de Dia comprar a otros proveedores?",
+        "r": "Solo producto fresco tradicional, como carne o pescado. El resto del surtido lo sirve Dia."
+      },
+      {
+        "p": "¿Se puede tener más de una tienda Dia?",
+        "r": "Sí. Más del 30 % de los franquiciados gestiona más de una. Para ampliar se miran la experiencia, el equipo y la capacidad financiera."
+      }
+    ],
     "web": "https://franquicia.dia.es/",
     "fuentes": [
       "https://franquicia.dia.es/faqs-franquicias-dia/",
-      "https://franquicia.dia.es/abre-franquicia-dia-en-funcionamiento/"
+      "https://franquicia.dia.es/abre-franquicia-dia-en-funcionamiento/",
+      "https://franquicia.dia.es/tipos-franquicia-dia/",
+      "https://franquicia.dia.es/perfil-franquiciado-dia/",
+      "https://franquicia.dia.es/como-abrir-tu-franquicia/",
+      "https://franquicia.dia.es/nuevo-modelo-franquicia-dia/",
+      "https://franquicia.dia.es/apoyo-apertura-franquicia/",
+      "https://franquicia.dia.es/como-abrir-franquicia-dia/",
+      "https://franquicia.dia.es/servicio-al-franquiciado-dia/",
+      "https://franquicia.dia.es/grupo-dia/"
     ],
-    "consultado": "2026-12-02",
+    "consultado": "2026-12-26",
     "alta": "2026-12-02"
   },
   {
@@ -789,36 +1108,77 @@
     "subsector": "Supermercados de proximidad",
     "color": "#1C6687",
     "lema": "La franquicia de supermercados familiares de Consum, sin cánones ni royalties.",
-    "descripcion": "Charter es la franquicia de supermercados de Consum, con tiendas familiares de 200 a 500 m² en poblaciones medianas, zonas turísticas y barrios. El franquiciado no paga cánones ni royalties, solo la mercancía que recibe, y la mayoría de las tiendas las gestionan comerciantes que ya tenían otra.",
+    "titulo_seo": "Franquicia Charter de Consum: condiciones y requisitos",
+    "descripcion": "Charter es la franquicia de Consum: supermercados de 200 a 500 m² para pueblos y barrios sin población suficiente para uno grande. El franquiciado no paga canon, royalty ni ningún otro concepto, solo la mercancía que recibe. A finales de julio de 2026 la red tenía 513 tiendas en seis comunidades autónomas.",
+    "modelo": "Charter completa la red de tiendas propias de Consum en poblaciones pequeñas y barrios urbanos. El franquiciado lleva la tienda y compra la mercancía a Consum. El cliente tiene los mismos descuentos y promociones que en un Consum, con el programa Mundo Consum.",
+    "publico": "Vecinos de pueblos pequeños y de barrios que quieren hacer la compra completa sin desplazarse.",
     "destaca": [
       "Sin cánones ni royalties: solo se paga la mercancía",
-      "La mayoría de las tiendas las gestionan comerciantes que ya tenían otra",
-      "25 aperturas en el primer semestre de 2025"
+      "Los clientes tienen los mismos descuentos que en Consum",
+      "22 aperturas entre febrero y julio de 2026"
     ],
-    "perfil": "La mayoría de los franquiciados son comerciantes que ya tienen tienda y siguen invirtiendo.",
+    "perfil": "Predominan los comerciantes con experiencia: el 91 % de las aperturas de 2026 son de franquiciados que ya tenían una tienda o más. No tenemos el dato de lo que se pide a quien empieza de cero.",
     "perfiles": [
+      "autoempleo",
       "multifranquicia"
     ],
     "inversion": null,
     "inversion_txt": null,
-    "inversion_nota": null,
+    "inversion_nota": "El gasto está en el local, el equipamiento y la mercancía: pide un presupuesto para tu tienda.",
     "canon_entrada": 0,
     "royalty": "No hay",
     "publicidad": "No hay",
     "duracion": null,
     "superficie": "De 200 a 500 m² de sala de ventas",
     "poblacion": null,
-    "establecimientos": null,
-    "expansion_txt": "25 aperturas en el primer semestre de 2025",
+    "ubicacion": "Pueblos pequeños y barrios sin población suficiente para un supermercado grande",
+    "establecimientos": 513,
+    "red_corta": "513",
+    "red_txt": "513 supermercados en España, a finales de julio de 2026",
+    "expansion_txt": "22 aperturas entre febrero y julio de 2026, de unas 37 previstas para todo el año",
     "fundacion": null,
     "pais": "España",
     "empresa": "Consum",
-    "zonas": null,
-    "web": "https://www.consum.es/en/news/charter-balance-first-semester-2025/",
-    "fuentes": [
-      "https://www.consum.es/en/news/charter-balance-first-semester-2025/"
+    "locales_en": [
+      "albacete",
+      "alicante",
+      "almeria",
+      "barcelona",
+      "castellon",
+      "cuenca",
+      "girona",
+      "guadalajara",
+      "murcia",
+      "tarragona",
+      "valencia"
     ],
-    "consultado": "2026-12-02",
+    "zonas": null,
+    "preguntas": [
+      {
+        "p": "¿Qué es Charter Consum?",
+        "r": "Es la franquicia de supermercados de Consum. Lleva la marca a pueblos y barrios que no tienen población suficiente para un supermercado grande."
+      },
+      {
+        "p": "¿Consum y Charter son lo mismo?",
+        "r": "No del todo. Las tiendas Consum las gestiona la propia Consum; las Charter, franquiciados que le compran la mercancía. El cliente tiene los mismos descuentos y promociones en las dos."
+      },
+      {
+        "p": "¿Dónde hay supermercados Charter?",
+        "r": "A finales de julio de 2026 había 513: 230 en la Comunitat Valenciana, 168 en Cataluña, 71 en Castilla-La Mancha, 19 en la Región de Murcia, 18 en Andalucía y 7 en Aragón."
+      },
+      {
+        "p": "¿Está abriendo tiendas Charter?",
+        "r": "Sí. Entre febrero y julio de 2026 abrió 22: 10 en Cataluña, 8 en la Comunitat Valenciana, 3 en Castilla-La Mancha y 1 en Almería. Para todo el año hay previstas unas 37."
+      }
+    ],
+    "web": "https://www.consum.es/sobre-nosotros/franquicia-charter/",
+    "fuentes": [
+      "https://www.consum.es/sobre-nosotros/franquicia-charter/",
+      "https://www.consum.es/en/prensa/charter-aperturas-semestre-26/",
+      "https://www.consum.es/en/news/charter-balance-first-semester-2025/",
+      "https://www.consum.es/en/news/charter-opens-31-supermarkets/"
+    ],
+    "consultado": "2026-12-26",
     "alta": "2026-12-02"
   },
   {
@@ -1249,22 +1609,27 @@
     "subsector": "Mensajería urgente",
     "color": "#B04E1E",
     "lema": "Agencias de transporte urgente para empresas, sin canon ni royalties.",
-    "descripcion": "TIPSA es una red de transporte urgente de paquetería ligera y documentación para empresas. Funciona con agencias colaboradoras sin canon ni royalties: solo hace falta la inversión necesaria para la actividad. Su red supera las 330 agencias en España, Portugal y Andorra.",
+    "titulo_seo": "Franquicia TIPSA: qué es y cómo abrir una agencia",
+    "descripcion": "TIPSA es una red de transporte urgente de paquetería ligera, mensajería y documentación para empresas. Funciona con agencias colaboradoras más que con franquicias clásicas: cada una atiende su zona y comparte la red con las demás. Suma más de 330 agencias en España, Portugal y Andorra.",
+    "modelo": "La agencia recoge y reparte en su zona, y la red mueve los envíos entre provincias con 13 plataformas de intercambio, más de 270 enlaces diarios y más de 1.500 rutas de reparto. Hay entregas antes de las 10, de las 14 y de las 19 horas, un servicio económico, envíos masivos, transporte sanitario con temperatura controlada y reparto para tiendas en línea. TIPSA forma parte de la red internacional de Geopost.",
+    "publico": "Empresas, tiendas en línea y centros sanitarios que envían paquetes a diario.",
     "destaca": [
       "Sin canon ni royalties",
-      "Red de más de 330 agencias en España, Portugal y Andorra"
+      "Más de 330 agencias en España, Portugal y Andorra",
+      "Envíos internacionales con la red de Geopost"
     ],
-    "perfil": null,
+    "perfil": "La experiencia en el transporte se tiene en cuenta, pero se admiten candidaturas sin ella. También cuentan la actividad actual y la zona.",
     "perfiles": [],
     "inversion": null,
     "inversion_txt": "Según la actividad",
-    "inversion_nota": "TIPSA lo plantea como un modelo de agencia colaboradora, sin los costes de una franquicia.",
+    "inversion_nota": "Es un modelo de agencia colaboradora: pones los medios que necesita la actividad en tu zona.",
     "canon_entrada": 0,
     "royalty": "No hay",
     "publicidad": null,
     "duracion": null,
     "superficie": null,
     "poblacion": null,
+    "requisitos": "Proponer hasta tres poblaciones e indicar si tienes local",
     "establecimientos": 330,
     "red_corta": "Más de 330",
     "red_txt": "Más de 330 agencias en España, Portugal y Andorra",
@@ -1273,11 +1638,38 @@
     "internacional": true,
     "empresa": null,
     "zonas": null,
-    "web": "https://aplicaciones.tip-sa.com/pdf/quiero-ser-agencia-tipsa.pdf",
+    "aviso": "Pide que te confirmen por escrito que no hay canon ni royalty, y pregunta por las cuotas de red, el local, los vehículos y el personal: de eso no tenemos el dato.",
+    "preguntas": [
+      {
+        "p": "¿Qué es TIPSA?",
+        "r": "Una red de agencias de transporte urgente que mueve paquetes ligeros, mensajería y documentos de empresas por España, Portugal y Andorra. Los envíos al resto de Europa viajan con la red de Geopost."
+      },
+      {
+        "p": "¿TIPSA es una franquicia?",
+        "r": "No en el sentido clásico: trabaja con agencias colaboradoras, sin canon de entrada ni royalty. Pide el contrato de agencia y compara sus obligaciones con las de una franquicia."
+      },
+      {
+        "p": "¿Qué plazos de entrega tiene TIPSA?",
+        "r": "Antes de las 10, de las 14 o de las 19 horas en capitales y poblaciones principales, un servicio económico en 24 horas, con un máximo de 48, y envíos masivos de 24 a 72 horas. A las principales ciudades europeas, entre 2 y 4 días."
+      },
+      {
+        "p": "¿Qué zonas cubre TIPSA?",
+        "r": "La Península, Baleares, Canarias, Ceuta y Melilla, además de Portugal y Andorra."
+      },
+      {
+        "p": "¿Qué hace falta para pedir una agencia de TIPSA?",
+        "r": "Contar tu experiencia en el sector y tu actividad actual, proponer hasta tres poblaciones y decir si tienes local."
+      }
+    ],
+    "web": "https://www.tip-sa.com/es/quiero-ser-agencia",
     "fuentes": [
-      "https://aplicaciones.tip-sa.com/pdf/quiero-ser-agencia-tipsa.pdf"
+      "https://www.tip-sa.com/es/quiero-ser-agencia",
+      "https://www.tip-sa.com/es/tipsa",
+      "https://www.tip-sa.com/",
+      "https://www.tip-sa.com/es/envios-de-paquetes/internacional"
     ],
     "consultado": "2026-12-02",
+    "actualizado": "2026-12-26",
     "alta": "2026-12-02"
   },
   {
@@ -1377,7 +1769,8 @@
       "https://comessgroup.com/unete-a-don-g/"
     ],
     "consultado": "2026-12-03",
-    "alta": "2026-12-03"
+    "alta": "2026-12-03",
+    "sede": "alava"
   },
   {
     "slug": "vips",
@@ -1448,31 +1841,99 @@
     "sector": "hosteleria",
     "subsector": "Cafeterías",
     "color": "#A8401A",
-    "lema": "Cafeterías de la marca estadounidense, franquiciadas en España por Alsea.",
-    "descripcion": "Alsea opera Starbucks en España y ofrece franquicias de la marca. Conocemos el canon, el royalty y la aportación al fondo de marketing; la inversión depende de la obra que necesite cada local.",
+    "lema": "Cafeterías de la marca de Seattle, gestionadas en España por Alsea.",
+    "titulo_seo": "Franquicia Starbucks: canon, royalty y requisitos",
+    "descripcion": "Starbucks es una cadena de cafeterías nacida en Seattle que Alsea gestiona en España desde 2018. Conocemos el canon, el royalty y la aportación al fondo de marketing; la inversión total depende de la obra que necesite cada local.",
+    "historia": "El primer Starbucks abrió en Seattle en 1971. A España llegó en 2002, con una cafetería en Madrid. La marca suma más de 30.000 cafeterías en 83 países.",
+    "modelo": "El franquiciado asume la obra del local, con el asesoramiento del departamento de construcción de Alsea, que revisa que se respete el diseño de la marca. El equipo de operaciones acompaña los días previos y la apertura, y el grupo tiene acuerdos con las plataformas de reparto.",
     "destaca": [
       "Más de 140 locales en España",
-      "El canon se paga en dos mitades: al firmar y quince días antes de abrir",
-      "Acuerdos de financiación con BBVA, Sabadell y Santander"
+      "No hace falta experiencia en hostelería",
+      "Condiciones de financiación con BBVA, Sabadell y Santander"
     ],
-    "perfiles": [],
-    "inversion_nota": "La inversión depende de las características de cada local.",
+    "perfil": "No hace falta experiencia en hostelería. Se valoran el espíritu emprendedor, la capacidad de gestión, el liderazgo y el sentido comercial.",
+    "perfiles": [
+      "inversor"
+    ],
+    "inversion_nota": "La inversión depende de la obra de cada local, que se suma al canon.",
     "canon_entrada": 35000,
     "royalty": "5 % sobre ventas",
     "royalty_pct": 5,
     "publicidad": "2 % + 0,5 % sobre ventas netas",
     "publicidad_pct": 2.5,
+    "financiacion": "Condiciones especiales con BBVA, Banco Sabadell y Banco Santander",
+    "otros_costes": "El canon se paga en dos mitades: al reservar o firmar y quince días antes de abrir",
+    "duracion": "10 o 15 años: hay dos cifras",
+    "local_txt": "Sí, y se busca entre las dos partes",
+    "requisitos": "Demostrar los recursos económicos antes de firmar",
+    "formacion": "El equipo se forma mientras se hace la obra",
+    "apoyo": "Búsqueda del local, asesoramiento en la obra y soporte en operaciones, marketing, compras, logística y calidad",
+    "pasos": [
+      [
+        "Primer contacto",
+        "Pregunta si se admiten candidatos y en qué ciudades."
+      ],
+      [
+        "Reunión y visita",
+        "Una cita en persona y la visita a un local abierto."
+      ],
+      [
+        "Aprobación y local",
+        "El grupo valora la candidatura y se busca el local entre las dos partes."
+      ],
+      [
+        "Plan de negocio",
+        "Se hacen los números con la obra y el alquiler de ese local."
+      ],
+      [
+        "Contrato",
+        "Se firma tras demostrar los recursos económicos, con el pago de 17.500 €, la mitad del canon."
+      ],
+      [
+        "Obra y formación",
+        "El equipo se forma mientras se prepara la cafetería."
+      ],
+      [
+        "Apertura",
+        "El equipo de operaciones está en el local los días previos y en el lanzamiento."
+      ],
+      [
+        "Seguimiento",
+        "Hay apoyo durante toda la vida de la franquicia."
+      ]
+    ],
     "establecimientos": 140,
     "red_corta": "Más de 140",
-    "red_txt": "Más de 140 locales en España",
+    "red_txt": "Más de 140 en España; hay otra cifra de 191",
     "pais": "Estados Unidos",
     "empresa": "Alsea",
-    "aviso": "Hay dos duraciones del contrato, de 15 y de 10 años: confirma la vigente.",
+    "aviso": "Hay dos cifras de locales en España, más de 140 y 191, y dos duraciones del contrato, 10 y 15 años. Confirma las vigentes.",
+    "preguntas": [
+      {
+        "p": "¿Se puede abrir una franquicia de Starbucks en España?",
+        "r": "Alsea, que gestiona la marca en España, tiene condiciones de franquicia: canon de 35.000 € y royalty del 5 %. Antes de dar más pasos, confirma que admite candidatos nuevos y en qué ciudades."
+      },
+      {
+        "p": "¿Cómo se paga el canon de Starbucks?",
+        "r": "En dos mitades: 17.500 € al reservar o firmar el contrato y otros 17.500 € quince días antes de abrir."
+      },
+      {
+        "p": "¿Cuántos Starbucks hay en España?",
+        "r": "Hay dos cifras: más de 140 y 191. No tenemos el dato de cuántos son propios y cuántos franquiciados."
+      },
+      {
+        "p": "¿Quién gestiona Starbucks en España?",
+        "r": "Alsea, desde 2018. El grupo también lleva VIPS, Ginos, Foster's Hollywood y Domino's Pizza en España."
+      }
+    ],
     "web": "https://europe.alsea.net/franquicias-alsea/starbucks",
     "fuentes": [
-      "https://europe.alsea.net/franquicias-alsea/starbucks"
+      "https://europe.alsea.net/franquicias-alsea/starbucks",
+      "https://europe.alsea.net/franquicias-alsea",
+      "https://europe.alsea.net/nuestras-marcas-europa/starbucks",
+      "https://www.starbucks.es/sobre-nosotros"
     ],
-    "consultado": "2026-12-03",
+    "consultado": "2026-12-26",
     "alta": "2026-12-03"
   },
   {
@@ -1702,29 +2163,91 @@
     "subsector": "Supermercados de proximidad",
     "color": "#1C6687",
     "lema": "Supermercados de proximidad sin canon de entrada ni royalties.",
-    "descripcion": "Suma es una enseña de supermercados de proximidad que no cobra canon de entrada ni royalties. Trabaja con salas de ventas de 90 a 700 m², tanto en ciudades como en municipios desde 2.000 habitantes, y ofrece la opción de entregar la tienda llave en mano.",
+    "descripcion": "Suma es la enseña de supermercados de proximidad de Transgourmet, con más de 300 tiendas. No cobra canon de entrada ni royalties, trabaja con salas de ventas de 90 a 700 m² y puede entregar la tienda llave en mano. Cabe en ciudades y en municipios desde 2.000 habitantes.",
+    "historia": "Suma nació en Barcelona en mayo de 2000. Pertenece a Transgourmet Ibérica, que reúne cerca de 800 supermercados franquiciados entre Suma, Proxim y Spar.",
+    "modelo": "El franquiciado lleva la tienda y compra a la central, que ofrece más de 22.000 referencias, 1.600 de ellas de marca propia, y no cobra recargo por el transporte. El surtido se adapta a cada barrio, con una o dos secciones especializadas por tienda. Unas 70 tiendas venden también con la App Suma, con envío a casa o recogida.",
     "destaca": [
       "Sin canon de entrada ni royalties",
-      "Opción de tienda llave en mano",
-      "La marca asume los costes de formación"
+      "Obra a tu elección o tienda llave en mano",
+      "La central paga la formación, con viaje y alojamiento si hacen falta",
+      "Plan de apertura y plan anual de marketing incluidos"
     ],
+    "perfil": "Está abierta a quien empieza y a quien ya tiene una tienda. No tenemos el dato de la experiencia ni del capital propio que se piden.",
     "perfiles": [
       "autoempleo"
     ],
     "inversion": 70000,
     "inversion_txt": "70.000 – 250.000 €",
-    "inversion_nota": "Incluye obra, equipamiento, instalaciones y stock.",
+    "inversion_nota": "Incluye obra, equipamiento, instalaciones y mercancía. La cifra cambia con el local: pide un presupuesto para el tuyo.",
     "canon_entrada": 0,
     "royalty": "No hay",
+    "publicidad": "No hay: plan de apertura y plan anual incluidos",
     "superficie": "De 90 a 700 m² de sala de ventas (de media, 200 a 250 m²)",
     "poblacion": "2.000 habitantes",
-    "pais": "España",
-    "aviso": "Sus cifras son de 2022: confirma las vigentes.",
-    "web": "https://www.sumasupermercados.es/hazte-franquiciado/faqs/",
-    "fuentes": [
-      "https://www.sumasupermercados.es/hazte-franquiciado/faqs/"
+    "tipo": "Local diáfano, con pocas columnas, entrada de mercancía y almacén aparte",
+    "ubicacion": "A pie de calle; se valoran la esquina y la fachada acristalada",
+    "requisitos": "Un local con licencia de actividad comercial",
+    "formacion": "Pagada por la central, en tu tienda o en otra de la red",
+    "apoyo": "Estudio de zona gratuito, plan de negocio con planos y asesor con visita semanal",
+    "pasos": [
+      [
+        "Contacto",
+        "Cuentas dónde quieres abrir y si ya tienes local. La respuesta tarda una semana como máximo."
+      ],
+      [
+        "Estudio de la zona",
+        "Gratuito, para saber si el barrio o el pueblo da para un supermercado."
+      ],
+      [
+        "Plan de negocio",
+        "Con estudio de viabilidad y planos técnicos, sin compromiso."
+      ],
+      [
+        "Obra",
+        "La contratas tú o la encargas llave en mano."
+      ],
+      [
+        "Formación",
+        "Para todo el personal, a cargo de la central."
+      ],
+      [
+        "Apertura",
+        "Con plan de lanzamiento y, después, la visita semanal de un asesor."
+      ]
     ],
-    "consultado": "2026-12-03",
+    "establecimientos": 300,
+    "red_corta": "Más de 300",
+    "red_txt": "Más de 300 supermercados en España",
+    "fundacion": 2000,
+    "pais": "España",
+    "empresa": "Transgourmet Ibérica",
+    "preguntas": [
+      {
+        "p": "¿Cómo tiene que ser el local de un Suma?",
+        "r": "Diáfano, con pocas columnas, acceso directo desde la calle, entrada para la mercancía y almacén aparte. La licencia de actividad comercial es imprescindible; el aparcamiento propio, no."
+      },
+      {
+        "p": "¿Se puede abrir un Suma en un pueblo?",
+        "r": "Sí, desde 2.000 habitantes. También encajan las ciudades con suficientes viviendas alrededor y las zonas turísticas de temporada."
+      },
+      {
+        "p": "¿De quién es Suma?",
+        "r": "De Transgourmet Ibérica, que reúne cerca de 800 supermercados franquiciados entre Suma, Proxim y Spar."
+      },
+      {
+        "p": "¿Suma vende por internet?",
+        "r": "Unas 70 tiendas usan la App Suma, con envío a casa o recogida en la tienda."
+      }
+    ],
+    "web": "https://www.sumasupermercados.es/hazte-franquiciado/",
+    "fuentes": [
+      "https://www.sumasupermercados.es/hazte-franquiciado/",
+      "https://www.sumasupermercados.es/hazte-franquiciado/faqs/",
+      "https://www.sumasupermercados.es/hazte-franquiciado/tecnologia/",
+      "https://www.sumasupermercados.es/quienes-somos/",
+      "https://www.sumasupermercados.es/nuestros-suma/"
+    ],
+    "consultado": "2026-12-26",
     "alta": "2026-12-03"
   },
   {
@@ -2642,7 +3165,8 @@
       "https://www.interdomicilio.com/franquicias-ayuda-domicilio/"
     ],
     "consultado": "2026-12-05",
-    "alta": "2026-12-05"
+    "alta": "2026-12-05",
+    "sede": "zaragoza"
   },
   {
     "slug": "peluquerias-low-cost",
@@ -3079,7 +3603,8 @@
       "https://lafamigliarestaurantes.com/en/franchises/"
     ],
     "consultado": "2026-12-07",
-    "alta": "2026-12-07"
+    "alta": "2026-12-07",
+    "sede": "zaragoza"
   },
   {
     "slug": "mrw",
@@ -3212,7 +3737,8 @@
       "https://sisefficiency.com/"
     ],
     "consultado": "2026-12-07",
-    "alta": "2026-12-07"
+    "alta": "2026-12-07",
+    "sede": "zaragoza"
   },
   {
     "slug": "grupo-tuoficina",
@@ -3352,7 +3878,12 @@
       "https://www.woktowalk.com/es/franchise/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "madrid",
+      "navarra"
+    ]
   },
   {
     "slug": "la-pepita-burger-bar",
@@ -3376,7 +3907,8 @@
       "https://www.lapepitaburgerbar.com/expansion/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "pontevedra"
   },
   {
     "slug": "tasty-poke-bar",
@@ -3465,7 +3997,12 @@
       "https://365obrador.com/es/franquiciate/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona",
+    "locales_en": [
+      "tarragona",
+      "zaragoza"
+    ]
   },
   {
     "slug": "tuc-tuc",
@@ -3576,7 +4113,14 @@
       "https://quierodeleito.com/franquicias"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "girona",
+      "huesca",
+      "illes-balears",
+      "madrid"
+    ]
   },
   {
     "slug": "todo-bueno",
@@ -3703,7 +4247,17 @@
       "https://bz-55.com/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "a-coruna",
+      "asturias",
+      "barcelona",
+      "ciudad-real",
+      "madrid",
+      "pontevedra",
+      "valencia",
+      "valladolid"
+    ]
   },
   {
     "slug": "deporte-de-contacto",
@@ -3798,7 +4352,8 @@
       "https://www.swiftenglish.es/swift-english/franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "zaragoza"
   },
   {
     "slug": "wake-up-english",
@@ -3823,7 +4378,8 @@
       "https://wakeupenglish.es/franquiciate/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "sevilla"
   },
   {
     "slug": "best-house",
@@ -3854,7 +4410,8 @@
       "https://best-house.com/inversion/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "madrid"
   },
   {
     "slug": "remax",
@@ -3915,7 +4472,8 @@
       "https://www.alquilofacil.es/trabaja-con-nosotros/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "tarragona"
   },
   {
     "slug": "lavatextil",
@@ -3977,7 +4535,8 @@
       "https://coladaperfecta.com/franquicia-de-lavanderia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "granada"
   },
   {
     "slug": "quickgold",
@@ -4032,7 +4591,8 @@
       "https://www.urbancleaner.es/franquicias-rentables/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "valencia"
   },
   {
     "slug": "mantenimiento-frias",
@@ -4209,7 +4769,8 @@
       "https://www.inimarehabilitacion.com/franquicias-de-neurorrehabilitacion-a-domicilio/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "madrid"
   },
   {
     "slug": "dasercars",
@@ -4250,7 +4811,11 @@
       "https://www.dasercars.es/franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "midas",
@@ -4477,7 +5042,11 @@
       "https://cuidamosmundi.com/franquicias-rentables-de-ayuda-a-domicilio/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "burgos",
+    "locales_en": [
+      "alicante"
+    ]
   },
   {
     "slug": "edades",
@@ -4788,7 +5357,8 @@
       "https://www.farmatural.com/Franquicias_Parafarmacia_o.php"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "madrid"
   },
   {
     "slug": "arganium-natural",
@@ -4850,7 +5420,10 @@
       "https://www.lacasetadolsa.com/content/29-quieres-abrir-una-franquicia"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "tarragona"
+    ]
   },
   {
     "slug": "prevision-personal",
@@ -4882,7 +5455,11 @@
       "https://previsionpersonal.com/franquicia-correduria-de-seguros-rentable/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "valencia"
+    ]
   },
   {
     "slug": "olvido-sastre",
@@ -4946,7 +5523,8 @@
       "https://dydservicios.es/franquicia-gestoria-asesoria-nueva-presentacion/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "arroyoastur",
@@ -4974,7 +5552,11 @@
       "https://arroyoastur.es/franquicia.html"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "asturias",
+      "madrid"
+    ]
   },
   {
     "slug": "la-casa-de-vending-24h",
@@ -5037,7 +5619,8 @@
       "https://www.juguetilandia.com/informacion-franquicias-juguetilandia.htm"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "alicante"
   },
   {
     "slug": "alfa-inmobiliaria",
@@ -5068,7 +5651,8 @@
       "https://www.franquicia-alfa.com/concesion/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "madrid"
   },
   {
     "slug": "copyrap",
@@ -5094,7 +5678,8 @@
       "https://www.copyrap.com/franquiciados/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "malaga"
   },
   {
     "slug": "equivalenza",
@@ -5118,7 +5703,8 @@
       "https://corporate.equivalenza.com/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "kibuc",
@@ -5288,7 +5874,13 @@
       "https://educomusica.es/franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "cadiz",
+      "cordoba",
+      "huelva",
+      "sevilla"
+    ]
   },
   {
     "slug": "jekes-kebabs",
@@ -5359,7 +5951,8 @@
       "https://www.sushicatessen.es/franquicia-sushi/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "segovia"
   },
   {
     "slug": "lion-crep",
@@ -5399,7 +5992,8 @@
       "https://www.lioncrep.com/franquiciate-lion-crep/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "leon"
   },
   {
     "slug": "eria-gourmet",
@@ -5434,7 +6028,8 @@
       "https://www.eriagourmet.com/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "malaga"
   },
   {
     "slug": "gourmet-gallego",
@@ -5500,7 +6095,8 @@
       "https://www.limpiezasalacarta.es/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "burgos"
   },
   {
     "slug": "higia",
@@ -5528,7 +6124,8 @@
       "https://www.higiaiberica.com/franquicias/higia-franquicia-control-plagas/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "alicante"
   },
   {
     "slug": "aventura-park",
@@ -5563,7 +6160,12 @@
       "https://aventurapark.com/franquicias-parques-infantiles.html"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "alicante",
+      "barcelona",
+      "cantabria"
+    ]
   },
   {
     "slug": "escuela-infantil-trastes",
@@ -5599,7 +6201,11 @@
       "https://escuelainfantiltrastes.es/rentabilidad-escuela-infantil/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "a-coruna",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "frutas-zelaia",
@@ -5621,7 +6227,8 @@
       "https://frutaszelaia.com/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "bizkaia"
   },
   {
     "slug": "naelle",
@@ -5805,7 +6412,8 @@
       "https://www.audidat.com/franquicia-audidat/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "madrid"
   },
   {
     "slug": "miss-sushi",
@@ -5880,7 +6488,8 @@
       "https://franquicias.provalliance.com/loida"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "a-coruna"
   },
   {
     "slug": "openclean",
@@ -6019,7 +6628,8 @@
       "https://repaspan.es/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "bizkaia"
   },
   {
     "slug": "ele-usal",
@@ -6049,7 +6659,8 @@
       "https://www.eleusal.com/abre-tu-propia-franquicia-ele-usal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "salamanca"
   },
   {
     "slug": "joyerias-by-queralt-ruiz",
@@ -6086,7 +6697,8 @@
       "https://unajoyaparati.es/franquicias-joyerias-by-queralt-ruiz/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "salamanca"
   },
   {
     "slug": "llongueras",
@@ -6252,7 +6864,8 @@
       "https://zafirotours.es/franquicia-de-agencia-de-viajes/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "alicante"
   },
   {
     "slug": "promise",
@@ -6281,7 +6894,8 @@
       "https://promise.es/es/cms/5/la-franquicia-promise"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "infinit-fitness",
@@ -6331,7 +6945,8 @@
       "https://treshileras.es/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "cordoba"
   },
   {
     "slug": "franck-provost",
@@ -6408,7 +7023,8 @@
       "https://www.raffelpages.com/es/unete-a-nosotros"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "toni-and-guy",
@@ -6440,7 +7056,12 @@
       "https://toniandguy.es/franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "roberto-verino",
@@ -6491,7 +7112,10 @@
       "https://www.partyfiesta.com/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "eurekakids",
@@ -6743,7 +7367,8 @@
       "https://www.umbra-inmo.es/franquicia-inmobiliaria"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "cadiz"
   },
   {
     "slug": "primer-grupo",
@@ -6814,7 +7439,8 @@
       "https://adienergia.com/franquicias.php"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "cordoba"
   },
   {
     "slug": "o-mamma-mia",
@@ -6847,7 +7473,14 @@
       "https://www.omammamia.com/franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "alicante",
+      "barcelona",
+      "cadiz",
+      "cordoba",
+      "malaga"
+    ]
   },
   {
     "slug": "la-milanese",
@@ -6912,7 +7545,8 @@
       "https://cafespanchito.com/franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "gipuzkoa"
   },
   {
     "slug": "la-casita-de-ingles",
@@ -6941,7 +7575,10 @@
       "https://lacasitadeingles.com/familia/franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "pilates10",
@@ -6975,7 +7612,10 @@
       "https://www.pilates10.com/franquicias/inversion-estudio-pilates10/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "pilat3s",
@@ -7009,7 +7649,12 @@
       "https://tribute-brands.com/franchise-entrepreneur-es/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "onedir",
@@ -7123,7 +7768,8 @@
       "https://franquiciasrevitae.es/franquicias-de-alta-rentabilidad/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "caceres"
   },
   {
     "slug": "centro-dietetico",
@@ -7152,7 +7798,8 @@
       "https://centrodietetico.es/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "alava"
   },
   {
     "slug": "d-unas",
@@ -7218,7 +7865,15 @@
       "https://www.somosarpias.com/franquicias"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "lleida",
+      "madrid",
+      "malaga",
+      "valencia",
+      "zaragoza"
+    ]
   },
   {
     "slug": "cool-nails",
@@ -7250,7 +7905,11 @@
       "https://coolnails.es/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "madrid"
+    ]
   },
   {
     "slug": "happy-repair",
@@ -7318,7 +7977,8 @@
       "https://bolopapa.com/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "badajoz"
   },
   {
     "slug": "rockbotic",
@@ -7348,7 +8008,14 @@
       "https://rockbotic.com/franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "albacete",
+      "madrid",
+      "malaga",
+      "salamanca",
+      "sevilla"
+    ]
   },
   {
     "slug": "future-kids",
@@ -7414,7 +8081,13 @@
       "https://ecanformacion.com/abre-tu-escuela/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "badajoz",
+      "burgos",
+      "palencia",
+      "valladolid"
+    ]
   },
   {
     "slug": "academia-10-formacion",
@@ -7444,7 +8117,12 @@
       "https://www.academia10formacion.com/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "granada",
+    "locales_en": [
+      "madrid",
+      "murcia"
+    ]
   },
   {
     "slug": "academia-carta-blanca",
@@ -7474,7 +8152,11 @@
       "https://academiacartablanca.es/franquicias-educativas-abrir-montar/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "madrid",
+      "valladolid"
+    ]
   },
   {
     "slug": "la-gitana-loca",
@@ -7549,7 +8231,15 @@
       "https://bokatines.com/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "albacete",
+      "castellon",
+      "cordoba",
+      "tarragona",
+      "toledo",
+      "zaragoza"
+    ]
   },
   {
     "slug": "bendy-pastelerias",
@@ -7617,7 +8307,8 @@
       "https://obradordegoya.com/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "madrid"
   },
   {
     "slug": "lobi",
@@ -7645,7 +8336,8 @@
       "https://www.lobi.es/business/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "navarra"
   },
   {
     "slug": "educachild",
@@ -7675,7 +8367,11 @@
       "https://educachild.com/franquicias"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "almeria",
+      "madrid"
+    ]
   },
   {
     "slug": "green-wash",
@@ -7832,7 +8528,12 @@
       "https://naturpoke.com/aviso_legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "illes-balears",
+    "locales_en": [
+      "alicante",
+      "bizkaia"
+    ]
   },
   {
     "slug": "telepoliza",
@@ -7862,7 +8563,11 @@
       "https://telepoliza.com/aviso-legal"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "lugo",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "la-botica-de-los-perfumes",
@@ -7897,7 +8602,8 @@
       "https://www.laboticadelosperfumes.com/aviso-legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "badajoz"
   },
   {
     "slug": "la-ventana-natural",
@@ -7995,7 +8701,8 @@
       "https://www.perfumarte.com/policies/legal-notice"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "valencia"
   },
   {
     "slug": "ecofincas",
@@ -8023,7 +8730,8 @@
       "https://ecofincas.es/informacion-legal-y-politica-de-privacidad/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "valencia"
   },
   {
     "slug": "alcampo",
@@ -8082,7 +8790,8 @@
       "https://pansgranier.com/aviso-legal-y-privacidad/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "greto-green",
@@ -8108,7 +8817,8 @@
       "https://www.gretogreen.com/aviso-legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "huesca"
   },
   {
     "slug": "hiperoffice",
@@ -8145,7 +8855,8 @@
       "https://www.hiperoffice.es/franquicia-hiperoffice-2/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "toledo"
   },
   {
     "slug": "toner-valles",
@@ -8182,7 +8893,8 @@
       "https://tonervalles.com/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "enchufesolar",
@@ -8207,7 +8919,8 @@
       "https://enchufesolar.com/abre-tu-franquicia/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "cordoba"
   },
   {
     "slug": "pronetpc",
@@ -8241,7 +8954,8 @@
       "https://pronetpc.com/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "sevilla"
   },
   {
     "slug": "save",
@@ -8363,7 +9077,13 @@
       "https://grupozona.es/quienes-somos/franquicias/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "castellon",
+    "locales_en": [
+      "caceres",
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "escape-barcelona",
@@ -8387,7 +9107,8 @@
       "https://www.escapebarcelona.com/franquicia-escape-room.php"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "mil-modelitos",
@@ -8494,7 +9215,8 @@
       "https://www.ecomputer.es/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "huesca"
   },
   {
     "slug": "cool-accesorios",
@@ -8530,7 +9252,8 @@
       "https://www.coolaccesorios.com/img/Dossier-Franquicia-COOL.pdf"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "murcia"
   },
   {
     "slug": "copicentro",
@@ -8560,7 +9283,8 @@
       "https://www.copicentro.net/aviso-legal.html"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "malaga"
   },
   {
     "slug": "little-kings",
@@ -8596,7 +9320,8 @@
       "https://www.littlekings.es/empresa"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "jaen"
   },
   {
     "slug": "teidesa",
@@ -8654,7 +9379,8 @@
       "https://www.nomasmosquitos.es/content/quienes-somos"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "alicante"
   },
   {
     "slug": "bookingvans",
@@ -8686,7 +9412,12 @@
       "https://www.bookingvans.com/unete-a-bookingvans"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "asturias",
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "necesito-un-trastero",
@@ -8714,7 +9445,8 @@
       "https://necesitountrastero.es/aviso-legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "grupo-pacc",
@@ -8747,7 +9479,8 @@
       "https://www.grupopacc.es/aviso-legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "cordoba"
   },
   {
     "slug": "alquicoche",
@@ -8855,7 +9588,8 @@
       "https://aquimiespacio.es/aviso-legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "alicante"
   },
   {
     "slug": "medialia-group",
@@ -8891,7 +9625,8 @@
       "https://www.medialiagroup.es/wp-content/uploads/dossiers/AgenteFranquiciado2026.pdf"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "almeria"
   },
   {
     "slug": "pangea",
@@ -8929,7 +9664,8 @@
       "https://www.pangea.es/es-ES/franquicias/agencias-de-viajes/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "madrid"
   },
   {
     "slug": "hi-logistics",
@@ -8955,7 +9691,8 @@
       "https://hilogistics.es/abrir-delegacion"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "valencia"
   },
   {
     "slug": "mbe",
@@ -8979,7 +9716,8 @@
       "https://www.mbe-franchising.es/como-abrir-una-franquicia-mbe/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "aime-intima",
@@ -9008,7 +9746,8 @@
       "https://aimemoda.es/aviso-legal"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "valencia"
   },
   {
     "slug": "exclusiveseo",
@@ -9135,7 +9874,8 @@
       "https://www.sweethoteles.com/aviso-legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "valencia"
   },
   {
     "slug": "kiron",
@@ -9163,7 +9903,8 @@
       "https://www.kiron.es/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "zulux",
@@ -9226,7 +9967,8 @@
       "https://uneteatorcal.es/aviso-legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "malaga"
   },
   {
     "slug": "nails-and-friends",
@@ -9256,7 +9998,11 @@
       "https://www.nailsandfriends.es/franquicias"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "madrid"
+    ]
   },
   {
     "slug": "enigma-expres",
@@ -9279,7 +10025,12 @@
       "https://www.enigmaexpres.com/franquicias-rentables"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "locales_en": [
+      "barcelona",
+      "madrid",
+      "sevilla"
+    ]
   },
   {
     "slug": "change-lingerie",
@@ -9332,7 +10083,8 @@
       "https://muymucho.com/pages/about-us"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "pikolinos",
@@ -9385,7 +10137,8 @@
       "https://www.goofretti.com/aviso-legal/"
     ],
     "consultado": "2026-12-24",
-    "alta": "2026-12-24"
+    "alta": "2026-12-24",
+    "sede": "barcelona"
   },
   {
     "slug": "tio-bigotes",
@@ -9570,7 +10323,12 @@
       "https://www.sushiartist.es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "bizkaia",
+      "madrid",
+      "malaga"
+    ]
   },
   {
     "slug": "padthaiwok",
@@ -9608,7 +10366,11 @@
       "https://padthaiwok.com/dossier-franquicia-padthaiwok.pdf"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "madrid",
+      "murcia"
+    ]
   },
   {
     "slug": "aloha-poke",
@@ -9640,7 +10402,13 @@
       "https://healthylifehappylife.es/abretufranquicia"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "barcelona",
+      "madrid",
+      "salamanca",
+      "valladolid"
+    ]
   },
   {
     "slug": "oakberry",
@@ -9884,7 +10652,10 @@
       "https://loopsandcoffee.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "east-crema-coffee",
@@ -9971,7 +10742,10 @@
       "https://mantecaburgers.es/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "tierra-burrito-bar",
@@ -10005,7 +10779,12 @@
       "https://www.tierraburritos.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid",
+    "locales_en": [
+      "barcelona",
+      "salamanca"
+    ]
   },
   {
     "slug": "asasur",
@@ -10137,7 +10916,13 @@
       "https://ogiberri.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "bizkaia",
+      "gipuzkoa",
+      "huesca",
+      "navarra"
+    ]
   },
   {
     "slug": "aromme",
@@ -10169,7 +10954,13 @@
       "https://aromme.es/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "barcelona",
+      "cantabria",
+      "gipuzkoa",
+      "madrid"
+    ]
   },
   {
     "slug": "la-casa-de-los-quesos",
@@ -10288,7 +11079,10 @@
       "https://dialprix.es/franquiciate/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "murcia"
+    ]
   },
   {
     "slug": "coaliment",
@@ -10529,7 +11323,10 @@
       "https://www.ruedaqrueda.com/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "taller-del-patinete",
@@ -10779,7 +11576,8 @@
       "https://tutrastero.com/es/franquicias-de-trasteros/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "truly-nolen",
@@ -10957,7 +11755,8 @@
       "https://xn--z-uas-qta.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "valencia"
   },
   {
     "slug": "didier-lab",
@@ -10988,7 +11787,12 @@
       "https://www.didierlab.es/pages/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "alicante",
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "look-at-me",
@@ -11320,7 +12124,13 @@
       "https://www.lysmon.com/franquicias/cooperativa-escolar-lysmon/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "albacete",
+      "alicante",
+      "madrid",
+      "murcia"
+    ]
   },
   {
     "slug": "papa-robot",
@@ -11354,7 +12164,8 @@
       "https://paparobot.es/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "algorithmics",
@@ -11424,7 +12235,10 @@
       "https://www.schoolofrock.es/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "inlingua",
@@ -11487,7 +12301,8 @@
       "https://autoescuelalara.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "autoescuela-gala",
@@ -11521,7 +12336,8 @@
       "https://autoescuelagala.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "homero-gym",
@@ -11680,7 +12496,8 @@
       "https://www.manzanarota.com/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "malaga"
   },
   {
     "slug": "irepair",
@@ -11927,7 +12744,8 @@
       "https://www.aftgrupo.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "granada"
   },
   {
     "slug": "mamitis",
@@ -12076,7 +12894,10 @@
       "https://www.expercasa.com/franquiciate/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "valencia"
+    ]
   },
   {
     "slug": "adaix",
@@ -12227,7 +13048,8 @@
       "https://www.textura-interiors.com/pages/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona"
   },
   {
     "slug": "azulmarino",
@@ -12348,7 +13170,13 @@
       "https://cocoroom.es/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "zaragoza",
+    "locales_en": [
+      "albacete",
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "freedom-boat-club",
@@ -12476,7 +13304,8 @@
       "https://vistaoptica.es/es/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona"
   },
   {
     "slug": "app-informatica",
@@ -12606,7 +13435,8 @@
       "https://sbhburger.com/abrir-franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona"
   },
   {
     "slug": "harlem-smash-burger",
@@ -12707,7 +13537,8 @@
       "https://www.pizzonpizza.es/franquicia.html"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "cordoba"
   },
   {
     "slug": "pizzeria-popular",
@@ -12796,7 +13627,10 @@
       "https://tacosdonmanolito.es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "goisushi",
@@ -12847,7 +13681,8 @@
       "https://www.saharakebab.es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "beykebap",
@@ -12961,7 +13796,8 @@
       "https://bristolcafe.es/franquiciate/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona"
   },
   {
     "slug": "el-taller-panaderia",
@@ -13050,7 +13886,8 @@
       "https://www.puroebio.es/es/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "sevilla"
   },
   {
     "slug": "heladeria-puerta-real",
@@ -13108,7 +13945,8 @@
       "https://www.lacentralheladera.com/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "ourense"
   },
   {
     "slug": "pokawa",
@@ -13178,7 +14016,8 @@
       "https://little-brunch-franchise.com/es/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "illes-balears"
   },
   {
     "slug": "o-dreams",
@@ -13676,7 +14515,8 @@
       "https://detroitmasquedesayunos.com/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "murcia"
   },
   {
     "slug": "doggy-bravo",
@@ -14008,7 +14848,8 @@
       "https://www.larollerie.com/la-franquicia"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "mr-cheesecakes",
@@ -14122,7 +14963,8 @@
       "https://masbellamedical.com/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "badajoz"
   },
   {
     "slug": "sapphira-prive",
@@ -14378,7 +15220,8 @@
       "https://sangpanyasalud.com/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "lashes-and-more",
@@ -14493,7 +15336,8 @@
       "https://rizos.es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "bronzed",
@@ -14572,7 +15416,11 @@
       "https://www.lmtusilueta.com/franquicia-lym-tu-silueta/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "cordoba",
+      "sevilla"
+    ]
   },
   {
     "slug": "fashion-kids",
@@ -14887,7 +15735,10 @@
       "https://goldsgym.es/franquiciate/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "jg-fitness",
@@ -14986,7 +15837,10 @@
       "https://ufitboutique.com/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "entrena-t24h",
@@ -15043,7 +15897,14 @@
       "https://www.pilatesevidence.com/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "alicante",
+      "burgos",
+      "cordoba",
+      "madrid",
+      "malaga"
+    ]
   },
   {
     "slug": "nexes-pilates",
@@ -15150,7 +16011,8 @@
       "https://fightland.es/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "onfit-24-hours",
@@ -15179,7 +16041,11 @@
       "https://franquicia.onfit24hours.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "las-palmas",
+      "sevilla"
+    ]
   },
   {
     "slug": "gym24h",
@@ -15383,7 +16249,8 @@
       "https://ezenglish.es/franquicias-academia-ingles/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona"
   },
   {
     "slug": "tbkids",
@@ -15596,7 +16463,8 @@
       "https://www.montessorivillage.es/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "idiomas-watson",
@@ -15678,7 +16546,8 @@
       "https://es.hoy-voy.com/autoescuela/vic/quieres-ser-franquiciado"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona"
   },
   {
     "slug": "dribo",
@@ -15794,7 +16663,8 @@
       "https://www.talleresclaxon.com/franquicias-de-talleres-mecanicos-6-faqs-con-respuesta-antes-de-montar-tu-nuevo-negocio"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "van-van-go",
@@ -16173,7 +17043,11 @@
       "https://falcongroup.es/franquiciate"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "barcelona",
+      "tarragona"
+    ]
   },
   {
     "slug": "inmobiliarias-encuentro",
@@ -16203,7 +17077,11 @@
       "https://iencuentro.es/franquiciate"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "madrid",
+      "sevilla"
+    ]
   },
   {
     "slug": "kensington",
@@ -16308,7 +17186,8 @@
       "https://ciudadinmobiliaria.es/abre-tu-franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "sevilla"
   },
   {
     "slug": "comunidad10",
@@ -16542,7 +17421,8 @@
       "https://replus.es/negocio-replus/franquicia-ventanas/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "alicante"
   },
   {
     "slug": "mundo-ventanas-360",
@@ -16579,7 +17459,8 @@
       "https://mundoventanas360.com/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "limpiezas-express",
@@ -16925,7 +17806,8 @@
       "https://sercoin.net/franquiciate-sercoin/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "bizkaia"
   },
   {
     "slug": "ahl-seguridad",
@@ -17433,7 +18315,8 @@
       "https://www.coseba.com/franquicia-de-seguros/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "cordoba"
   },
   {
     "slug": "inprofit",
@@ -17459,7 +18342,11 @@
       "https://inprofit.eu/franquicia-de-marketing-digital/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "alicante",
+      "valencia"
+    ]
   },
   {
     "slug": "xefi",
@@ -17633,7 +18520,8 @@
       "https://psicoabreu.com/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "malaga"
   },
   {
     "slug": "isep-clinic",
@@ -17688,7 +18576,8 @@
       "https://www.franquiciapsicologiadespertares.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "anda-conmigo",
@@ -17790,7 +18679,13 @@
       "https://perfectvisions.es/wp-content/uploads/2025/05/Dossier-2024.pdf"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "badajoz",
+      "caceres",
+      "madrid",
+      "melilla"
+    ]
   },
   {
     "slug": "palibex",
@@ -17927,7 +18822,14 @@
       "https://partyland.es/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "alicante",
+      "madrid",
+      "malaga",
+      "navarra",
+      "valencia"
+    ]
   },
   {
     "slug": "solorueda",
@@ -18372,7 +19274,8 @@
       "https://agraneltienda.com/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "albacete"
   },
   {
     "slug": "bonarea",
@@ -18452,7 +19355,8 @@
       "https://pasteleriameraki.es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "ourense"
   },
   {
     "slug": "welfare",
@@ -18505,7 +19409,8 @@
       "https://zamule.com/franquiciados/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "illes-balears"
   },
   {
     "slug": "kersen",
@@ -18587,7 +19492,8 @@
       "https://movilclic.com/content/18-franquicias-moviclic"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "gipuzkoa"
   },
   {
     "slug": "mis-globos",
@@ -18639,7 +19545,8 @@
       "https://www.sagradocafe.es/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "malaga"
   },
   {
     "slug": "la-birra-bar",
@@ -18772,7 +19679,8 @@
       "https://franquiciahamburguesas.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "a-coruna"
   },
   {
     "slug": "happy-rentals",
@@ -18826,7 +19734,8 @@
       "https://pepposcoffee.com/pages/franquicia-cafe-de-especialidad"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "alicante"
   },
   {
     "slug": "acomodation-me",
@@ -18903,7 +19812,8 @@
       "https://solarsg.es/tu-franquicia-fotovoltaica/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "granada"
   },
   {
     "slug": "safebrok",
@@ -19008,7 +19918,8 @@
       "https://thexdoor.com/franquicia-escape-room/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "valencia"
   },
   {
     "slug": "big-twins",
@@ -19034,7 +19945,8 @@
       "https://bigtwinsburger.com/franquicia-big-twins/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "alicante"
   },
   {
     "slug": "la-cosa-nostra-pizzas",
@@ -19152,7 +20064,8 @@
       "https://iloveempanada.com/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona"
   },
   {
     "slug": "morfi",
@@ -19262,7 +20175,8 @@
       "https://comeybebe24h.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "valencia"
   },
   {
     "slug": "mobalpa",
@@ -19371,7 +20285,8 @@
       "https://bicodexeado.es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "a-coruna"
   },
   {
     "slug": "porto-bello",
@@ -19477,7 +20392,11 @@
       "https://camptecnologico.com/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "alava",
+      "bizkaia"
+    ]
   },
   {
     "slug": "english-and-kids",
@@ -19504,7 +20423,11 @@
       "https://www.englishandkids.com/franquicia-federada/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "my-english-school",
@@ -19533,7 +20456,13 @@
       "https://www.myes.school/es/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "barcelona",
+      "madrid",
+      "sevilla",
+      "valencia"
+    ]
   },
   {
     "slug": "stagecoach",
@@ -19669,7 +20598,8 @@
       "https://www.publipan.net/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "la-rioja"
   },
   {
     "slug": "la-guia-go",
@@ -19694,7 +20624,10 @@
       "https://www.laguiago.com/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "murcia"
+    ]
   },
   {
     "slug": "wsi",
@@ -19747,7 +20680,10 @@
       "https://www.bluebayhotels.com/es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "illes-balears"
+    ]
   },
   {
     "slug": "guardatodo",
@@ -20246,7 +21182,8 @@
       "https://placasdecorativas.es/unete-a-tu-franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "sleepzone",
@@ -20276,7 +21213,12 @@
       "https://sleepzone.es/franquicia"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "las-palmas",
+      "malaga",
+      "santa-cruz-de-tenerife"
+    ]
   },
   {
     "slug": "swim-stars",
@@ -20334,7 +21276,8 @@
       "https://crossfitcostablanca.es/franquicia-crossfit-alicante/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "alicante"
   },
   {
     "slug": "microlab",
@@ -20390,7 +21333,11 @@
       "https://topventana.com/franquicias-ventanas"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "pontevedra",
+    "locales_en": [
+      "illes-balears"
+    ]
   },
   {
     "slug": "cangurea",
@@ -20501,7 +21448,12 @@
       "https://uneteapuntoahorro.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "gipuzkoa",
+      "la-rioja",
+      "navarra"
+    ]
   },
   {
     "slug": "ulaca",
@@ -20530,7 +21482,8 @@
       "https://www.ulaca.net/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "alava"
   },
   {
     "slug": "distrito-estudio",
@@ -20587,7 +21540,13 @@
       "https://diverjump.es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "a-coruna",
+      "cantabria",
+      "lugo",
+      "sevilla"
+    ]
   },
   {
     "slug": "colour-mobile",
@@ -20669,7 +21628,8 @@
       "https://littlethai.es/franquicias"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "valencia"
   },
   {
     "slug": "zenzoo",
@@ -20699,7 +21659,8 @@
       "https://zenzoo.es/zenzoo/franchise/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "barcelona"
   },
   {
     "slug": "crepes-du-monde",
@@ -20724,7 +21685,8 @@
       "https://crepes-du-monde.com/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "girona"
   },
   {
     "slug": "galipizza",
@@ -20750,7 +21712,8 @@
       "https://galipizzafranquicias.com/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "lugo"
   },
   {
     "slug": "la-tortilla-maravilla",
@@ -20775,7 +21738,8 @@
       "https://latortillamaravilla.com/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "lugo"
   },
   {
     "slug": "croquetarte",
@@ -20800,7 +21764,8 @@
       "https://www.croquetarte.es/noticias/la-franquicia-que-buscas/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "zaragoza"
   },
   {
     "slug": "piscinas-desjoyaux",
@@ -20885,7 +21850,11 @@
       "https://lucianomancuso.com/franquicia-de-heladeria-rentable/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "tarragona",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "games-room-vr",
@@ -20967,7 +21936,16 @@
       "https://www.tacto.es/franquicias/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "locales_en": [
+      "alava",
+      "bizkaia",
+      "cantabria",
+      "la-rioja",
+      "madrid",
+      "navarra",
+      "zaragoza"
+    ]
   },
   {
     "slug": "amakids",
@@ -21078,7 +22056,8 @@
       "https://www.helloeco.es/franquicia/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "a-coruna"
   },
   {
     "slug": "cleopatra-ink",
@@ -21135,7 +22114,8 @@
       "https://becourage.es/franquicia-crossfit/"
     ],
     "consultado": "2026-12-25",
-    "alta": "2026-12-25"
+    "alta": "2026-12-25",
+    "sede": "madrid"
   },
   {
     "slug": "acai-paradise",
@@ -21165,7 +22145,11 @@
       "https://www.acaiparadise.es/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada",
+    "locales_en": [
+      "sevilla"
+    ]
   },
   {
     "slug": "gameside",
@@ -21197,7 +22181,10 @@
       "https://www.gameside.fr/devenir-franchise/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "chao-pescao",
@@ -21223,7 +22210,8 @@
       "https://www.chaopescaoseafood.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "el-colmadito",
@@ -21279,7 +22267,12 @@
       "https://lettus.es/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "malaga",
+      "navarra",
+      "valencia"
+    ]
   },
   {
     "slug": "pizzacadabra",
@@ -21311,7 +22304,10 @@
       "https://pizzacadabra.com/cuanto-cuesta-abrir-una-franquicia-de-pizza-en-espana/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "ciudad-real"
+    ]
   },
   {
     "slug": "llooly",
@@ -21365,7 +22361,12 @@
       "https://marnific.com/programa-franquiciados-marnific/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "murcia",
+      "valencia"
+    ]
   },
   {
     "slug": "urban-poke",
@@ -21420,7 +22421,8 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Cerca de 20"
+    "red_corta": "Cerca de 20",
+    "sede": "leon"
   },
   {
     "slug": "kebah",
@@ -21445,7 +22447,8 @@
       "https://kebahlab.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "la-piemontesa",
@@ -21498,7 +22501,10 @@
       "https://broadwaypizza.es/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "canalla-tacos-y-tragos",
@@ -21523,7 +22529,11 @@
       "https://mexicoiscanalla.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "almeria",
+      "madrid"
+    ]
   },
   {
     "slug": "just-italia",
@@ -21555,7 +22565,10 @@
       "https://justitalia.es/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "la-gamba-de-huelva",
@@ -21580,7 +22593,8 @@
       "https://www.cervecerialagambadehuelva.com/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "huelva"
   },
   {
     "slug": "los-guacamoles",
@@ -21687,7 +22701,10 @@
       "https://titadebuenosaires.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "paellitas",
@@ -21714,7 +22731,10 @@
       "https://paellitas.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "krunch",
@@ -21790,7 +22810,11 @@
       "https://www.bdeburger.es/franquicia-con-nosotros/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "badajoz",
+      "zaragoza"
+    ]
   },
   {
     "slug": "koa-poke",
@@ -21843,7 +22867,8 @@
       "https://www.depitamadre.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "pizziosa",
@@ -21870,7 +22895,8 @@
       "https://www.pizziosa.com/es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears"
   },
   {
     "slug": "crispy-soul",
@@ -22071,7 +23097,8 @@
       "https://franquicia.ograneirodeamelia.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "pontevedra"
   },
   {
     "slug": "salud-natural-vida-sana",
@@ -22105,7 +23132,8 @@
       "https://farmanaturalcanarias.com/franquicias/como-abrir-una-parafarmacia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "las-palmas"
   },
   {
     "slug": "boheme",
@@ -22142,7 +23170,8 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 30"
+    "red_corta": "Más de 30",
+    "sede": "barcelona"
   },
   {
     "slug": "chok-the-chocolate-kitchen",
@@ -22169,7 +23198,8 @@
       "https://www.chok.shop/franquicia-pasteleria-chok/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "sana-locura",
@@ -22220,7 +23250,8 @@
       "https://www.dehesagrande.com/la-franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "salamanca"
   },
   {
     "slug": "gelateria-nicolo",
@@ -22249,7 +23280,8 @@
       "https://gelaterianicolo.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "sancho-panza-vinos",
@@ -22306,7 +23338,8 @@
       "https://franquiciacakeme.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "barra-de-pintxos",
@@ -22359,7 +23392,8 @@
       "https://libumtartasdequeso.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "jaen"
   },
   {
     "slug": "sportmadness",
@@ -22444,7 +23478,11 @@
       "https://pastoybellota.com/pages/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "las-palmas",
+      "santa-cruz-de-tenerife"
+    ]
   },
   {
     "slug": "martin-martin",
@@ -22502,7 +23540,8 @@
       "https://www.vitaminsprotein.es/pages/abrir-franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "can-rosell",
@@ -22527,7 +23566,8 @@
       "https://www.canrosell.com/es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "il-marchigiano",
@@ -22607,7 +23647,8 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 30"
+    "red_corta": "Más de 30",
+    "sede": "alava"
   },
   {
     "slug": "manioca-gluten-free",
@@ -22632,7 +23673,8 @@
       "https://www.maniocaglutenfree.com/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "need-sport-nutricion",
@@ -22750,7 +23792,8 @@
       "https://gilcross.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "cadiz"
   },
   {
     "slug": "nacion-sushi",
@@ -22800,7 +23843,8 @@
       "https://centrocaninovalentia.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "masfragancias",
@@ -22855,7 +23899,12 @@
       "https://franquiciadepsicologia.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "a-coruna",
+      "alava",
+      "madrid"
+    ]
   },
   {
     "slug": "perfumerias-arcas",
@@ -22915,7 +23964,11 @@
       "https://doopysbubbletea.com/es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "valencia"
+    ]
   },
   {
     "slug": "brasil-acai",
@@ -22943,7 +23996,11 @@
       "https://brasil-acai.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "la-antigua-churreria",
@@ -22979,7 +24036,11 @@
       "https://laantigua1913.com/franquicia-churreria"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "leon",
+      "madrid"
+    ]
   },
   {
     "slug": "bancai",
@@ -23011,7 +24072,11 @@
       "https://www.bancaigroup.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "malaga"
+    ]
   },
   {
     "slug": "tintacar",
@@ -23075,7 +24140,8 @@
       "https://franquicias.canpaixano.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "fritsky",
@@ -23103,7 +24169,8 @@
       "https://www.fritsky.es/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada"
   },
   {
     "slug": "happy-days-waffles",
@@ -23165,7 +24232,12 @@
       "https://www.ohmybrows.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "huesca",
+      "madrid",
+      "zaragoza"
+    ]
   },
   {
     "slug": "olsen-sandwich",
@@ -23198,7 +24270,10 @@
       "https://www.olsensandwich.es/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "american-barbershop",
@@ -23224,7 +24299,8 @@
       "https://americanbarbershop.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "leon"
   },
   {
     "slug": "telelavo",
@@ -23276,7 +24352,10 @@
       "https://wowble.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "nostro-coffee-roasters",
@@ -23301,7 +24380,8 @@
       "https://nostrocoffeeroasters.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante"
   },
   {
     "slug": "palace-barber",
@@ -23328,7 +24408,8 @@
       "https://www.palacebarber.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "italy-coffee-tea-store",
@@ -23409,7 +24490,8 @@
       "https://cafetoycamellia.es/obten-tu-franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "seleccion-ibericos",
@@ -23488,7 +24570,8 @@
       "https://www.opensolarium.com/monta-tu-centro-de-bronceado-opensolarium-beautybox/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "andajuicya",
@@ -23514,7 +24597,8 @@
       "https://andajuicya.es/es-es/pages/franchise-opportunities-spain"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "coffee-corner",
@@ -23541,7 +24625,8 @@
       "https://www.coffeecorner.es/franquicia-cafeteria/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "tejeringos-coffee",
@@ -23598,7 +24683,8 @@
       "https://www.maestrochurrero.com/franquicias-rentables-en-madrid/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "radical-bartending-school",
@@ -23624,7 +24710,12 @@
       "https://www.rbsflair.es/franquicia-rbs/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "bizkaia",
+      "las-palmas",
+      "santa-cruz-de-tenerife"
+    ]
   },
   {
     "slug": "chaska",
@@ -23651,7 +24742,8 @@
       "https://chaska.es/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "cantabria"
   },
   {
     "slug": "galipan",
@@ -23679,7 +24771,8 @@
       "https://www.perritosgalipan.es/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "fit-acai",
@@ -23704,7 +24797,11 @@
       "https://www.fitacaigds.com/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "asturias",
+      "barcelona"
+    ]
   },
   {
     "slug": "coffee-station",
@@ -23756,7 +24853,10 @@
       "https://www.theshaveclub.es/franquicia-barberia-shave/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "acai-san",
@@ -23782,7 +24882,8 @@
       "https://acaisan.com/abre-tu-franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "helados-elarte",
@@ -23807,7 +24908,8 @@
       "https://heladoselarte.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "huesca"
   },
   {
     "slug": "dammann-freres",
@@ -24033,7 +25135,10 @@
       "https://pigmentame.com/franquiciate/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "lanette-helados",
@@ -24060,7 +25165,11 @@
       "https://www.lanettehelados.com/franquicias.html"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "sevilla"
+    ]
   },
   {
     "slug": "pelilandia-fotokids",
@@ -24184,7 +25293,8 @@
       "https://empanapan.com/contacto/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "voy-a-verte",
@@ -24385,7 +25495,8 @@
       "https://titanesbahiasurgimnasios.es/en/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "murcia"
   },
   {
     "slug": "jep-sports-management",
@@ -24450,7 +25561,10 @@
       "https://www.picklespace.eu/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "la-rioja"
+    ]
   },
   {
     "slug": "ayudas-mas",
@@ -24505,7 +25619,8 @@
       "https://www.sorolla.com/es/arte-cuadros/galeria-arte-franquicias-17"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla"
   },
   {
     "slug": "estudio-marketing",
@@ -24591,7 +25706,14 @@
       "https://www.bikramyogaspain.es/en/pages/abrir-franquicia-bikram-yoga"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "a-coruna",
+      "alicante",
+      "madrid",
+      "malaga",
+      "toledo"
+    ]
   },
   {
     "slug": "centros-bajo-cero",
@@ -24706,7 +25828,8 @@
       "https://farmaferoles.com/inicio/noticias/abre-tu-franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "burgos"
   },
   {
     "slug": "tentuayuda",
@@ -24838,7 +25961,8 @@
       "https://ortopedialacomba.es/ortopedia-lacomba-franquiciate/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "centro-shalom",
@@ -24865,7 +25989,8 @@
       "https://www.centro-shalom.com/es/pag/853/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "pontevedra"
   },
   {
     "slug": "mr-futbol",
@@ -24891,7 +26016,8 @@
       "https://mrfutbol.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "marcadi-salud",
@@ -24917,7 +26043,8 @@
       "https://marcadisalud.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante"
   },
   {
     "slug": "centre-medic-forum",
@@ -24942,7 +26069,8 @@
       "https://www.centremedicforum.com/franquicia-centro-reconocimiento-medico"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "e-medical-box",
@@ -24967,7 +26095,8 @@
       "https://www.emedicalbox.com/centros-asociados-y-franquicias-e-medicalbox/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "cordoba"
   },
   {
     "slug": "doloritas",
@@ -25022,7 +26151,8 @@
       "https://crownenglish.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "first-formacion",
@@ -25100,7 +26230,8 @@
       "https://talktalkidiomas.com/sobre-nosotros/abre-tu-academia-talktalk-idiomas/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "ms-mr-language",
@@ -25214,7 +26345,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "7 (con otros países)"
+    "red_corta": "7 (con otros países)",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "mygym-barcelona",
@@ -25239,7 +26373,8 @@
       "https://mygymbarcelona.com/es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "paquito-navarro-academy",
@@ -25322,7 +26457,8 @@
       "https://silates.com/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "l-orange-bleue",
@@ -25383,7 +26519,11 @@
       "https://www.box004.com/franquiciate/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "pontevedra",
+    "locales_en": [
+      "a-coruna"
+    ]
   },
   {
     "slug": "climent-club",
@@ -25668,7 +26808,13 @@
       "https://www.wakayapokebar.com/restaurantes-wakaya-poke"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "avila",
+      "madrid",
+      "salamanca",
+      "valladolid"
+    ]
   },
   {
     "slug": "lock-and-enjoy",
@@ -25797,7 +26943,12 @@
       "https://airesdetrapiche.com/franquiciate/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "bizkaia",
+      "la-rioja",
+      "navarra"
+    ]
   },
   {
     "slug": "success-tutoring",
@@ -25857,7 +27008,8 @@
       "https://www.oirealestate.net/franquicias-inmobiliarias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "rentiago",
@@ -25922,7 +27074,8 @@
       "https://franquiciasiap.com/franquicia-academia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "rbk-prime",
@@ -25949,7 +27102,11 @@
       "https://rbkprime.com/es/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "futurotel",
@@ -26010,7 +27167,8 @@
       "https://www.anarchybiker.com/content/11-franquicias-anarchy-biker"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante"
   },
   {
     "slug": "santimare-camper-centre",
@@ -26037,7 +27195,8 @@
       "https://santimarecampercentre.es/franchise-benefits"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "alquiloscooter",
@@ -26062,7 +27221,8 @@
       "https://alquiloscooter.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "bytwelve",
@@ -26146,7 +27306,8 @@
       "https://agapiboatclub.com/es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears"
   },
   {
     "slug": "kretz-real-estate",
@@ -26199,7 +27360,8 @@
       "https://telecoche.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "cadiz"
   },
   {
     "slug": "petrogold",
@@ -26387,7 +27549,11 @@
       "https://neofincas.es/unete/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "malaga",
+      "sevilla"
+    ]
   },
   {
     "slug": "grupo-iremar",
@@ -26492,7 +27658,8 @@
       "https://cepformacion.com/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "santa-cruz-de-tenerife"
   },
   {
     "slug": "inglaterra-en-casa",
@@ -26520,7 +27687,8 @@
       "https://inglaterraencasa.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "wrapprint360",
@@ -26545,7 +27713,8 @@
       "https://wrapprint360.es/franquicias-rotulacion/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "hugo-bikes",
@@ -26570,7 +27739,8 @@
       "https://hugobikes.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "cim-formacion",
@@ -26596,7 +27766,15 @@
       "https://www.cimformacion.com/franquicia/109"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "barcelona",
+      "girona",
+      "murcia",
+      "valencia",
+      "zaragoza"
+    ]
   },
   {
     "slug": "freefurgo",
@@ -26621,7 +27799,10 @@
       "https://freefurgo.es/freefurgo-franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "adventure-campers",
@@ -26823,7 +28004,8 @@
       "https://www.frescco.es/abre-tu-frescco/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "juanchos-bbq",
@@ -26851,7 +28033,11 @@
       "https://juanchosbbq.com/abre-tu-juanchos/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid",
+      "valladolid"
+    ]
   },
   {
     "slug": "hits-noodles",
@@ -26879,7 +28065,12 @@
       "https://hitsnoodles.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "cadiz",
+      "malaga",
+      "zaragoza"
+    ]
   },
   {
     "slug": "lemongrass",
@@ -26906,7 +28097,8 @@
       "https://lemongrass.es/abre-tu-lemon/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "artmoment",
@@ -26975,7 +28167,11 @@
       "https://www.keepy.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "malaga",
+      "sevilla"
+    ]
   },
   {
     "slug": "cleanwhale",
@@ -27098,7 +28294,8 @@
       "https://www.renovagrupo.com/franquicia-de-impermeabilizacion/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "castellon"
   },
   {
     "slug": "asp-ozono",
@@ -27124,7 +28321,8 @@
       "https://www.aspozono.es/franquicias-ozono.asp"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "leon"
   },
   {
     "slug": "marido-para-todo",
@@ -27176,7 +28374,14 @@
       "https://ocl.es/franquicia-ocl/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "murcia",
+    "locales_en": [
+      "alicante",
+      "bizkaia",
+      "malaga",
+      "sevilla"
+    ]
   },
   {
     "slug": "akindi",
@@ -27203,7 +28408,12 @@
       "https://akindi.es/franquicia-adiestramiento-canino/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "bizkaia",
+      "cantabria",
+      "malaga"
+    ]
   },
   {
     "slug": "cerrajeria-la-expres",
@@ -27229,7 +28439,8 @@
       "https://cerrajerosantander24h.es/franquicia-cerrajeria/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "cantabria"
   },
   {
     "slug": "doctor-sofa",
@@ -27284,7 +28495,10 @@
       "http://losmanosos.com/blog/2016/03/18/ahora-la-franquicia-los-manosos-te-financia-desde-280-emes/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "a-coruna"
+    ]
   },
   {
     "slug": "microforce",
@@ -27371,7 +28585,11 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "3 ciudades"
+    "red_corta": "3 ciudades",
+    "locales_en": [
+      "barcelona",
+      "madrid"
+    ]
   },
   {
     "slug": "mondialbox",
@@ -27479,7 +28697,10 @@
       "https://www.elcolibri.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "pintega-xardins",
@@ -27624,7 +28845,8 @@
       "https://www.furseasons.es/franchise-opportunity"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "cadiz"
   },
   {
     "slug": "hogar-energy",
@@ -27679,7 +28901,8 @@
       "https://landing-infofranquicia-crazy.vercel.app/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "las-palmas"
   },
   {
     "slug": "la-calle-burger",
@@ -27705,7 +28928,13 @@
       "http://www.lacalleburger.com/abre-tu-lcb/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "cadiz",
+      "granada",
+      "malaga",
+      "sevilla"
+    ]
   },
   {
     "slug": "locker-in-the-city",
@@ -27766,7 +28995,15 @@
       "https://www.locker4rent.es/franquiciados-locker/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "asturias",
+      "barcelona",
+      "granada",
+      "illes-balears",
+      "madrid",
+      "sevilla"
+    ]
   },
   {
     "slug": "lock-and-be-free",
@@ -27792,7 +29029,17 @@
       "https://lockandbefree.com/informacion-sobre-franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "bizkaia",
+      "granada",
+      "las-palmas",
+      "madrid",
+      "malaga",
+      "sevilla",
+      "valencia"
+    ]
   },
   {
     "slug": "happy-lockers",
@@ -27819,7 +29066,8 @@
       "https://www.happylockers.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla"
   },
   {
     "slug": "mylocker",
@@ -27845,7 +29093,8 @@
       "https://www.mylocker.site/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "drop-and-walk",
@@ -27871,7 +29120,13 @@
       "https://dropandwalk.com/es/blog/dropandwalk-franchise-europe"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "granada",
+      "malaga",
+      "valencia"
+    ]
   },
   {
     "slug": "ox-luggage-storage",
@@ -28030,7 +29285,10 @@
       "https://c1brokers.es/agentes/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "illes-balears"
+    ]
   },
   {
     "slug": "mare-corredurias",
@@ -28056,7 +29314,8 @@
       "https://www.marecorredurias.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla"
   },
   {
     "slug": "la-oca",
@@ -28381,7 +29640,13 @@
       "https://www.melior.es/modelo-melior/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "ciudad-real",
+      "madrid",
+      "malaga"
+    ]
   },
   {
     "slug": "euro-oro",
@@ -28409,7 +29674,8 @@
       "https://www.euro-oro.es/?franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "valoro",
@@ -28435,7 +29701,12 @@
       "https://www.valoro.es/contacto-franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "girona",
+      "madrid"
+    ]
   },
   {
     "slug": "luxoro",
@@ -28462,7 +29733,12 @@
       "https://luxoro.es/franquiciados-unete-al-compro-oro-sostenible/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "burgos",
+      "madrid",
+      "malaga"
+    ]
   },
   {
     "slug": "olivum-asesores",
@@ -28630,7 +29906,8 @@
       "https://www.electro-outlet.net/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla"
   },
   {
     "slug": "canteen-24h",
@@ -28660,7 +29937,8 @@
       "https://canteen24h.com/franquicia-vending-24h/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "t-locompro",
@@ -28686,7 +29964,8 @@
       "https://www.tiendasegundamano.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "minnistore",
@@ -28743,7 +30022,8 @@
       "https://colores.es/es/content/12-franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "zaragoza"
   },
   {
     "slug": "iceberg-mallorca",
@@ -28777,7 +30057,8 @@
       "https://www.iceberg-mallorca.com/es/franquicia-heladeria/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears"
   },
   {
     "slug": "gusti-cuero",
@@ -28919,7 +30200,8 @@
       "https://castaner.com/pages/franquiciados"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "girona"
   },
   {
     "slug": "virtual-insanity",
@@ -28946,7 +30228,8 @@
       "https://virtualinsanity.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "planet-laser",
@@ -28978,7 +30261,8 @@
       "https://planetlaser.es/p18-franquicia-planet-laser.html"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "the-rombo-code",
@@ -29008,7 +30292,15 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "6 ciudades"
+    "red_corta": "6 ciudades",
+    "locales_en": [
+      "a-coruna",
+      "barcelona",
+      "bizkaia",
+      "huesca",
+      "madrid",
+      "sevilla"
+    ]
   },
   {
     "slug": "respira-glamping",
@@ -29128,7 +30420,15 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "8 ciudades"
+    "red_corta": "8 ciudades",
+    "locales_en": [
+      "alicante",
+      "badajoz",
+      "barcelona",
+      "cordoba",
+      "lleida",
+      "malaga"
+    ]
   },
   {
     "slug": "a-de-andrea",
@@ -29211,7 +30511,13 @@
       "https://cluehunter.es/franquicias-escape-room/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "a-coruna",
+      "madrid",
+      "valencia",
+      "zaragoza"
+    ]
   },
   {
     "slug": "oca-hotels",
@@ -29267,7 +30573,14 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "5 ciudades"
+    "red_corta": "5 ciudades",
+    "sede": "barcelona",
+    "locales_en": [
+      "bizkaia",
+      "madrid",
+      "murcia",
+      "zaragoza"
+    ]
   },
   {
     "slug": "sala-enigma",
@@ -29296,7 +30609,17 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "8 zonas"
+    "red_corta": "8 zonas",
+    "locales_en": [
+      "alava",
+      "asturias",
+      "barcelona",
+      "castellon",
+      "lugo",
+      "malaga",
+      "navarra",
+      "ourense"
+    ]
   },
   {
     "slug": "laboratorio-rituals",
@@ -29503,7 +30826,8 @@
       "https://fugitivosroomescape.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "la-fabrica-escape-room",
@@ -29531,7 +30855,12 @@
       "https://la-fabrica.es/franquicia-escape-room/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "laser-game-evolution",
@@ -29571,7 +30900,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 90 (con otros países)"
+    "red_corta": "Más de 90 (con otros países)",
+    "locales_en": [
+      "castellon"
+    ]
   },
   {
     "slug": "holacamp",
@@ -29629,7 +30961,8 @@
       "https://www.decimas.com/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "break-and-joy",
@@ -29670,7 +31003,8 @@
       "https://breakandjoy.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada"
   },
   {
     "slug": "recambiosrobot",
@@ -29702,7 +31036,8 @@
       "https://franquicia.recambiosrobot.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "el-manitas-ideal",
@@ -29732,7 +31067,8 @@
       "https://elmanitasideal.es/franquicia-el-manitas-ideal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "wiwu",
@@ -29760,7 +31096,10 @@
       "https://www.wiwu.es/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "burgos"
+    ]
   },
   {
     "slug": "santo-pastel",
@@ -29790,7 +31129,8 @@
       "https://santopastel.es/plazas-disponibles-nuevas-franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "farina-nostra",
@@ -29819,7 +31159,8 @@
       "https://farinanostra.com/es/la-franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "ecolanz",
@@ -29847,7 +31188,8 @@
       "https://www.ecolanz.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "las-palmas"
   },
   {
     "slug": "extensionmania",
@@ -29904,7 +31246,8 @@
       "https://pachangasaborcubano.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "asturias"
   },
   {
     "slug": "bella-nails-professional",
@@ -29931,7 +31274,8 @@
       "https://www.bellanailsprofessional.com/registrofranquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "castellon"
   },
   {
     "slug": "monte-y-caza",
@@ -29959,7 +31303,13 @@
       "https://monteycaza.com/franquicia-monte-caza/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "cuenca",
+    "locales_en": [
+      "madrid",
+      "sevilla",
+      "zaragoza"
+    ]
   },
   {
     "slug": "natur-belle",
@@ -30016,7 +31366,11 @@
       "https://www.spark81.com/franchise"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "a-coruna",
+      "barcelona"
+    ]
   },
   {
     "slug": "fisiohogar",
@@ -30043,7 +31397,8 @@
       "https://www.fisiohogar.com/franquicia-fisioterapia-por-que-elegir-esta-opcion/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "el-hachodromo",
@@ -30073,7 +31428,12 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "3 ciudades"
+    "red_corta": "3 ciudades",
+    "locales_en": [
+      "asturias",
+      "madrid",
+      "sevilla"
+    ]
   },
   {
     "slug": "clinicas-zenit",
@@ -30100,7 +31460,8 @@
       "https://clinicaszenit.com/modelo-franquicia-fisioterapia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "la-bella-verde",
@@ -30129,7 +31490,12 @@
       "https://labellaverde.com/es/franquicias-2/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears",
+    "locales_en": [
+      "alicante",
+      "malaga"
+    ]
   },
   {
     "slug": "hanky-planet",
@@ -30155,7 +31521,8 @@
       "https://franquicias.hankyplanet.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "mary-cohr",
@@ -30210,7 +31577,10 @@
       "https://www.unopiu.com/es/franchising"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "bam-karaoke-box",
@@ -30238,7 +31608,10 @@
       "https://bam-karaokebox.com/es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "angelica-madalina",
@@ -30266,7 +31639,8 @@
       "https://angelicamadelina.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "asturias"
   },
   {
     "slug": "polvillo",
@@ -30292,7 +31666,10 @@
       "https://polvillo.es/apertura-panaderia-algeciras-avda-virgen-del-carmen/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "cadiz"
+    ]
   },
   {
     "slug": "boom-nails",
@@ -30330,7 +31707,8 @@
       "https://www.boomnails.es/franquicias.html"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "asturias"
   },
   {
     "slug": "ditaly",
@@ -30366,7 +31744,15 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 19"
+    "red_corta": "Más de 19",
+    "locales_en": [
+      "granada",
+      "malaga",
+      "sevilla",
+      "valencia",
+      "valladolid",
+      "zaragoza"
+    ]
   },
   {
     "slug": "comic-stores",
@@ -30395,7 +31781,8 @@
       "https://comicstores.es/franquicia-libreria-comic-manga-rol-juegos-cartas-figuras-estatuas"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "tecnologia-del-valle",
@@ -30530,7 +31917,8 @@
       "https://www.cortinastylomadrid.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "df-swimming",
@@ -30634,7 +32022,8 @@
       "https://www.chupytira.es/wp-content/uploads/2026/03/dossier-oficial-chupytira-.pdf"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "gym24",
@@ -30827,7 +32216,8 @@
       "https://chipatradicional3108.live-website.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "tdetapa",
@@ -30858,7 +32248,8 @@
       "https://tdetapa.com/franquicia-0/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "zaragoza"
   },
   {
     "slug": "bbq-chicken",
@@ -30951,7 +32342,8 @@
       "https://www.almalibreacaihouse.com/franquicias-acai/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "reinventa-tu-colada",
@@ -30979,7 +32371,8 @@
       "https://cys-reinventatucolada.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "gofres-manneken-pis",
@@ -31037,7 +32430,8 @@
       "https://www.dezzeo.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "el-hachazo",
@@ -31066,7 +32460,13 @@
       "https://el-hachazo.com/contacto-nueva-tienda/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid",
+      "murcia",
+      "tarragona",
+      "valencia"
+    ]
   },
   {
     "slug": "schmidt",
@@ -31179,7 +32579,8 @@
       "https://www.buyahomemallorca.es/franquicia-inmobiliaria/franquiciado"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears"
   },
   {
     "slug": "porta-mallorquina",
@@ -31208,7 +32609,11 @@
       "https://www.porta-mallorquina.es/socios-franquiciados.html"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears",
+    "locales_en": [
+      "santa-cruz-de-tenerife"
+    ]
   },
   {
     "slug": "dahler",
@@ -31245,7 +32650,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "7 en España"
+    "red_corta": "7 en España",
+    "locales_en": [
+      "illes-balears"
+    ]
   },
   {
     "slug": "siesta-advisor",
@@ -31272,7 +32680,8 @@
       "https://www.siestaadvisor.com/es/work-with-us/franchise"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante"
   },
   {
     "slug": "nacos-center",
@@ -31300,7 +32709,11 @@
       "https://www.nacos.es/content/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "albacete",
+      "cuenca"
+    ]
   },
   {
     "slug": "primo-taqueria",
@@ -31331,7 +32744,11 @@
       "https://primotaqueria.com/es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "illes-balears",
+      "madrid"
+    ]
   },
   {
     "slug": "esencias-de-espana",
@@ -31357,7 +32774,8 @@
       "https://esenciasdespana.com/abre-tu-propia-franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "depuralma",
@@ -31383,7 +32801,8 @@
       "https://depuralma.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada"
   },
   {
     "slug": "affamata",
@@ -31411,7 +32830,8 @@
       "https://affamata-mallorca.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears"
   },
   {
     "slug": "superalba",
@@ -31437,7 +32857,8 @@
       "https://superalba.es/franquiciate-2/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "albacete"
   },
   {
     "slug": "rosas-cafe",
@@ -31465,7 +32886,11 @@
       "https://www.rosas.cafe/es/franchising"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga",
+    "locales_en": [
+      "cadiz"
+    ]
   },
   {
     "slug": "vhola",
@@ -31492,7 +32917,8 @@
       "https://vhola.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "avila"
   },
   {
     "slug": "mondocasa",
@@ -31522,7 +32948,8 @@
       "https://www.mondocasatenerife.es/es/franchising-mondocasa/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "santa-cruz-de-tenerife"
   },
   {
     "slug": "go-bananas",
@@ -31549,7 +32976,8 @@
       "https://wegobananas.es/franchise"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "las-palmas"
   },
   {
     "slug": "los-pepes",
@@ -31576,7 +33004,8 @@
       "https://lospepesburger.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "murcia"
   },
   {
     "slug": "machito",
@@ -31602,7 +33031,8 @@
       "https://machito.es/abre-tu-machito/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "jaen"
   },
   {
     "slug": "escape-play",
@@ -31631,7 +33061,8 @@
       "https://www.escapeplay.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "murcia"
   },
   {
     "slug": "artesanias-medina",
@@ -31660,7 +33091,15 @@
       "https://www.artesaniasmedina.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada",
+    "locales_en": [
+      "cordoba",
+      "jaen",
+      "malaga",
+      "sevilla",
+      "toledo"
+    ]
   },
   {
     "slug": "grupo-inmoleo",
@@ -31685,7 +33124,8 @@
       "https://www.grupoinmoleo.com/franquicia-grupo-inmoleo-inmobiliaria-gandia.html"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "aromas-de-ibiza",
@@ -31739,7 +33179,8 @@
       "https://flocooriginalcoffee.com/tu-propio-floco/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "badajoz"
   },
   {
     "slug": "yoggood",
@@ -31767,7 +33208,8 @@
       "https://www.yoggood.com/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears"
   },
   {
     "slug": "asador-segoviano",
@@ -31819,7 +33261,10 @@
       "https://spiralpersonal.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "valencia"
+    ]
   },
   {
     "slug": "mabisy",
@@ -31871,7 +33316,8 @@
       "https://cursosdeinglesengandia.es/nosotros/franquicia-academia-de-ingles/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "polo-properties",
@@ -31898,7 +33344,11 @@
       "https://polo-properties.com/es/franquicia"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "illes-balears",
+      "madrid"
+    ]
   },
   {
     "slug": "la-ramona",
@@ -32086,7 +33536,8 @@
       "https://blm.es/red-franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "leon"
   },
   {
     "slug": "labperfum",
@@ -32113,7 +33564,8 @@
       "https://www.labperfum.com/es-es/company/franchises"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "ricasa",
@@ -32320,7 +33772,11 @@
       "https://www.bertosmilanesa.com/abre-un-bertos/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "valencia"
+    ]
   },
   {
     "slug": "es-paella",
@@ -32477,7 +33933,11 @@
       "https://milkywave.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "guadalajara",
+      "madrid"
+    ]
   },
   {
     "slug": "martonela",
@@ -32506,7 +33966,13 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Unos 16"
+    "red_corta": "Unos 16",
+    "locales_en": [
+      "granada",
+      "madrid",
+      "malaga",
+      "sevilla"
+    ]
   },
   {
     "slug": "summy",
@@ -32564,7 +34030,10 @@
       "https://aichabubbletea.com/abre-tu-aicha/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "la-traga",
@@ -32592,7 +34061,8 @@
       "https://www.latraga.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "pilar-prieto",
@@ -32788,7 +34258,8 @@
       "https://www.dormideo.com/pages/franquicias"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "castellon"
   },
   {
     "slug": "optize",
@@ -32849,7 +34320,11 @@
       "https://www.meditempus.com/franquiciados/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid",
+      "zaragoza"
+    ]
   },
   {
     "slug": "cl-estetica-masculina",
@@ -32877,7 +34352,8 @@
       "https://clesteticamasculinabarcelona.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "siloe-man",
@@ -32906,7 +34382,8 @@
       "https://siloeman.es/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valladolid"
   },
   {
     "slug": "centros-bellum",
@@ -32934,7 +34411,11 @@
       "https://centrosbellum.com/franquicias/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "ourense",
+      "pontevedra"
+    ]
   },
   {
     "slug": "primera-opticos",
@@ -33011,7 +34492,12 @@
       "https://proxime.es/unete-a-proxime/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "tarragona",
+      "valencia"
+    ]
   },
   {
     "slug": "cal-fruitos",
@@ -33222,7 +34708,10 @@
       "https://thecookielab.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "altitude-trampoline-park",
@@ -33250,7 +34739,10 @@
       "https://altitudemadrid.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "frutas-nieves",
@@ -33279,7 +34771,8 @@
       "https://www.frutasnieves.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "pontevedra"
   },
   {
     "slug": "supertaco",
@@ -33307,7 +34800,10 @@
       "https://mexicanadefranquicias.com/super-taco/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "guadalajara"
+    ]
   },
   {
     "slug": "la-mordida",
@@ -33337,7 +34833,8 @@
       "https://mexicanadefranquicias.com/abre-tu-franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "olemole",
@@ -33457,7 +34954,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 250 (con otros países)"
+    "red_corta": "Más de 250 (con otros países)",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "beths-hair",
@@ -33512,7 +35012,8 @@
       "https://www.todomanzana.com/tiendas-todomanzana/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "chocolat-factory",
@@ -33544,7 +35045,8 @@
       "https://www.chocolatfactory.com/aviso-legal"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "360scooters",
@@ -33574,7 +35076,13 @@
       "https://360scooters.com/es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "barcelona",
+      "girona",
+      "madrid"
+    ]
   },
   {
     "slug": "bonika",
@@ -33604,7 +35112,12 @@
       "https://www.bonika.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "badajoz",
+      "gipuzkoa",
+      "madrid"
+    ]
   },
   {
     "slug": "escuela-inglesa",
@@ -33635,7 +35148,10 @@
       "https://www.escuelainglesa.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "fisioclinics",
@@ -33665,7 +35181,13 @@
       "https://fisio-clinics.com/politica-de-privacidad-y-cookies"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "bizkaia",
+      "illes-balears",
+      "la-rioja",
+      "madrid"
+    ]
   },
   {
     "slug": "good-nails",
@@ -33695,7 +35217,10 @@
       "https://goodnailsbyrp.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "jacks-smash-burger",
@@ -33726,7 +35251,12 @@
       "https://jacksburger.es/aviso-legal.html"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "a-coruna",
+      "madrid",
+      "salamanca"
+    ]
   },
   {
     "slug": "locotoo",
@@ -33756,7 +35286,12 @@
       "https://locotoo.com/legal"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "asturias",
+      "madrid",
+      "zaragoza"
+    ]
   },
   {
     "slug": "hype-burgers",
@@ -33786,7 +35321,16 @@
       "https://quierohype.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "albacete",
+      "barcelona",
+      "cantabria",
+      "madrid",
+      "salamanca",
+      "valencia",
+      "zaragoza"
+    ]
   },
   {
     "slug": "redbar",
@@ -33852,7 +35396,12 @@
       "https://www.yogurissimo.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "leon",
+    "locales_en": [
+      "asturias",
+      "cantabria"
+    ]
   },
   {
     "slug": "realcash",
@@ -33939,7 +35488,8 @@
       "https://madisyogurt.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "celopman",
@@ -33970,7 +35520,12 @@
       "https://celopman.com/policies/legal-notice"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla",
+    "locales_en": [
+      "murcia",
+      "toledo"
+    ]
   },
   {
     "slug": "nunez-de-arenas",
@@ -34071,7 +35626,8 @@
       "https://www.arnoldoheladeria.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "gipuzkoa"
   },
   {
     "slug": "lavanderia-caballo-blanco",
@@ -34097,7 +35653,8 @@
       "https://autolavanderiacaballoblanco.com/donde-estamos-bertamirans-la-coruna-milladoiro-negreira-noia-ordenes-pontecesures-santa-comba-santiago-de-compostela-y-sigueiro/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "a-coruna"
   },
   {
     "slug": "bikila",
@@ -34128,7 +35685,8 @@
       "https://bikila.com/policies/legal-notice"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "cambalache",
@@ -34159,7 +35717,8 @@
       "https://restaurantescambalache.es/web/quienes-somos/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "a-coruna"
   },
   {
     "slug": "don-pepe-chiringo",
@@ -34187,7 +35746,8 @@
       "https://pepechiringo.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "las-palmas"
   },
   {
     "slug": "el-pez-gastrotiendas",
@@ -34215,7 +35775,11 @@
       "https://www.elpez.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "burgos"
+    ]
   },
   {
     "slug": "la-despensa-express",
@@ -34247,7 +35811,11 @@
       "https://ladespensasupermercados.es/policies/legal-notice"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "avila",
+      "madrid"
+    ]
   },
   {
     "slug": "mercahorro",
@@ -34308,7 +35876,12 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 25"
+    "red_corta": "Más de 25",
+    "sede": "ourense",
+    "locales_en": [
+      "asturias",
+      "la-rioja"
+    ]
   },
   {
     "slug": "rey-home",
@@ -34369,7 +35942,8 @@
       "https://www.mundopc.es/tiendas-y-franquicias-de-informatica-en-oviedo-gijon-aviles-langreo-la-felguera-31"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "asturias"
   },
   {
     "slug": "panaderia-manzano",
@@ -34396,7 +35970,8 @@
       "https://panaderiamanzano.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "toledo"
   },
   {
     "slug": "pizzeria-peccato",
@@ -34427,7 +36002,11 @@
       "https://pizzeriapeccato.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "navarra",
+    "locales_en": [
+      "gipuzkoa"
+    ]
   },
   {
     "slug": "sixty-home",
@@ -34464,7 +36043,8 @@
       "https://sixtyhome.com/lineas-de-negocio/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "zaragoza"
   },
   {
     "slug": "tbo-snack-dinner",
@@ -34491,7 +36071,8 @@
       "https://www.tborestaurant.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "zamora"
   },
   {
     "slug": "mi-casa",
@@ -34523,7 +36104,8 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "53 (2018)"
+    "red_corta": "53 (2018)",
+    "sede": "pontevedra"
   },
   {
     "slug": "evofit",
@@ -34556,7 +36138,12 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 20"
+    "red_corta": "Más de 20",
+    "sede": "a-coruna",
+    "locales_en": [
+      "madrid",
+      "malaga"
+    ]
   },
   {
     "slug": "pizzeria-mayor",
@@ -34587,7 +36174,12 @@
       "https://pizzeriamayor.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "ciudad-real",
+      "madrid",
+      "toledo"
+    ]
   },
   {
     "slug": "vendotucasa",
@@ -34616,7 +36208,13 @@
       "https://vendotucasa.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "murcia",
+    "locales_en": [
+      "alicante",
+      "palencia",
+      "valladolid"
+    ]
   },
   {
     "slug": "help-piojitos",
@@ -34646,7 +36244,12 @@
       "https://helppiojitos.com/nuestros-centros/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "badajoz",
+      "barcelona"
+    ]
   },
   {
     "slug": "metodo-carei",
@@ -34675,7 +36278,8 @@
       "https://www.metodocarei.es/contact"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "ciudad-real"
   },
   {
     "slug": "myme3d",
@@ -34702,7 +36306,8 @@
       "https://www.myme3d.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "salamanca"
   },
   {
     "slug": "pizza-station",
@@ -34730,7 +36335,8 @@
       "https://franquiciaspizzastation.com/por-que-franquiciar/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "burgos"
   },
   {
     "slug": "regal-ceramica",
@@ -34757,7 +36363,8 @@
       "https://www.regalceramica.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "lugo"
   },
   {
     "slug": "repara-tu-vehiculo",
@@ -34787,7 +36394,13 @@
       "https://www.reparatuvehiculo.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "bizkaia",
+      "cantabria",
+      "granada",
+      "murcia"
+    ]
   },
   {
     "slug": "unico-supermercados",
@@ -34814,7 +36427,8 @@
       "https://unicash.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "toledo"
   },
   {
     "slug": "wilbby",
@@ -34872,7 +36486,8 @@
       "https://myproteinchef.net/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "santa-cruz-de-tenerife"
   },
   {
     "slug": "luzete",
@@ -34903,7 +36518,11 @@
       "https://www.luzete.es/p/4-informacion-empresa"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante",
+    "locales_en": [
+      "murcia"
+    ]
   },
   {
     "slug": "sergent-major",
@@ -34956,7 +36575,8 @@
       "http://elhorno.net/nuestras-tiendas/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "burgos"
   },
   {
     "slug": "la-freseria",
@@ -35038,7 +36658,13 @@
       "https://londoncafe.es/franquicia-cerveceria-nota-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alava",
+    "locales_en": [
+      "la-rioja",
+      "lleida",
+      "malaga"
+    ]
   },
   {
     "slug": "a10-inmobiliaria",
@@ -35065,7 +36691,8 @@
       "https://www.a10inmobiliaria.es/aviso-legal-y-politica-de-privacidad/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "navarra"
   },
   {
     "slug": "cocimania",
@@ -35091,7 +36718,8 @@
       "https://cocimania.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears"
   },
   {
     "slug": "condor",
@@ -35123,7 +36751,8 @@
       "https://www.condor.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "lagom-ibiza",
@@ -35148,7 +36777,8 @@
       "https://lagomibiza.es/franquicia/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "illes-balears"
   },
   {
     "slug": "la-tienda-del-espia",
@@ -35177,7 +36807,8 @@
       "https://latiendadelespia.es/aviso-legal"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "parlamento-andaluz",
@@ -35207,7 +36838,8 @@
       "https://parlamentotapeo.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "murcia"
   },
   {
     "slug": "salvaje-american-burger",
@@ -35235,7 +36867,8 @@
       "https://www.salvajeamericanburger.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alava"
   },
   {
     "slug": "taste-of-america",
@@ -35290,7 +36923,12 @@
       "http://www.vmpeluqueros.com/aviso-legal"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "la-rioja",
+    "locales_en": [
+      "cantabria",
+      "navarra"
+    ]
   },
   {
     "slug": "abordo",
@@ -35320,7 +36958,10 @@
       "https://www.abordo.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "albacete"
+    ]
   },
   {
     "slug": "amigo-24",
@@ -35379,7 +37020,13 @@
       "https://atracon.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada",
+    "locales_en": [
+      "cordoba",
+      "jaen",
+      "malaga"
+    ]
   },
   {
     "slug": "boka-espacio-gastronomico",
@@ -35407,7 +37054,8 @@
       "https://bokaespaciogastronomico.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada"
   },
   {
     "slug": "bracafe",
@@ -35436,7 +37084,8 @@
       "https://bracafe.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "mimas-hair-beauty",
@@ -35467,7 +37116,8 @@
       "https://centrosmimas.com/nosotros/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "tarragona"
   },
   {
     "slug": "churroway",
@@ -35494,7 +37144,8 @@
       "https://churroway.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada"
   },
   {
     "slug": "dori-dori",
@@ -35525,7 +37176,8 @@
       "http://www.doridori.es/tiendacentral"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "go-autoescuelas",
@@ -35556,7 +37208,12 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 45"
+    "red_corta": "Más de 45",
+    "sede": "madrid",
+    "locales_en": [
+      "cuenca",
+      "murcia"
+    ]
   },
   {
     "slug": "goblintrader",
@@ -35616,7 +37273,12 @@
       "https://www.indoorwall.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "barcelona",
+      "madrid"
+    ]
   },
   {
     "slug": "karpanta",
@@ -35649,7 +37311,8 @@
       "https://www.karpanta.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla"
   },
   {
     "slug": "la-factoria-del-raton-perez",
@@ -35714,7 +37377,8 @@
       "https://lasalyelson.com/ubicaciones-y-reservas/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "la-tia-juana",
@@ -35744,7 +37408,14 @@
       "https://latiajuanamx.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "albacete",
+      "alicante",
+      "barcelona",
+      "malaga",
+      "murcia"
+    ]
   },
   {
     "slug": "la-torrijada",
@@ -35772,7 +37443,8 @@
       "https://latorrijada.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla"
   },
   {
     "slug": "la-yaya-heladeria",
@@ -35802,7 +37474,8 @@
       "https://layayaheladeria.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "almeria"
   },
   {
     "slug": "lute-y-jesus",
@@ -35833,7 +37506,11 @@
       "https://luteyjesus.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "granada",
+      "murcia"
+    ]
   },
   {
     "slug": "luxalad",
@@ -35864,7 +37541,13 @@
       "https://www.luxalad.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "illes-balears",
+      "malaga",
+      "santa-cruz-de-tenerife"
+    ]
   },
   {
     "slug": "md-toiles-natur",
@@ -35895,7 +37578,15 @@
       "https://mdtoilesnatur.com/texto-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "cadiz",
+      "cordoba",
+      "madrid",
+      "navarra",
+      "sevilla"
+    ]
   },
   {
     "slug": "mesones-del-serranito",
@@ -35927,7 +37618,8 @@
       "https://www.mesonserranito.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla"
   },
   {
     "slug": "move-it-center",
@@ -35958,7 +37650,13 @@
       "https://www.moveitcenter.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "almeria",
+      "granada",
+      "madrid",
+      "murcia"
+    ]
   },
   {
     "slug": "mr-pizza",
@@ -35991,7 +37689,12 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 62 (con Portugal)"
+    "red_corta": "Más de 62 (con Portugal)",
+    "locales_en": [
+      "almeria",
+      "barcelona",
+      "sevilla"
+    ]
   },
   {
     "slug": "piojitos-fuera",
@@ -36021,7 +37724,10 @@
       "https://piojitosfuera.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "primadonna-collection",
@@ -36082,7 +37788,8 @@
       "https://www.ragazzi.es/aviso-legal.html"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga"
   },
   {
     "slug": "revuelto",
@@ -36112,7 +37819,11 @@
       "https://www.revuelto.es/index.php/545-2/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid",
+    "locales_en": [
+      "sevilla"
+    ]
   },
   {
     "slug": "zas-robapinzas",
@@ -36140,7 +37851,8 @@
       "https://www.robapinzas.com/secciones/ver/6/condiciones-de-venta"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "cadiz"
   },
   {
     "slug": "sa-croqueta",
@@ -36168,7 +37880,8 @@
       "https://www.sacroqueta.com/es/nosotros/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "salt-room",
@@ -36232,7 +37945,8 @@
       "https://singlutenveganbombon.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante"
   },
   {
     "slug": "superverd",
@@ -36294,7 +38008,14 @@
       "https://www.tabernasantamaria.es/aviso-Legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "badajoz",
+    "locales_en": [
+      "barcelona",
+      "las-palmas",
+      "madrid",
+      "malaga"
+    ]
   },
   {
     "slug": "takos",
@@ -36325,7 +38046,11 @@
       "https://www.takosmexfood.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "jaen",
+      "murcia"
+    ]
   },
   {
     "slug": "teria-yabar",
@@ -36355,7 +38080,12 @@
       "https://www.teriayabar.com/es/22-Aviso-legal"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "a-coruna",
+      "granada",
+      "madrid"
+    ]
   },
   {
     "slug": "wissler",
@@ -36386,7 +38116,11 @@
       "https://www.wissler-spain.com/privacy-policy"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "malaga",
+      "tarragona"
+    ]
   },
   {
     "slug": "zoom-pizza",
@@ -36415,7 +38149,11 @@
       "https://www.zoompizza.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "malaga",
+    "locales_en": [
+      "sevilla"
+    ]
   },
   {
     "slug": "circo-burger",
@@ -36446,7 +38184,12 @@
       "https://circorestaurante.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "albacete",
+      "alicante",
+      "murcia"
+    ]
   },
   {
     "slug": "sumo-restaurante",
@@ -36476,7 +38219,11 @@
       "https://sumorestaurante.com/politica-privacidad/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "madrid"
+    ]
   },
   {
     "slug": "la-leggenda-di-napoli",
@@ -36504,7 +38251,11 @@
       "https://laleggendadinapoli.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "girona"
+    ]
   },
   {
     "slug": "mis-finques",
@@ -36534,7 +38285,8 @@
       "https://www.misfinques.com/es/nota-legal"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "pipirrana-vermut",
@@ -36562,7 +38314,8 @@
       "https://pipirranavermut.com/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante"
   },
   {
     "slug": "el-tortillon",
@@ -36590,7 +38343,8 @@
       "https://eltortillon.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla"
   },
   {
     "slug": "flax-kale-fly",
@@ -36618,7 +38372,10 @@
       "https://flaxandkale.com/legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "dplatos",
@@ -36649,7 +38406,8 @@
       "https://www.grupoaldente.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada"
   },
   {
     "slug": "la-compania-gastrobar",
@@ -36679,7 +38437,8 @@
       "https://www.grupoaldente.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada"
   },
   {
     "slug": "chocolateria-san-gines",
@@ -36710,7 +38469,8 @@
       "https://chocolateriasangines.com/terminos-y-condiciones/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "uvibyte",
@@ -36737,7 +38497,8 @@
       "https://uvibyte.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "granada"
   },
   {
     "slug": "acai-vita",
@@ -36762,7 +38523,8 @@
       "https://xn--aaivita-uxa.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "ad-nautic",
@@ -36852,7 +38614,12 @@
       "https://aquisantona.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "almeria",
+      "madrid",
+      "sevilla"
+    ]
   },
   {
     "slug": "art-modul",
@@ -36892,7 +38659,8 @@
       "https://artmodul.cat/tiendas/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "aventura-amazonia",
@@ -36927,7 +38695,12 @@
       "https://aventura-amazonia.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid",
+      "malaga",
+      "valencia"
+    ]
   },
   {
     "slug": "azcuenaga",
@@ -36953,7 +38726,8 @@
       "https://www.azcuenaga.com/sobre-nosotros/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "bigbox-lockers",
@@ -36984,7 +38758,8 @@
       "https://bigboxlockers.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "dos-coyotes",
@@ -37023,7 +38798,11 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 10"
+    "red_corta": "Más de 10",
+    "locales_en": [
+      "barcelona",
+      "madrid"
+    ]
   },
   {
     "slug": "bread-and-co",
@@ -37048,7 +38827,8 @@
       "https://www.breadandco.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "cafe-de-las-horas",
@@ -37076,7 +38856,8 @@
       "https://cafedelashoras.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "caffe-milano",
@@ -37103,7 +38884,8 @@
       "https://www.caffemilano.coffee/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante"
   },
   {
     "slug": "churreria-madrid-1883",
@@ -37135,7 +38917,8 @@
       "https://www.churreriamadrid1883.es/churreria-chocolateria-madrid-1883-aviso.html"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "climber-up",
@@ -37194,7 +38977,8 @@
       "https://cremeriatoscana.com/tiendas/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "dl-fitness",
@@ -37224,7 +39008,8 @@
       "https://dlfitness.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante"
   },
   {
     "slug": "ecobebe-5d",
@@ -37256,7 +39041,14 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "14 ciudades"
+    "red_corta": "14 ciudades",
+    "locales_en": [
+      "barcelona",
+      "bizkaia",
+      "madrid",
+      "sevilla",
+      "valencia"
+    ]
   },
   {
     "slug": "el-reco",
@@ -37315,7 +39107,8 @@
       "https://elrinconcitogroup.com/contacto/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "tarragona"
   },
   {
     "slug": "fet-a-ma",
@@ -37344,7 +39137,8 @@
       "https://www.fetamabread.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona"
   },
   {
     "slug": "flotexperience",
@@ -37371,7 +39165,8 @@
       "https://flotexperience.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "globalpiso",
@@ -37400,7 +39195,8 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 20"
+    "red_corta": "Más de 20",
+    "sede": "madrid"
   },
   {
     "slug": "heladerias-llinares",
@@ -37429,7 +39225,8 @@
       "https://www.heladeriasllinares.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "iaia-nita",
@@ -37459,7 +39256,12 @@
       "https://iaianita.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona",
+    "locales_en": [
+      "granada",
+      "malaga"
+    ]
   },
   {
     "slug": "il-posto",
@@ -37488,7 +39290,8 @@
       "https://ilpostomadrid.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "i-malavoglia",
@@ -37515,7 +39318,8 @@
       "https://www.imalavoglia.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "lagom-group",
@@ -37544,7 +39348,11 @@
       "https://inmolagomgroup.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "lleida"
+    ]
   },
   {
     "slug": "kubo-king",
@@ -37580,7 +39388,8 @@
       "https://www.kuboking.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "la-dolce-fina",
@@ -37611,7 +39420,8 @@
       "https://ladolcefina.es/aviso-legal/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "le-coq",
@@ -37641,7 +39451,11 @@
       "https://lcq.es/nosotros/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid",
+    "locales_en": [
+      "valencia"
+    ]
   },
   {
     "slug": "le-sweet",
@@ -37668,7 +39482,8 @@
       "https://lesweet.es/policies/legal-notice"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "neumaticos-mas-baratos",
@@ -37693,7 +39508,11 @@
       "https://www.neumaticosmasbaratos.com/informacion-franquicias.php"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid",
+      "valencia"
+    ]
   },
   {
     "slug": "news-and-coffee",
@@ -37724,7 +39543,11 @@
       "https://newsandcoffee.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "barcelona",
+    "locales_en": [
+      "valencia"
+    ]
   },
   {
     "slug": "newyorkers-cafe",
@@ -37754,7 +39577,8 @@
       "https://newyorkerscafe.com/legal"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "noor-coffee",
@@ -37788,7 +39612,11 @@
       "https://noor.coffee/policies/legal-notice"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "illes-balears"
+    ]
   },
   {
     "slug": "on-air-fitness",
@@ -37872,7 +39700,13 @@
       "https://rentalmode.com/terminos-y-condiciones/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "sevilla",
+    "locales_en": [
+      "jaen",
+      "malaga",
+      "valencia"
+    ]
   },
   {
     "slug": "rice-and-bones",
@@ -37901,7 +39735,11 @@
       "https://ricebonesbar.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "alicante",
+      "valencia"
+    ]
   },
   {
     "slug": "rokelin",
@@ -37933,7 +39771,12 @@
       "https://rokelin.com/restaurantes-rokelin/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "teruel",
+    "locales_en": [
+      "castellon",
+      "valencia"
+    ]
   },
   {
     "slug": "the-washpoint",
@@ -37963,7 +39806,11 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "7 localidades"
+    "red_corta": "7 localidades",
+    "locales_en": [
+      "barcelona",
+      "girona"
+    ]
   },
   {
     "slug": "tintorerias-mare-nostrum",
@@ -37993,7 +39840,8 @@
       "https://www.tintoreriasmarenostrum.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "valencia"
   },
   {
     "slug": "urban-lab-madrid",
@@ -38022,7 +39870,8 @@
       "https://www.urbanlabmadrid.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "madrid"
   },
   {
     "slug": "wasky",
@@ -38094,7 +39943,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "10 (con otros países)"
+    "red_corta": "10 (con otros países)",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "xfitness",
@@ -38125,7 +39977,10 @@
       "https://www.xfitness.es/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "destaca-tintoreries",
@@ -38154,7 +40009,11 @@
       "https://destaca.net/la-teva-destaca-mes-propera"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "locales_en": [
+      "barcelona",
+      "girona"
+    ]
   },
   {
     "slug": "inkpressio-ecologica",
@@ -38183,7 +40042,8 @@
       "https://inkpressioecologica.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "girona"
   },
   {
     "slug": "el-sabroso",
@@ -38213,7 +40073,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 35"
+    "red_corta": "Más de 35",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "plant-shack",
@@ -38254,7 +40117,13 @@
       "https://www.plantshack.com/"
     ],
     "consultado": "2026-12-26",
-    "alta": "2026-12-26"
+    "alta": "2026-12-26",
+    "sede": "alicante",
+    "locales_en": [
+      "barcelona",
+      "illes-balears",
+      "valencia"
+    ]
   },
   {
     "slug": "the-coffee",
@@ -38288,7 +40157,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "8 en España"
+    "red_corta": "8 en España",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "the-food-truck-store",
@@ -38319,7 +40191,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "1 en España"
+    "red_corta": "1 en España",
+    "locales_en": [
+      "barcelona"
+    ]
   },
   {
     "slug": "stow-your-bags",
@@ -38352,7 +40227,15 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "Más de 40 (con otros países)"
+    "red_corta": "Más de 40 (con otros países)",
+    "locales_en": [
+      "barcelona",
+      "granada",
+      "madrid",
+      "malaga",
+      "sevilla",
+      "valencia"
+    ]
   },
   {
     "slug": "happy-cash",
@@ -38510,7 +40393,10 @@
     ],
     "consultado": "2026-12-26",
     "alta": "2026-12-26",
-    "red_corta": "24 (mundo)"
+    "red_corta": "24 (mundo)",
+    "locales_en": [
+      "madrid"
+    ]
   },
   {
     "slug": "foot-on-mars",

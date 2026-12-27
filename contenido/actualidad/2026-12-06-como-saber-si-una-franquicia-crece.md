@@ -14,7 +14,7 @@ El ritmo de expansión es una de las mejores pistas sobre la salud de una red: s
 Solo de unas pocas marcas del directorio tenemos cifras recientes de crecimiento:
 
 - **Eroski** sumó 46 aperturas de supermercados franquiciados en 2025 y prevé más de 50 en 2026. [Ver la ficha de Eroski](/franquicias/alimentacion-y-supermercados/eroski/).
-- **Charter**, la franquicia de Consum, sumó 25 aperturas en el primer semestre de 2025. [Ver la ficha de Charter](/franquicias/alimentacion-y-supermercados/charter/).
+- **Charter**, la franquicia de Consum, abrió 22 supermercados entre febrero y julio de 2026 y llegó a 513. [Ver la ficha de Charter](/franquicias/alimentacion-y-supermercados/charter/).
 - **Anytime Fitness** contaba con 53 clubes en España a finales de agosto de 2026, 48 de ellos franquiciados. [Ver la ficha de Anytime Fitness](/franquicias/gimnasios-y-fitness/anytime-fitness/).
 
 Del resto, pide los datos por escrito.

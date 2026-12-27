@@ -63,7 +63,7 @@ Cada enlace al asesoramiento lleva:
 
 Los añade `enlace_asesoria()` en Python, y `marcarEnlace()` en JavaScript cuando cambian las marcas elegidas.
 
-Todos los enlaces se abren en otra pestaña con `rel="noopener"`. No llevan `noreferrer`, pero por la política de referrer de los navegadores (`strict-origin-when-cross-origin`) solo llega el dominio, no la ruta: por eso la ficha viaja en `ficha`.
+Todos los enlaces se abren en otra pestaña con `rel="sponsored noopener"`: `sponsored` es la marca que pide Google para los enlaces comerciales y no cambia nada para quien los pulsa. No llevan `noreferrer`, pero por la política de referrer de los navegadores (`strict-origin-when-cross-origin`) solo llega el dominio, no la ruta: por eso la ficha viaja en `ficha`.
 
 ## Sugerencias para IA Franquicias
 

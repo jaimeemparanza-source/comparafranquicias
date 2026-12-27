@@ -190,7 +190,8 @@ def enlace_asesoria(S, texto: str, *, clase: str = "btn btn-senal", origen: str,
             datos += f' data-franquicia-sector="{esc(sectores.pop())}"'
     ext = icono("externo", "ico ico-ext") if externo else ""
     # «sr» continúa el texto visible para los lectores de pantalla («Asesoramiento» + « para invertir en…»)
-    return (f'<a class="{clase}" href="{esc(url)}" target="_blank" rel="noopener"{datos}{extra_attr}>{texto}{ext}'
+    # sponsored: es un enlace comercial y Google pide marcarlo así. No cambia nada para quien lo pulsa
+    return (f'<a class="{clase}" href="{esc(url)}" target="_blank" rel="sponsored noopener"{datos}{extra_attr}>{texto}{ext}'
             f'<span class="sr">{esc(sr)} (en la web de {consultora}, se abre en otra pestaña)</span></a>')
 
 
@@ -497,7 +498,8 @@ def _menu(S) -> str:
     donde = "".join(f'<li><a href="{S.url(c["ruta"])}"><strong>{c["titulo"]}</strong><span>{c["lema"]}</span></a></li>'
                     for c in COLECCIONES)
     rangos = "".join(f'<li><a href="{S.url("/franquicias-por-inversion/" + r["id"] + "/")}">{r["nombre"]}</a></li>' for r in RANGOS)
-    mas = (f'<li><a href="{S.url("/franquicias/?orden=recientes")}">Nuevas incorporaciones</a></li>'
+    mas = (f'<li><a href="{S.url("/sectores/#tipos-de-negocio")}">Por tipo de negocio</a></li>'
+           f'<li><a href="{S.url("/franquicias/?orden=recientes")}">Nuevas incorporaciones</a></li>'
            f'<li><a href="{S.url("/franquicias-por-provincias/")}">Por provincias</a></li>'
            f'<li><a href="{S.url("/rankings/")}">Rankings con datos</a></li>')
     franq = (f'<div class="mega"><div><p class="mega-titulo">Dónde invertir</p><ul class="panel-lista panel-lista--desc panel-lista--dos">{donde}</ul></div>'
@@ -507,9 +509,10 @@ def _menu(S) -> str:
     lis = "".join(
         f'<li><a href="{S.url(s["url"])}">{pictos.mini(s)}<span class="mega-nombre">{esc(s["nombre"])}</span><span class="mega-num">{len(s["marcas"])}</span></a></li>'
         for s in S.sectores_activos)
+    tipos = "".join(f'<li><a href="{S.url(t["url"])}">{esc(t["corto"])}</a></li>' for t in S.tipos_por_marcas[:10])
     sectores = (f'<div class="mega"><div><p class="mega-titulo">Sectores con marcas en el directorio</p><ul class="mega-lista">{lis}</ul></div>'
-                f'<div class="mega-lado"><p class="mega-titulo">{len(S.sectores)} sectores</p>'
-                '<p class="mega-texto">Cada sector con sus marcas, su inversión y las claves para elegir.</p>'
+                f'<div class="mega-lado"><p class="mega-titulo">Tipos de negocio con más marcas</p><ul class="mega-rangos">{tipos}'
+                f'<li><a href="{S.url("/sectores/#tipos-de-negocio")}"><strong>Los {len(S.tipos)} tipos de negocio</strong></a></li></ul>'
                 f'<a class="btn btn-marca btn-sm" href="{S.url("/sectores/")}">Todos los sectores</a></div></div>')
     cats = [(k, v) for k, v in CATEGORIAS.items() if any(p["categoria"] == k for p in S.publicadas)]
     actualidad = (f'<ul class="panel-lista"><li><a href="{S.url("/actualidad/")}"><strong>Toda la actualidad</strong></a></li>'
@@ -572,7 +575,8 @@ def pie(S) -> str:
 
     franq = ([("Todas las franquicias", "/franquicias/"), ("Nuevas incorporaciones", "/franquicias/?orden=recientes")]
              + [(x["titulo"], x["ruta"]) for x in COLECCIONES] + [("Por provincias", "/franquicias-por-provincias/")])
-    sect = [(s["corto"], s["url"]) for s in S.sectores_activos[:8]] + [("Todos los sectores", "/sectores/")]
+    sect = ([(s["corto"], s["url"]) for s in S.sectores_activos[:8]]
+            + [("Todos los sectores", "/sectores/"), ("Tipos de negocio", "/sectores/#tipos-de-negocio")])
     actual = [("Toda la actualidad", "/actualidad/"), ("Guías prácticas", "/actualidad/guias/"),
               ("Guía del franquiciado", "/guia-del-franquiciado/"), ("Preguntas frecuentes", "/preguntas-frecuentes/"),
               ("Rankings", "/rankings/")]
@@ -614,7 +618,7 @@ def pie(S) -> str:
 def globales(S, extra="") -> str:
     return f'''<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
   <div class="cookies-in">
-    <p>Usamos cookies técnicas para que la web funcione y, solo si las aceptas, cookies analíticas para medir las visitas. <a href="{S.url('/politica-de-cookies/')}">Más información</a></p>
+    <p>Usamos cookies técnicas para que la web funcione y, solo si las aceptas, cookies analíticas para medir las visitas. Lo explicamos en la <a href="{S.url('/politica-de-cookies/')}">política de cookies</a>.</p>
     <div class="cookies-botones">
       <button class="btn btn-marca btn-sm" type="button" data-cookies="rechazar">Rechazar</button>
       <button class="btn btn-linea btn-sm" type="button" data-cookies="configurar">Configurar</button>

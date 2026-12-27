@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import re
 from urllib.parse import quote
@@ -9,7 +10,7 @@ from urllib.parse import quote
 from . import pictos, seo, ui
 from .base import DIAS, esc, euros, fecha_corta, fecha_larga, frase_inversion, miles, minuscula, normalizar, porcentaje, tiempo_lectura
 from .md import markdown
-from .sitio import CATEGORIAS, COLECCIONES, PASOS_UNIRSE, PERFILES, RANGOS, SINONIMOS, sinonimos_sub
+from .sitio import CATEGORIAS, COLECCIONES, PASOS_UNIRSE, PERFILES, RANGOS, SINONIMOS, mediana, sinonimos_sub
 from .ui import dato, icono
 
 ORDENES = [("relevancia", "Más datos"), ("recientes", "Más recientes"), ("inversion-asc", "Menor inversión"),
@@ -68,12 +69,15 @@ def _md(S, texto):
 
 def _ruta_lista(S, params) -> str:
     """Listado del directorio con las mismas marcas que una tabla de un artículo."""
-    if params.get("filtro") == "sin-canon":
-        return "/franquicias-sin-canon/"
+    if params.get("filtro") in ("sin-canon", "sin-local"):
+        return f"/franquicias-{params['filtro']}/"
     if params.get("filtro"):
         return f"/franquicias/?{params['filtro']}=1"
+    if params.get("sector") and params.get("subsector"):
+        tipo = S.tipo_de.get((params["sector"], params["subsector"]))
+        return tipo["url"] if tipo else S.sector[params["sector"]]["url"] + f"?subsector={params['subsector']}"
     if params.get("sector"):
-        return S.sector[params["sector"]]["url"] + (f"?subsector={params['subsector']}" if params.get("subsector") else "")
+        return S.sector[params["sector"]]["url"]
     return "/franquicias/"
 
 
@@ -164,10 +168,15 @@ def indice_marcas(S, lista, titulo: str, *, letras: bool = False) -> str:
             f'<div class="az-cuerpo">{bloques}</div></details>')
 
 
-def listado(S, lista, *, pref="ls", sector_fijo=None, regla="", indice="", letras=False) -> str:
+def listado(S, lista, *, pref="ls", sector_fijo=None, subsectores=None, regla="", indice="", letras=False) -> str:
     """Listado con filtros. regla dice a app.js qué marcas son («todas», «sector:id» o «provincia:id»); si no se
-    da, la página lleva la lista de sus slugs. indice es el título del índice alfabético de los listados largos."""
-    if sector_fijo:
+    da, la página lleva la lista de sus slugs. indice es el título del índice alfabético de los listados largos.
+    subsectores, en las páginas de tipo de negocio: los (slug, nombre) entre los que se puede filtrar."""
+    if subsectores is not None:
+        campo_sector = ""
+        subs = "".join(f'<option value="{x}">{esc(n)}</option>' for x, n in subsectores)
+        attr_sub = "data-subsector-fijo"
+    elif sector_fijo:
         campo_sector = f'<input type="hidden" name="sector" value="{sector_fijo["id"]}">'
         subs = "".join(f'<option value="{x["slug"]}">{esc(x["nombre"])}</option>' for x in sector_fijo["subs"]
                        if any(f["_sub_slug"] == x["slug"] for f in lista))
@@ -189,6 +198,10 @@ def listado(S, lista, *, pref="ls", sector_fijo=None, regla="", indice="", letra
                        for k, t in CASILLAS if cuenta[k])
     casillas_html = (f'<fieldset class="filtro filtro--casillas"><legend>Condiciones</legend><div class="chips-check">{casillas}</div></fieldset>'
                      if casillas else "")
+    campo_sub = (f'<div class="filtro"><label for="{pref}-sub">Subsector</label><select id="{pref}-sub" name="subsector" {attr_sub}>'
+                 f'<option value="">Todos</option>{subs}</select></div>')
+    if subsectores is not None and len(subsectores) < 2:
+        campo_sub = ""  # con una sola actividad no hay nada que elegir
     n = len(lista)
     vistas = en_pagina(lista)
     resto = attrs = ""
@@ -206,7 +219,7 @@ def listado(S, lista, *, pref="ls", sector_fijo=None, regla="", indice="", letra
     </div>
     <div class="filtros-mas" id="{pref}-mas" data-filtros-mas>
       {campo_sector}
-      <div class="filtro"><label for="{pref}-sub">Subsector</label><select id="{pref}-sub" name="subsector" {attr_sub}><option value="">Todos</option>{subs}</select></div>
+      {campo_sub}
       <div class="filtro"><label for="{pref}-inv">Inversión</label><select id="{pref}-inv" name="inversion"><option value="">Cualquiera</option>{ui.opciones_rangos()}</select></div>
       <div class="filtro"><label for="{pref}-perfil">Perfil</label><select id="{pref}-perfil" name="perfil"><option value="">Todos</option>{perfiles}</select></div>
       <div class="filtro"><label for="{pref}-orden">Ordenar por</label><select id="{pref}-orden" name="orden">{ordenes}</select></div>
@@ -278,7 +291,7 @@ def inicio(S):
     n_sect = len(S.sectores_activos)
     con_inv = sum(1 for f in F if f["inversion"] is not None)
     atajos = [("Hasta 60.000 €", "/franquicias-baratas/"), ("Sin canon de entrada", "/franquicias-sin-canon/"),
-              ("Sin local", "/franquicias/?sin-local=1"), ("Condiciones a la vista", "/franquicias-con-condiciones-publicadas/"),
+              ("Sin local", "/franquicias-sin-local/"), ("Condiciones a la vista", "/franquicias-con-condiciones-publicadas/"),
               ("Nuevas incorporaciones", "/franquicias/?orden=recientes")]
     atajos_html = "".join(f'<li><a class="chip chip--hero" href="{S.url(r)}">{t}</a></li>' for t, r in atajos)
     hero = f'''<section class="hero">
@@ -346,6 +359,7 @@ def inicio(S):
   <div class="contenedor">
     {ui.seccion_cab("Elige un sector", "Los sectores con más marcas en el directorio y su inversión mínima.", ("Ver todos los sectores", S.url("/sectores/")))}
     <div class="rejilla-sectores">{tiles}</div>
+    <div class="por-tipo"><h3>O por tipo de negocio</h3>{chips_tipos(S, S.tipos_por_marcas[:16])}<a class="enlace-flecha" href="{S.url('/sectores/#tipos-de-negocio')}">Los {len(S.tipos)} tipos de negocio {icono('flecha')}</a></div>
   </div>
 </section>'''
 
@@ -473,14 +487,23 @@ def sector_pagina(S, s):
         conteo = {}
         for f in marcas:
             conteo[f["_sub_slug"]] = conteo.get(f["_sub_slug"], 0) + 1
-        chips = "".join(f'<li><button class="chip" type="button" data-chip-sub="{x["slug"]}" aria-pressed="false">{esc(x["nombre"])} <span>{conteo[x["slug"]]}</span></button></li>'
-                        for x in s["subs"] if x["slug"] in conteo)
-        chips_html = f'<ul class="chips chips--filtro" aria-label="Subsectores">{chips}</ul>' if len(conteo) > 1 else ""
+        # Las actividades con página propia llevan a ella; las demás filtran la lista
+        chips, puestos = [], set()
+        for x in s["subs"]:
+            if x["slug"] not in conteo:
+                continue
+            tipo = S.tipo_de.get((s["id"], x["slug"]))
+            if not tipo:
+                chips.append(f'<li><button class="chip" type="button" data-chip-sub="{x["slug"]}" aria-pressed="false">{esc(x["nombre"])} <span>{conteo[x["slug"]]}</span></button></li>')
+            elif tipo["id"] not in puestos:
+                puestos.add(tipo["id"])
+                chips.append(chip_tipo(S, tipo))
+        chips_html = f'<ul class="chips chips--filtro" aria-label="Tipos de negocio">{"".join(chips)}</ul>' if len(conteo) > 1 else ""
         bloque = chips_html + listado(S, marcas, pref="sec-l", sector_fijo=s, regla=f"sector:{s['id']}",
                                       indice=f"Todas las marcas de {esc(s['corto'].lower())}, por orden alfabético")
     else:
         bloque = (f'<div class="vacio vacio--visible"><p class="vacio-t">Aún no hay marcas de {esc(s["corto"].lower())} en el directorio</p>'
-                  '<p>Las incorporaremos cuando encontremos marcas del sector que publiquen sus condiciones. Mientras tanto, mira los sectores que ya tienen marcas. Si eres franquiciador de este sector, puedes registrar tu marca.</p>'
+                  '<p>Las añadiremos cuando conozcamos sus condiciones. Mientras tanto, mira los sectores que ya tienen marcas. Si eres franquiciador de este sector, puedes registrar tu marca.</p>'
                   f'<div class="vacio-acciones"><a class="btn btn-marca btn-sm" href="{S.url("/sectores/")}">Ver sectores con marcas</a>'
                   f'<a class="btn btn-linea btn-sm" href="{S.url("/registra-tu-franquicia/")}">Registrar mi franquicia</a></div></div>')
     claves = "".join(f"<li>{esc(c)}</li>" for c in s["claves"])
@@ -535,12 +558,21 @@ def sectores_pagina(S):
         lis = "".join(f"<li><span class=\"chip chip--apagado chip--picto\">{pictos.mini(s)}{esc(s['nombre'])}</span></li>" for s in vacios)
         vacios_html = _seccion(ui.seccion_cab("Sectores sin marcas todavía", "Los incorporaremos en cuanto tengamos marcas del sector.")
                                + f'<ul class="chips">{lis}</ul>', "seccion--alt")
+    grupos = []
+    for s in activos:
+        del_sector = [t for t in S.tipos_por_marcas if t["sector"] == s["id"]]
+        if del_sector:
+            lis = "".join(f'<li><a href="{S.url(t["url"])}">{esc(t["corto"])}</a><span>{len(t["marcas"])}</span></li>' for t in del_sector)
+            grupos.append(f'<div class="comunidad"><h3>{esc(s["nombre"])}</h3><ul>{lis}</ul></div>')
+    tipos_html = (f'<section class="seccion seccion--alt" id="tipos-de-negocio"><div class="contenedor">'
+                  + ui.seccion_cab("Tipos de negocio", f"{len(S.tipos)} actividades con página propia: sus marcas, cuánto cuesta abrir y qué mirar antes de elegir.")
+                  + f'<div class="comunidades comunidades--tipos">{"".join(grupos)}</div></div></section>')
     desc = (f"Franquicias por sectores en España: {len(activos)} sectores con marcas en el directorio, cuántas franquicias tiene cada uno "
             "y su inversión mínima.")
     cuerpo = (ui.cabecera_pagina(S, titulo="Sectores de franquicia", eyebrow="Sectores", ruta_migas=m,
                                  intro=f"{len(activos)} sectores con marcas en el directorio. En cada uno verás sus franquicias, su inversión y las claves para elegir.")
               + f'<section class="seccion"><div class="contenedor"><ul class="sectores-lista">{"".join(tarjetas)}</ul></div></section>'
-              + vacios_html)
+              + tipos_html + vacios_html)
     html = _doc(S, ruta=ruta, titulo="Sectores de franquicia", titulo_seo=f"Franquicias por sectores | {S.nombre}",
                 descripcion=desc, cuerpo=cuerpo, datos_pagina={"tipo": "sectores"},
                 jsonld=[seo.migas(S, m), seo.coleccion(S, "Sectores de franquicia", ruta, desc,
@@ -548,15 +580,295 @@ def sectores_pagina(S):
     return _pg(S, ruta, html)
 
 
+# ── Tipos de negocio ─────────────────────────────────────────────────────
+
+def chip_tipo(S, t) -> str:
+    return f'<li><a class="chip" href="{S.url(t["url"])}">{esc(t["corto"])} <span>{len(t["marcas"])}</span></a></li>'
+
+
+def chips_tipos(S, tipos, etiqueta="") -> str:
+    aria = f' aria-label="{esc(etiqueta)}"' if etiqueta else ""
+    return f'<ul class="chips chips--enlaces"{aria}>{"".join(chip_tipo(S, t) for t in tipos)}</ul>'
+
+
+def tipos_de(S, lista, n=8, minimo=2) -> list:
+    """Tipos de negocio más frecuentes en una lista de marcas, de más a menos: (tipo, cuántas marcas de la lista)."""
+    cuenta = {}
+    for f in lista:
+        if f["_tipo"]:
+            cuenta[f["_tipo"]["id"]] = cuenta.get(f["_tipo"]["id"], 0) + 1
+    por_id = {t["id"]: t for t in S.tipos}
+    return [(por_id[k], v) for k, v in sorted(cuenta.items(), key=lambda x: (-x[1], x[0])) if v >= minimo][:n]
+
+
+def _otros_tipos(S, t, n=9) -> list:
+    """Los demás tipos de su sector y, si son pocos, los que le siguen en la lista, en círculo: así todos reciben enlaces."""
+    otros = [x for x in S.tipos_por_marcas if x["sector"] == t["sector"] and x is not t]
+    i = S.tipos.index(t)
+    for x in S.tipos[i + 1:] + S.tipos[:i]:
+        if len(otros) >= n:
+            break
+        if x not in otros:
+            otros.append(x)
+    return otros
+
+
+def _con_cifra(f) -> str:
+    return f"{f['nombre']} (desde {euros(f['inversion'])})"
+
+
+def _nombres(marcas, n=5) -> str:
+    """«A, B y C», o «A, B, C, D, E y otras 4» si son muchas."""
+    nombres = [f["nombre"] for f in marcas]
+    if len(nombres) <= n + 1:
+        return _lista_humana(nombres)
+    return ", ".join(nombres[:n]) + f" y otras {len(nombres) - n}"
+
+
+# Con menos marcas que estas, decir cuánto pide «la mitad» no significa nada
+CON_MEDIANA = 5
+
+
+def _costes_tipo(t, por_inversion) -> list:
+    """Párrafos con lo que cuesta abrir este tipo de negocio, calculados con las marcas del directorio."""
+    marcas, n, k = t["marcas"], len(t["marcas"]), t["con_inv"]
+    parrafos = []
+    if k >= 3:
+        primera, ultima = por_inversion[0], por_inversion[-1]
+        parrafos.append(
+            f"Conocemos la inversión de {k} de las {n} marcas. Va de {euros(primera['inversion'])} ({primera['nombre']}) a "
+            f"{euros(ultima['inversion'])} ({ultima['nombre']})"
+            + (f", y la mitad pide {euros(t['inv_media'])} o menos" if k >= CON_MEDIANA else "")
+            + ". Las cifras más bajas suelen ser de formatos pequeños o no lo incluyen todo: mira el detalle en cada ficha.")
+    elif k == 2:
+        parrafos.append(f"De las {n} marcas solo conocemos la inversión de dos: {_con_cifra(por_inversion[0])} y {_con_cifra(por_inversion[1])}. "
+                        "Son pocas para dar un precio medio: pide el desglose completo a cada marca que te interese.")
+    elif k == 1:
+        parrafos.append(f"De las {n} marcas solo conocemos la inversión de una, {_con_cifra(por_inversion[0])}. "
+                        "Pide el desglose completo a cada marca que te interese: obra, equipamiento, cuotas y dinero para los primeros meses.")
+    else:
+        parrafos.append(f"Todavía no tenemos la inversión de ninguna de las {n} marcas. "
+                        "Pide a cada una el desglose completo: local, equipamiento, cuotas y dinero para los primeros meses.")
+    frases = []
+    canones = sorted(f["canon_entrada"] for f in marcas if f["canon_entrada"])
+    sin_canon = [f for f in marcas if f["canon_entrada"] == 0]
+    if len(canones) >= 2 and canones[0] != canones[-1]:
+        frases.append(f"El canon de entrada va de {euros(canones[0])} a {euros(canones[-1])} en las {len(canones)} marcas que lo cobran y de las que tenemos el dato.")
+    if sin_canon:
+        frases.append(f"{_nombres(sin_canon, 3)} no {'lo cobra' if len(sin_canon) == 1 else 'lo cobran'}." if frases
+                      else f"{_nombres(sin_canon, 3)} no {'cobra' if len(sin_canon) == 1 else 'cobran'} canon de entrada.")
+    royalties = sorted(f["_royalty_num"] for f in marcas if f["_royalty_num"])
+    sin_royalty = [f for f in marcas if f["_sin_royalty"]]
+    if len(royalties) >= 2 and royalties[0] != royalties[-1]:
+        frases.append(f"El royalty va del {porcentaje(royalties[0])} al {porcentaje(royalties[-1])} de las ventas.")
+    if sin_royalty:
+        frases.append(f"No {'cobra' if len(sin_royalty) == 1 else 'cobran'} royalty {_nombres(sin_royalty, 3)}.")
+    if frases:
+        parrafos.append(" ".join(frases))
+    metros = sorted(f["_m2"] for f in marcas if f["_m2"])
+    frases = []
+    if len(metros) >= 3:
+        frases.append(f"Sobre el local, conocemos la superficie que piden {len(metros)} marcas: hay formatos desde {miles(metros[0])} m² "
+                      f"y a la mitad le basta con {miles(mediana(metros))} m² o menos.")
+    sin_local = [f for f in marcas if f["_sin_local"]]
+    if sin_local:
+        frases.append(f"Con {_nombres(sin_local, 4)} puedes empezar sin local.")
+    if frases:
+        parrafos.append(" ".join(frases))
+    return parrafos
+
+
+def _faqs_tipo(t, por_inversion) -> list:
+    """Preguntas calculadas con los datos del directorio y, después, las propias de la actividad."""
+    marcas, nombre = t["marcas"], t["nombre"]
+    faqs = []
+    if t["con_inv"] >= 3:
+        a, b, c = por_inversion[:3]
+        faqs.append({"p": f"¿Cuál es la franquicia de {nombre} más barata?",
+                     "r": f"De las marcas cuya inversión conocemos, la que menos pide es {a['nombre']}, desde {euros(a['inversion'])}. "
+                          f"Le siguen {_con_cifra(b)} y {_con_cifra(c)}. Comprueba qué incluye cada cifra: la obra, el equipamiento o la mercancía no siempre están dentro."})
+    redes = sorted((f for f in marcas if f["establecimientos"]), key=lambda f: -f["establecimientos"])[:3]
+    if len(redes) == 3:
+        faqs.append({"p": f"¿Qué franquicias de {nombre} tienen más locales en España?",
+                     "r": "Entre las marcas cuya red conocemos, las más grandes en España son "
+                          + _lista_humana(f"{f['nombre']} ({minuscula(f['_red_corta'])})" for f in redes)
+                          + ". Una red grande da más referencias, pero pregunta también cuántos locales han cerrado en los últimos tres años."})
+    sin_canon = [f for f in marcas if f["canon_entrada"] == 0]
+    if sin_canon:
+        uno = len(sin_canon) == 1
+        faqs.append({"p": f"¿Hay franquicias de {nombre} sin canon de entrada?",
+                     "r": f"Sí: {_nombres(sin_canon)} no {'cobra' if uno else 'cobran'} canon de entrada. Lo habitual es que la marca gane con el "
+                          "suministro o con cuotas mensuales, así que mira el resto de condiciones antes de darlo por más barato."})
+    return faqs + t["preguntas"]
+
+
+def tipo_pagina(S, t):
+    s, marcas, n, ruta = t["_sector"], t["marcas"], len(t["marcas"]), t["url"]
+    titulo = t["titulo"]
+    m = [("Inicio", "/"), ("Franquicias", "/franquicias/"), (s["nombre"], s["url"]), (t["corto"], ruta)]
+    rango = _rango_sector(t)
+    datos = (f'<dl class="pcab-datos"><div><dt>Marcas</dt><dd>{n}</dd></div>'
+             f'<div><dt>Inversión</dt><dd>{rango or ui.no_pub()}</dd></div>'
+             + (f'<div><dt>La mitad pide</dt><dd>{euros(t["inv_media"])} o menos</dd></div>' if t["con_inv"] >= CON_MEDIANA else "")
+             + "</dl>")
+    cab = ui.cabecera_pagina(S, titulo=titulo, eyebrow=f'<a href="{S.url(s["url"])}">{esc(s["nombre"])}</a>', intro=esc(t["intro"]),
+                             ruta_migas=m, extra=f'<div class="pcab-sector">{pictos.sector(s, " sector-cod--grande")}{datos}</div>',
+                             clase="pcab--sector")
+    subsectores = sorted({(f["_sub_slug"], f["subsector"]) for f in marcas}, key=lambda x: normalizar(x[1]))
+    lista = listado(S, marcas, pref="tipo", subsectores=subsectores,
+                    indice=f"Todas las franquicias de {esc(t['nombre'])}, por orden alfabético")
+    por_inversion = sorted((f for f in marcas if f["inversion"] is not None), key=lambda f: (f["inversion"], normalizar(f["nombre"])))
+    costes = "".join(f"<p>{esc(x)}</p>" for x in _costes_tipo(t, por_inversion))
+    tabla = ""
+    if len(por_inversion) >= 2:
+        vistas = por_inversion[:12]
+        cuales = f"Las {len(vistas)} con menor inversión, de las {len(por_inversion)} que conocemos. " if len(vistas) < len(por_inversion) else ""
+        tabla = (f'<figure class="figura-ranking">{ui.tabla_ranking(S, vistas, ("inversion", "canon", "royalty"), barra="inversion")}'
+                 f'<figcaption>{cuales}Cifras orientativas, revisadas {_consulta(S)}. «Sin datos» indica que no tenemos ese dato.</figcaption></figure>')
+    mirar = "".join(f"<li><h3>{esc(a)}</h3><p>{esc(b)}</p></li>" for a, b in t["mirar"])
+    faqs = _faqs_tipo(t, por_inversion)
+    faqs_html = "".join(f'<details class="faq"><summary>{esc(x["p"])}</summary><p>{esc(x["r"])}</p></details>' for x in faqs)
+    asesoria = ui.bloque_asesoria(
+        S, origen="sector", sector=s["id"], areas=False, clase="asesoria--compacta",
+        titulo=f"¿Te interesa abrir {esc(t['singular'])}?",
+        texto=f"{_consultora(S)} te ayuda a preseleccionar las marcas que encajan con tu capital y tu zona, y a revisar sus números y su contrato antes de firmar.")
+    cuerpo = f'''{cab}
+<section class="seccion seccion--listado"><div class="contenedor">{lista}</div></section>
+<section class="seccion seccion--alt" id="cuanto-cuesta"><div class="contenedor">
+  <h2>¿Cuánto cuesta abrir {esc(t["singular"])} en franquicia?</h2>
+  <div class="tipo-costes">{costes}</div>{tabla}
+</div></section>
+<section class="seccion" id="que-mirar"><div class="contenedor">
+  {ui.seccion_cab("Qué mirar antes de elegir", f"Lo que más cambia de una marca a otra en las franquicias de {esc(t['nombre'])}.")}
+  <ul class="mirar">{mirar}</ul>
+</div></section>
+<section class="seccion seccion--alt" id="preguntas"><div class="contenedor faq-in">
+  <div>{ui.seccion_cab("Preguntas frecuentes", f"Dudas habituales sobre abrir {esc(t['singular'])} en franquicia.")}</div>
+  <div class="faqs">{faqs_html}</div>
+</div></section>
+{_seccion(asesoria)}
+<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Otros tipos de negocio", "", ("Todos los tipos de negocio", S.url("/sectores/#tipos-de-negocio")))}{chips_tipos(S, _otros_tipos(S, t))}</div></section>'''
+    titulo_seo = f"{titulo}: {n} marcas" + (" y cuánto cuestan" if t["con_inv"] >= 3 else " para comparar")
+    if len(titulo_seo) > 65:
+        titulo_seo = f"{titulo}: {n} marcas"
+    if t["con_inv"] >= 3:
+        desc = f"{titulo} en España: {n} marcas, desde {euros(t['inv_min'])}. Compara inversión, canon y royalty, y mira qué revisar antes de elegir."
+    else:
+        desc = f"{titulo} en España: {n} marcas para comparar, qué mirar antes de elegir y dudas habituales al abrir {t['singular']}."
+    html = _doc(S, ruta=ruta, titulo=titulo, titulo_seo=titulo_seo, descripcion=desc, cuerpo=cuerpo,
+                datos_pagina={"tipo": "sector", "sector": s["id"]},
+                jsonld=[seo.migas(S, m), seo.lista(S, titulo, marcas, en_pagina(marcas)), seo.faq(S, faqs)])
+    return _pg(S, ruta, html)
+
+
+def _actividades(S, lista) -> str:
+    """Enlaces a los tipos de negocio con más marcas de una lista."""
+    tipos = [t for t, _ in tipos_de(S, lista)]
+    if len(tipos) < 3:
+        return ""
+    enlaces = "".join(f'<li><a class="chip" href="{S.url(t["url"])}">{esc(t["corto"])}</a></li>' for t in tipos)
+    return f'<div class="pcab-actividades"><p>Actividades con más marcas en esta lista</p><ul class="chips">{enlaces}</ul></div>'
+
+
+def baratas_pagina(S, c):
+    """Las franquicias de hasta 60.000 € agrupadas por sector. La lista seguida, con filtros, está en su rango de inversión."""
+    lista = sorted(S.coleccion(c["id"]), key=lambda f: (f["inversion"], normalizar(f["nombre"])))
+    n, lista_url = len(lista), S.url("/franquicias-por-inversion/hasta-60000-euros/")
+    m = [("Inicio", "/"), ("Dónde invertir", "/franquicias/"), (c["titulo"], c["ruta"])]
+    datos = "".join(f"<div><dt>Hasta {euros(x)}</dt><dd>{sum(1 for f in lista if f['inversion'] <= x)} marcas</dd></div>"
+                    for x in (10000, 20000, 30000, 60000))
+    por_sector: dict = {}
+    for f in lista:
+        por_sector.setdefault(f["sector"], []).append(f)
+    grupos = sorted(por_sector.items(), key=lambda x: (-len(x[1]), S.sector[x[0]]["nombre"]))
+    grandes, resto = [g for g in grupos if len(g[1]) >= 4], [f for _, fs in grupos if len(fs) < 4 for f in fs]
+
+    def filas(marcas, con_sector=False) -> str:
+        return "".join(
+            f'<li><span class="precio-marca"><a href="{S.url(f["_url"])}">{esc(f["nombre"])}</a>'
+            f'<span>{esc(f["_sector"]["corto"] if con_sector else f["subsector"])}</span></span><strong>{euros(f["inversion"])}</strong></li>'
+            for f in marcas)
+
+    tarjetas = []
+    for sid, marcas in grandes:
+        s = S.sector[sid]
+        ver = (f'<a class="enlace-flecha" href="{S.url(s["url"])}?inversion=0-60000">Ver las {len(marcas)} {icono("flecha")}</a>'
+               if len(marcas) > 6 else "")
+        tarjetas.append(f'<section class="precios" id="{sid}"><h3>{pictos.mini(s)}<a href="{S.url(s["url"])}">{esc(s["nombre"])}</a>'
+                        f'<span>{len(marcas)}</span></h3><ol>{filas(marcas[:6])}</ol>{ver}</section>')
+    if resto:
+        tarjetas.append(f'<section class="precios precios--resto" id="otros-sectores"><h3>Otros sectores<span>{len(resto)}</span></h3>'
+                        f'<ol>{filas(sorted(resto, key=lambda f: f["inversion"]), True)}</ol></section>')
+    sin_local, sin_canon = [f for f in lista if f["_sin_local"]], [f for f in lista if f["canon_entrada"] == 0]
+    sin_royalty = [f for f in lista if f["_sin_royalty"]]
+    mirar = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in (
+        ("La cifra casi nunca lo incluye todo", "La inversión inicial suele contar la obra, el equipamiento y el canon. Suelen quedar fuera el IVA, el alquiler y la fianza, "
+         "las licencias, la cuota de autónomos y el dinero para vivir hasta que el negocio se sostenga. Pide una hoja con todo y súmalo tú."),
+        ("Lo más barato suele hacerse sin local", f'{len(sin_local)} de estas {n} marcas permiten <a href="{S.url("/franquicias-sin-local/")}">empezar sin local</a>. '
+         "Te ahorras la obra y el alquiler, pero a los clientes tienes que ir a buscarlos: reserva dinero para darte a conocer."),
+        ("Pagar poco al entrar no es pagar poco", f'{len(sin_canon)} no cobran <a href="{S.url("/franquicias-sin-canon/")}">canon de entrada</a> y {len(sin_royalty)} no cobran royalty. '
+         "La marca gana entonces con el producto que te vende o con cuotas fijas: compara lo que pagarías en un año entero."),
+        ("Tu tiempo también cuenta", "En un negocio pequeño, quien abre, atiende y hace las cuentas sueles ser tú. Calcula cuántas horas pide a la semana, "
+         "quién te sustituye si enfermas y cuánto debería quedarte a final de mes para que te compense.")))
+    a, b, d = lista[:3]
+    faqs = [
+        {"p": "¿Cuál es la franquicia más barata?",
+         "r": f"De las marcas cuya inversión conocemos, las que menos piden son {_con_cifra(a)}, {_con_cifra(b)} y {_con_cifra(d)}. "
+              "Son negocios que se hacen sin local o dentro de otro que ya funciona. Mira en su ficha qué incluye cada cifra."},
+        {"p": "¿Se puede abrir una franquicia sin dinero?",
+         "r": "No. Aunque una marca no cobre canon, necesitas algo de material, darte de alta y dinero para los primeros meses. Si te ofrecen un negocio "
+              "sin inversión y con ingresos asegurados, desconfía y pide los datos de otros franquiciados antes de dar un paso."},
+        {"p": "¿Qué franquicias baratas no necesitan local?",
+         "r": f"Con {_nombres(sin_local, 5)} puedes empezar sin alquilar un local. Algunas lo piden más adelante o tienen también un formato con tienda."},
+        {"p": "¿Financian los bancos una franquicia de menos de 60.000 €?",
+         "r": "Pueden hacerlo, pero casi siempre piden que pongas una parte de tu dinero y una garantía. Para importes pequeños, pregunta también por los "
+              "microcréditos, las líneas ICO, el pago único del paro y las ayudas de tu comunidad autónoma. No firmes el contrato hasta tener la financiación aprobada."},
+        {"p": "¿Es mejor una franquicia barata o abrir por mi cuenta?",
+         "r": "Con poca inversión, lo que compras es sobre todo un método, una marca y proveedores. Pregúntate qué parte de eso podrías conseguir solo y habla con dos o tres "
+              "franquiciados: si te dicen que la marca les ahorra errores y les trae clientes, el canon tiene sentido."},
+    ]
+    faqs_html = "".join(f'<details class="faq"><summary>{esc(x["p"])}</summary><p>{esc(x["r"])}</p></details>' for x in faqs)
+    saltos = "".join(f'<li><a class="chip" href="#{sid}">{esc(S.sector[sid]["corto"])} <span>{len(marcas)}</span></a></li>' for sid, marcas in grandes[:10])
+    otras = "".join(f'<li><a class="chip" href="{S.url(x["ruta"])}">{x["titulo"]}</a></li>' for x in COLECCIONES if x["id"] != c["id"])
+    cuerpo = (ui.cabecera_pagina(
+        S, titulo=c["h1"], eyebrow="Dónde invertir", ruta_migas=m,
+        intro=f"Conocemos la inversión de {sum(1 for f in S.franquicias if f['inversion'] is not None)} marcas y {n} piden 60.000 € o menos. "
+              "Aquí tienes las más económicas de cada sector, para que compares negocios parecidos y no solo precios.",
+        extra=f'<dl class="pcab-datos pcab-datos--solo">{datos}</dl><ul class="chips chips--enlaces chips--claro" aria-label="Sectores con más marcas baratas">{saltos}</ul>')
+        + f'''<section class="seccion" id="por-sector"><div class="contenedor">
+  {ui.seccion_cab("Las más baratas de cada sector", "Inversión inicial desde, de menor a mayor.", (f"Ver las {n} en una lista con filtros", lista_url))}
+  <div class="precios-rejilla">{"".join(tarjetas)}</div>
+  <p class="nota mt">Cifras orientativas, revisadas {_consulta(S)}. Confírmalas con cada marca antes de decidir.</p>
+</div></section>
+<section class="seccion seccion--alt" id="que-mirar"><div class="contenedor">
+  {ui.seccion_cab("Qué hay detrás de un precio bajo", "Cuatro cosas que conviene mirar antes de elegir por la cifra.")}
+  <ul class="mirar">{mirar}</ul>
+</div></section>
+<section class="seccion" id="preguntas"><div class="contenedor faq-in">
+  <div>{ui.seccion_cab("Preguntas frecuentes", "Dudas habituales al buscar una franquicia de poca inversión.")}</div>
+  <div class="faqs">{faqs_html}</div>
+</div></section>
+<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Otras listas")}<ul class="chips chips--enlaces">{otras}</ul></div></section>''')
+    primeras = [f for _, marcas in grandes for f in marcas[:6]]
+    html = _doc(S, ruta=c["ruta"], titulo=c["h1"], titulo_seo=f"Franquicias baratas: {n} marcas hasta 60.000 €, por sector",
+                descripcion=f"Franquicias baratas en España: {n} marcas desde {euros(lista[0]['inversion'])} hasta 60.000 €, ordenadas por sector, y qué no incluye una inversión tan baja.",
+                cuerpo=cuerpo, datos_pagina={"tipo": "listado"},
+                jsonld=[seo.migas(S, m), seo.lista(S, c["h1"], lista, primeras), seo.faq(S, faqs)])
+    return _pg(S, c["ruta"], html)
+
+
 def coleccion_pagina(S, c):
+    if c["id"] == "baratas":
+        return baratas_pagina(S, c)
     lista = S.coleccion(c["id"])
     m = [("Inicio", "/"), ("Dónde invertir", "/franquicias/"), (c["titulo"], c["ruta"])]
-    extra = f'<details class="criterio"><summary>Cómo hacemos esta lista</summary><p>{esc(c["criterio"])}</p></details>'
+    extra = (_actividades(S, lista)
+             + f'<details class="criterio"><summary>Cómo hacemos esta lista</summary><p>{esc(c["criterio"])}</p></details>')
     otras = "".join(f'<li><a class="chip" href="{S.url(x["ruta"])}">{x["titulo"]}</a></li>' for x in COLECCIONES if x["id"] != c["id"])
     cuerpo = (ui.cabecera_pagina(S, titulo=c["h1"], eyebrow="Dónde invertir", intro=esc(c["intro"]), ruta_migas=m, extra=extra)
               + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="col", indice="Todas las marcas de esta lista, por orden alfabético")}</div></section>'
               + f'<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Otras listas")}<ul class="chips chips--enlaces">{otras}</ul></div></section>')
-    html = _doc(S, ruta=c["ruta"], titulo=c["h1"],
+    html = _doc(S, ruta=c["ruta"], titulo=c["h1"], titulo_seo=c["titulo_seo"].format(n=miles(len(lista))) if c.get("titulo_seo") else None,
                 descripcion=f"{c['intro']} {miles(len(lista))} marcas en el directorio.",
                 cuerpo=cuerpo, datos_pagina={"tipo": "listado"}, jsonld=[seo.migas(S, m), seo.lista(S, c["h1"], lista, en_pagina(lista))])
     return _pg(S, c["ruta"], html)
@@ -568,14 +880,52 @@ def inversion_pagina(S, r):
     titulo = f"Franquicias con inversión {r['nombre'][0].lower() + r['nombre'][1:]}"
     m = [("Inicio", "/"), ("Franquicias", "/franquicias/"), (r["nombre"], ruta)]
     otras = "".join(f'<li><a class="chip" href="{S.url("/franquicias-por-inversion/" + x["id"] + "/")}">{x["nombre"]}</a></li>' for x in RANGOS if x["id"] != r["id"])
-    intro = (f"{miles(len(lista))} franquicias cuya inversión inicial está en este rango, ordenadas de menor a mayor. "
-             "Las marcas sin datos de inversión no aparecen. Recuerda sumar el alquiler, las fianzas y un colchón de tesorería para los primeros meses.")
-    cuerpo = (ui.cabecera_pagina(S, titulo=titulo, eyebrow="Por inversión", intro=intro, ruta_migas=m)
+    sin_canon = sum(1 for f in lista if f["canon_entrada"] == 0)
+    intro = (f"{miles(len(lista))} franquicias cuya inversión inicial está en este rango, ordenadas de menor a mayor. La mitad pide "
+             f"{euros(mediana([f['inversion'] for f in lista]))} o menos" + (f" y {sin_canon} no cobran canon de entrada" if sin_canon > 1 else "")
+             + ". Las marcas sin datos de inversión no aparecen. Recuerda sumar el alquiler, las fianzas y un colchón de tesorería para los primeros meses.")
+    cuerpo = (ui.cabecera_pagina(S, titulo=titulo, eyebrow="Por inversión", intro=intro, ruta_migas=m, extra=_actividades(S, lista))
               + f'<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="inv", indice="Todas las marcas de este rango, por orden alfabético")}</div></section>'
               + f'<section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Otros rangos de inversión")}<ul class="chips chips--enlaces">{otras}</ul></div></section>')
     html = _doc(S, ruta=ruta, titulo=titulo, descripcion=f"{titulo}: {miles(len(lista))} marcas, con el canon y el royalty cuando los conocemos.",
                 cuerpo=cuerpo, datos_pagina={"tipo": "listado"}, jsonld=[seo.migas(S, m), seo.lista(S, titulo, lista, en_pagina(lista))])
     return _pg(S, ruta, html)
+
+
+def _zona(p) -> str:
+    """Cómo se nombra el territorio en una frase: «la provincia», «la ciudad» o «las islas»."""
+    return {"ceuta": "la ciudad", "melilla": "la ciudad", "illes-balears": "las islas"}.get(p["id"], "la provincia")
+
+
+def _habitantes(n: int) -> str:
+    """Población redondeada: 702.000, 19.700."""
+    return miles(round(n, -3) if n >= 20000 else round(n, -2))
+
+
+def _con_enlaces(S, texto: str) -> str:
+    """Texto propio de una provincia, con sus enlaces [así](tipo:peluquerias) o [así](sector:hosteleria)."""
+    destino = {"tipo": {t["id"]: t["url"] for t in S.tipos}, "sector": {s["id"]: s["url"] for s in S.sectores}}
+    return re.sub(r"\[([^\]]+)\]\((tipo|sector):([a-z0-9-]+)\)",
+                  lambda m: f'<a href="{S.url(destino[m[2]][m[3]])}">{m[1]}</a>', esc(texto))
+
+
+def marcas_mini(S, lista, *, tope: int = 12, donde: bool = False) -> str:
+    """Marcas en pequeño: logotipo, nombre y actividad. A partir de tope, van plegadas. donde añade su provincia."""
+    def una(f) -> str:
+        lineas = [esc(f["subsector"])]
+        if donde:
+            lineas.append(esc(S.provincia[f["sede"]]["nombre"]))
+        elif f["inversion"] is not None:
+            lineas.append(f"desde {euros(f['inversion'])}")
+        return (f'<li><a class="marca-mini" href="{S.url(f["_url"])}"><span class="marca-mini-logo">'
+                f'{pictos.logo(f, " marca-logo--mini") or pictos.emblema(f)}</span>'
+                f'<span class="marca-mini-t"><strong>{esc(f["nombre"])}</strong><span>{" · ".join(lineas)}</span></span></a></li>')
+    corte = tope if len(lista) > tope + 6 else len(lista)
+    html = f'<ul class="marcas-mini">{"".join(una(f) for f in lista[:corte])}</ul>'
+    if corte < len(lista):
+        html += (f'<details class="az marcas-mas"><summary>Ver las otras {len(lista) - corte}</summary>'
+                 f'<ul class="marcas-mini">{"".join(una(f) for f in lista[corte:])}</ul></details>')
+    return html
 
 
 def provincias_indice(S):
@@ -586,53 +936,142 @@ def provincias_indice(S):
         comunidades.setdefault(p["comunidad"], []).append(p)
     bloques = []
     for com in sorted(comunidades):
-        lis = "".join(f'<li><a href="{S.url("/franquicias-en/" + p["id"] + "/")}">{esc(p["nombre"])}</a><span>{miles(len(S.en_provincia(p["id"])))}</span></li>'
+        lis = "".join(f'<li><a href="{S.url("/franquicias-en/" + p["id"] + "/")}">{esc(p["nombre"])}</a><span>{sum(map(len, S.de_provincia(p["id"])))}</span></li>'
                       for p in comunidades[com])
         bloques.append(f'<div class="comunidad"><h2>{esc(com)}</h2><ul>{lis}</ul></div>')
     cuerpo = (ui.cabecera_pagina(S, titulo="Franquicias por provincias", eyebrow="Expansión", ruta_migas=m,
-                                 intro="Elige tu provincia para ver qué marcas del directorio no la excluyen. Solo conocemos las zonas de expansión de unas pocas marcas, así que confirma siempre con cada una si hay zona disponible.")
+                                 intro="Elige tu provincia para ver qué marcas nacieron allí, cuáles ya tienen locales y en qué municipios encajan por población. De la mayoría no conocemos las zonas que tienen libres, así que confirma siempre la tuya con cada una.")
               + f'''<section class="seccion"><div class="contenedor provincias-in">
-  <figure class="mapa-caja">{ui.mapa(S, modo="indice", enlaces=True, etiqueta="Mapa de provincias de España con franquicias en expansión")}<figcaption>Cada punto es una provincia. Las marcas cuyas zonas no conocemos aparecen en todas.</figcaption></figure>
+  <figure class="mapa-caja">{ui.mapa(S, modo="indice", enlaces=True, etiqueta="Mapa de provincias de España con franquicias en expansión")}<figcaption>Cada punto es una provincia. El número de la lista indica cuántas marcas del directorio nacieron en ella, tienen allí su sede o cuentan ya con algún local.</figcaption></figure>
   <div class="comunidades">{"".join(bloques)}</div>
 </div></section>''')
     html = _doc(S, ruta=ruta, titulo="Franquicias por provincias",
-                descripcion="Franquicias por provincia en España: elige la tuya y compara las marcas que no la excluyen.",
+                descripcion="Franquicias por provincia en España: marcas nacidas en la tuya, marcas que ya tienen locales y municipios en los que encajan por población.",
                 cuerpo=cuerpo, jsonld=[seo.migas(S, m)])
     return _pg(S, ruta, html)
 
 
+def _municipios(S, p, lista) -> str:
+    """Los principales municipios y cuántas marcas caben en cada uno por la población que piden."""
+    con_min = [f for f in lista if f["_pob_min"] is not None]
+    total, usadas, filas = len(con_min), set(), []
+    for nombre, hab in p["municipios"]:
+        caben = [f for f in con_min if f["_pob_min"] <= hab]
+        # De ejemplo, marcas con el mínimo más cercano a su tamaño y que no hayan salido ya en otra fila
+        cerca = sorted((f for f in caben if f["slug"] not in usadas), key=lambda f: -f["_pob_min"])[:9]
+        if len(cerca) < 2:
+            cerca = caben
+        ejemplos = sorted(cerca, key=lambda f: hashlib.sha1(f"{nombre}-{f['slug']}".encode("utf-8")).hexdigest())[:3]
+        usadas |= {f["slug"] for f in ejemplos}
+        filas.append((nombre, hab, len(caben), ejemplos))
+    _, hab, caben, ejemplos = filas[0]
+    intro = f"Conocemos la población mínima que piden {total} marcas. "
+    if len(filas) == 1:
+        return (f"<p>{intro}En una ciudad de unos {_habitantes(hab)} habitantes caben {caben}; las demás buscan ciudades más grandes. "
+                f"Entre las que caben están {_enlaces_marcas(S, ejemplos)}.</p>")
+    # Los municipios donde caben todas (o el mayor), uno intermedio y el más pequeño
+    grandes = [f for f in filas if f[2] == total] or filas[:1]
+    resto = [f for f in filas if f not in grandes]
+    otros = [resto[(len(resto) - 1) // 2], resto[-1]] if len(resto) > 2 else resto
+    intro += (f"En {esc(_lista_humana([f[0] for f in grandes[:3]]))} caben {'todas' if grandes[0][2] == total else caben}"
+              + "".join(f"{';' if i == 0 else ', y'} en {esc(f[0])}, {f[2]}" for i, f in enumerate(otros))
+              + ". Algunas cuentan también a los vecinos de los pueblos cercanos: si tu municipio se queda corto, pregunta.")
+    cuerpo = "".join(
+        f'<tr><th scope="row">{esc(n)}</th><td class="num">{_habitantes(h)}</td>'
+        f'<td class="num"><span class="celda-barra"><span class="barra" style="--v:{c / total:.3f}"></span><span>{c}</span></span></td>'
+        f"<td>{_enlaces_marcas(S, e)}</td></tr>" for n, h, c, e in filas)
+    return (f'<p>{intro}</p><figure class="figura-ranking"><div class="tabla-scroll"><table class="ranking ranking--municipios"><thead><tr>'
+            '<th scope="col">Municipio</th><th scope="col" class="num">Habitantes</th><th scope="col" class="num">Marcas que caben</th>'
+            f'<th scope="col">Por ejemplo</th></tr></thead><tbody>{cuerpo}</tbody></table></div>'
+            f"<figcaption>Algunos municipios {'de las islas' if _zona(p) == 'las islas' else 'de la provincia'}, con la población redondeada. "
+            f"Solo cuentan las {total} marcas de las que conocemos el mínimo.</figcaption></figure>")
+
+
+def _enlaces_marcas(S, marcas) -> str:
+    return _lista_humana([f'<a href="{S.url(f["_url"])}">{esc(f["nombre"])}</a>' for f in marcas])
+
+
+def _marcas_de_aqui(S, p, nacidas, con_locales) -> str:
+    """Sección con las marcas de la provincia, las que ya tienen locales y, si son pocas, las de provincias cercanas."""
+    nombre, zona = esc(p["nombre"]), _zona(p)
+    grupos = []
+    if nacidas:
+        grupos.append((f"Nacidas en {zona} o con sede en {'ellas' if zona == 'las islas' else 'ella'}", "", marcas_mini(S, nacidas)))
+    if con_locales:
+        grupos.append((f"Ya tienen locales en {zona}", "Son marcas de fuera de las que conocemos al menos un local. Pueden ser más: pregunta a cada una qué zonas le quedan libres.",
+                       marcas_mini(S, con_locales)))
+    propias = {f["slug"] for f in nacidas + con_locales}
+    if len(propias) < 12:
+        cerca = [f for f in S.con_sede_cerca(p["id"]) if f["slug"] not in propias][:12]
+        if len(cerca) >= 3:
+            grupos.append(("Con la central cerca", f"Marcas de provincias próximas a {nombre}. Tener la central a poca distancia ayuda con el reparto, la formación y las visitas.",
+                           marcas_mini(S, cerca, donde=True)))
+    if not grupos:
+        return ""
+    n = len(propias)
+    titulo = f"Franquicias de {nombre}" if n else f"Franquicias cerca de {nombre}"
+    bloques = "".join(f"<h3>{t}</h3>" + (f'<p class="nota">{x}</p>' if x else "") + lista for t, x, lista in grupos)
+    return f'<section class="seccion" id="marcas-de-aqui"><div class="contenedor marcas-de-aqui"><h2>{titulo}</h2>{bloques}</div></section>'
+
+
 def provincia_pagina(S, p):
     ruta = f"/franquicias-en/{p['id']}/"
-    lista = S.en_provincia(p["id"])
-    especificas = [f for f in lista if f["zonas"] is not None]
-    sectores = {}
-    for f in lista:
-        sectores[f["_sector"]["id"]] = sectores.get(f["_sector"]["id"], 0) + 1
-    top_sect = sorted(sectores.items(), key=lambda x: -x[1])[:6]
-    titulo = f"Franquicias en {p['nombre']}"
-    m = [("Inicio", "/"), ("Por provincias", "/franquicias-por-provincias/"), (p["nombre"], ruta)]
-    nombres_esp = _lista_humana([f["nombre"] for f in especificas[:4]])
-    intro = (f"{miles(len(lista))} marcas del directorio no excluyen {p['nombre']} ({p['comunidad']}). "
-             + (f"{nombres_esp} {'la incluye entre sus zonas de expansión' if len(especificas) == 1 else 'la incluyen entre sus zonas de expansión'}. " if especificas else "")
-             + "De la mayoría no conocemos sus zonas, así que pregunta a cada marca si tiene zona disponible.")
-    chips = "".join(f'<li><a class="chip" href="{S.url(S.sector[k]["url"])}">{esc(S.sector[k]["corto"])} <span>{v}</span></a></li>' for k, v in top_sect)
+    lista = S.para_provincia(p["id"], EN_PAGINA)
+    nacidas, con_locales = S.de_provincia(p["id"])
+    nombre, zona = p["nombre"], _zona(p)
+    titulo = f"Franquicias en {nombre}"
+    m = [("Inicio", "/"), ("Por provincias", "/franquicias-por-provincias/"), (nombre, ruta)]
+    a, b = len(nacidas), len(con_locales)
+    ella = "ellas" if zona == "las islas" else "ella"
+    partes = []
+    if a:
+        partes.append(f"{'una nació' if a == 1 else f'{a} nacieron'} en {zona} o {'tiene' if a == 1 else 'tienen'} su sede en {ella}")
+    if b:
+        partes.append(("otra ya tiene" if b == 1 else f"otras {b} ya tienen") + " algún local" if a else
+                      ("una ya tiene" if b == 1 else f"{b} ya tienen") + f" algún local en {zona}")
+    intro = (f"{miles(len(lista))} marcas del directorio no excluyen {nombre}" + (": " + " y ".join(partes) if partes else "")
+             + ". De la mayoría no conocemos qué zonas tienen libres, así que pregunta siempre por la tuya.")
+    mayor, hab = p["municipios"][0]
+    datos = ("".join(f"<div><dt>{t}</dt><dd>{v}</dd></div>" for t, v in (
+        (f"Nacidas en {zona}", a), ("Con locales", b), ("Municipio más poblado" if len(p["municipios"]) > 1 else "Habitantes",
+         f"{esc(mayor)}, {_habitantes(hab)} hab." if len(p["municipios"]) > 1 else _habitantes(hab))) if v))
+    aqui = _marcas_de_aqui(S, p, nacidas, con_locales)
+    saltos = "".join(f'<li><a class="chip" href="#{x}">{t}</a></li>' for x, t in (
+        ("marcas-de-aqui", f"Marcas de {esc(nombre)}" if a + b else "Marcas cercanas"), ("donde-abrir", "Dónde abrir"),
+        ("todas", "Todas las marcas")) if x != "marcas-de-aqui" or aqui)
+    extra = f'<dl class="pcab-datos pcab-datos--solo">{datos}</dl><ul class="chips chips--enlaces chips--claro" aria-label="En esta página">{saltos}</ul>'
     vecinas = [x for x in S.provincias if x["comunidad"] == p["comunidad"] and x["id"] != p["id"]]
     otras = vecinas or sorted(S.provincias, key=lambda x: abs(x["lat"] - p["lat"]) + abs(x["lon"] - p["lon"]))[1:7]
     otras_html = "".join(f'<li><a class="chip" href="{S.url("/franquicias-en/" + x["id"] + "/")}">{esc(x["nombre"])}</a></li>' for x in otras)
-    extra = f'<ul class="chips chips--enlaces chips--claro" aria-label="Sectores con más marcas">{chips}</ul>'
     asesoria = ui.bloque_asesoria(
         S, origen="provincia", provincia=p["id"], areas=False, como_funciona=True, clase="asesoria--compacta",
-        titulo=f"¿Buscas franquicia en {esc(p['nombre'])}?",
+        titulo=f"¿Buscas franquicia en {esc(nombre)}?",
         texto=f"{_consultora(S)} te ayuda a analizar las marcas que encajan con tu capital y a valorar tu zona antes de firmar.")
     cuerpo = f'''{ui.cabecera_pagina(S, titulo=titulo, eyebrow=esc(p["comunidad"]), intro=esc(intro), ruta_migas=m, extra=extra)}
-<section class="seccion seccion--listado"><div class="contenedor">{listado(S, lista, pref="prov", regla=f"provincia:{p['id']}")}<p class="nota mt">¿Buscas una marca concreta? Están todas en el <a href="{S.url("/franquicias/#de-la-a-a-la-z")}">índice de la A a la Z</a>.</p></div></section>
+{aqui}
+<section class="seccion{" seccion--alt" if aqui else ""}" id="donde-abrir"><div class="contenedor">
+  <h2>Abrir una franquicia en {esc(nombre)}</h2>
+  <div class="abrir-aqui"><p class="abrir-aqui-t">{_con_enlaces(S, p["texto"])}</p><div>{_municipios(S, p, lista)}</div></div>
+</div></section>
+<section class="seccion seccion--listado" id="todas"><div class="contenedor">{ui.seccion_cab(f"Franquicias para abrir en {esc(nombre)}", f"Todas las marcas del directorio que no excluyen {zona}. Filtra por sector, inversión o condiciones.")}
+{listado(S, lista, pref="prov", regla=f"provincia:{p['id']}")}<p class="nota mt">¿Buscas una marca concreta? Están todas en el <a href="{S.url("/franquicias/#de-la-a-a-la-z")}">índice de la A a la Z</a>.</p></div></section>
 <section class="seccion seccion--alt"><div class="contenedor dos-col dos-col--lead">
-  <div><figure class="mapa-caja mapa-caja--mini">{ui.mapa(S, modo="provincia", marcada=p["id"], etiqueta="Ubicación de " + p["nombre"])}</figure>
+  <div><figure class="mapa-caja mapa-caja--mini">{ui.mapa(S, modo="provincia", marcada=p["id"], etiqueta="Ubicación de " + nombre)}</figure>
   <h2>Otras provincias {"de " + esc(p["comunidad"]) if vecinas else "cercanas"}</h2><ul class="chips chips--enlaces">{otras_html}</ul></div>
   {asesoria}
 </div></section>'''
-    html = _doc(S, ruta=ruta, titulo=titulo,
-                descripcion=f"{titulo}: {miles(len(lista))} marcas que no excluyen la provincia. Compara la inversión, el canon y el royalty que conocemos.",
+    titulo_seo = f"{titulo}: " + (f"{a + b} marcas ya presentes y dónde abrir" if a + b >= 5 else "qué marcas encajan y dónde abrir")
+    if len(titulo_seo) > 65:
+        titulo_seo = f"{titulo}: marcas y dónde abrir"
+    marcas = lambda n: f"{n} {'marca' if n == 1 else 'marcas'}"  # noqa: E731
+    lugares = (f"en {_lista_humana([x for x, _ in p['municipios'][:2]])} según su población" if len(p["municipios"]) > 1
+               else f"en una ciudad de {_habitantes(hab)} habitantes")
+    desc = (f"{titulo}: " + (f"{marcas(a)} de {zona}" + (f" y {b} con locales" if b else "") if a else f"{marcas(b)} con locales")
+            + f". Cuáles encajan {lugares} y cuánto cuesta abrirlas." if a + b else
+            f"{titulo}: qué marcas encajan {lugares}, cuánto cuesta abrirlas y qué preguntar antes de firmar.")
+    if len(desc) > 155 and len(p["municipios"]) > 1:
+        desc = desc.replace(lugares, "en cada municipio según su población")
+    html = _doc(S, ruta=ruta, titulo=titulo, titulo_seo=titulo_seo, descripcion=desc,
                 cuerpo=cuerpo, datos_pagina={"tipo": "provincia", "provincia": p["id"]},
                 jsonld=[seo.migas(S, m), seo.lista(S, titulo, lista, en_pagina(lista))])
     return _pg(S, ruta, html)
@@ -644,7 +1083,10 @@ def _lista_humana(nombres) -> str:
     nombres = list(nombres)
     if len(nombres) <= 1:
         return "".join(nombres)
-    return ", ".join(nombres[:-1]) + " y " + nombres[-1]
+    # «Palma e Ibiza», pero «Pan y Hielo»: la «y» cambia delante del sonido i, no del diptongo ni del inglés «I Love»
+    ultimo = normalizar(re.sub(r"<[^>]+>", "", nombres[-1]))
+    y = "e" if re.match(r"h?i(?![aeou ])", ultimo) else "y"
+    return ", ".join(nombres[:-1]) + f" {y} " + nombres[-1]
 
 
 def _zonas_txt(S, f) -> str:
@@ -729,6 +1171,16 @@ def _comparativa_sector(S, f) -> str:
             f'<div class="comparar-sector">{"".join(filas)}</div></section>')
 
 
+def _presencia(S, f) -> str:
+    """Provincia de la marca y otras en las que sabemos que ya trabaja, con enlaces a sus páginas. Vacío si no lo sabemos."""
+    def enlace(pid) -> str:
+        return f'<a href="{S.url(f"/franquicias-en/{pid}/")}">{esc(S.provincia[pid]["nombre"])}</a>'
+    otras = ("ya trabaja en " if f["_sin_local"] else "tiene locales en ") + _lista_humana(enlace(p) for p in f["locales_en"])
+    if f["sede"]:
+        return f"Nació en {enlace(f['sede'])} o tiene allí su sede" + (f", y {otras}" if f["locales_en"] else "") + "."
+    return otras[0].upper() + otras[1:] + "." if f["locales_en"] else ""
+
+
 def _faqs_ficha(S, f) -> list:
     n = f["nombre"]
     inv = (f"Inversión: {minuscula(f['_inv_txt'])}." if f["_inv_txt"]
@@ -753,15 +1205,17 @@ def _faqs_ficha(S, f) -> list:
         local += f" Población mínima: {minuscula(f['poblacion'])}."
     faqs = [{"p": f"¿Cuánto cuesta abrir una franquicia {n}?", "r": f"{inv} {canon} {royalty}"},
             {"p": f"¿Qué local necesita una franquicia {n}?", "r": local},
-            {"p": f"¿Dónde busca franquiciados {n}?", "r": _zonas_txt(S, f)}]
+            {"p": f"¿Dónde busca franquiciados {n}?",
+             "r": " ".join(x for x in (_zonas_txt(S, f), re.sub(r"<[^>]+>", "", _presencia(S, f))) if x)}]
     if f["destaca"]:
         faqs.append({"p": f"¿Qué ofrece {n} a sus franquiciados?",
-                     "r": "La marca destaca: " + "; ".join(minuscula(x) for x in f["destaca"]) + "."})
+                     "r": "Lo más destacado: " + "; ".join(minuscula(x) for x in f["destaca"]) + "."})
     if f["perfil"]:
         faqs.append({"p": f"¿Qué perfil de franquiciado busca {n}?", "r": f["perfil"]})
     faqs.append({"p": f"¿Cuánto dura el contrato de franquicia de {n}?",
                  "r": f"El contrato dura {f['duracion']}." if f["duracion"]
                  else "No tenemos el dato de la duración del contrato."})
+    faqs += f.get("preguntas") or []  # las propias de la marca, en datos/franquicias.json
     revision = f"Los revisamos el {fecha_larga(f['_consultado'])}." if f["_consultado"] else "Los revisamos de forma periódica."
     faqs.append({"p": "¿Están actualizados los datos de esta ficha?",
                  "r": f"{revision} Son cifras orientativas y {n} "
@@ -773,6 +1227,25 @@ def _tabla_datos(filas) -> str:
     """Filas (etiqueta, valor, texto si falta). Con texto None, la fila solo aparece si tenemos el dato."""
     return "".join(f'<div><dt>{a}</dt><dd>{dato(b, vacio)}</dd></div>' for a, b, vacio in filas
                    if b not in (None, "") or vacio)
+
+
+def _formatos(f) -> str:
+    """Tipos de franquicia o formatos de tienda, con los datos de cada uno. Vacío si la marca solo tiene uno."""
+    if not f.get("formatos"):
+        return ""
+    items = "".join(f'<li><h3>{esc(x["nombre"])}</h3><p>{esc(x["texto"])}</p><dl>'
+                    + "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in x["datos"]) + "</dl></li>"
+                    for x in f["formatos"])
+    return f'<section class="bloque" id="tipos"><h2>Tipos de franquicia {esc(f["nombre"])}</h2><ul class="formatos">{items}</ul></section>'
+
+
+def _pasos_abrir(f) -> str:
+    """Pasos desde el primer contacto hasta la apertura. Vacío si no los conocemos."""
+    if not f.get("pasos"):
+        return ""
+    items = "".join(f'<li><p class="paso-t">{esc(t)}</p><p>{esc(d)}</p></li>' for t, d in f["pasos"])
+    plazo = f'<p class="bloque-lead">{esc(f["plazo"])}</p>' if f.get("plazo") else ""
+    return f'<section class="bloque" id="pasos"><h2>Cómo abrir una franquicia {esc(f["nombre"])}, paso a paso</h2>{plazo}<ol class="pasos">{items}</ol></section>'
 
 
 def ficha_pagina(S, f):
@@ -788,6 +1261,10 @@ def ficha_pagina(S, f):
     consulta = fecha_larga(f["_consultado"]) if f["_consultado"] else ""
     revision_corta = fecha_corta(f["_consultado"]) if f["_consultado"] else None
     calc = S.url("/calculadora-de-rentabilidad/?franquicia=" + f["slug"])
+    tipo = f["_tipo"]
+    actividad = f'<a href="{S.url(tipo["url"])}">{esc(f["subsector"])}</a>' if tipo else esc(f["subsector"])
+    ver_todas = ((f"Ver las {len(tipo['marcas'])} franquicias de {tipo['nombre']}", S.url(tipo["url"])) if tipo
+                 else ("Ver todas las de " + s["corto"].lower(), S.url(s["url"])))
 
     # Resumen: modelo de negocio, lo que destaca la marca y el perfil que busca
     opcionales = "".join(f'<h3>{t}</h3><p>{esc(f[k])}</p>' for k, t in (("historia", "Historia"), ("modelo", "Cómo funciona el negocio"),
@@ -808,6 +1285,7 @@ def ficha_pagina(S, f):
     economicos = [("Inversión", f["_inv_txt"], "Sin datos"), ("Canon de entrada", f["_canon_txt"], "Sin datos"),
                   ("Royalty", f["royalty"], "Sin datos"), ("Canon de publicidad", f["publicidad"], "Sin datos"),
                   ("Capital propio", f.get("capital_propio"), None), ("Financiación", f.get("financiacion"), None),
+                  ("Garantías", f.get("garantias"), None),
                   ("Otros costes", f.get("otros_costes"), None)]
     nota_inv = esc(f["inversion_nota"]) + " " if f["inversion_nota"] else ""
     revisadas = f", revisadas el {consulta}" if consulta else ""
@@ -847,6 +1325,8 @@ def ficha_pagina(S, f):
         activas = {p["id"] for p in S.provincias} if f["_zonas_todas"] else set(f["zonas"])
         mapa = ui.mapa(S, modo="zonas", activas=activas, etiqueta="Provincias donde " + f["nombre"] + " busca franquiciados")
         zonas_html = f'<div class="zonas"><figure class="mapa-caja mapa-caja--mini">{mapa}</figure><p>{esc(zonas_txt)}</p></div>'
+    if _presencia(S, f):
+        zonas_html += f'<p class="ficha-presencia">{_presencia(S, f)}</p>'
 
     noticias = posts_relacionados(S, f["sector"], n=2)
     noticias_html = "".join(ui.tarjeta_post(S, p) for p in noticias)
@@ -917,7 +1397,11 @@ def ficha_pagina(S, f):
         movil_dato = '<span>Inversión</span><strong>Sin datos</strong>'
 
     frente = _comparativa_sector(S, f)
-    secciones = [("resumen", "Resumen"), ("datos-economicos", "Datos económicos"), ("negocio", "Negocio"), ("contrato", "Contrato")]
+    sec_formatos, sec_pasos = _formatos(f), _pasos_abrir(f)
+    secciones = [("resumen", "Resumen")] + ([("tipos", "Tipos")] if sec_formatos else [])
+    secciones += [("datos-economicos", "Datos económicos"), ("negocio", "Negocio"), ("contrato", "Contrato")]
+    if sec_pasos:
+        secciones.append(("pasos", "Pasos"))
     if frente:
         secciones.append(("frente-al-sector", "Frente al sector"))
     secciones += [("revisar", "Antes de decidir"), ("zonas", "Zonas")]
@@ -935,7 +1419,7 @@ def ficha_pagina(S, f):
       <div class="ficha-cab-in">
         {pictos.marca(f, "xl", " ficha-logo", diferida=False)}
         <div class="ficha-titulos">
-          <p class="eyebrow"><a href="{S.url(s['url'])}">{esc(s['nombre'])}</a> · {esc(f['subsector'])}</p>
+          <p class="eyebrow"><a href="{S.url(s['url'])}">{esc(s['nombre'])}</a> · {actividad}</p>
           <h1><span class="ficha-h1-pre">Franquicia </span>{nombre}</h1>
           <p class="ficha-lema">{esc(f['lema'])}</p>
           {insig_html}
@@ -963,9 +1447,11 @@ def ficha_pagina(S, f):
 <div class="contenedor ficha-cuerpo">
   <div class="ficha-main">
     {sec_resumen}
+    {sec_formatos}
     {sec_eco}
     {sec_negocio}
     {sec_contrato}
+    {sec_pasos}
     {frente}
     <section class="bloque" id="revisar"><h2>Antes de decidir: qué revisar</h2><ul class="razones">{revisar}</ul></section>
     <section class="bloque" id="zonas"><h2>Zonas de expansión</h2>{zonas_html}</section>
@@ -992,7 +1478,7 @@ def ficha_pagina(S, f):
   </aside>
 </div>
 <section class="seccion seccion--alt"><div class="contenedor">
-  {ui.seccion_cab("Franquicias relacionadas", "", ("Ver todas las de " + s["corto"].lower(), S.url(s["url"])))}
+  {ui.seccion_cab("Franquicias relacionadas", "", ver_todas)}
   {ui.rejilla(S, f["_relacionadas"])}
 </div></section>
 <div class="barra-movil" data-barra-movil><div class="barra-movil-dato">{movil_dato}</div>{movil_btn}<a class="btn btn-senal" href="#informacion">Más información</a></div>'''
@@ -1012,7 +1498,10 @@ def ficha_pagina(S, f):
         detalles.append(f"royalty {minuscula(f['_royalty_corto'])}")
     sub = minuscula(f["subsector"])
     if detalles:
-        desc = f"Franquicia {f['nombre']} ({sub}): {', '.join(detalles)}. Requisitos, local, contrato y zonas de expansión."
+        desc = f"Franquicia {f['nombre']} ({sub}): {', '.join(detalles)}."
+        # El cierre más largo que quepa sin cortar la descripción en los resultados de búsqueda
+        cierres = ("Requisitos, local, contrato y zonas de expansión.", "Requisitos, local y contrato.", "Requisitos y contrato.")
+        desc += next((f" {c}" for c in cierres if len(desc) + len(c) < 158), "")
     else:
         desc = f"Franquicia {f['nombre']} ({sub}): requisitos, local, contrato, zonas de expansión y preguntas frecuentes."
     if not f["_inv_txt"]:
@@ -1030,13 +1519,16 @@ def ficha_pagina(S, f):
             for corto in (breve, breve.split(", ")[0]):
                 if len(titulo_seo) > 70:
                     titulo_seo = f"Franquicia {f['nombre']}: {frase_inversion(corto)}"
+    titulo_seo = f.get("titulo_seo") or titulo_seo
     # El nombre del portal solo se añade si el título sigue cabiendo en los resultados de búsqueda
     if len(titulo_seo) + len(S.nombre) + 3 <= 65:
         titulo_seo += f" | {S.nombre}"
     html = _doc(S, ruta=ruta, titulo=f"Franquicia {f['nombre']}", titulo_seo=titulo_seo, descripcion=desc,
                 cuerpo=cuerpo, clase="pagina-ficha", datos_pagina={"tipo": "ficha", "franquicia": f["slug"], "sector": f["sector"]},
                 jsonld=[seo.migas(S, m), seo.ficha(S, f), seo.faq(S, faqs)])
-    return _pg(S, ruta, html, lastmod=f["_consultado"] or S.hoy)
+    # «actualizado» es para textos nuevos con cifras ya revisadas antes: cambia la fecha del mapa del sitio, no la de revisión
+    cambio = dt.date.fromisoformat(f["actualizado"]) if f.get("actualizado") else None
+    return _pg(S, ruta, html, lastmod=cambio or f["_consultado"] or S.hoy)
 
 
 # ── Asesoramiento ────────────────────────────────────────────────────────
@@ -1685,6 +2177,10 @@ def json_buscador(S) -> str:
                       "d": f"{len(s['marcas'])} marcas" if s["marcas"] else "Sin marcas todavía",
                       "k": " ".join(s["subsectores"]) + " " + SINONIMOS.get(s["id"], "") + " "
                            + " ".join(sinonimos_sub(x) for x in s["subsectores"])})
+    for t in S.tipos_por_marcas:
+        desde = f" · desde {euros(t['inv_min'])}" if t["inv_min"] is not None else ""
+        items.append({"t": "Tipo de negocio", "n": t["titulo"], "u": S.url(t["url"]), "d": f"{len(t['marcas'])} marcas{desde}",
+                      "k": f"{t['corto']} {t['nombre']} " + " ".join(f"{sub} {sinonimos_sub(sub)}" for _, sub in t["incluye"])})
     for p in S.provincias:
         items.append({"t": "Provincia", "n": f"Franquicias en {p['nombre']}", "u": S.url(f"/franquicias-en/{p['id']}/"),
                       "d": p["comunidad"], "k": p["comunidad"]})
@@ -1708,6 +2204,7 @@ def todas(S) -> list:
     S.contenidos = {}
     paginas = [inicio(S), directorio(S), sectores_pagina(S)]
     paginas += [sector_pagina(S, s) for s in S.sectores]
+    paginas += [tipo_pagina(S, t) for t in S.tipos]
     paginas += [ficha_pagina(S, f) for f in S.franquicias]
     paginas += [coleccion_pagina(S, c) for c in COLECCIONES]
     paginas += [inversion_pagina(S, r) for r in RANGOS]

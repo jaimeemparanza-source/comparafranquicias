@@ -1,0 +1,637 @@
+[
+  {"id": "cafeterias", "sector": "hosteleria", "incluye": [["hosteleria", "Cafeterías"]],
+   "titulo": "Franquicias de cafeterías", "corto": "Cafeterías", "nombre": "cafeterías", "singular": "una cafetería",
+   "intro": "Una cafetería vive de la repetición: el mismo cliente vuelve varias veces por semana y gasta poco cada vez. Por eso importa tanto la calle como la carta, y por eso hay modelos muy distintos, desde el café para llevar en un local mínimo hasta el salón con pastelería y terraza.",
+   "mirar": [
+     ["Las horas que vas a abrir", "El desayuno y la media mañana suelen concentrar las ventas. Pregunta qué parte del día aguanta el modelo y cuántas personas hacen falta a cada hora: la plantilla es el gasto que más se nota."],
+     ["La salida de humos", "Si solo se calienta producto ya hecho, muchos modelos no la piden y puedes buscar locales más baratos. En cuanto hay plancha o freidora, el ayuntamiento suele exigirla."],
+     ["La terraza", "Puede cambiar las cuentas del local, pero depende de un permiso municipal que se renueva y que no siempre se concede. No firmes el alquiler dándola por hecha."],
+     ["Lo que compras a la central", "Café, bollería y envases suelen venir de proveedores obligatorios. Pide la tarifa completa, no solo el royalty, y compárala con la de un mayorista."]],
+   "preguntas": [
+     {"p": "¿Hace falta experiencia en hostelería para abrir una cafetería en franquicia?", "r": "La franquicia incluye formación, pero no sustituye a saber llevar turnos, pedidos y caja. Si nunca has trabajado en hostelería, pide pasar unos días en un local abierto antes de firmar."},
+     {"p": "¿Qué conviene más, un quiosco o un local a pie de calle?", "r": "El quiosco o el local pequeño para llevar cuesta menos y necesita menos personal, pero depende por completo del paso de gente. El local con mesas vende más por cliente y aguanta mejor el mal tiempo, a cambio de más alquiler y más plantilla."}]},
+
+  {"id": "heladerias", "sector": "hosteleria", "incluye": [["hosteleria", "Heladerías"]],
+   "titulo": "Franquicias de heladerías", "corto": "Heladerías", "nombre": "heladerías", "singular": "una heladería",
+   "intro": "Una heladería hace casi todo el año en unos meses, así que la pregunta no es solo cuánto cuesta abrirla, sino cómo se pagan el alquiler y la plantilla en invierno. Cada marca lo resuelve a su manera: gofres, café, chocolate caliente o quioscos que solo abren en temporada.",
+   "mirar": [
+     ["Qué se vende de octubre a marzo", "Pide las ventas mes a mes de un local de una ciudad parecida a la tuya. En la costa y en el interior el invierno no se parece en nada."],
+     ["Obrador propio o helado servido", "Fabricar en el local da más control y pide más metros, maquinaria y oficio. Si el helado llega hecho, el día a día es más sencillo, pero dependes del precio y del reparto de la marca."],
+     ["Los plazos del alquiler", "En zonas de playa hay locales que se alquilan por temporada. Comprueba que el alquiler y el contrato de franquicia duran lo mismo antes de firmar los dos."],
+     ["El consumo eléctrico", "Vitrinas, congeladores y mantecadoras trabajan todo el día. Pide el recibo de luz de un local abierto y súmalo a los gastos fijos."]],
+   "preguntas": [
+     {"p": "¿Se puede abrir una heladería solo en temporada?", "r": "Algunas marcas aceptan quioscos o locales de temporada, sobre todo en la costa; otras exigen abrir todo el año. Pregúntalo al principio, porque cambian la plantilla, el alquiler y el plazo para recuperar la inversión."},
+     {"p": "¿Una heladería necesita salida de humos?", "r": "En general no, porque no se cocina. Si el local también prepara gofres, crepes o bollería, el ayuntamiento puede pedir extracción: consúltalo con el técnico municipal antes de alquilar."}]},
+
+  {"id": "restaurantes", "sector": "hosteleria", "incluye": [["hosteleria", "Restaurantes"]],
+   "titulo": "Franquicias de restaurantes", "corto": "Restaurantes", "nombre": "restaurantes", "singular": "un restaurante",
+   "intro": "Aquí están los restaurantes que no encajan en una sola cocina: arroces, marisco, milanesas, carta americana o cocina española de diario. Son proyectos completos, con local grande, cocina equipada y un equipo que tiene que funcionar también cuando tú no estás.",
+   "mirar": [
+     ["Los días de diario", "Un comedor grande cuesta lo mismo lleno que vacío. Pregunta cuántas mesas se sirven de lunes a jueves, no solo el sábado."],
+     ["Cocina central o cocina propia", "Si el producto llega preparado, necesitas menos cocineros y menos metros. Si se cocina todo en el local, la calidad depende de tu equipo y de que consigas retenerlo."],
+     ["La obra", "Suele ser la partida más grande: salida de humos, insonorización, climatización y accesibilidad. Pide un presupuesto para tu local, no la media de la cadena."],
+     ["El reparto a domicilio", "Suma pedidos, pero la plataforma cobra comisión. Pregunta si la marca tiene condiciones negociadas y si el royalty se calcula antes o después de esa comisión."]],
+   "preguntas": [
+     {"p": "¿Qué permisos necesita un restaurante?", "r": "Licencia o declaración responsable de actividad en el ayuntamiento, registro sanitario en la comunidad autónoma y, si hay terraza o música, permisos aparte. Comprueba que el local admite hostelería antes de dejar ninguna señal: en algunas zonas ya no se conceden licencias nuevas."},
+     {"p": "¿Cuánto personal hace falta?", "r": "Depende de las mesas y del horario, pero abrir comidas y cenas todos los días obliga a tener dos turnos de cocina y de sala. Pide a la marca el cuadrante real de un local parecido al que quieres abrir."}]},
+
+  {"id": "hamburgueserias", "sector": "hosteleria", "incluye": [["hosteleria", "Hamburgueserías"]],
+   "titulo": "Franquicias de hamburgueserías", "corto": "Hamburgueserías", "nombre": "hamburgueserías", "singular": "una hamburguesería",
+   "intro": "Hay dos formas de entrar en la hamburguesa: con una gran cadena, que pide mucho capital y un local con mucho paso, o con una marca joven de carne a la plancha, con menos inversión y también menos historia que enseñar.",
+   "mirar": [
+     ["Moda o costumbre", "En pocos años han abierto muchas hamburgueserías de carne aplastada. Mira cuántos locales de la marca llevan más de tres años abiertos, no cuántos ha inaugurado este año."],
+     ["Humos y grasa", "Planchas y freidoras necesitan una salida de humos hasta la cubierta. Es lo primero que hay que comprobar en el local, porque en la mayoría de los municipios sin ella no hay licencia."],
+     ["La carne y el pan", "El proveedor lo suele elegir la central. Pregunta qué pasa cuando sube el precio de la carne: si cambia la carta, si la marca absorbe una parte o si lo asumes tú."],
+     ["Los pedidos por aplicación", "Haz las cuentas con la comisión incluida y mira si el local tiene sitio para que esperen los repartidores sin estorbar a la sala."]],
+   "preguntas": [
+     {"p": "¿Es mejor una marca grande o una que empieza?", "r": "La grande aporta reconocimiento, compras y manuales muy probados; a cambio exige más capital y te deja decidir poco. La nueva suele pedir menos y escuchar más, pero su nombre aún no llena el local. Pide a las dos lo mismo: datos de locales con más de un año y franquiciados a los que puedas llamar."},
+     {"p": "¿Se puede abrir una hamburguesería solo para llevar o repartir?", "r": "Sí, hay marcas con ese formato. Necesita menos metros y menos camareros, pero sigue haciendo falta cocina con extracción y depende de las plataformas de reparto, que se llevan una parte de cada pedido."}]},
+
+  {"id": "pizzerias", "sector": "hosteleria", "incluye": [["hosteleria", "Pizzerías"]],
+   "titulo": "Franquicias de pizzerías", "corto": "Pizzerías", "nombre": "pizzerías", "singular": "una pizzería",
+   "intro": "La pizza admite casi todos los formatos: reparto a domicilio, porción para llevar, horno a la vista con sala o un mostrador de 30 m² sin camareros. La diferencia se nota en la inversión, en la plantilla y en quién lleva la pizza hasta la puerta del cliente.",
+   "mirar": [
+     ["Quién reparte", "Con repartidores propios pagas motos, seguros y contratos; con una plataforma, una comisión por pedido. Pregunta qué mezcla usan los locales de la marca y cuánto cuesta cada entrega."],
+     ["La masa", "Si llega hecha de fábrica, sale siempre igual y el puesto de pizzero es más fácil de cubrir. Si se amasa en el local, necesitas oficio, espacio y más horas."],
+     ["El horno", "Eléctrico, de gas o de leña: cambia la potencia que debes contratar, la salida de humos y hasta los locales que puedes alquilar."],
+     ["Tu zona de reparto", "Pide un plano y que figure en el contrato. Si otro local de la marca puede repartir en tu calle, competirás contra tu propio cartel."]],
+   "preguntas": [
+     {"p": "¿Cuántos habitantes hacen falta para abrir una pizzería en franquicia?", "r": "Las cadenas de reparto suelen pedir una población mínima, porque viven de los hogares que alcanzan en pocos minutos. Las pizzerías con sala o para llevar dependen más de la calle. En cada ficha verás el mínimo cuando lo conocemos."},
+     {"p": "¿En qué se diferencia de un restaurante italiano?", "r": "La pizzería de reparto necesita menos metros, menos camareros y más logística. El restaurante italiano necesita sala, una cocina más amplia y un gasto por persona mayor para pagarla."}]},
+
+  {"id": "comida-saludable", "sector": "hosteleria", "incluye": [["hosteleria", "Comida saludable"]],
+   "titulo": "Franquicias de comida saludable", "corto": "Comida saludable", "nombre": "comida saludable", "singular": "un local de comida saludable",
+   "intro": "Poke, açaí, ensaladas y zumos: cartas cortas, montaje en frío y locales pequeños. Como casi nada pasa por el fuego, muchos de estos modelos evitan la salida de humos, que es lo que encarece y limita la mayoría de los locales de hostelería.",
+   "mirar": [
+     ["Producto fresco y desperdicio", "El aguacate, el salmón o la fruta cortada duran poco. Pregunta cuánto se tira en un local normal y cómo ayuda la marca a ajustar los pedidos."],
+     ["El invierno", "Un bol frío se vende peor en enero. Mira si la carta tiene platos calientes, sopas o café para sostener los meses fríos."],
+     ["Cuántos hay ya", "El poke se ha extendido muy deprisa y en el centro de muchas ciudades hay varios locales. Cuenta los que hay a diez minutos andando antes de elegir calle."],
+     ["Oficinas o paseo", "Si tu cliente trabaja cerca, el fin de semana baja; si pasea o va a la playa, el lunes baja. Ajusta el horario y el alquiler a tu caso."]],
+   "preguntas": [
+     {"p": "¿Es verdad que no necesitan salida de humos?", "r": "Muchos modelos de poke, açaí o ensaladas no la necesitan, porque montan en frío o usan arroceras y hornos pequeños. Aun así, la última palabra la tiene el ayuntamiento: pide el informe de compatibilidad urbanística del local antes de firmar el alquiler."},
+     {"p": "¿El açaí funciona lejos de la costa?", "r": "Se vende mejor con calor y cerca de paseos, gimnasios o universidades. En ciudades de interior conviene que la carta tenga café, desayunos o platos templados para no depender del verano."}]},
+
+  {"id": "restaurantes-asiaticos", "sector": "hosteleria", "incluye": [["hosteleria", "Asiáticos"]],
+   "titulo": "Franquicias de restaurantes asiáticos", "corto": "Asiáticos", "nombre": "restaurantes asiáticos", "singular": "un restaurante asiático",
+   "intro": "Sushi, ramen, wok, fideos o comida tailandesa: el grupo asiático va del mostrador para llevar sin cocina al restaurante con barra y cocineros especializados. Antes de comparar precios conviene decidir en cuál de los dos extremos quieres estar.",
+   "mirar": [
+     ["Quién sabe hacerlo", "Cortar pescado o manejar un wok requiere práctica. Pregunta si el producto llega preparado o si necesitas cocineros formados, y qué pasa cuando uno se va."],
+     ["El pescado crudo", "Exige cadena de frío sin cortes y congelación previa para evitar el anisakis. Pide ver cómo lo controla la marca y quién responde en una inspección."],
+     ["El reparto", "El sushi y los fideos viajan bien y por eso dependen mucho de las aplicaciones. Mira qué parte de las ventas viene de ahí y qué queda después de la comisión."],
+     ["Centro comercial o calle", "En un centro comercial hay paso asegurado los fines de semana y gastos comunes altos. En la calle decides más, pero la clientela la haces tú."]],
+   "preguntas": [
+     {"p": "¿Se puede montar un sushi para llevar sin cocina?", "r": "Sí: hay modelos que venden bandejas preparadas o montadas en frío y no piden salida de humos. Necesitan buen frío, mucha rotación y un local de paso; a cambio, la inversión y la plantilla son menores que las de un restaurante."},
+     {"p": "¿En qué se diferencian un local de ramen y uno de wok?", "r": "El ramen se basa en caldos largos, que suelen llegar hechos de una cocina central, y se come sentado. El wok se cocina al momento y a mucha temperatura: necesita buena extracción y encaja mejor con comida rápida o para llevar."}]},
+
+  {"id": "tapas-y-pintxos", "sector": "hosteleria", "incluye": [["hosteleria", "Tapas y pintxos"]],
+   "titulo": "Franquicias de tapas y pintxos", "corto": "Tapas y pintxos", "nombre": "tapas y pintxos", "singular": "un bar de tapas",
+   "intro": "La taberna en franquicia intenta resolver lo más difícil del bar de siempre: que la tapa salga igual con cualquier cocinero y que las cuentas cuadren con precios bajos. Suelen ser locales con barra, terraza y mucha rotación.",
+   "mirar": [
+     ["Porcentaje o cuota fija", "En este grupo hay marcas que cobran un royalty sobre las ventas y otras una cuota semanal o mensual. La cuota se prevé mejor, pero pesa más en los meses flojos."],
+     ["La bebida", "Buena parte de lo que gasta el cliente es bebida. Mira si la marca tiene acuerdo con una cervecera, quién se queda los descuentos por consumo y si te obliga a un proveedor."],
+     ["Terraza y barra", "La barra da rotación y la terraza alarga la tarde. Comprueba cuántas mesas te autoriza el ayuntamiento y hasta qué hora."],
+     ["Cocina corta", "Cuantas más tapas lleguen preparadas, menos dependerás de un cocinero. Pide probar la carta tal como se sirve en un local cualquiera, no en el de demostración."]],
+   "preguntas": [
+     {"p": "¿Puedo convertir mi bar en una franquicia de tapas?", "r": "Algunas cadenas lo aceptan y así te ahorras parte de la obra y la licencia. Revisa si tu local cumple los metros, la cocina y la salida de humos que piden, y si tu contrato de alquiler permite el cambio."},
+     {"p": "¿Qué diferencia hay entre una taberna de tapas y una cervecería?", "r": "En la taberna manda la cocina y el cliente come; en la cervecería manda la bebida y la tapa acompaña. Cambian el tamaño de la cocina, el personal y las horas fuertes del día."}]},
+
+  {"id": "restaurantes-italianos", "sector": "hosteleria", "incluye": [["hosteleria", "Italianos"]],
+   "titulo": "Franquicias de restaurantes italianos", "corto": "Italianos", "nombre": "restaurantes italianos", "singular": "un restaurante italiano",
+   "intro": "La cocina italiana gusta a casi todo el mundo y se reconoce al momento, y eso tiene dos caras: cuesta menos llenar mesas, pero en tu misma calle seguramente ya hay otro. Las marcas se distinguen por el formato: trattoria con sala grande, pasta rápida en centro comercial o cocina napolitana con horno a la vista.",
+   "mirar": [
+     ["Llenar entre semana", "Pasta y pizza cuestan poco de producto, pero una sala grande hay que pagarla también los martes. Pide datos de lunes a jueves."],
+     ["Fresco, refrigerado o congelado", "Pregunta si la pasta y las bases se hacen en el local, llegan frescas o vienen congeladas. Cambian la plantilla, la maquinaria y lo que espera el cliente."],
+     ["Producto importado", "Muchas cartas dependen de proveedores italianos que elige la marca. Mira plazos, pedido mínimo y qué alternativa hay si algo falta."],
+     ["Quién está detrás", "Varias enseñas pertenecen a grupos de restauración con muchas marcas. Aportan compras y experiencia, y a cambio sus contratos suelen dejar poco que negociar."]],
+   "preguntas": [
+     {"p": "¿Restaurante italiano o pizzería?", "r": "El restaurante vive de la sala: más mesas, más camareros y un gasto por persona mayor. La pizzería de reparto o para llevar necesita menos metros y menos personal de sala, pero más logística. Compara los dos tipos antes de elegir marca."},
+     {"p": "¿Centro comercial o calle?", "r": "En un centro comercial el fin de semana está casi asegurado, pero pagas gastos comunes y cumples su horario. En la calle puedes tener terraza y clientela de barrio, y te toca a ti darte a conocer."}]},
+
+  {"id": "comida-mexicana", "sector": "hosteleria", "incluye": [["hosteleria", "Mexicanos"]],
+   "titulo": "Franquicias de comida mexicana", "corto": "Comida mexicana", "nombre": "comida mexicana", "singular": "un restaurante mexicano",
+   "intro": "Tacos, burritos y birria han pasado de ser cosa de un restaurante temático a ser una comida rápida más. En el directorio conviven taquerías de barra pequeña, locales de burritos para llevar y restaurantes con cócteles y terraza.",
+   "mirar": [
+     ["Comer o salir de noche", "En unas marcas manda la comida y en otras, la coctelería. Cambian la licencia, el horario y el personal: decide qué negocio quieres llevar."],
+     ["Quién guisa la carne", "La cochinita o la birria necesitan horas de fuego. Pregunta si llegan cocinadas de una cocina central o si tu primer turno empieza de madrugada."],
+     ["Tu ciudad", "En las capitales la oferta ya es amplia; en muchas ciudades medianas todavía es una novedad. Pide a la marca cómo le va en un sitio parecido al tuyo."],
+     ["Lo que viaja bien", "El burrito aguanta el reparto; el taco, bastante peor. Si cuentas con los pedidos a domicilio, mira qué platos salen por esa vía."]],
+   "preguntas": [
+     {"p": "¿Es lo mismo comida mexicana que tex-mex?", "r": "No. La tex-mex nació al otro lado de la frontera y es la de los nachos con queso, las fajitas y el chili. La mexicana usa tortilla de maíz, guisos y salsas frescas. Para el negocio, lo que cambia es el producto que te obliga a comprar la marca y el trabajo que da en cocina."},
+     {"p": "¿Una taquería necesita salida de humos?", "r": "Si hay plancha, freidora o asador vertical, sí. Algunos formatos pequeños solo calientan producto ya cocinado y pueden librarse, pero lo decide la normativa de cada ayuntamiento."}]},
+
+  {"id": "bocadillerias", "sector": "hosteleria", "incluye": [["hosteleria", "Bocadillerías"]],
+   "titulo": "Franquicias de bocadillerías", "corto": "Bocadillerías", "nombre": "bocadillerías", "singular": "una bocadillería",
+   "intro": "Bocadillos, sándwiches, perritos y patatas: producto sencillo, servicio rápido y locales que pueden ser muy pequeños. Es una entrada bastante directa a la hostelería, y también una de las que más dependen de la gente que pasa por la puerta.",
+   "mirar": [
+     ["El precio en tu barrio", "El cliente compara con el bar de al lado y con el supermercado. Comprueba que la carta tiene sentido en tu calle y no solo en el centro de una capital."],
+     ["El pan", "Que llegue precocido y se termine en el local ahorra trabajo y desperdicio. Pregunta cuántas entregas hay por semana y qué pasa si el camión no llega."],
+     ["Las horas de venta", "Institutos, estaciones y hospitales dan mucho a mediodía y poco por la noche. Ajusta el alquiler a las horas en las que de verdad se vende."],
+     ["Quioscos y eventos", "Varias marcas trabajan con quiosco, remolque o rincón dentro de otro negocio. Cuestan menos, pero cada emplazamiento necesita su permiso."]],
+   "preguntas": [
+     {"p": "¿Qué local necesita una bocadillería?", "r": "Los formatos para llevar caben en 25 o 30 m² con mostrador a la calle; los que tienen mesas suelen pedir 70 m² o más. Cuenta también el almacén y el aseo, que se exige cuando se consume dentro."},
+     {"p": "¿Se puede llevar con poco personal?", "r": "Sí, en los formatos pequeños bastan una o dos personas por turno. El límite lo pone la hora punta: si la cola se alarga, el cliente se va, así que mira cómo está organizada la barra."}]},
+
+  {"id": "cervecerias", "sector": "hosteleria", "incluye": [["hosteleria", "Cervecerías"]],
+   "titulo": "Franquicias de cervecerías", "corto": "Cervecerías", "nombre": "cervecerías", "singular": "una cervecería",
+   "intro": "Cerveza fría, tapas sencillas y precios que invitan a quedarse: la cervecería en franquicia compite por volumen. Le van bien las terrazas grandes, los grupos y los fines de semana, y se resiente cuando llueve o cuando el barrio se vacía en agosto.",
+   "mirar": [
+     ["El acuerdo con la cervecera", "A veces aporta grifos, barriles o parte del mobiliario a cambio de años de exclusividad. Lee ese contrato con la misma atención que el de la franquicia."],
+     ["Vivir del precio bajo", "Si la marca atrae por la caña barata, hay que servir muchas. Pregunta cuántos clientes entran en un local normal un martes de invierno."],
+     ["Ruido y horario", "La licencia marca la hora de cierre y el límite de decibelios. Habla con los vecinos antes de alquilar: una queja puede costarte la terraza."],
+     ["Aprovechar un bar montado", "Hay marcas que adaptan locales en marcha y reducen la obra. Pide la lista de lo que se mantiene y de lo que hay que cambiar."]],
+   "preguntas": [
+     {"p": "¿Qué licencia necesita una cervecería?", "r": "La de bar o la de restaurante, según se cocine o no. En muchas ciudades hay zonas saturadas donde no se conceden nuevas, y por eso son frecuentes los traspasos de bares con licencia en vigor: comprueba que se puede cambiar de titular."},
+     {"p": "¿Cuánta cocina hace falta?", "r": "Menos que en un restaurante. Muchas cartas se resuelven con freidora, plancha y horno, con producto que llega preparado. Aun así, freír obliga casi siempre a tener salida de humos."}]},
+
+  {"id": "empanadas", "sector": "hosteleria", "incluye": [["hosteleria", "Empanadas"]],
+   "titulo": "Franquicias de empanadas", "corto": "Empanadas", "nombre": "empanadas", "singular": "una tienda de empanadas",
+   "intro": "La empanada argentina se ha hecho un sitio en España como comida para llevar, y la gallega sigue teniendo su público. En casi todos los modelos el producto llega hecho de un obrador y se hornea en la tienda, así que bastan un local pequeño y una o dos personas por turno.",
+   "mirar": [
+     ["Cuántas hay que vender", "El precio por unidad es bajo. Divide tus gastos fijos de un día entre lo que te deja cada empanada y verás cuántas necesitas para cubrirlos."],
+     ["El obrador", "Mira dónde está, cuántos días a la semana sirve y cuánto congelador necesitas en la tienda para no quedarte sin género un sábado."],
+     ["Más allá del mediodía", "Meriendas, cenas y encargos para fiestas alargan el día. Pregunta qué peso tienen en los locales abiertos."],
+     ["Isla, quiosco o tienda", "La isla en un centro comercial cuesta menos que una tienda, pero paga alquiler y gastos comunes y cumple el horario del centro."]],
+   "preguntas": [
+     {"p": "¿Una tienda de empanadas necesita salida de humos?", "r": "Normalmente no, porque solo se hornea producto ya elaborado. Algunos ayuntamientos piden una campana con filtros según la potencia del horno: pregunta en urbanismo antes de alquilar."},
+     {"p": "¿Se pueden vender otros productos?", "r": "Depende del contrato. Bebidas, postres y dulces ayudan a subir lo que gasta cada cliente, pero algunas marcas limitan la carta a su catálogo. Aclara qué puedes añadir y a qué proveedor."}]},
+
+  {"id": "kebabs", "sector": "hosteleria", "incluye": [["hosteleria", "Kebabs"]],
+   "titulo": "Franquicias de kebab", "corto": "Kebab", "nombre": "kebab", "singular": "un kebab",
+   "intro": "El kebab era cosa de locales independientes y ahora tiene marcas con imagen cuidada, carta corta y carne de origen conocido. Se trabaja con un asador vertical, una freidora y buen pan, pero el local necesita extracción y gente pasando hasta tarde.",
+   "mirar": [
+     ["La carne", "Pregunta qué lleva, quién la sirve y si tiene certificado halal. Es lo que más mira el cliente y lo que más cambia de una marca a otra."],
+     ["La noche", "Las cenas y la madrugada del fin de semana pesan mucho. Comprueba hasta qué hora te deja abrir la licencia."],
+     ["El kebab de siempre", "En casi cualquier barrio hay ya uno con precios bajos. La marca tiene que explicarte por qué un cliente pagaría algo más por el suyo."],
+     ["Los pedidos a domicilio", "Viaja bien y se pide mucho por aplicaciones. Calcula la comisión antes de fijar los precios de la carta."]],
+   "preguntas": [
+     {"p": "¿Qué necesita un local de kebab?", "r": "Salida de humos, potencia eléctrica o gas para el asador y la freidora, cámara de frío y un mostrador que se vea desde la calle. Para llevar basta un local pequeño; con mesas hacen falta más metros y aseo para clientes."},
+     {"p": "¿Hace falta experiencia?", "r": "La preparación se aprende en pocos días. Cuesta más controlar el gasto de carne, mantener la limpieza y encontrar personal para las noches, y ahí es donde conviene preguntar cómo ayuda la marca."}]},
+
+  {"id": "academias-de-idiomas", "sector": "educacion", "incluye": [["educacion", "Academias de idiomas"]],
+   "titulo": "Franquicias de academias de idiomas", "corto": "Academias de idiomas", "nombre": "academias de idiomas", "singular": "una academia de idiomas",
+   "intro": "Una academia de idiomas se llena en septiembre y se mantiene si los alumnos renuevan. La franquicia aporta método, materiales y nombre; lo que no puede aportar es tu trato con las familias ni unos profesores que se queden todo el curso.",
+   "mirar": [
+     ["El calendario", "Las matrículas se concentran entre junio y octubre. Si abres en febrero, cuenta con varios meses de gastos sin clases llenas."],
+     ["Los profesores", "Pregunta qué titulación pide la marca, quién los selecciona y cómo se cubre una baja a mitad de curso."],
+     ["Lo que pagas por alumno", "Además del royalty puede haber una cuota por alumno, libros obligatorios o licencias de la plataforma. Súmalo todo por curso."],
+     ["Los exámenes oficiales", "Preparar certificados atrae a adolescentes y adultos. Mira si la marca es centro preparador y qué condiciones pone para serlo."]],
+   "preguntas": [
+     {"p": "¿Hace falta ser profesor para abrir una academia de idiomas?", "r": "No. La enseñanza de idiomas no reglada no exige un título concreto al dueño, aunque sí licencia de actividad y profesores preparados. Lo que más se nota es tener a alguien con experiencia al frente de los estudios."},
+     {"p": "¿Qué local necesita?", "r": "Aulas con luz y ventilación, recepción y aseos. Estar cerca de colegios ayuda más que una calle comercial cara. Si vas a trabajar con niños, comprueba además que se pueda dejar y recoger a los alumnos con seguridad."}]},
+
+  {"id": "autoescuelas", "sector": "educacion", "incluye": [["educacion", "Autoescuelas"]],
+   "titulo": "Franquicias de autoescuelas", "corto": "Autoescuelas", "nombre": "autoescuelas", "singular": "una autoescuela",
+   "intro": "En autoescuelas la franquicia funciona casi como una red de centros: la marca pone nombre, programa de gestión, material y captación por internet, y tú sigues siendo el titular ante Tráfico. Por eso muchas redes prefieren sumar autoescuelas ya abiertas.",
+   "mirar": [
+     ["La autorización de Tráfico", "Cada centro la necesita, con director, profesores y vehículos que cumplan los requisitos. Pregunta quién tramita el alta y cuánto tarda en tu provincia."],
+     ["Los profesores", "Encontrar formadores viales titulados cuesta en muchas zonas, y sin ellos no hay clases prácticas que vender."],
+     ["Los coches", "Compra, doble mando, seguro y taller. Mira si la red negocia la flota y si te obliga a un modelo concreto."],
+     ["Los alumnos que trae la marca", "Compara la cuota con los alumnos nuevos que llegan gracias al nombre, no con los que ya tenías."]],
+   "preguntas": [
+     {"p": "¿Se puede abrir una autoescuela sin ser profesor?", "r": "Sí: el titular puede ser otra persona o una sociedad, pero la autoescuela debe contar con un director y con profesores autorizados por Tráfico. Si no vienes del sector, ese equipo es lo primero que debes tener atado."},
+     {"p": "¿Qué gano si ya tengo una autoescuela?", "r": "Programa, tarifas de proveedores, publicidad común y a veces alumnos que buscan la marca por internet. A cambio cedes parte de tu independencia: revisa si puedes conservar tu nombre, tus precios y tu clientela si un día sales de la red."}]},
+
+  {"id": "robotica-y-programacion", "sector": "educacion", "incluye": [["educacion", "Robótica y programación"]],
+   "titulo": "Franquicias de robótica y programación", "corto": "Robótica y programación", "nombre": "robótica y programación", "singular": "una escuela de robótica",
+   "intro": "Robótica, videojuegos o inteligencia artificial: extraescolares que las familias ven útiles y que se pueden dar en un centro propio, en colegios o en campamentos. Trabajar primero en colegios y abrir aula cuando ya hay alumnos reduce mucho el riesgo de empezar.",
+   "mirar": [
+     ["Los colegios", "Las extraescolares del curso siguiente se cierran en primavera. Si llegas en septiembre, casi todo está adjudicado."],
+     ["Los monitores", "Suelen ser estudiantes o técnicos a tiempo parcial que cambian cada curso. Mira cómo los forma la marca y cuánto material les da hecho."],
+     ["El material", "Kits, tabletas y licencias se quedan viejos pronto. Pregunta cada cuánto hay que renovarlos y quién lo paga."],
+     ["El verano", "Los campamentos pueden sostener julio. Pide el programa y comprueba qué permisos exige tu comunidad autónoma."]],
+   "preguntas": [
+     {"p": "¿Necesito saber programar?", "r": "No es imprescindible: el método y el material vienen de la central y las clases las dan monitores. Sí conviene que alguien del equipo entienda la tecnología, para resolver averías y para hablar con los colegios."},
+     {"p": "¿Se puede empezar sin local?", "r": "Algunas marcas lo permiten con clases en colegios, bibliotecas o centros de otros. Es una forma de probar la demanda antes de alquilar; a cambio dependes de los horarios y de las condiciones de cada centro."}]},
+
+  {"id": "refuerzo-escolar", "sector": "educacion", "incluye": [["educacion", "Refuerzo escolar"]],
+   "titulo": "Franquicias de refuerzo escolar", "corto": "Refuerzo escolar", "nombre": "refuerzo escolar", "singular": "un centro de refuerzo escolar",
+   "intro": "Clases de apoyo, cálculo mental o un método propio de matemáticas y lectura: el refuerzo escolar es un negocio de barrio que crece por recomendación. Pide poco local y poca maquinaria, pero mucha constancia durante los primeros cursos.",
+   "mirar": [
+     ["Método propio o apoyo clásico", "Un método cerrado se distingue de la academia de al lado y tiene su propio precio; el apoyo clásico se adapta a lo que necesita cada alumno. Decide cuál encaja con tu barrio."],
+     ["Cuota por alumno", "Algunas marcas cobran una cantidad por alumno y mes en lugar de un porcentaje. Calcula cuántos necesitas para cubrir alquiler y profesores."],
+     ["Exámenes y verano", "La demanda sube antes de cada evaluación y baja en julio. Mira cómo se reparten los ingresos de un centro abierto a lo largo del año."],
+     ["El trabajo con menores", "Todo el equipo debe presentar el certificado de delitos de naturaleza sexual, y las familias agradecen saber quién da las clases."]],
+   "preguntas": [
+     {"p": "¿Hace falta ser maestro?", "r": "Para dirigir una academia no reglada no se exige una titulación concreta, aunque algunas marcas sí piden estudios universitarios o experiencia con niños. En las que llevan un método cerrado, la formación inicial pesa más que el título."},
+     {"p": "¿Cuántos alumnos necesita un centro para mantenerse?", "r": "Depende del alquiler y de la cuota que cobres. Haz la cuenta al revés: suma alquiler, profesores, autónomos y pagos a la marca, y divide entre lo que te queda por alumno y mes."}]},
+
+  {"id": "escuelas-infantiles", "sector": "educacion", "incluye": [["educacion", "Escuelas infantiles"]],
+   "titulo": "Franquicias de escuelas infantiles", "corto": "Escuelas infantiles", "nombre": "escuelas infantiles", "singular": "una escuela infantil",
+   "intro": "Una guardería o escuela infantil de 0 a 3 años tiene normas propias: metros por niño, personal titulado, patio y autorización de la comunidad autónoma. La franquicia ayuda con el proyecto, los permisos y el método, pero los plazos los marca la administración.",
+   "mirar": [
+     ["El local", "Cada comunidad fija la superficie de las aulas, el patio y los aseos. Lee el decreto de la tuya antes de buscar, porque muchos bajos comerciales no cumplen."],
+     ["Plazas y grupos", "El número de niños por aula está limitado según la edad, y con él tus ingresos. Haz el plan con la ocupación del primer curso, no con la escuela llena."],
+     ["Ayudas públicas", "En varias comunidades la etapa de 0 a 3 años es gratuita o está subvencionada, también en centros privados adheridos. Pregunta cómo encaja la marca en ese sistema."],
+     ["El personal", "Hacen falta maestros de infantil y técnicos superiores en número suficiente desde el primer día, y su sueldo es el gasto principal."]],
+   "preguntas": [
+     {"p": "¿Quién puede abrir una escuela infantil?", "r": "Cualquier persona o sociedad, siempre que el centro esté autorizado por la comunidad autónoma y tenga el personal titulado que marca la norma. No hace falta que el dueño sea maestro."},
+     {"p": "¿Cuánto se tarda en abrir?", "r": "Entre la obra, la licencia municipal y la autorización educativa es fácil que pasen más de seis meses. Conviene empezar en otoño para llegar a tiempo a la matrícula del curso siguiente."}]},
+
+  {"id": "panaderias", "sector": "panaderias", "incluye": [["panaderias", "Panaderías"], ["panaderias", "Obradores"]],
+   "titulo": "Franquicias de panaderías", "corto": "Panaderías", "nombre": "panaderías", "singular": "una panadería",
+   "intro": "La panadería con cafetería vende pan por la mañana, desayunos a media mañana y meriendas por la tarde: tres negocios en un mismo mostrador. Muchas marcas hornean en la tienda masas que llegan de un obrador central, lo que evita contratar panaderos pero no quita los madrugones.",
+   "mirar": [
+     ["Cuánto pesa el café", "El pan trae al cliente, pero el café y la bollería suelen dejar más. Pregunta cómo se reparten las ventas y si el local necesita mesas para conseguirlo."],
+     ["El pan del supermercado", "Es barato y se hornea a la vista. Tu ventaja tiene que ser otra: calidad, surtido o cercanía."],
+     ["Hornos y potencia", "Varios hornos a la vez exigen una potencia que no todos los locales tienen. Pide la ficha técnica y pregunta cuánto cuesta ampliarla."],
+     ["Fabricar o terminar", "Si la marca fabrica, mira la distancia y la frecuencia de reparto. Si fabricas tú, necesitarás más metros, registro sanitario y un oficio que escasea."]],
+   "preguntas": [
+     {"p": "¿Una panadería necesita salida de humos?", "r": "Con hornos eléctricos pequeños para terminar pan precocido, a menudo basta una extracción con filtro; con obrador o cocina se suele exigir chimenea. Lo decide el ayuntamiento, así que pregunta antes de alquilar."},
+     {"p": "¿Se puede abrir los domingos?", "r": "Sí. Las tiendas dedicadas sobre todo a pan, pastelería o platos preparados tienen libertad de horario en toda España, y el domingo suele ser un buen día. Cuenta con dos turnos o con descansos rotatorios."}]},
+
+  {"id": "pastelerias", "sector": "panaderias", "incluye": [["panaderias", "Pastelerías"]],
+   "titulo": "Franquicias de pastelerías", "corto": "Pastelerías", "nombre": "pastelerías", "singular": "una pastelería",
+   "intro": "Tartas de queso por porciones, galletas, torrijas o chocolate: la pastelería en franquicia se ha especializado. Una carta corta y reconocible cabe en un local pequeño y se vende para llevar, para regalar y por encargo.",
+   "mirar": [
+     ["La moda", "Las especialidades que se hacen famosas en las redes suben rápido y pueden cansar igual de rápido. Mira si la marca ha sabido añadir otros productos."],
+     ["Lo que caduca", "Una tarta refrigerada dura pocos días. Pregunta qué se hace con lo que no se vende y cuánto se descarta en una tienda normal."],
+     ["Cómo llega el producto", "Terminado, congelado o para acabar en tienda: cambian el personal, el equipo de frío y el almacén que necesitas."],
+     ["Encargos y fechas señaladas", "Navidad, el Día de la Madre y los cumpleaños concentran ventas. La tienda debe poder guardar y entregar muchos pedidos esos días."]],
+   "preguntas": [
+     {"p": "¿Hace falta ser pastelero?", "r": "En los modelos que reciben el producto terminado, no: basta con formarse en conservación, presentación y venta. En los que tienen obrador en el local sí necesitas a alguien con oficio."},
+     {"p": "¿Qué obligaciones hay con los alérgenos?", "r": "Hay que informar de los 14 alérgenos obligatorios en cada producto, también en lo que se vende sin envasar. La marca debería darte la ficha de cada receta; revísala cada vez que cambie un ingrediente o un proveedor."}]},
+
+  {"id": "peluquerias", "sector": "estetica", "incluye": [["estetica", "Peluquerías"]],
+   "titulo": "Franquicias de peluquerías", "corto": "Peluquerías", "nombre": "peluquerías", "singular": "una peluquería",
+   "intro": "En la peluquería en franquicia conviven dos modelos: el salón de precio bajo sin cita, que vive del volumen, y la marca de peluquería conocida, que vive del servicio y del producto. En los dos, lo que vale es el equipo.",
+   "mirar": [
+     ["Conservar al equipo", "Cuando alguien se va, se lleva clientes. Pregunta cómo se paga en los salones de la marca, qué formación reciben y cuánto tiempo se quedan."],
+     ["Los precios de tu zona", "Sal a contar salones y tarifas a diez minutos de tu local. Una marca barata en un barrio que ya tiene tres no resuelve nada."],
+     ["La venta de producto", "Champús y tratamientos ayudan si el equipo los recomienda. Mira si la compra a la marca es obligatoria y a qué precio."],
+     ["Salón nuevo o en marcha", "Reconvertir una peluquería abierta ahorra fontanería y conserva parte de la clientela. Pregunta a la cadena si lo acepta y qué habría que cambiar."]],
+   "preguntas": [
+     {"p": "¿Puedo abrir una peluquería sin ser peluquero?", "r": "Sí, como inversor o gerente, siempre que contrates a profesionales con formación. Algunas marcas lo plantean así y otras prefieren a alguien del oficio: pregúntalo antes de avanzar."},
+     {"p": "¿Qué gastos fijos tiene un salón?", "r": "Personal, alquiler, agua, luz, producto y la cuota de la marca. El personal suele ser el mayor, y por eso importa más que los sillones estén ocupados que el precio del corte."}]},
+
+  {"id": "centros-de-estetica", "sector": "estetica", "incluye": [["estetica", "Centros de estética"], ["estetica", "Depilación"]],
+   "titulo": "Franquicias de centros de estética y depilación", "corto": "Estética y depilación", "nombre": "estética y depilación", "singular": "un centro de estética",
+   "intro": "Aquí caben la cabina de cejas de 25 m², el centro de depilación láser y el local con varias salas de tratamiento. La diferencia está en los aparatos: quién los compra, quién los mantiene y qué formación exige manejarlos.",
+   "mirar": [
+     ["El aparato principal", "Un láser puede llevarse buena parte de la inversión. Pregunta si se compra, se alquila o lo cede la marca, y qué pasa si se avería en mayo."],
+     ["Quién puede usarlo", "Las normas sobre láser y luz pulsada cambian de una comunidad a otra, y los tratamientos médicos exigen un centro sanitario autorizado. Pide a la marca el detalle de la tuya."],
+     ["Los bonos", "Cobrar varias sesiones por adelantado da caja, pero crea una deuda con el cliente. Lleva la cuenta de lo cobrado y no prestado."],
+     ["Las reclamaciones", "Una quemadura o una alergia acaban en reclamación. Comprueba qué cubre el seguro de la marca y cuál debes contratar tú."]],
+   "preguntas": [
+     {"p": "¿En qué se diferencia un centro de estética de una clínica de medicina estética?", "r": "El centro ofrece tratamientos de belleza: limpieza, depilación, uñas o aparatos de uso estético. La clínica hace actos médicos, como infiltraciones, y necesita autorización sanitaria y personal médico. El local, los permisos y la inversión no se parecen."},
+     {"p": "¿Cuándo conviene abrir un centro de depilación láser?", "r": "Las sesiones se concentran de otoño a primavera, porque la piel no debe estar bronceada. Abrir en septiembre u octubre da tiempo a llenar la agenda antes del verano, cuando baja el láser y suben otros servicios."}]},
+
+  {"id": "unas", "sector": "estetica", "incluye": [["estetica", "Uñas"]],
+   "titulo": "Franquicias de uñas", "corto": "Uñas", "nombre": "uñas", "singular": "un salón de uñas",
+   "intro": "Los salones de uñas trabajan con cita, servicios de alrededor de una hora y clientas que vuelven cada dos o tres semanas. Caben en un local pequeño y todo depende de la agenda: un puesto vacío por la tarde no se recupera.",
+   "mirar": [
+     ["Las manicuristas", "Hay mucha demanda de buenas profesionales. Mira qué formación da la marca y si te ayuda a encontrarlas."],
+     ["Los productos", "La Unión Europea prohibió en septiembre de 2025 el TPO, un componente de muchos esmaltes en gel. Pide la lista de productos y sus fichas de seguridad."],
+     ["Los puestos que caben", "Cuenta cuántas mesas y sillones de pedicura entran de verdad en el local, con ventilación y aspiración de polvo."],
+     ["Las reservas", "La aplicación de citas y los recordatorios evitan huecos. Pregunta si está incluida en la cuota y de quién son los datos de las clientas."]],
+   "preguntas": [
+     {"p": "¿Hace falta titulación para trabajar en un salón de uñas?", "r": "No hay un título único obligatorio en toda España: depende de la comunidad autónoma y del servicio. Aun así, la formación en higiene y en productos es imprescindible para trabajar con seguridad y para que el seguro responda."},
+     {"p": "¿Se puede empezar sin local?", "r": "Hay marcas con servicio a domicilio, que reduce mucho la inversión. El límite son los desplazamientos: se atienden menos citas al día que en un salón."}]},
+
+  {"id": "barberias", "sector": "estetica", "incluye": [["estetica", "Barberías"]],
+   "titulo": "Franquicias de barberías", "corto": "Barberías", "nombre": "barberías", "singular": "una barbería",
+   "intro": "La barbería volvió con estética propia y clientes que pasan cada tres o cuatro semanas. Necesita menos metros y menos producto que una peluquería, y varias marcas están pensadas para quien invierte sin saber cortar el pelo.",
+   "mirar": [
+     ["Los barberos", "Es un oficio con mucha rotación. Pregunta si trabajan con sueldo o a comisión, y cómo evita la marca que se instalen por su cuenta en la calle de al lado."],
+     ["El precio del corte", "Han abierto muchas barberías muy baratas. Averigua cuánto se cobra en tu barrio antes de aceptar la tarifa de la marca."],
+     ["Llevarla a distancia", "Si no vas a estar, necesitas encargado y una caja controlada. Pide ver el programa de reservas y los informes que recibirías."],
+     ["Más que cortar", "Barba, color, prótesis capilares o productos suben lo que gasta cada cliente. Comprueba cuáles se venden de verdad."]],
+   "preguntas": [
+     {"p": "¿Se puede llevar una barbería sin ser barbero?", "r": "Sí, y hay marcas que lo plantean así. Necesitarás un jefe de equipo de confianza y pasar por el local con frecuencia: en un negocio tan pequeño el trato se nota enseguida."},
+     {"p": "¿Con cita o sin cita?", "r": "La cita reparte el trabajo y reduce las esperas; atender sin cita aprovecha a quien pasa por la calle. Muchas barberías combinan las dos cosas. Mira cómo lo hace la marca y cuántos sillones pide para tu local."}]},
+
+  {"id": "ocio-y-experiencias", "sector": "turismo", "incluye": [["turismo", "Experiencias"]],
+   "titulo": "Franquicias de ocio y experiencias", "corto": "Ocio y experiencias", "nombre": "ocio y experiencias", "singular": "un centro de ocio",
+   "intro": "Tirolinas, realidad virtual, lanzamiento de hachas, laser tag, boleras o alquiler de kayaks: negocios en los que se vende un rato con amigos. Todos comparten una regla: se llenan el fin de semana y hay que inventar motivos para que alguien vaya un martes.",
+   "mirar": [
+     ["Grupos y empresas", "Cumpleaños, despedidas, colegios y actividades de empresa sostienen los días flojos. Pregunta quién los consigue: la marca o tú."],
+     ["Que vuelvan", "Si la actividad se hace una vez y ya está, necesitas mucha población alrededor. Mira cada cuánto cambian los juegos o los circuitos y quién paga la novedad."],
+     ["Seguro y seguridad", "Hay riesgo de caídas y golpes. Revisa las normas técnicas que se aplican, la formación del personal y el seguro de responsabilidad civil."],
+     ["Local y licencia", "Suelen necesitar naves o locales altos y licencia de actividad recreativa. Comprueba aforo, salidas de emergencia y aparcamiento."]],
+   "preguntas": [
+     {"p": "¿Qué población hace falta para un centro de ocio?", "r": "Cuanto más especial sea la actividad, más gente hace falta alrededor. Piensa en la población a media hora en coche, no solo en la de tu municipio. Una zona turística puede compensar una ciudad pequeña, pero solo durante unos meses."},
+     {"p": "¿Se puede gestionar sin estar allí?", "r": "En los modelos automáticos, como el alquiler de kayaks con taquilla, en parte sí. En los que llevan monitores tiene que haber alguien: la seguridad no se delega en una pantalla."}]},
+
+  {"id": "escape-rooms", "sector": "turismo", "incluye": [["turismo", "Escape rooms"]],
+   "titulo": "Franquicias de escape rooms", "corto": "Escape rooms", "nombre": "escape rooms", "singular": "un escape room",
+   "intro": "Una sala de escape vende una hora de juego a grupos pequeños, casi siempre con reserva por internet. Montarla cuesta menos que otros negocios de ocio, pero cada jugador hace la misma sala una sola vez: o añades salas nuevas o renuevas las que tienes.",
+   "mirar": [
+     ["La vida de una sala", "Pregunta cuántos años aguanta un juego, cuánto cuesta cambiarlo y si la marca permite intercambiar salas entre franquiciados."],
+     ["Las opiniones", "El cliente elige por las reseñas. Lee las de los locales de la marca, sobre todo las de los últimos meses."],
+     ["La seguridad", "Puertas que se abran siempre desde dentro, salidas de emergencia y vigilancia por cámara. Pide el proyecto técnico y la licencia de una sala ya abierta."],
+     ["Comprar el juego o la marca", "Algunas empresas venden o alquilan la sala sin obligarte a usar su nombre. Es más barato y más libre; a cambio, los clientes los buscas tú."]],
+   "preguntas": [
+     {"p": "¿Cuánto espacio necesita un escape room?", "r": "A las salas hay que sumar recepción y un puesto de control. No hace falta una calle comercial, porque el cliente llega con reserva: sirven una primera planta o una calle secundaria bien comunicada, siempre que tengan licencia para esta actividad."},
+     {"p": "¿Cuánta gente trabaja en un escape room?", "r": "Cada partida necesita a alguien que reciba al grupo, explique el juego y lo siga por cámara. En los fines de semana hacen falta varias personas a la vez; entre semana puede bastar una."}]},
+
+  {"id": "hoteles-y-alojamientos", "sector": "turismo", "incluye": [["turismo", "Alojamientos"]],
+   "titulo": "Franquicias de hoteles y alojamientos", "corto": "Hoteles y alojamientos", "nombre": "hoteles y alojamientos", "singular": "un alojamiento",
+   "intro": "En alojamiento la franquicia pocas veces empieza de cero: suele ser un hotel, un hostal, un camping o unos apartamentos que ya existen y que se suman a una marca para vender mejor. También hay fórmulas más pequeñas, como el glamping o el hotel cápsula.",
+   "mirar": [
+     ["Las reservas que trae la marca", "Central de reservas, acuerdos con agencias y programa de fidelización. Pide qué parte de las noches llega por esa vía y compárala con lo que pagas."],
+     ["Todas las comisiones", "Al royalty se suman el marketing, el sistema de reservas y lo que cobran los portales. Calcula el coste total de cada noche vendida."],
+     ["Las obras de imagen", "Cada enseña tiene su manual de habitaciones y zonas comunes. Pide un presupuesto de adaptación antes de firmar."],
+     ["La licencia turística", "La clasificación y el registro dependen de la comunidad autónoma, y algunos ayuntamientos limitan las plazas nuevas. Compruébalo antes de comprar o alquilar."]],
+   "preguntas": [
+     {"p": "¿Puedo franquiciar mi hotel y seguir gestionándolo?", "r": "Sí: con un contrato de franquicia mantienes la gestión y usas la marca y sus sistemas. Es distinto del contrato de gestión, en el que la cadena dirige el hotel por ti, y del alquiler, en el que te paga una renta."},
+     {"p": "¿Tengo que cambiar el nombre del hotel?", "r": "Depende de la fórmula. Algunas cadenas permiten conservar el nombre y apoyarse solo en su comercialización; otras exigen rótulo, colores y mobiliario propios. Cuanto más usas la marca, más te pide."}]},
+
+  {"id": "supermercados", "sector": "alimentacion", "incluye": [["alimentacion", "Supermercados de proximidad"], ["alimentacion", "Supermercados"], ["alimentacion", "Tiendas de conveniencia"]],
+   "titulo": "Franquicias de supermercados", "corto": "Supermercados", "nombre": "supermercados", "singular": "un supermercado",
+   "intro": "El supermercado de barrio es una franquicia muy extendida y muy distinta de las demás: a menudo no hay canon ni royalty, y lo que firmas es sobre todo un acuerdo para comprar la mercancía a una cadena.",
+   "mirar": [
+     ["El precio de compra", "Si no pagas royalty, la cadena gana con lo que te vende. Compara su tarifa con la de otras centrales y pregunta quién fija el precio de venta."],
+     ["Los frescos", "Fruta, carne, pan y pescado traen clientes a diario y también se estropean. Mira qué parte puedes comprar fuera de la cadena."],
+     ["Tienda en marcha o local propio", "Algunas cadenas ceden tiendas abiertas y equipadas a cambio de un aval; otras piden que aportes el local y la obra. Son dos negocios distintos con el mismo cartel."],
+     ["Las horas", "Se abre seis o siete días y muchas horas. Haz el cuadrante con personas y sueldos reales antes de decidir."]],
+   "preguntas": [
+     {"p": "¿Por qué hay supermercados sin canon ni royalty?", "r": "Porque el negocio de la cadena está en el suministro: te vende casi todo lo que hay en la tienda. No es mejor ni peor que pagar un porcentaje, pero obliga a mirar las condiciones de compra, los pedidos mínimos y las garantías que te piden."},
+     {"p": "¿Pueden abrir los domingos?", "r": "En general, los comercios de menos de 300 m² que no pertenecen a un gran grupo tienen libertad de horario, igual que los de zonas turísticas. Cada comunidad concreta la norma: consúltala antes de contar con los domingos."}]},
+
+  {"id": "productos-gourmet", "sector": "alimentacion", "incluye": [["alimentacion", "Productos gourmet"]],
+   "titulo": "Franquicias de productos gourmet", "corto": "Productos gourmet", "nombre": "productos gourmet", "singular": "una tienda gourmet",
+   "intro": "Jamón, quesos, conservas, café o chocolate: tiendas que venden producto con historia y que, cada vez más, lo sirven también en una barra. La degustación ayuda a vender, pero cambia la licencia y la plantilla.",
+   "mirar": [
+     ["El dinero en la estantería", "El producto es caro y una parte caduca. Pregunta cuánto tendrás parado en la tienda y si la marca recoge lo que no se vende."],
+     ["Navidad y el resto del año", "Cestas y regalos concentran las ventas en pocas semanas. Comprueba cómo van febrero y agosto."],
+     ["Tienda o tienda con barra", "Servir platos y vino exige licencia de hostelería o de degustación, según el municipio. Decídelo antes de alquilar."],
+     ["Vecinos o turistas", "En un centro histórico se vende envasado al vacío; en un barrio, al corte. No es la misma tienda ni el mismo surtido."]],
+   "preguntas": [
+     {"p": "¿Hace falta saber cortar jamón?", "r": "Ayuda, y se aprende. Pregunta si la formación inicial incluye el corte o si el producto llega loncheado. Lo difícil es vender: explicar el producto, dar a probar y recordar qué le gusta a cada cliente."},
+     {"p": "¿Se puede vender también por internet?", "r": "Muchas marcas tienen su propia tienda en línea. Aclara si los pedidos de tu zona te dejan algo, si puedes enviar desde tu local y si los precios son los mismos."}]},
+
+  {"id": "alquiler-de-vehiculos", "sector": "automovil", "incluye": [["automovil", "Alquiler de vehículos"]],
+   "titulo": "Franquicias de alquiler de vehículos", "corto": "Alquiler de vehículos", "nombre": "alquiler de vehículos", "singular": "un negocio de alquiler de vehículos",
+   "intro": "Coches, furgonetas, motos o autocaravanas: en el alquiler lo caro no es la oficina, es la flota. La franquicia aporta marca, reservas, seguros negociados y programa de gestión; los vehículos suelen correr de tu cuenta.",
+   "mirar": [
+     ["Cómo se paga la flota", "Compra, renting o vehículos cedidos. Pregunta cuántos necesitas el primer día, qué antigüedad admiten y cuánto valen cuando toca venderlos."],
+     ["Seguro y daños", "Averigua qué cubre la póliza, qué parte de cada golpe pagas tú y quién se ocupa de multas y reclamaciones."],
+     ["La temporada", "En la costa y en las islas se vive del verano; con furgonetas, de mudanzas y empresas todo el año. La flota debería poder crecer y encoger."],
+     ["De dónde vienen las reservas", "Internet, aeropuerto, empresas o talleres. Mira qué comisión cobran los comparadores y qué reservas trae la marca."]],
+   "preguntas": [
+     {"p": "¿Cuántos vehículos hacen falta para empezar?", "r": "Hay marcas que arrancan con tres y otras que piden diez o más. Cuantos menos tengas, más se nota uno parado en el taller: calcula los ingresos con una parte de la flota sin alquilar."},
+     {"p": "¿Necesito local?", "r": "Para coches suele bastar una oficina pequeña con aparcamiento cerca. Para furgonetas y autocaravanas hace falta un solar o una nave donde guardarlas, limpiarlas y entregarlas."}]},
+
+  {"id": "talleres-mecanicos", "sector": "automovil", "incluye": [["automovil", "Talleres"], ["automovil", "Lunas"]],
+   "titulo": "Franquicias de talleres mecánicos", "corto": "Talleres", "nombre": "talleres", "singular": "un taller mecánico",
+   "intro": "Neumáticos, mecánica rápida, chapa, lunas o llantas: muchas redes nacen de talleres que ya existen y que se unen para comprar mejor y atender a flotas y aseguradoras. También hay marcas que acompañan a quien abre desde cero.",
+   "mirar": [
+     ["Los mecánicos", "Cuesta encontrar oficiales con experiencia. Pregunta cómo ayuda la red a contratar y a formarse en híbridos y eléctricos."],
+     ["Aseguradoras y flotas", "Dan trabajo constante, pero pagan más tarde y a precio pactado. Mira a cuántos días cobran los talleres de la red."],
+     ["Registro y residuos", "El taller debe estar inscrito en la comunidad autónoma y entregar aceites, baterías y neumáticos usados a gestores autorizados."],
+     ["La maquinaria", "Elevadores, equipos de diagnosis y equilibradoras se renuevan. Comprueba si la marca negocia precios o te obliga a un proveedor."]],
+   "preguntas": [
+     {"p": "¿Puedo pasar mi taller a una franquicia?", "r": "Sí, es muy habitual en este tipo de red. Revisa qué cambia: rótulo, programa de gestión, compra mínima de recambios y precios en campaña. Y deja por escrito qué ocurre con tu clientela si un día sales."},
+     {"p": "¿Qué local necesita un taller?", "r": "Una nave o un bajo con entrada para vehículos, altura para elevadores, ventilación y uso urbanístico compatible. Antes de alquilar, confirma en el ayuntamiento que se admite la actividad: el ruido y los residuos limitan mucho las opciones."}]},
+
+  {"id": "gimnasios-boutique", "sector": "gimnasios", "incluye": [["gimnasios", "Boutique fitness"]],
+   "titulo": "Franquicias de gimnasios boutique", "corto": "Gimnasios boutique", "nombre": "gimnasios boutique", "singular": "un gimnasio boutique",
+   "intro": "Los gimnasios boutique cambian las filas de máquinas por clases en grupo: fitboxing, entrenamiento funcional o intervalos. Menos metros, menos socios y una cuota más alta que la de un gimnasio de precio bajo, a cambio de un entrenador que te llama por tu nombre.",
+   "mirar": [
+     ["Las plazas de tarde", "El negocio está en llenar las sesiones de última hora. Pide cuántas clases se dan al día y con cuánta gente, no solo el número de socios."],
+     ["Las bajas", "Pregunta cuántos socios se marchan cada mes y qué hace la marca en verano para que no se note tanto."],
+     ["Los entrenadores", "El cliente se queda por ellos. En varias comunidades deben tener titulación deportiva: mira quién los forma y cómo se cubre una ausencia."],
+     ["Ruido y vibración", "Música, saltos y sacos en un bajo con vecinos encima acaban en quejas. Cuenta con una buena insonorización en la obra."]],
+   "preguntas": [
+     {"p": "¿En qué se diferencia de un gimnasio de precio bajo?", "r": "El de precio bajo necesita una superficie muy grande, mucha maquinaria y miles de socios. El boutique trabaja con unos cientos y vende clases dirigidas. El primero compite en tarifa; el segundo, en trato."},
+     {"p": "¿Hace falta ser entrenador para abrir uno?", "r": "No, pero alguien del equipo debe responder de la parte técnica. Si no vienes del deporte, tu trabajo será vender cuotas, cuidar los horarios y retener a los entrenadores."}]},
+
+  {"id": "pilates", "sector": "gimnasios", "incluye": [["gimnasios", "Pilates"]],
+   "titulo": "Franquicias de pilates", "corto": "Pilates", "nombre": "pilates", "singular": "un estudio de pilates",
+   "intro": "El pilates con máquina, el reformer, ha llenado las ciudades de estudios pequeños con clases de pocas personas. La inversión se va sobre todo en las máquinas y en la obra, y los ingresos dependen de cuántas plazas caben en cada clase.",
+   "mirar": [
+     ["Las máquinas", "Pregunta marca, garantía, plazo de entrega y precio de cada reformer, y si puedes comprarlos fuera de la red."],
+     ["El equipo", "Formar a un instructor lleva meses. Mira si la marca tiene escuela propia y quién paga el curso."],
+     ["Cada hueco cuenta", "Con pocas plazas por clase, una cancelación se nota. Haz las cuentas con media ocupación y mira cómo gestiona la marca las listas de espera."],
+     ["Los que ya hay", "Se han abierto muchos estudios en poco tiempo. Cuenta los de tu zona y pregunta cuántos alumnos siguen después del tercer mes."]],
+   "preguntas": [
+     {"p": "¿Pilates en suelo o con reformer?", "r": "El suelo necesita poco material y admite más alumnos por clase, a menor precio. El reformer pide más inversión y más espacio por persona, y la sesión se cobra más cara. Muchos estudios combinan los dos."},
+     {"p": "¿Qué local necesita un estudio de pilates?", "r": "Una sala diáfana y silenciosa, recepción y vestuarios. Sirven una entreplanta o una calle secundaria, porque el alumno reserva y vuelve cada semana. Comprueba el suelo y la insonorización si hay vecinos debajo."}]},
+
+  {"id": "gimnasios-24-horas", "sector": "gimnasios", "incluye": [["gimnasios", "Gimnasios 24 horas"]],
+   "titulo": "Franquicias de gimnasios 24 horas", "corto": "Gimnasios 24 horas", "nombre": "gimnasios 24 horas", "singular": "un gimnasio 24 horas",
+   "intro": "Un gimnasio 24 horas funciona con acceso automático, cámaras y muy poca plantilla. Abre siempre, pero eso no quiere decir que se gestione solo: la limpieza, las averías y las altas siguen necesitando a alguien.",
+   "mirar": [
+     ["Acceso y emergencias", "Control de entrada, cámaras, botón de aviso y un protocolo por si alguien se encuentra mal a las tres de la mañana. Pide que te lo enseñen funcionando."],
+     ["La licencia nocturna", "No todos los ayuntamientos dejan abrir de madrugada en un edificio de viviendas. Pregunta antes de alquilar."],
+     ["El renting de las máquinas", "Mira la cuota, la duración y quién se queda con los equipos al final. Puede ser un gasto fijo tan alto como el alquiler."],
+     ["Los vecinos de alrededor", "Casi todos los socios viven o trabajan cerca. Cuenta habitantes y competidores a diez minutos de tu local."]],
+   "preguntas": [
+     {"p": "¿Un gimnasio 24 horas funciona sin personal?", "r": "Por la noche, casi siempre. Durante el día suele haber alguien para altas, limpieza y ayuda con las máquinas, y algunas comunidades exigen personal titulado en las instalaciones deportivas. Comprueba la norma de la tuya."},
+     {"p": "¿Cuántos socios necesita?", "r": "Los que cubran alquiler, máquinas, luz y cuota de la marca. Divide esos gastos entre lo que te queda de cada cuota mensual y compáralo con los socios que tenía un centro de la red al cabo de un año."}]},
+
+  {"id": "entrenamiento-personal", "sector": "gimnasios", "incluye": [["gimnasios", "Entrenamiento personal"]],
+   "titulo": "Franquicias de entrenamiento personal", "corto": "Entrenamiento personal", "nombre": "entrenamiento personal", "singular": "un centro de entrenamiento personal",
+   "intro": "Sesiones con entrenador a solas o en grupos muy pequeños, a menudo junto a nutrición o fisioterapia. Son centros con pocas máquinas y cuotas altas, en los que lo que se vende es el tiempo de un profesional.",
+   "mirar": [
+     ["Las horas que se pueden vender", "Las sesiones se concentran antes y después del trabajo. Calcula cuántas puede dar de verdad cada entrenador a la semana."],
+     ["Depender de una persona", "Si un entrenador se va, puede llevarse clientes. Revisa cómo se reparten y qué dice su contrato."],
+     ["La titulación", "Lo normal es contar con graduados en Ciencias de la Actividad Física y, para nutrición o fisioterapia, con profesionales sanitarios. Algunas comunidades lo exigen por ley."],
+     ["El barrio", "Es un servicio caro que necesita clientela con capacidad de gasto y llegada cómoda. No hace falta primera línea comercial."]],
+   "preguntas": [
+     {"p": "¿Puedo abrir un centro si no soy entrenador?", "r": "Sí, si cuentas con una dirección técnica titulada. Muchos franquiciados, sin embargo, son entrenadores que quieren dejar de trabajar solos: pregunta a la marca qué perfil le está funcionando."},
+     {"p": "¿Qué diferencia hay con un gimnasio boutique?", "r": "En el entrenamiento personal cada cliente tiene un plan propio y paga por sesiones o por bonos. En el boutique se venden plazas en clases de grupo. El primero necesita más horas de profesional por cliente; el segundo, llenar las clases."}]},
+
+  {"id": "reformas", "sector": "servicios", "incluye": [["servicios", "Reformas"], ["decoracion", "Reformas"]],
+   "titulo": "Franquicias de reformas", "corto": "Reformas", "nombre": "reformas", "singular": "un negocio de reformas",
+   "intro": "Ventanas, aislamiento, piscinas, reparaciones o reformas completas: negocios que se mueven a base de presupuestos. Muchos se llevan desde una oficina pequeña, porque el trabajo está en casa del cliente y lo hacen profesionales contratados por obra.",
+   "mirar": [
+     ["De dónde salen los clientes", "Pregunta cuántos contactos envía la marca al mes, cuánto cuestan y cuántos acaban en obra."],
+     ["Cobros y pagos", "Se compra material antes de cobrar. Necesitas un colchón para varias obras a la vez y un contrato con pagos por fases."],
+     ["Los oficios", "Los buenos instaladores están ocupados. Mira si la marca aporta una red y comprueba que estén en el Registro de Empresas Acreditadas cuando la ley lo pide."],
+     ["La garantía", "Volver por una gotera al cabo de un año cuesta dinero. Aclara de qué responde la marca, de qué el fabricante y de qué tú."]],
+   "preguntas": [
+     {"p": "¿Hace falta saber de obra?", "r": "Para vender y coordinar no es imprescindible, pero necesitas a alguien que mida, detecte problemas y revise los trabajos. Un error en el presupuesto lo pagas tú, no la marca."},
+     {"p": "¿Se puede empezar sin local?", "r": "En varias marcas sí: bastan teléfono, coche y un programa de presupuestos. Las de ventanas o materiales suelen pedir una tienda con exposición."}]},
+
+  {"id": "mascotas", "sector": "servicios", "incluye": [["servicios", "Mascotas"], ["tiendas-especializadas", "Tiendas de mascotas"]],
+   "titulo": "Franquicias de mascotas", "corto": "Mascotas", "nombre": "mascotas", "singular": "un negocio de mascotas",
+   "intro": "Peluquería canina, autolavado, adiestramiento, tienda o clínica veterinaria: lo que se gasta en mascotas se reparte entre muchos servicios y casi todos son de barrio. La elección depende de si quieres trabajar con animales o prefieres un negocio de tienda.",
+   "mirar": [
+     ["Los permisos", "Muchas comunidades exigen registrarse como núcleo zoológico a peluquerías, residencias y tiendas con animales. Las clínicas necesitan un veterinario responsable."],
+     ["Las manos", "Una persona atiende a unos pocos perros al día. Para crecer hacen falta más mesas o servicios que no dependan de nadie, como el autolavado."],
+     ["La alimentación", "La tienda compite con internet y con las grandes superficies. Mira qué productos propios tiene la marca y cuánta mercancía debes comprar al abrir."],
+     ["Ruido y agua", "Ladridos, pelo y desagües: comprueba la insonorización del local y lo que dicen los estatutos del edificio."]],
+   "preguntas": [
+     {"p": "¿Qué negocio de mascotas cuesta menos de abrir?", "r": "Los servicios móviles y el adiestramiento, que pueden funcionar sin local, y los módulos de autolavado. La tienda necesita mercancía y la clínica veterinaria, equipamiento sanitario."},
+     {"p": "¿Hace falta formación?", "r": "Para peluquería canina y adiestramiento, sí: pregunta si está incluida y cuántas horas prácticas tiene. Una clínica necesita un veterinario colegiado. Una tienda o un autolavado no piden titulación, aunque vender alimentación obliga a conocer el producto."}]},
+
+  {"id": "limpieza", "sector": "servicios", "incluye": [["servicios", "Limpieza"]],
+   "titulo": "Franquicias de limpieza", "corto": "Limpieza", "nombre": "limpieza", "singular": "una empresa de limpieza",
+   "intro": "Oficinas, comunidades, hogares, sofás o fachadas: en limpieza se puede empezar con un vehículo y muy poca gente. Crecer es otra cosa, porque significa contratar, organizar turnos y conseguir contratos que se renueven cada año.",
+   "mirar": [
+     ["Contratos o encargos sueltos", "Una comunidad o una oficina paga todos los meses; un sofá se limpia de vez en cuando. Mira qué mezcla propone la marca."],
+     ["La plantilla que heredas", "En contratos de limpieza de edificios y locales, el convenio puede obligarte a quedarte con el personal de la empresa anterior. Pregúntalo siempre antes de dar un precio."],
+     ["Conseguir clientes", "Internet, visitas o acuerdos con administradores de fincas. Averigua qué hace la central y qué te toca a ti."],
+     ["Productos y máquinas", "Pide el precio de la reposición, no solo el del primer equipo, y la formación para no dañar tejidos ni superficies."]],
+   "preguntas": [
+     {"p": "¿Se puede montar una empresa de limpieza sin local?", "r": "Sí, es lo habitual al principio: necesitas vehículo, material y un sitio donde guardarlo. El local llega cuando hay varios equipos, almacén y oficina."},
+     {"p": "¿Cómo se fijan los precios?", "r": "Por horas en oficinas y comunidades, y por pieza o superficie en tapicerías, alfombras o cristales. Cuenta siempre el desplazamiento y las horas sin trabajo entre un servicio y otro."}]},
+
+  {"id": "trasteros", "sector": "servicios", "incluye": [["servicios", "Alquiler de trasteros"]],
+   "titulo": "Franquicias de trasteros", "corto": "Trasteros", "nombre": "trasteros", "singular": "un centro de trasteros",
+   "intro": "Un centro de trasteros se parece más a un negocio inmobiliario que a una tienda: un local grande dividido en módulos, acceso automático y clientes que se quedan meses o años. Casi no necesita personal, pero tarda en llenarse.",
+   "mirar": [
+     ["El tiempo hasta llenarse", "Alcanzar una buena ocupación puede llevar más de un año. Comprueba que puedes pagar el alquiler y el préstamo mientras tanto."],
+     ["El uso del local", "El almacenaje no está permitido en todas partes. Pide al ayuntamiento el informe de compatibilidad y las exigencias contra incendios, que encarecen la obra."],
+     ["Quién lo gestiona", "En algunas marcas la central atiende a los clientes y tú pones el local o el capital; en otras lo haces tú. Cambian la cuota y el tiempo que le dedicas."],
+     ["Los metros que se alquilan", "Los pasillos y los accesos se llevan una parte importante de la superficie. Haz los números con los metros que se pueden alquilar, no con los del contrato."]],
+   "preguntas": [
+     {"p": "¿Qué local sirve para trasteros?", "r": "Un bajo, un sótano o una nave con buen acceso para descargar, sin humedades y con altura. No hace falta una calle comercial, pero sí viviendas cerca: el cliente suele vivir a pocos minutos."},
+     {"p": "¿Es una inversión que funciona sola?", "r": "Da poco trabajo diario, pero no funciona sola: hay impagos, averías de puertas, limpieza y anuncios en internet. Si la central se encarga de todo, mira cuánto cobra por ello."}]},
+
+  {"id": "ocio-infantil", "sector": "servicios", "incluye": [["servicios", "Ocio infantil"]],
+   "titulo": "Franquicias de ocio infantil", "corto": "Ocio infantil", "nombre": "ocio infantil", "singular": "un parque infantil",
+   "intro": "Parques de bolas, camas elásticas, locales de cumpleaños y cafeterías con zona de juego. Se llenan de viernes a domingo y cuando llueve, y las fiestas de cumpleaños suelen decidir si el mes ha sido bueno.",
+   "mirar": [
+     ["Los cumpleaños", "Pregunta cuántos se celebran al mes en un local normal, cuánto se paga por niño y qué parte se va en merienda y monitores."],
+     ["Las normas de seguridad", "Las estructuras y las camas elásticas tienen normas técnicas y revisiones periódicas. Exige los certificados y mira quién paga el mantenimiento."],
+     ["El local", "Techos altos, pocas columnas, aparcamiento y licencia para público infantil. Encontrarlo puede llevar más tiempo que la propia obra."],
+     ["Las mañanas de diario", "Colegios, campamentos y actividades para bebés ayudan a llenarlas. Pide ejemplos de centros abiertos."]],
+   "preguntas": [
+     {"p": "¿Qué seguro necesita un parque infantil?", "r": "Uno de responsabilidad civil acorde con el aforo y la actividad, además del seguro del local. Comprueba si la marca tiene una póliza común y qué excluye, sobre todo en camas elásticas."},
+     {"p": "¿Cuántas familias hacen falta en la zona?", "r": "Depende del tamaño: un local de cumpleaños puede vivir de un barrio con colegios, y un parque grande necesita atraer a gente de toda la comarca. Pregunta a la marca qué población infantil pide a quince minutos en coche."}]},
+
+  {"id": "muebles", "sector": "decoracion", "incluye": [["decoracion", "Muebles"], ["decoracion", "Descanso"]],
+   "titulo": "Franquicias de tiendas de muebles", "corto": "Muebles", "nombre": "muebles", "singular": "una tienda de muebles",
+   "intro": "Sofás, colchones, muebles a medida o decoración: compras que se piensan mucho, de precio alto y con entregas que tardan semanas. La tienda funciona como exposición; el almacén y el transporte pueden estar lejos.",
+   "mirar": [
+     ["La exposición", "Montar los ambientes es una parte grande de la inversión. Pregunta cada cuánto hay que renovarlos y qué se hace con los antiguos."],
+     ["Entregas y roturas", "Un sofá que llega roto es tu problema ante el cliente. Aclara quién transporta, quién monta y en cuántos días se repone."],
+     ["Señales y plazos", "Se cobra una parte al pedir y el resto al entregar. Mira cuándo pagas tú a la marca para no quedarte sin caja."],
+     ["Las casas nuevas", "Los muebles se compran al mudarse. Una ciudad donde se entregan viviendas ayuda más que una calle cara."]],
+   "preguntas": [
+     {"p": "¿Hay que comprar mercancía?", "r": "En muchas marcas solo se compra la exposición y cada pedido se fabrica o se sirve cuando lo encarga el cliente. En otras hay que tener almacén. Es una de las respuestas que más cambia la inversión."},
+     {"p": "¿Cuántos metros necesita una tienda de muebles?", "r": "Las de sofás o muebles a medida pueden trabajar con una exposición pequeña; las de mobiliario completo necesitan varios cientos de metros y aparcamiento. En cada ficha verás la superficie cuando la conocemos."}]},
+
+  {"id": "cocinas-y-banos", "sector": "decoracion", "incluye": [["decoracion", "Cocinas y baños"]],
+   "titulo": "Franquicias de cocinas y baños", "corto": "Cocinas y baños", "nombre": "cocinas y baños", "singular": "una tienda de cocinas o baños",
+   "intro": "Una tienda de cocinas o baños vende un proyecto: medir, diseñar, presupuestar, fabricar y montar. Cada venta es grande y lenta, así que cuentan más los presupuestos que se cierran que la gente que entra a mirar.",
+   "mirar": [
+     ["Medir bien", "Un error de centímetros lo pagas tú. Pregunta por el programa de diseño, la formación y quién revisa los planos antes de fabricar."],
+     ["Los montadores", "Son la cara de la tienda en casa del cliente. Mira si la marca tiene equipos en tu zona o si debes buscarlos."],
+     ["Las cocinas de exposición", "Cuestan mucho y se quedan viejas. Negocia el precio y qué pasa cuando cambia la colección."],
+     ["Plazos y pagos", "Entre la señal y el montaje pasan semanas. Comprueba que el cliente te paga antes de que te cobre la fábrica."]],
+   "preguntas": [
+     {"p": "¿Se puede trabajar sin una tienda grande?", "r": "En baños y en cambios de bañera por ducha, sí: hay modelos con estudio pequeño o con visitas a domicilio. Para cocinas completas, la exposición ayuda mucho a cerrar la venta."},
+     {"p": "¿Hace falta ser interiorista?", "r": "No, pero sí manejar el programa de diseño de la marca y entenderte con clientes que van a gastar varios miles de euros. Tener en el equipo a alguien con experiencia en obra evita muchos disgustos."}]},
+
+  {"id": "lavanderias-autoservicio", "sector": "lavanderias", "incluye": [["lavanderias", "Lavanderías autoservicio"]],
+   "titulo": "Franquicias de lavanderías autoservicio", "corto": "Lavanderías autoservicio", "nombre": "lavanderías autoservicio", "singular": "una lavandería autoservicio",
+   "intro": "Lavadoras y secadoras industriales, pago con tarjeta o móvil y la puerta abierta desde primera hora. La lavandería autoservicio apenas necesita personal, pero sí un buen local y máquinas que no fallen, y ahí se va casi todo el dinero.",
+   "mirar": [
+     ["Agua, luz y gas", "Pide el consumo real de un local abierto y lo que cuesta cada lavado. Una acometida insuficiente puede retrasar la apertura varios meses."],
+     ["El precio de las máquinas", "Compara marca, garantía y servicio técnico con un proveedor independiente. Si la franquicia te las vende, pregunta qué pagas por la máquina y qué por el nombre."],
+     ["El barrio", "Pisos pequeños, estudiantes, alquiler turístico o un camping cerca. Mira también si ya hay otra a cinco minutos."],
+     ["El repaso diario", "Limpiar, vaciar filtros, recargar jabón y atender averías lleva unas horas a la semana. Decide si lo harás tú o lo pagarás."]],
+   "preguntas": [
+     {"p": "¿Una lavandería autoservicio funciona sin empleados?", "r": "Puede abrir sin nadie dentro, pero alguien tiene que pasar cada día a limpiar y a revisar. El control a distancia avisa de las averías; no las arregla."},
+     {"p": "¿Qué local necesita?", "r": "Un bajo a pie de calle con escaparate, desagüe suficiente y salida para el aire de las secadoras. Comprueba en el ayuntamiento la licencia y el horario permitido, sobre todo si hay viviendas encima."}]},
+
+  {"id": "moda-mujer", "sector": "ropa", "incluye": [["ropa", "Moda mujer"]],
+   "titulo": "Franquicias de moda de mujer", "corto": "Moda de mujer", "nombre": "moda de mujer", "singular": "una tienda de moda de mujer",
+   "intro": "Una tienda de ropa se gana o se pierde en la mercancía. Por eso, al comparar marcas de moda de mujer, lo primero es saber si las prendas se compran en firme o se dejan en depósito, y quién se queda con lo que no se vende al final de la temporada.",
+   "mirar": [
+     ["Depósito o compra", "En depósito pagas lo vendido y devuelves el resto; comprando en firme, el riesgo es tuyo. Léelo en el contrato, no en la conversación."],
+     ["Quién elige las prendas", "Si la central decide el envío, ganas tiempo y pierdes control. Pregunta si puedes ajustar tallas y modelos a tu clientela."],
+     ["La tienda en línea", "Averigua si la marca vende por internet más barato que tú y si te reconoce algo por los pedidos de tu zona."],
+     ["La calle", "La moda necesita escaparate y gente paseando. Un alquiler más bajo en una calle sin tiendas suele salir caro."]],
+   "preguntas": [
+     {"p": "¿Qué es la mercancía en depósito?", "r": "La marca te entrega las prendas sin que las compres: pagas solo las que vendes y devuelves las que no. Reduce mucho el dinero necesario para abrir, aunque suele exigir un aval."},
+     {"p": "¿Cuándo conviene abrir una tienda de ropa?", "r": "Al principio de una temporada, con la colección completa: finales de febrero o principios de septiembre. Abrir en rebajas obliga a vender barato antes de que te conozcan."}]},
+
+  {"id": "cuidado-de-mayores", "sector": "salud", "incluye": [["salud", "Cuidado de mayores"]],
+   "titulo": "Franquicias de cuidado de mayores", "corto": "Cuidado de mayores", "nombre": "cuidado de mayores", "singular": "una agencia de cuidado de mayores",
+   "intro": "La ayuda a domicilio crece porque la población envejece y muchas personas prefieren seguir en su casa. El trabajo consiste en seleccionar, formar y coordinar a quienes cuidan, y en responder cuando alguien falla a las ocho de la mañana. Se puede dirigir desde una oficina pequeña.",
+   "mirar": [
+     ["Quién contrata", "En unas marcas la empresa emplea a la cuidadora y cobra por horas; en otras hace de intermediaria y la contrata la familia. Cambian los permisos, la responsabilidad y los ingresos."],
+     ["La acreditación", "Para trabajar con la ley de dependencia o con ayuntamientos hay que estar acreditado en la comunidad autónoma. Pregunta quién prepara la documentación."],
+     ["Turnos y sustituciones", "Noches, fines de semana y bajas. Pide ver cómo lo organiza una oficina abierta y cuántas llamadas recibe fuera de horario."],
+     ["La confianza", "Los clientes llegan por hospitales, farmacias, trabajadores sociales y vecinos. Cuenta con meses de visitas antes de tener cartera."]],
+   "preguntas": [
+     {"p": "¿Hace falta ser sanitario?", "r": "No para dirigir la agencia, aunque ayuda contar con alguien de trabajo social o de enfermería. Quienes cuidan sí necesitan una cualificación o habilitación profesional si el servicio entra en el sistema de dependencia."},
+     {"p": "¿Qué diferencia hay con el servicio doméstico?", "r": "El servicio doméstico se ocupa de la casa; la ayuda a domicilio, de la persona: aseo, vestido, movilidad y compañía. Por eso pide otra formación, otra coordinación y otro seguro."}]},
+
+  {"id": "fisioterapia", "sector": "salud", "incluye": [["salud", "Fisioterapia"]],
+   "titulo": "Franquicias de fisioterapia", "corto": "Fisioterapia", "nombre": "fisioterapia", "singular": "una clínica de fisioterapia",
+   "intro": "Clínicas, suelo pélvico, neurorrehabilitación o fisioterapia a domicilio: muchas marcas buscan a fisioterapeutas que quieren dejar de trabajar solos. La franquicia aporta método, equipos y captación; la consulta la sostiene el profesional.",
+   "mirar": [
+     ["La autorización sanitaria", "La clínica necesita permiso de la comunidad autónoma y fisioterapeutas colegiados. Pregunta si la marca ayuda con la memoria y los planos."],
+     ["Los aparatos", "Mira qué es imprescindible el primer día y qué puede esperar, y si puedes comprar o alquilar los equipos por tu cuenta."],
+     ["La agenda", "Cada persona trata a un número limitado de pacientes al día. Para crecer necesitas más cabinas y más fisioterapeutas, no más horas."],
+     ["Las aseguradoras", "Llenan huecos y pagan menos por sesión. Decide qué parte de la agenda les das antes de firmar con ellas."]],
+   "preguntas": [
+     {"p": "¿Puedo abrir una clínica de fisioterapia sin ser fisioterapeuta?", "r": "Sí como empresario, pero los tratamientos y la responsabilidad técnica corresponden a fisioterapeutas colegiados. Algunas marcas, además, solo franquician a profesionales: compruébalo antes de avanzar."},
+     {"p": "¿Clínica o servicio a domicilio?", "r": "El domicilio evita el local y buena parte de la inversión, pero cada desplazamiento resta sesiones. La clínica permite atender a más pacientes y sumar profesionales, a cambio de alquiler, obra y permisos."}]},
+
+  {"id": "consignas-de-equipaje", "sector": "agencias-de-viaje", "incluye": [["agencias-de-viaje", "Servicios al viajero"]],
+   "titulo": "Franquicias de consignas de equipaje", "corto": "Consignas de equipaje", "nombre": "consignas de equipaje", "singular": "una consigna de equipaje",
+   "intro": "Taquillas automáticas para dejar la maleta unas horas: un local pequeño, reservas por internet y casi ningún empleado. Todo depende de estar donde los viajeros tienen tiempo libre y equipaje, cerca de la estación, del centro histórico o de los pisos turísticos.",
+   "mirar": [
+     ["El sitio exacto", "Doscientos metros pueden cambiarlo todo. Cuenta viajeros con maleta a distintas horas y en distintos días antes de firmar un alquiler."],
+     ["El permiso municipal", "Algunos ayuntamientos limitan los negocios para turistas en el centro. Pregunta en urbanismo si puedes abrir y con qué horario."],
+     ["Taquillas y programa", "Compara precio, garantía y comisión por reserva. Pregunta también qué pasa con las cerraduras y con tus clientes si dejas la marca."],
+     ["Quién más guarda maletas", "Estaciones, hoteles y tiendas también lo hacen. Mira precios y reseñas a menos de diez minutos andando."]],
+   "preguntas": [
+     {"p": "¿Una consigna de equipaje funciona sin personal?", "r": "Sí: el acceso y el pago son automáticos y el local se vigila a distancia. Aun así alguien tiene que limpiar, resolver averías y atender a quien no consigue abrir su taquilla."},
+     {"p": "¿Sirve cualquier ciudad?", "r": "No. Hace falta un flujo constante de viajeros que lleguen antes de poder entrar en su alojamiento o que se vayan horas después de dejarlo. Las ciudades con mucho turismo de fin de semana, estación o puerto de cruceros son las que mejor encajan."}]},
+
+  {"id": "asesorias", "sector": "consultoria", "incluye": [["consultoria", "Asesoría de empresas"]],
+   "titulo": "Franquicias de asesorías y gestorías", "corto": "Asesorías y gestorías", "nombre": "asesorías y gestorías", "singular": "una asesoría",
+   "intro": "Gestorías, asesorías fiscales y laborales o despachos de reclamaciones: negocios de cartera, en los que cuesta conseguir a cada cliente y después suele quedarse años. La franquicia permite ofrecer más servicios de los que una persona sola podría atender.",
+   "mirar": [
+     ["Quién hace el trabajo", "En unas marcas la central resuelve los expedientes y tú atiendes al cliente; en otras necesitas personal titulado. Cambian la cuota y lo que puedes cobrar."],
+     ["La responsabilidad", "Un impuesto mal presentado tiene recargo. Pregunta qué seguro de responsabilidad civil hay y quién responde ante el cliente."],
+     ["Los primeros clientes", "Los autónomos y las pymes de tu zona ya tienen gestor. Pide ejemplos de cómo consiguen clientes las oficinas nuevas durante el primer año."],
+     ["De quién es la cartera", "Si dejas la red, ¿los clientes se van contigo? Que conste por escrito."]],
+   "preguntas": [
+     {"p": "¿Hace falta ser economista o abogado?", "r": "Depende del servicio. Para llevar contabilidad e impuestos no hay un título obligatorio, pero para defender a un cliente en un juicio hace falta un abogado colegiado. Las marcas que resuelven el trabajo desde la central admiten perfiles más comerciales."},
+     {"p": "¿Se puede empezar sin oficina?", "r": "Hay modelos por internet o dentro de otro negocio, como un rincón en una inmobiliaria o una papelería. Reduce los gastos, aunque muchos autónomos siguen queriendo sentarse delante de alguien."}]},
+
+  {"id": "asesoria-energetica", "sector": "consultoria", "incluye": [["consultoria", "Consultoría energética"]],
+   "titulo": "Franquicias de asesoría energética", "corto": "Asesoría energética", "nombre": "asesoría energética", "singular": "una asesoría energética",
+   "intro": "El asesor energético revisa facturas de luz y gas, propone un cambio de tarifa o de compañía y cobra una comisión de la comercializadora o una cuota al cliente. No necesita almacén ni apenas local: necesita vender y atender bien cuando llega la siguiente factura.",
+   "mirar": [
+     ["Cómo y cuándo cobras", "Por contrato firmado, por consumo o cada mes mientras el cliente siga. Pregunta qué pasa con tu comisión si se da de baja antes de un año."],
+     ["Con cuántas compañías", "Si solo puedes ofrecer una o dos, harás de comercial más que de asesor. Pide la lista."],
+     ["El consentimiento", "Cambiar un contrato sin que el cliente lo entienda trae reclamaciones y sanciones. Revisa los documentos, las grabaciones y la formación del equipo."],
+     ["Empresas o casas", "Un hogar deja poco y da mucho trabajo; una empresa tarda más en firmar y suele compensar más. Mira a quién se dirige cada marca."]],
+   "preguntas": [
+     {"p": "¿Se puede empezar desde casa?", "r": "En varias marcas sí, y es habitual combinar visitas, teléfono y acuerdos con otros negocios del barrio. Una oficina a pie de calle ayuda a atender a particulares, aunque aumenta los gastos fijos."},
+     {"p": "¿Qué hay que saber?", "r": "Entender una factura: potencia, periodos, excedentes de placas solares y permanencias. La formación inicial la da la central; después hay que ponerse al día a menudo, porque las tarifas y las normas cambian."}]},
+
+  {"id": "reparacion-de-moviles", "sector": "telefonia", "incluye": [["telefonia", "Reparación de móviles"], ["informatica", "Reparación de dispositivos"]],
+   "titulo": "Franquicias de reparación de móviles", "corto": "Reparación de móviles", "nombre": "reparación de móviles", "singular": "una tienda de reparación de móviles",
+   "intro": "Pantallas rotas y baterías gastadas: muchas reparaciones se hacen en menos de una hora y el cliente espera o vuelve por la tarde. La tienda completa los ingresos con fundas, cargadores y aparatos reacondicionados, y cabe en un local pequeño con buen paso.",
+   "mirar": [
+     ["Los técnicos", "Cambiar una pantalla se aprende en semanas; reparar una placa, bastante más tarde. Pregunta qué averías se resuelven en la tienda y cuáles se envían fuera."],
+     ["Los recambios", "Original, compatible o reacondicionado: cambian el precio, la garantía y las reclamaciones. Pide la tarifa y el plazo de entrega."],
+     ["Los datos del cliente", "Un móvil lleva dentro media vida. Ten un protocolo para claves, copias y borrado, y que el cliente lo firme."],
+     ["La venta de usados", "Comprar y vender móviles sube los ingresos y también el dinero que tienes parado. Mira quién fija los precios de compra."]],
+   "preguntas": [
+     {"p": "¿Hace falta saber reparar?", "r": "No siempre: hay franquicias que forman desde cero. Pero si no vas a reparar tú, necesitas un técnico contratado desde el primer día, y su sueldo debe caber en las cuentas."},
+     {"p": "¿Qué hago con las piezas y baterías viejas?", "r": "Son residuos electrónicos y no pueden ir a la basura: hay que entregarlos a un gestor autorizado. Pregunta si la marca tiene un acuerdo de recogida y cómo se guardan las baterías dañadas, que pueden arder."}]},
+
+  {"id": "seguros", "sector": "servicios-financieros", "incluye": [["servicios-financieros", "Seguros"]],
+   "titulo": "Franquicias de seguros", "corto": "Seguros", "nombre": "seguros", "singular": "una oficina de seguros",
+   "intro": "Abrir una oficina de seguros en franquicia es ganar tiempo: acceso a compañías, programa de gestión y alguien que tramita siniestros mientras haces tu cartera. Los ingresos llegan despacio, en comisiones que se repiten con cada renovación.",
+   "mirar": [
+     ["Tu figura legal", "No es lo mismo ser corredor, agente o colaborador de una correduría. Cambian la formación exigida, el registro y de quién son los clientes."],
+     ["El reparto de comisiones", "Pregunta qué parte te quedas en la primera venta y en cada renovación, y qué ocurre si el cliente anula la póliza."],
+     ["La propiedad de la cartera", "Es lo que vale tu negocio. Debe quedar claro si puedes venderla o llevártela al terminar el contrato."],
+     ["Las compañías", "Más no siempre es mejor. Importa cuáles tienen buen precio y buen servicio para los clientes de tu zona."]],
+   "preguntas": [
+     {"p": "¿Qué formación hace falta para vender seguros?", "r": "La ley exige una formación mínima a quien asesora y vende, distinta según el puesto, y ponerse al día cada año. Pregunta si la red la incluye al entrar y quién se ocupa de renovarla."},
+     {"p": "¿Se puede abrir sin local?", "r": "Algunas corredurías lo permiten y es una forma de empezar con poco gasto. Una oficina a la calle da confianza y trae clientes del barrio, pero obliga a vender más desde el primer mes."}]},
+
+  {"id": "segunda-mano", "sector": "reciclaje", "incluye": [["reciclaje", "Segunda mano"]],
+   "titulo": "Franquicias de segunda mano", "corto": "Segunda mano", "nombre": "segunda mano", "singular": "una tienda de segunda mano",
+   "intro": "Móviles, consolas, libros, ropa, oro o muebles: en la compraventa de segunda mano se gana al comprar bien y al vender rápido. Crece con las ganas de gastar menos y de tirar menos, y compite cada día con las aplicaciones de venta entre particulares.",
+   "mirar": [
+     ["Saber tasar", "Es el corazón del negocio. Pide ver la herramienta de precios de la marca y cuánto puedes decidir tú en el mostrador."],
+     ["El dinero para comprar", "Además de abrir necesitas efectivo para pagar lo que te traen. Pregunta cuánto tiene invertido en género una tienda normal."],
+     ["El registro de compras", "En muchos artículos hay que identificar al vendedor y anotar la compra, sobre todo con oro y joyas. Mira cómo lo resuelve el programa de la marca."],
+     ["La garantía", "Lo usado que vende un comercio también tiene garantía, de un año como mínimo. Cuenta con las devoluciones al fijar el precio."]],
+   "preguntas": [
+     {"p": "¿Es mejor vender de todo o especializarse?", "r": "Vender de todo atrae a más gente y pide más metros, más conocimiento y más almacén. Especializarse en tecnología, libros o ropa cabe en un local pequeño y es más fácil de tasar, pero depende de una sola clase de cliente."},
+     {"p": "¿Cómo se compite con las aplicaciones?", "r": "Pagando al momento, ofreciendo garantía y evitando citas con desconocidos. También ayuda vender por internet lo que entra en la tienda: pregunta si la marca lo permite y quién cobra esas ventas."}]}
+]

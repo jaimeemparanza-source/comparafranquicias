@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import math
 import re
 from pathlib import Path
 
@@ -50,10 +51,15 @@ COLECCIONES = [
      "h1": "Franquicias sin canon de entrada", "lema": "No cobran por entrar en la red",
      "intro": "Marcas que no cobran canon de entrada. Suelen ganar con el suministro de producto o con otras cuotas, así que revísalas.",
      "criterio": "Incluimos las marcas que no cobran canon de entrada. Las marcas sin este dato no aparecen."},
+    {"id": "sin-local", "ruta": "/franquicias-sin-local/", "titulo": "Franquicias sin local", "corto": "Sin local",
+     "h1": "Franquicias sin local", "lema": "Para empezar desde casa o a domicilio",
+     "titulo_seo": "Franquicias sin local: {n} marcas para empezar desde casa",
+     "intro": "Marcas con las que puedes empezar sin alquilar un local: desde casa, a domicilio o con un vehículo. Bajan los gastos fijos, a cambio de salir tú a buscar a los clientes.",
+     "criterio": "Incluimos las marcas que permiten empezar sin local comercial. Algunas lo piden más adelante o solo en uno de sus formatos: lo verás en cada ficha. Ordenadas de menor a mayor inversión; al final van las que no tienen ese dato."},
     {"id": "baratas", "ruta": "/franquicias-baratas/", "titulo": "Franquicias baratas", "corto": "Más baratas",
-     "h1": "Franquicias baratas: hasta 60.000 €", "lema": "Inversión de 60.000 € o menos",
-     "intro": "Franquicias con una inversión inicial de 60.000 € o menos.",
-     "criterio": "Incluimos las marcas con una inversión igual o inferior a 60.000 €, ordenadas de menor a mayor. Algunas cifras no incluyen la obra del local: lo indicamos en cada ficha."},
+     "h1": "Franquicias baratas: qué puedes abrir con 60.000 € o menos", "lema": "Inversión de 60.000 € o menos",
+     "intro": "Las franquicias más económicas de cada sector, para que compares negocios parecidos y no solo precios.",
+     "criterio": "Incluimos las marcas cuya inversión conocemos y es de 60.000 € o menos. En cada sector van, de menor a mayor, las seis que menos piden."},
     {"id": "exito", "ruta": "/franquicias-de-exito/", "titulo": "Franquicias de éxito", "corto": "De éxito",
      "h1": "Franquicias de éxito con modelo probado", "lema": "Más de 50 locales o 15 años de historia",
      "intro": "Redes consolidadas: tienen al menos 50 establecimientos o 15 años de historia.",
@@ -180,6 +186,45 @@ SINONIMOS_SUB = {
 def sinonimos_sub(subsector: str) -> str:
     return SINONIMOS_SUB.get(normalizar(subsector or ""), "")
 
+
+# Actividades con bastantes marcas que no llevan página propia en /franquicias-de/: la del sector ya responde a lo
+# mismo (agencias de viaje, inmobiliarias, ropa infantil, calzado, marketing), no tienen datos que comparar (moda de
+# hombre) o reúnen negocios que no se parecen (medicina estética, otros servicios).
+SIN_PAGINA_DE_TIPO = {"agencias-de-viaje", "agencias-inmobiliarias", "ropa-infantil", "calzado", "marketing-digital",
+                      "moda-hombre", "medicina-estetica", "otros-servicios"}
+
+
+def superficie_min(texto: str | None) -> int | None:
+    """Metros desde los que vale un local, según el texto de la ficha: «Desde 60 m²» o «De 40 a 70 m²» dan 60 y 40."""
+    if not texto or normalizar(texto).startswith(("hasta", "menos de")):
+        return None
+    m = re.search(r"(\d[\d.]*)(?:(?: a | y | o | u | – |, )\d[\d.]*)*\s*m²", texto)
+    return int(m.group(1).replace(".", "")) if m else None
+
+
+def poblacion_min(texto: str | None) -> int | None:
+    """Habitantes desde los que abre una marca, según el texto de su ficha: «Más de 30.000 habitantes» da 30000 y, si
+    acepta cualquier tamaño, 0. None si no hay una cifra que comparar con la de un municipio."""
+    t = normalizar(texto or "")
+    if "poblaciones pequenas" in t:
+        return 0
+    if "menos de" in t or t.startswith("territorios"):
+        return None
+    cifras = [int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+", texto or "")]
+    return min(cifras) if cifras else None
+
+
+def distancia_km(a: dict, b: dict) -> float:
+    """Kilómetros en línea recta entre dos provincias (aproximados: basta para saber cuáles están cerca)."""
+    dx = (a["lon"] - b["lon"]) * math.cos(math.radians((a["lat"] + b["lat"]) / 2))
+    return math.hypot(dx, a["lat"] - b["lat"]) * 111
+
+
+def mediana(valores: list) -> int | None:
+    """Valor que deja a la mitad de la lista igual o por debajo (el inferior de los dos centrales si son pares)."""
+    orden = sorted(valores)
+    return orden[(len(orden) - 1) // 2] if orden else None
+
 PASOS_UNIRSE = [
     ("Define tu presupuesto y tu perfil", "Calcula cuánto puedes invertir entre ahorros y financiación, y decide si vas a gestionar el negocio o a delegarlo."),
     ("Compara marcas con los mismos datos", "Inversión, canon, royalty y tamaño de la red. Usa el comparador para enfrentar tus finalistas y pregunta a cada marca por sus aperturas y cierres recientes."),
@@ -213,6 +258,7 @@ class Sitio:
         self.anio = self.hoy.year
         self.demo = bool(self.cfg.get("modo_demo"))
         self.avisos: list[str] = []
+        self._turnos: dict = {}
 
         datos = raiz / "datos"
         self.sectores = leer_json(datos / "sectores.json")
@@ -222,6 +268,7 @@ class Sitio:
         self.logos = leer_json(datos / "logos.json") if (datos / "logos.json").exists() else {}
         self.faqs = leer_json(datos / "faqs.json")
         self.servicios = leer_json(datos / "servicios.json")
+        self.tipos = leer_json(datos / "tipos.json")
 
         self.sector = {s["id"]: s for s in self.sectores}
         self.provincia = {p["id"]: p for p in self.provincias}
@@ -238,6 +285,7 @@ class Sitio:
             s["inv_min"] = min(invs) if invs else None
             s["inv_max"] = max(invs) if invs else None
             s["con_inv"] = len(invs)
+        self._cargar_tipos()
         self._emparejar_fichas()
         # Sectores con marcas, de más a menos, para la portada, el menú y la página de sectores
         self.sectores_activos = sorted([s for s in self.sectores if s["marcas"]],
@@ -287,6 +335,12 @@ class Sitio:
             f.setdefault("perfiles", [])
             f.setdefault("destaca", [])
             f.setdefault("fuentes", [f["web"]] if f["web"] else [])
+            # Provincia donde nació o tiene su sede, y otras en las que ya tiene algún local (pueden ser más)
+            f.setdefault("sede", None)
+            f.setdefault("locales_en", [])
+            for pid in [f["sede"]] * bool(f["sede"]) + f["locales_en"]:
+                if pid not in self.provincia:
+                    raise ValueError(f"La franquicia {f['slug']} usa una provincia que no existe: {pid}")
             f["_sector"] = s
             f["_url"] = f"{s['url']}{f['slug']}/"
             f["_iniciales"] = iniciales(f["nombre"])
@@ -294,6 +348,8 @@ class Sitio:
             f["_tono"] = pictos.tono_marca(f)
             f["_logo"] = self._logo(f["slug"])
             f["_sub_slug"] = slug(f["subsector"])
+            f["_m2"] = superficie_min(f["superficie"])
+            f["_pob_min"] = poblacion_min(f["poblacion"])
             f["_anios"] = self.anio - f["fundacion"] if f["fundacion"] else None
             f["_internacional"] = bool(f.get("internacional")) or f["pais"] not in (None, "España")
             f["_sin_local"] = bool(f.get("sin_local"))
@@ -322,7 +378,9 @@ class Sitio:
             f["_consultado"] = dt.date.fromisoformat(f["consultado"]) if f.get("consultado") else None
             # Fecha en que la marca entró en el directorio (no cambia aunque se vuelva a consultar su web)
             f["_alta"] = dt.date.fromisoformat(f["alta"]) if f.get("alta") else f["_consultado"]
-            if f["_sin_local"]:
+            if f.get("local_txt"):
+                f["_local_txt"] = f["local_txt"]
+            elif f["_sin_local"]:
                 f["_local_txt"] = "Puede empezar sin local"
             elif f["superficie"]:
                 f["_local_txt"] = "Sí, con local"
@@ -353,6 +411,34 @@ class Sitio:
         self.consulta_min = min(fechas) if fechas else None
         # Últimas incorporaciones: por fecha de alta y, el mismo día, por nombre
         self.nuevas = sorted(self.franquicias, key=lambda x: (-(x["_alta"] or dt.date.min).toordinal(), normalizar(x["nombre"])))
+
+    def _cargar_tipos(self) -> None:
+        """Tipos de negocio con página propia (/franquicias-de/cafeterias/): agrupan uno o varios subsectores."""
+        self.tipo_de = {}
+        for t in self.tipos:
+            t["url"] = f"/franquicias-de/{t['id']}/"
+            t["_sector"] = self.sector[t["sector"]]
+            claves = {(sector, slug(sub)) for sector, sub in t["incluye"]}
+            for clave in claves:
+                if clave in self.tipo_de:
+                    raise ValueError(f"El subsector {clave} está en dos tipos: {self.tipo_de[clave]['id']} y {t['id']}")
+                self.tipo_de[clave] = t
+            t["marcas"] = [f for f in self.franquicias if (f["sector"], f["_sub_slug"]) in claves]
+            invs = [f["inversion"] for f in t["marcas"] if f["inversion"] is not None]
+            t["con_inv"] = len(invs)
+            t["inv_min"], t["inv_max"], t["inv_media"] = (min(invs), max(invs), mediana(invs)) if invs else (None,) * 3
+            if len(t["marcas"]) < 5:
+                self.avisos.append(f"El tipo {t['id']} solo tiene {len(t['marcas'])} marcas: revisa si merece página propia.")
+        cuenta: dict = {}
+        for f in self.franquicias:
+            f["_tipo"] = self.tipo_de.get((f["sector"], f["_sub_slug"]))
+            if not f["_tipo"]:
+                cuenta[(f["sector"], f["_sub_slug"])] = cuenta.get((f["sector"], f["_sub_slug"]), 0) + 1
+        for (sector, sub), n in cuenta.items():
+            if n >= 8 and sub not in SIN_PAGINA_DE_TIPO:
+                self.avisos.append(f"{sector}/{sub} ya tiene {n} marcas y no tiene página en datos/tipos.json.")
+        # De más a menos marcas, para la portada, el menú y el buscador
+        self.tipos_por_marcas = sorted(self.tipos, key=lambda t: (-len(t["marcas"]), normalizar(t["nombre"])))
 
     def _emparejar_fichas(self) -> None:
         """Las tres franquicias relacionadas de cada ficha: dos de su misma actividad y una de su sector con inversión.
@@ -393,6 +479,9 @@ class Sitio:
                            and (f["_royalty_num"] is not None or f.get("royalty_fijo"))], key=lambda f: f["inversion"])
         if cid == "sin-canon":
             return sorted([f for f in F if f["canon_entrada"] == 0], key=por_nombre)
+        if cid == "sin-local":
+            return sorted([f for f in F if f["_sin_local"]],
+                          key=lambda f: (f["inversion"] is None, f["inversion"] or 0, por_nombre(f)))
         if cid == "baratas":
             return sorted([f for f in F if f["inversion"] is not None and f["inversion"] <= 60000], key=lambda f: f["inversion"])
         if cid == "exito":
@@ -406,6 +495,44 @@ class Sitio:
         """Marcas que no excluyen la provincia: la incluyen, buscan en toda España o no publican sus zonas."""
         lista = [f for f in self.franquicias if f["zonas"] is None or f["_zonas_todas"] or pid in f["zonas"]]
         return sorted(lista, key=lambda f: (f["zonas"] is None, -f["_completo"], normalizar(f["nombre"])))
+
+    def de_provincia(self, pid: str) -> tuple:
+        """Dos listas: las marcas nacidas en la provincia o con sede en ella, y las de fuera que ya tienen algún local."""
+        return ([f for f in self.franquicias if f["sede"] == pid], [f for f in self.franquicias if pid in f["locales_en"]])
+
+    def con_sede_cerca(self, pid: str, km: int = 220) -> list:
+        """Marcas con sede en las cuatro provincias más próximas, de la más cercana a la más lejana."""
+        aqui = self.provincia[pid]
+        cerca = sorted((distancia_km(aqui, p), p["id"]) for p in self.provincias if p is not aqui)
+        return [f for d, x in cerca[:4] if d <= km for f in self.franquicias if f["sede"] == x]
+
+    def para_provincia(self, pid: str, n: int) -> list:
+        """Las marcas de en_provincia en el orden en que las enseña su página.
+
+        Abren la lista n marcas con bastantes datos que caben por población en algún municipio. Se reparten por turnos
+        entre las provincias: cada página empieza por unas distintas y todas las marcas pasan por varias.
+        """
+        lista = self.en_provincia(pid)
+        propias = {f["slug"] for grupo in self.de_provincia(pid) for f in grupo}
+        mayor = max(hab for _, hab in self.provincia[pid]["municipios"])
+        valen = {f["slug"] for f in lista if f["slug"] not in propias and (f["_pob_min"] or 0) <= mayor}
+        turno = [f for f in self.franquicias if f["_completo"] >= 3]
+        inicio = self.provincias.index(self.provincia[pid]) * n
+        primeras: dict = {}
+        for i in range(inicio, inicio + 4 * len(turno)):
+            if len(primeras) == n:
+                break
+            vuelta, puesto = divmod(i, len(turno))
+            f = self._turno(turno, vuelta)[puesto]
+            if f["slug"] in valen:
+                primeras.setdefault(f["slug"], f)
+        return sorted(primeras.values(), key=lambda f: f["_orden"]) + [f for f in lista if f["slug"] not in primeras]
+
+    def _turno(self, marcas: list, vuelta: int) -> list:
+        """Las marcas barajadas siempre igual en cada vuelta del reparto de para_provincia."""
+        if vuelta not in self._turnos:
+            self._turnos[vuelta] = sorted(marcas, key=lambda f: hashlib.sha1(f"{vuelta}-{f['slug']}".encode("utf-8")).hexdigest())
+        return self._turnos[vuelta]
 
     def por_rango(self, rid: str) -> list:
         rango = next(r for r in RANGOS if r["id"] == rid)

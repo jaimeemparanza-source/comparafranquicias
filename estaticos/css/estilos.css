@@ -3,6 +3,16 @@
    Todo color sale de los tokens de :root; el tema oscuro solo cambia los tokens.
    Documentación: docs/sistema-de-diseno.md */
 
+/* ── 0. Letra de respaldo ──────────────────────────────────────────────────
+   Lo que se ve mientras llegan Inter y Manrope: la letra del sistema, estirada para que ocupe lo mismo. Así la página
+   no salta al cambiar. size-adjust es el ancho medio de un texto en español frente al de la letra del sistema, y
+   ascent y descent son los de la fuente original divididos por ese ajuste. */
+@font-face { font-family: "Inter Respaldo"; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Helvetica"); size-adjust: 106.9%; ascent-override: 90.6%; descent-override: 22.6%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Respaldo"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica Bold"), local("Helvetica-Bold"); size-adjust: 101.7%; ascent-override: 95.3%; descent-override: 23.7%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Respaldo Android"; font-weight: 400 500; src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular"); size-adjust: 106.1%; ascent-override: 91.3%; descent-override: 22.7%; line-gap-override: 0%; }
+@font-face { font-family: "Manrope Respaldo"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica Bold"), local("Helvetica-Bold"); size-adjust: 99.1%; ascent-override: 107.6%; descent-override: 30.3%; line-gap-override: 0%; }
+@font-face { font-family: "Manrope Respaldo"; font-weight: 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica Bold"), local("Helvetica-Bold"); size-adjust: 101.7%; ascent-override: 104.8%; descent-override: 29.5%; line-gap-override: 0%; }
+
 /* ── 1. Tokens ─────────────────────────────────────────────────────────── */
 :root {
   --noche-950: #060f22;
@@ -52,8 +62,8 @@
   --sombra-2: 0 6px 20px -6px rgb(15 23 42 / 0.14), 0 2px 6px rgb(15 23 42 / 0.05);
   --sombra-3: 0 24px 60px -18px rgb(8 20 43 / 0.35);
 
-  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fuente-titulos: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente: "Inter", "Inter Respaldo", "Inter Respaldo Android", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fuente-titulos: "Manrope", "Manrope Respaldo", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ancho: 1200px;
   --ancho-texto: 760px;
   --cabecera-h: 68px;
@@ -375,6 +385,14 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .pcab-datos div { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 0.6rem 1rem; min-width: 150px; }
 .pcab-datos dt { font-size: 0.78rem; color: var(--texto-3); font-weight: 600; }
 .pcab-datos dd { font: 800 1.15rem/1.3 var(--fuente-titulos); color: var(--titulos); }
+/* En el móvil, una fila por dato: las cajas sueltas saltaban de línea según la letra */
+@media (max-width: 560px) {
+  .pcab-datos { display: block; flex: 1 1 100%; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 0 1rem; }
+  .pcab-datos div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.6rem 0; min-width: 0; background: none; border: 0; border-radius: 0; }
+  .pcab-datos div + div { border-top: 1px solid var(--borde); }
+  .pcab-datos dt { flex: none; }
+  .pcab-datos dd { font-size: 1rem; text-align: right; }
+}
 .pcab--404 { padding: 4rem 0; }
 /* Cabecera de la página de asesoramiento: el único bloque oscuro fuera de la portada */
 .pcab--asesoria { background: radial-gradient(800px 360px at 90% 0%, rgb(36 87 245 / 0.32), transparent 60%), linear-gradient(180deg, var(--noche-900), var(--noche-800)); border-bottom: 0; padding: 2rem 0 3rem; color: #cbd5e1; }
@@ -390,7 +408,16 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .criterio summary { cursor: pointer; font-weight: 600; color: var(--enlace); }
 .criterio p { margin: 0.5rem 0 0; color: var(--texto-2); }
 
-.migas ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; list-style: none; margin: 0 0 1.25rem; padding: 0; font-size: 0.85rem; color: var(--texto-3); }
+.pcab-actividades { margin-top: 1.25rem; }
+.pcab-actividades p { margin: 0 0 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--texto-3); }
+.pcab-actividades .chips { margin-top: 0; }
+
+/* Siempre en una línea: si no cabe, se recorta primero el sector y después la página actual (el título completo va debajo) */
+.migas ol { display: flex; gap: 0.5rem; list-style: none; margin: 0 0 1.25rem; padding: 0; font-size: 0.85rem; color: var(--texto-3); white-space: nowrap; }
+.migas li { flex: none; }
+.migas li:nth-child(n+3), .migas li:last-child { flex: 0 1 auto; min-width: 2.5rem; overflow: hidden; text-overflow: ellipsis; }
+.migas li:nth-child(n+3):not(:last-child) { flex-shrink: 1000; min-width: 5rem; }
+.migas a:focus-visible { outline-offset: -2px; }
 .migas li + li::before { content: "/"; margin-right: 0.5rem; color: var(--borde-fuerte); }
 .migas a { color: var(--texto-2); text-decoration: none; }
 .migas a:hover { color: var(--enlace); text-decoration: underline; }
@@ -503,6 +530,55 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .picto.sector-cod { width: 46px; height: 46px; border-radius: 13px; }
 .picto.sector-cod--grande { width: 68px; height: 68px; border-radius: 19px; }
 .picto.sector-cod--grande .ico { stroke-width: 1.6; }
+
+.por-tipo { margin-top: 2rem; }
+.por-tipo h3 { font-size: 1.05rem; margin-bottom: 0.75rem; }
+.por-tipo .enlace-flecha { margin-top: 1rem; }
+
+/* Páginas de tipo de negocio: cuánto cuesta y qué mirar */
+.tipo-costes { max-width: 78ch; }
+.tipo-costes p { color: var(--texto-2); margin: 0 0 0.9rem; }
+.mirar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1rem; }
+.mirar li { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-lg); padding: 1.15rem 1.25rem; box-shadow: var(--sombra-1); }
+.mirar h3 { font-size: 1.02rem; margin: 0 0 0.4rem; }
+.ficha-presencia { margin: 0.9rem 0 0; }
+.mirar p { margin: 0; font-size: 0.95rem; color: var(--texto-2); }
+/* Las más baratas de cada sector: /franquicias-baratas/ */
+.precios-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 1rem; align-items: start; }
+.precios { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-lg); padding: 1.1rem 1.2rem; box-shadow: var(--sombra-1); scroll-margin-top: 90px; }
+.precios h3 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.05rem; margin: 0 0 0.5rem; }
+.precios h3 a { color: inherit; text-decoration: none; }
+.precios h3 a:hover { color: var(--enlace); text-decoration: underline; }
+.precios h3 > span:last-child { margin-left: auto; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--superficie-2); color: var(--texto-2); font: 600 0.8rem/1.5 var(--fuente); }
+.precios ol { list-style: none; margin: 0; padding: 0; }
+.precios li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--borde); }
+.precios li strong { flex: none; color: var(--titulos); font-variant-numeric: tabular-nums; }
+.precio-marca { min-width: 0; display: grid; }
+.precio-marca a { font-weight: 600; overflow-wrap: anywhere; }
+.precio-marca span { font-size: 0.82rem; color: var(--texto-3); }
+.precios .enlace-flecha { margin-top: 0.6rem; font-size: 0.92rem; }
+.precios--resto { grid-column: 1 / -1; }
+.precios--resto ol { columns: 3 260px; column-gap: 2rem; }
+.precios--resto li { break-inside: avoid; }
+/* Marcas en pequeño, con su logotipo: páginas de provincia */
+.marcas-de-aqui h3 { font-size: 1.08rem; margin: 1.75rem 0 0.3rem; }
+.marcas-de-aqui .nota { margin: 0; max-width: 78ch; }
+.marcas-mini { list-style: none; margin: 0.85rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr)); gap: 0.65rem; }
+.marca-mini { display: flex; align-items: center; gap: 0.8rem; height: 100%; box-sizing: border-box; padding: 0.55rem 0.8rem 0.55rem 0.55rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); color: inherit; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.marca-mini:hover { border-color: var(--borde-fuerte); box-shadow: var(--sombra-1); }
+.marca-mini-logo { flex: none; display: flex; align-items: center; justify-content: center; width: 72px; }
+.marca-logo--mini { --logo-alto: 42px; --logo-max: 72px; --logo-pad: 4px; border-radius: 10px; }
+.marca-mini-t { min-width: 0; display: grid; gap: 0.1rem; }
+.marca-mini-t strong { color: var(--titulos); font-size: 0.96rem; line-height: 1.3; overflow-wrap: anywhere; }
+.marca-mini-t span { color: var(--texto-3); font-size: 0.82rem; line-height: 1.35; }
+.marcas-mas { margin-top: 0.85rem; }
+.marcas-mas .marcas-mini { margin: 0; padding: 0 1rem 1rem; }
+.abrir-aqui { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 1.25rem clamp(1.75rem, 4vw, 3.5rem); align-items: start; margin-top: 1rem; }
+.abrir-aqui p { margin: 0; color: var(--texto-2); }
+.abrir-aqui .abrir-aqui-t { font-size: 1.06rem; line-height: 1.7; }
+@media (max-width: 1000px) { .abrir-aqui { grid-template-columns: minmax(0, 1fr); } }
+.pcab-datos--solo { margin: 1.5rem 0 0; }
+.pcab .chips--enlaces { margin-top: 1rem; }
 
 .sectores-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0.85rem; }
 .sector-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.1rem 1.2rem; border-radius: var(--radio-lg); background: var(--superficie); border: 1px solid var(--borde); color: var(--texto); text-decoration: none; box-shadow: var(--sombra-1); height: 100%; }
@@ -789,12 +865,21 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .bloque > :last-child { margin-bottom: 0; }
 .bloque-lead { font-size: 1.05rem; color: var(--texto); }
 .tabla-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; margin-bottom: 1rem; }
-.tabla-datos > div { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--borde); min-width: 0; }
+.tabla-datos > div { display: grid; align-content: start; gap: 0.15rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--borde); min-width: 0; }
 .tabla-datos > div:nth-child(odd) { border-right: 1px solid var(--borde); }
 .tabla-datos > div:nth-last-child(-n+2):nth-child(odd), .tabla-datos > div:last-child { border-bottom: 0; }
 .tabla-datos dt { font-size: 0.8rem; color: var(--texto-3); font-weight: 600; }
 .tabla-datos dd { font-weight: 600; color: var(--titulos); overflow-wrap: anywhere; }
 @media (max-width: 640px) { .tabla-datos { grid-template-columns: 1fr; } .tabla-datos > div:nth-child(odd) { border-right: 0; } .tabla-datos > div:nth-last-child(-n+2):nth-child(odd) { border-bottom: 1px solid var(--borde); } .tabla-datos > div:last-child { border-bottom: 0; } }
+.formatos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 1rem; }
+.formatos li { display: flex; flex-direction: column; padding: 1.1rem 1.2rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie-2); }
+.formatos h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.formatos p { margin: 0 0 0.9rem; font-size: 0.93rem; color: var(--texto-2); }
+.formatos dl { margin: auto 0 0; }
+.formatos dl div { padding: 0.55rem 0; border-top: 1px solid var(--borde); }
+.formatos dl div:last-child { padding-bottom: 0; }
+.formatos dt { font-size: 0.8rem; font-weight: 600; color: var(--texto-3); }
+.formatos dd { font-weight: 650; color: var(--titulos); }
 .comparar-sector { display: grid; gap: 1rem; }
 .cs-leyenda { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.82rem; color: var(--texto-3); }
 .cs-punto { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; background: var(--borde-fuerte); margin-right: -0.6rem; }
@@ -942,6 +1027,24 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .ranking tbody th a:hover { color: var(--enlace); text-decoration: underline; }
 .ranking .num { text-align: right; }
 .ranking .pos { color: var(--texto-3); font-weight: 700; width: 3rem; }
+/* Municipios de una provincia: en el móvil, cada fila en dos líneas */
+.ranking--municipios { width: 100%; }
+.ranking--municipios td:last-child { min-width: 210px; }
+@media (max-width: 640px) {
+  .ranking--municipios { display: block; min-width: 0; }
+  .ranking--municipios thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ranking--municipios tbody { display: block; }
+  .ranking--municipios tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--borde); }
+  .ranking--municipios tbody tr:last-child { border-bottom: 0; }
+  .ranking--municipios tbody tr > * { padding: 0; border: 0; min-width: 0; }
+  .ranking--municipios tbody td:nth-child(2) { color: var(--texto-3); }
+  .ranking--municipios tbody td:nth-child(2)::after { content: " hab."; }
+  .ranking--municipios tbody td:nth-child(3) { grid-area: 2 / 2; font-weight: 650; color: var(--titulos); }
+  .ranking--municipios tbody td:nth-child(3)::after { content: " marcas"; }
+  .ranking--municipios tbody td:nth-child(3), .ranking--municipios .celda-barra { display: inline-block; width: auto; }
+  .ranking--municipios .barra { display: none; }
+  .ranking--municipios tbody td:last-child { grid-area: 2 / 1; min-width: 0; font-size: 0.88rem; }
+}
 .celda-barra { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.6rem; width: 100%; }
 .barra { display: inline-block; height: 6px; width: calc(var(--v) * 90px); min-width: 3px; border-radius: 999px; background: var(--senal); opacity: 0.75; }
 .figura-ranking { margin: 1.5rem 0; }
@@ -964,7 +1067,8 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .mapa-rotulo { font: 600 12px var(--fuente); fill: var(--texto-3); }
 .comunidades { columns: 2 260px; column-gap: 2rem; }
 .comunidad { break-inside: avoid; margin-bottom: 1.5rem; }
-.comunidad h2 { font-size: 1rem; margin-bottom: 0.4rem; }
+.comunidad h2, .comunidad h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+.comunidades--tipos { columns: 4 230px; }
 .comunidad ul { list-style: none; padding: 0; margin: 0; }
 .comunidad li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-bottom: 1px solid var(--borde); font-size: 0.92rem; }
 .comunidad li span { color: var(--texto-3); font-variant-numeric: tabular-nums; }
