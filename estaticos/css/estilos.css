@@ -1372,9 +1372,13 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 @media (max-width: 640px) { .bandeja-lista { display: none; } .bandeja-in { justify-content: space-between; flex-wrap: nowrap; } .bandeja-txt { white-space: normal; font-size: 0.85rem; } }
 
 .cookies { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 80; display: flex; justify-content: center; pointer-events: none; }
+/* Mientras llega app.js, que quita la clase y muestra el aviso con su atributo hidden (la clase la pone la cabecera de la página) */
+@media screen { .pide-cookies .cookies[hidden] { display: flex !important; } }
 .cookies-in { pointer-events: auto; max-width: 760px; width: 100%; display: flex; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; padding: 1.1rem 1.25rem; border-radius: var(--radio-lg); background: var(--superficie); border: 1px solid var(--borde); box-shadow: var(--sombra-3); }
 .cookies-in p { flex: 1 1 320px; margin: 0; font-size: 0.9rem; color: var(--texto-2); }
 .cookies-botones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* En móvil, tres líneas de texto y los tres botones en una fila desde 340 px, con la letra de respaldo y con la definitiva */
+@media (max-width: 480px) { .cookies { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; } .cookies-in { gap: 0.85rem; padding: 0.875rem; } .cookies-in p { font-size: 0.875rem; } }
 .modal { border: 0; padding: 0; border-radius: var(--radio-xl); background: var(--superficie); color: var(--texto); box-shadow: var(--sombra-3); width: min(560px, calc(100% - 2rem)); }
 .modal::backdrop { background: rgb(6 15 34 / 0.6); }
 .modal-caja { position: relative; padding: 1.75rem; display: grid; gap: 1rem; }

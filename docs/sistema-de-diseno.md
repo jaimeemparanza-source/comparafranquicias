@@ -58,7 +58,7 @@ Contraste (WCAG AA pide 4,5:1 para texto normal), calculado el 23 de diciembre d
 | Comparador | `.comparativa`, `.comp-cab`, `.mejor`, `.mejor-tag`, `.interruptor` | En móvil cada fila pasa a columnas por marca con su nombre encima de cada valor |
 | Asesoramiento | `.asesoria`, `.asesoria--compacta`, `.pcab--asesoria`, `.caja-asesoria` (final de la ficha), `.reparto`, `.ley` | Siempre dice quién presta el servicio |
 | Bandeja | `.bandeja` | Selección de marcas para comparar, fija abajo. Ajusta `--bandeja-h` |
-| Avisos | `.toast`, `.modal`, `.cookies` | El aviso de cookies solo existe si hay analítica configurada |
+| Avisos | `.toast`, `.modal`, `.cookies` | El aviso de cookies solo existe si hay analítica configurada. Se ve desde el primer pintado (clase `pide-cookies` en `<html>`), para que no retrase la medida de velocidad |
 
 ## Emblemas y pictogramas
 

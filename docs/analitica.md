@@ -3,7 +3,7 @@
 ## Estado
 
 - **Google Analytics 4**, propiedad «Compara Franquicias» (G-37FF7LCH87), en `analitica.ga4_id` de `config.json`.
-- **Consent Mode v2, modo básico.** Al cargar, todo está denegado y `gtag.js` no se descarga. Aparece el aviso de cookies con «Aceptar» y «Rechazar».
+- **Consent Mode v2, modo básico.** Al cargar, todo está denegado y `gtag.js` no se descarga. Aparece el aviso de cookies con «Aceptar» y «Rechazar». Sale con el primer pintado: un script de la cabecera pone la clase `pide-cookies` si no hay decisión guardada, y `app.js` toma el relevo al cargar.
   - Si la persona acepta, se carga GA4 y salen los eventos que esperaban en memoria (como mucho 30; los de uso de la web, 20).
   - Si rechaza, esos eventos se descartan y no se mide nada.
   - Si después retira el consentimiento desde «Configurar cookies», se desactiva la medición, se borran las cookies `_ga` y `_ga_*` y se recarga la página.

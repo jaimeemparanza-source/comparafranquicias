@@ -618,7 +618,7 @@ def pie(S) -> str:
 def globales(S, extra="") -> str:
     return f'''<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
   <div class="cookies-in">
-    <p>Usamos cookies técnicas para que la web funcione y, solo si las aceptas, cookies analíticas para medir las visitas. Lo explicamos en la <a href="{S.url('/politica-de-cookies/')}">política de cookies</a>.</p>
+    <p>Usamos cookies técnicas para que la web funcione y, solo si las aceptas, analíticas para medir las visitas. <a href="{S.url('/politica-de-cookies/')}">Política de cookies</a></p>
     <div class="cookies-botones">
       <button class="btn btn-marca btn-sm" type="button" data-cookies="rechazar">Rechazar</button>
       <button class="btn btn-linea btn-sm" type="button" data-cookies="configurar">Configurar</button>
@@ -689,6 +689,9 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
         verif += f'<meta name="google-site-verification" content="{esc(an["google_site_verification"])}">\n'
     if an.get("bing_site_verification"):
         verif += f'<meta name="msvalidate.01" content="{esc(an["bing_site_verification"])}">\n'
+    # Si aún no ha decidido sobre las cookies, el aviso sale con el primer pintado y no cuando llega app.js:
+    # suele ser el texto más grande de la pantalla y retrasaba la medida de velocidad de toda la página (LCP)
+    pide = 'if(!localStorage.getItem("fex-cookies"))document.documentElement.classList.add("pide-cookies")' if an.get("ga4_id") else ""
     articulo = ""
     if publicado:
         articulo = (f'<meta property="article:published_time" content="{publicado}">\n'
@@ -732,7 +735,7 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="{S.url('/assets/css/estilos.css')}?v={version_css}">
-<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("fex-tema");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("fex-tema");if(t)document.documentElement.setAttribute("data-theme",t);{pide}}}catch(e){{}}</script>
 <script type="application/json" id="fex-config">{config_js(S)}</script>
 {ld}<script src="{S.url('/assets/js/app.js')}?v={version_js}" defer></script>
 </head>

@@ -801,6 +801,7 @@
     }
     if (estado) { if (estado.analitica) cargarGA(); }
     else if (banner && CFG.ga4) banner.hidden = false;
+    document.documentElement.classList.remove("pide-cookies"); // desde aquí manda el atributo hidden
     function abrirConfig() { if (chk) chk.checked = Boolean(estado && estado.analitica); abrirModal("modal-cookies"); }
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-cookies]");
