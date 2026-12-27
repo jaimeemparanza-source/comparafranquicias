@@ -155,7 +155,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - sin librerías, pero CSS (104 KB) y JS (88 KB) sin minificar;
   - con 1.291 marcas, el directorio pesa 259 KB de HTML (44 KB comprimido, que es como lo sirve GitHub Pages) y cada página de provincia, unos 150 KB (25 KB). Antes de cargar las marcas a demanda eran 2,3 MB por página con 691 marcas. Los datos de todas las marcas (206 KB comprimidos) solo se descargan al bajar, filtrar u ordenar;
   - `content-visibility` en las tarjetas de los listados, para que el navegador solo maquete las que están a la vista. No se ha medido en un móvil real;
-  - medido con PageSpeed Insights en móvil. El 26 de diciembre de 2026: portada 98, Kumon 96, Rodilla 95 y Dia 78, por el salto de la cabecera. El 27, con las mejoras para Google publicadas: Dia 96 (el salto baja de 0,353 a 0), Cafeterías 99 y portada 93, por el aviso de cookies. La nota de SEO pasa de 92 a 100.
+  - medido con PageSpeed Insights en móvil. El 26 de diciembre de 2026: portada 98, Kumon 96, Rodilla 95 y Dia 78, por el salto de la cabecera. El 27, con las mejoras para Google publicadas: Dia 96 (el salto baja de 0,353 a 0), Cafeterías 99 y portada 93, por el aviso de cookies; ese mismo día, con el aviso ya corregido, portada 98 y Dia 99, las dos sin saltos. La nota de SEO pasa de 92 a 100.
 - **Accesibilidad:** revisión automática y de teclado. Falta una prueba con lector de pantalla.
 
 ## Pendiente
