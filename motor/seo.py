@@ -7,6 +7,7 @@ from email.utils import format_datetime
 from urllib.parse import urlsplit
 
 from .base import esc, euros
+from .diario import DIARIO, etiqueta
 from .sitio import CATEGORIAS, COLECCIONES
 
 
@@ -106,15 +107,39 @@ def ficha(S, f) -> dict:
     return d
 
 
+def momento(p) -> dt.datetime:
+    """Fecha y hora de Madrid en que se publica."""
+    return fecha_hora_madrid(p["fecha"], p["hora"])
+
+
+def cambio(p) -> dt.datetime:
+    """Última vez que cambió lo que dice la página: si no estaba confirmada, el día en que se supo en qué quedó."""
+    return momento(p["desenlace_post"]) if p["desenlace_post"] else momento(p)
+
+
 def articulo(S, p, imagen) -> dict:
-    momento = fecha_hora_madrid(p["fecha"], S.cfg.get("publicacion", {}).get("hora", "08:00")).isoformat()
-    return {"@context": "https://schema.org", "@type": "NewsArticle" if p["categoria"] == "noticias" else "Article",
-            "headline": p["titulo"][:110], "description": p["resumen"], "datePublished": momento,
-            "dateModified": momento, "inLanguage": "es-ES", "articleSection": CATEGORIAS[p["categoria"]]["nombre"],
-            "image": [S.absoluta(imagen)],
-            "mainEntityOfPage": S.absoluta(p["url"]),
-            "author": {"@type": "Organization", "name": f"Redacción de {S.nombre}", "url": S.absoluta("/quienes-somos/")},
-            "publisher": _editor(S)}
+    d = {"@context": "https://schema.org", "@type": "NewsArticle" if p["categoria"] in DIARIO and p["estado"] != "analisis" else "Article",
+         "headline": p["titulo"][:110], "description": p["resumen"], "datePublished": momento(p).isoformat(),
+         "dateModified": cambio(p).isoformat(), "inLanguage": "es-ES", "articleSection": CATEGORIAS[p["categoria"]]["nombre"],
+         "image": [S.absoluta(imagen)],
+         "mainEntityOfPage": S.absoluta(p["url"]), "isAccessibleForFree": True,
+         "author": {"@type": "Organization", "name": f"Redacción de {S.nombre}", "url": S.absoluta("/politica-editorial/")},
+         "publisher": {**_editor(S), "publishingPrinciples": S.absoluta("/politica-editorial/")}}
+    if p["marcas"]:
+        d["about"] = [{"@type": "Organization", "name": f["nombre"], "url": S.absoluta(f["_url"])} for f in p["marcas"]]
+    return d
+
+
+def sitemap_noticias(S) -> str:
+    """Mapa del sitio para noticias: solo admite las de los dos últimos días. Sin las que no están confirmadas."""
+    filas = "".join(
+        f"  <url><loc>{esc(S.absoluta(p['url']))}</loc><news:news><news:publication><news:name>{esc(S.nombre)}</news:name>"
+        f"<news:language>es</news:language></news:publication><news:publication_date>{momento(p).isoformat()}</news:publication_date>"
+        f"<news:title>{esc(p['titulo'])}</news:title></news:news></url>\n"
+        for p in S.publicadas if p["categoria"] in DIARIO and p["estado"] != "sin-confirmar" and (S.hoy - p["fecha"]).days <= 1)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+            + filas + "</urlset>\n")
 
 
 def faq(S, faqs) -> dict:
@@ -135,28 +160,29 @@ def _absolutizar(S, html: str) -> str:
 
 
 def rss(S, posts, contenidos) -> str:
-    hora = S.cfg.get("publicacion", {}).get("hora", "08:00")
     items = []
     for p in posts[:30]:
-        momento = format_datetime(fecha_hora_madrid(p["fecha"], hora))
         url = esc(S.absoluta(p["url"]))
+        estado = f"{etiqueta(p)[1]}: " if p["estado"] == "sin-confirmar" else ""
         items.append(
-            f"<item><title>{esc(p['titulo'])}</title><link>{url}</link><guid isPermaLink=\"true\">{url}</guid>"
-            f"<pubDate>{momento}</pubDate><category>{CATEGORIAS[p['categoria']]['nombre']}</category>"
+            f"<item><title>{estado}{esc(p['titulo'])}</title><link>{url}</link><guid isPermaLink=\"true\">{url}</guid>"
+            f"<pubDate>{format_datetime(momento(p))}</pubDate><category>{CATEGORIAS[p['categoria']]['nombre']}</category>"
             f"<description>{esc(p['resumen'])}</description>"
             f"<content:encoded><![CDATA[{_absolutizar(S, contenidos.get(p['slug'], ''))}]]></content:encoded></item>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
             "<channel>\n"
-            f"<title>{esc(S.nombre)}</title>\n<link>{esc(S.absoluta('/'))}</link>\n"
-            f"<description>{esc(S.cfg.get('descripcion', ''))}</description>\n<language>es-es</language>\n"
+            f"<title>Actualidad Franquicias, de {esc(S.nombre)}</title>\n<link>{esc(S.absoluta('/actualidad/'))}</link>\n"
+            "<description>Noticias de franquicias en España: marcas, aperturas, inversión y oportunidades, cada mañana.</description>\n"
+            "<language>es-es</language>\n"
             f"<lastBuildDate>{format_datetime(S.ahora)}</lastBuildDate>\n"
             f'<atom:link href="{esc(S.absoluta("/rss.xml"))}" rel="self" type="application/rss+xml"/>\n'
             + "\n".join(items) + "\n</channel>\n</rss>\n")
 
 
 def robots(S) -> str:
-    return f"User-agent: *\nAllow: /\n\nSitemap: {S.absoluta('/sitemap.xml')}\n"
+    return (f"User-agent: *\nAllow: /\n\nSitemap: {S.absoluta('/sitemap.xml')}\n"
+            f"Sitemap: {S.absoluta('/sitemap-noticias.xml')}\n")
 
 
 def manifest(S) -> str:
@@ -176,6 +202,8 @@ def llms(S) -> str:
               f"- [Comparador]({S.absoluta('/comparador/')}): hasta tres marcas dato a dato; acepta ?f=marca1,marca2,marca3.",
               f"- [Franquicias por provincias]({S.absoluta('/franquicias-por-provincias/')}): marcas que buscan franquiciado en cada provincia.",
               f"- [Rankings]({S.absoluta('/rankings/')}): listas con criterio explicado.",
+              f"- [Actualidad Franquicias]({S.absoluta('/actualidad/')}): diario de noticias de franquicias en España, con una edición cada mañana. Lo que no está confirmado lleva la etiqueta «Sin confirmar».",
+              f"- [Política editorial]({S.absoluta('/politica-editorial/')}): qué se publica, cómo se usa la inteligencia artificial y cómo se corrigen los errores.",
               f"- [Guía del franquiciado]({S.absoluta('/guia-del-franquiciado/')}): cómo elegir, financiar y abrir una franquicia.",
               f"- [Preguntas frecuentes]({S.absoluta('/preguntas-frecuentes/')})"]
     lineas += [f"- [{c['titulo']}]({S.absoluta(c['ruta'])}): {c['intro']}" for c in COLECCIONES]
@@ -193,5 +221,6 @@ def llms(S) -> str:
                    f"- [Asesoramiento para invertir]({S.absoluta('/asesoramiento/')}): los botones de asesoramiento llevan al servicio "
                    f"para inversores de {S.asesoria.get('nombre', '')}, que no presta este portal ni las marcas."]
     lineas += ["", "## Publicaciones recientes"]
-    lineas += [f"- [{p['titulo']}]({S.absoluta(p['url'])}): {p['resumen']}" for p in S.publicadas[:25]]
+    lineas += [f"- [{p['titulo']}]({S.absoluta(p['url'])}){f' ({etiqueta(p)[1].lower()})' if etiqueta(p)[1] else ''}: {p['resumen']}"
+               for p in S.publicadas[:25]]
     return "\n".join(lineas) + "\n"

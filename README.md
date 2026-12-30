@@ -6,7 +6,7 @@ Directorio y comparador de franquicias en España: https://www.comparafranquicia
 - **Búsqueda, filtros y orden** con el estado guardado en la URL.
 - **Comparador** de hasta tres marcas.
 - **Sectores, provincias, rangos de inversión y listas** con el criterio de cada una a la vista.
-- **Actualidad:** una publicación nueva cada día.
+- **Actualidad:** un diario con noticias de marcas, aperturas, inversión y oportunidades, con edición nueva cada día a las 07:59.
 - **Herramientas:** asistente, calculadora de rentabilidad con valores de ejemplo marcados, guía del franquiciado y preguntas frecuentes.
 - **Formulario en cada ficha:** quien quiere saber más de una marca deja su nombre, su teléfono y su email, y le contacta el portal ([cómo se envía](docs/formularios.md)).
 - **Asesoramiento:** los botones de asesoramiento y el bloque «¿Quieres saber más sobre esta franquicia?» de cada ficha llevan al servicio para inversores de IA Franquicias, con la marca que se estaba mirando en la URL ([parámetros](docs/integracion-ia-franquicias.md)).
@@ -27,21 +27,23 @@ Abre http://localhost:8765. Cada vez que cambies algo, vuelve a ejecutar `python
 
 Pillow (`pip install pillow`) es opcional en local: sin él no se generan las imágenes para redes sociales. La tarea automática ya lo instala.
 
-## Publicación diaria
+## Actualidad: el diario
 
-Cada publicación es un archivo en `contenido/actualidad/` con su fecha:
+«Actualidad Franquicias» sale cada día a las 07:59, hora de Madrid. La edición la escribe y la publica n8n sin que nadie la apruebe: sube un archivo a `contenido/actualidad/` y GitHub regenera la web en menos de un minuto. Cómo elige las noticias, qué controles pasa cada texto, cómo se corrige o se para y qué ocurre si falla está en [docs/redaccion-automatica.md](docs/redaccion-automatica.md).
 
-- Las de hoy o antes aparecen en la web. Las de fechas futuras quedan programadas y salen solas ese día.
-- La tarea `.github/workflows/publicar-cada-dia.yml` regenera la web cada mañana (06:05 UTC: 07:05 en Madrid en invierno) y con cada cambio en `main`.
-- `build.py` avisa si quedan menos de 7 días de publicaciones programadas.
+La tarea `.github/workflows/publicar-cada-dia.yml` publica la web con cada cambio en `main`. Además, cada mañana comprueba si ha salido la edición y, si no, publica un artículo de `contenido/reserva/`.
 
-Para crear la siguiente:
+### Escribir una publicación a mano
 
 ```
-python nueva_publicacion.py "Título de la publicación" --categoria noticias
+python nueva_publicacion.py "Título de la publicación" --categoria guias --sector hosteleria
 ```
 
-Categorías: `noticias`, `guias`, `reportajes`, `rankings`, `entrevistas` e `historias`. Con `--sector hosteleria` (o cualquier identificador de `datos/sectores.json`) se relaciona con las marcas de ese sector.
+Crea un borrador para el primer día libre. Ese día n8n no escribe otro artículo: solo publica el tuyo a su hora. Las publicaciones con fecha futura quedan programadas.
+
+- **Secciones del diario:** `aperturas`, `marcas`, `inversion`, `oportunidades` y `noticias` (en la web se llama «Mercado»).
+- **Contenido que no depende del día:** `guias`, `reportajes`, `rankings`, `entrevistas` e `historias`.
+- Con `--sector hosteleria` (o cualquier identificador de `datos/sectores.json`) se relaciona con las marcas de ese sector.
 
 Formato:
 
@@ -49,14 +51,17 @@ Formato:
 ---
 titulo: Título de la publicación
 fecha: 2026-12-08
-categoria: noticias
+categoria: guias
 sector: hosteleria
 resumen: Una o dos frases. Se usan en Google y en las tarjetas.
-destacado: Texto corto que aparece grande en la cabecera
+destacado: Texto corto que aparece grande en la cubierta
+marcas: ["granier"]
 ---
 
 Texto en Markdown: ## para titulares, - para listas, **negrita**, [enlaces](/franquicias/), tablas con |.
 ```
+
+Los demás campos (`estado`, `claves`, `breves`, `ia`, `correccion`…) están en [la cabecera de un artículo](docs/redaccion-automatica.md#la-cabecera-de-un-artículo).
 
 Dentro del texto se pueden insertar listas calculadas con los datos del directorio:
 
@@ -103,7 +108,7 @@ Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/tipos.jso
 | `formularios.proveedor` | Quién hace ese envío. Sale en la política de privacidad cuando hay `endpoint`. |
 | `analitica.ga4_id` | Google Analytics 4. Solo se carga si la persona acepta las cookies analíticas (ver «Medición y asesoramiento»). Vacío: no se mide nada ni aparece el aviso de cookies. |
 | `analitica.*_site_verification` | Verificación de Google Search Console y Bing Webmaster Tools. |
-| `publicacion` | Hora de publicación, aviso de cola e IndexNow. |
+| `publicacion` | `hora` que lleva cada artículo si no dice otra, `mostrar_fuentes` (`nunca`, `rumores` o `siempre`: si se enlaza a quien publicó antes la noticia) y la clave de IndexNow. |
 
 ## Medición y asesoramiento
 
@@ -122,6 +127,7 @@ Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/tipos.jso
 ## Documentación
 
 - [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md): estado del proyecto, decisiones y siguientes pasos.
+- [docs/redaccion-automatica.md](docs/redaccion-automatica.md): cómo se escribe y se publica solo el diario.
 - [docs/formularios.md](docs/formularios.md): formularios de la web y el programa que los manda por correo.
 - [docs/integracion-ia-franquicias.md](docs/integracion-ia-franquicias.md): parámetros del enlace al asesoramiento.
 - [docs/analitica.md](docs/analitica.md): eventos y privacidad.
@@ -134,12 +140,14 @@ Otros archivos: `datos/sectores.json` (sectores y subsectores), `datos/tipos.jso
 ```
 build.py                 genera la web en public/
 servidor.py              servidor local para verla
-nueva_publicacion.py     crea la siguiente publicación
+nueva_publicacion.py     crea el borrador de una publicación escrita a mano
+reserva.py               publica un artículo de reserva si un día no sale la edición
 avisar_buscadores.py     aviso a buscadores (IndexNow)
 config.json              configuración general
 datos/                   franquicias, sectores, provincias, planes y preguntas
-contenido/actualidad/    publicaciones (una por archivo y día)
-contenido/paginas/       guía, quiénes somos y textos legales
+contenido/actualidad/    publicaciones (una por archivo)
+contenido/reserva/       artículos sin fecha para los días en que falle la edición
+contenido/paginas/       guía, quiénes somos, política editorial y textos legales
 estaticos/               estilos, JavaScript e imágenes
 motor/                   plantillas y lógica del generador
 integraciones/           programa de Google que manda los formularios por correo (no forma parte de la web)

@@ -8,23 +8,9 @@ import re
 from pathlib import Path
 
 from .base import RAIZ, ahora_madrid, euros, iniciales, leer_json, miles, normalizar, porcentaje, slug, unir_unidades
-from . import pictos
+from . import diario, pictos
+from .diario import CATEGORIAS  # noqa: F401  (la usan las plantillas)
 from .md import front_matter
-
-CATEGORIAS = {
-    "noticias": {"nombre": "Noticias", "singular": "Noticia",
-                 "desc": "Aperturas, novedades de las marcas y movimientos del sector de la franquicia."},
-    "entrevistas": {"nombre": "Entrevistas", "singular": "Entrevista",
-                    "desc": "Fundadores y directores de expansión explican su modelo, sus cifras y sus planes."},
-    "reportajes": {"nombre": "Reportajes", "singular": "Reportaje",
-                   "desc": "Análisis de sectores, tendencias y oportunidades de inversión."},
-    "historias": {"nombre": "Historias", "singular": "Historia",
-                  "desc": "Franquiciados que cuentan cómo abrieron su negocio y qué aprendieron por el camino."},
-    "rankings": {"nombre": "Rankings", "singular": "Ranking",
-                 "desc": "Listas elaboradas con los datos del directorio, siempre con el criterio explicado."},
-    "guias": {"nombre": "Guías", "singular": "Guía",
-              "desc": "Conceptos, trámites y consejos prácticos para elegir y abrir una franquicia."},
-}
 
 RANGOS = [
     {"id": "hasta-60000-euros", "min": 0, "max": 60000, "nombre": "Hasta 60.000 €", "param": "0-60000"},
@@ -543,50 +529,23 @@ class Sitio:
 
     # ── Contenidos ───────────────────────────────────────────────────────
     def _cargar_posts(self) -> None:
-        self.posts = []
-        carpeta = self.raiz / "contenido" / "actualidad"
-        for ruta in sorted(carpeta.glob("*.md")):
-            meta, cuerpo = front_matter(ruta.read_text(encoding="utf-8"))
-            try:
-                fecha = dt.date.fromisoformat(str(meta.get("fecha", ""))[:10])
-            except ValueError:
-                self.avisos.append(f"{ruta.name}: falta la fecha o no tiene el formato AAAA-MM-DD; se omite.")
+        marcas = {f["slug"]: f for f in self.franquicias}
+        self.posts, vistos = [], set()
+        for ruta in sorted((self.raiz / "contenido" / "actualidad").glob("*.md")):
+            p = diario.leer(ruta, self.sector, marcas, self.avisos)
+            if not p:
                 continue
-            if not meta.get("titulo"):
-                self.avisos.append(f"{ruta.name}: falta el título; se omite.")
+            if p["slug"] in vistos or p["slug"] in diario.RESERVADOS:
+                self.avisos.append(f"{ruta.name}: la dirección «{p['slug']}» está repetida o reservada; se omite.")
                 continue
-            categoria = meta.get("categoria", "noticias")
-            if categoria not in CATEGORIAS:
-                self.avisos.append(f"{ruta.name}: categoría desconocida '{categoria}', se usa 'noticias'.")
-                categoria = "noticias"
-            sector = meta.get("sector") or None
-            if sector and sector not in self.sector:
-                self.avisos.append(f"{ruta.name}: sector desconocido '{sector}'.")
-                sector = None
-            ident = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", ruta.stem)
-            self.posts.append({
-                "slug": ident,
-                "archivo": ruta.name,
-                "titulo": meta["titulo"],
-                "fecha": fecha,
-                "categoria": categoria,
-                "sector": sector,
-                "resumen": meta.get("resumen", ""),
-                "gancho": meta.get("gancho") or meta.get("resumen", ""),
-                "destacado": meta.get("destacado") or CATEGORIAS[categoria]["singular"],
-                "autor": meta.get("autor") or "Redacción",
-                "patrocinado": str(meta.get("patrocinado", "")).lower() in ("si", "sí", "true", "1"),
-                "cuerpo": cuerpo,
-                "url": f"/actualidad/{ident}/",
-            })
-        vistos = set()
-        for p in self.posts:
-            if p["slug"] in vistos or p["slug"] in CATEGORIAS:
-                raise ValueError(f"Slug de publicación repetido o reservado: {p['slug']}")
             vistos.add(p["slug"])
-        self.posts.sort(key=lambda p: (p["fecha"], p["slug"]), reverse=True)
+            p["hora"] = p["hora"] or self.cfg.get("publicacion", {}).get("hora", "08:00")
+            self.posts.append(p)
+        # Lo último, primero. Si hay varias del mismo día, abre la que lleva «portada: si»
+        self.posts.sort(key=lambda p: (p["fecha"], p["portada"], p["hora"], p["slug"]), reverse=True)
         self.publicadas = [p for p in self.posts if p["fecha"] <= self.hoy]
         self.programadas = sorted([p for p in self.posts if p["fecha"] > self.hoy], key=lambda p: p["fecha"])
+        diario.seguir(self)
 
     def _cargar_paginas(self) -> None:
         self.paginas = {}

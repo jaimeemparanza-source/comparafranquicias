@@ -1,6 +1,6 @@
 # Arquitectura de la información
 
-Compara Franquicias tiene cuatro funciones: **directorio** de marcas con sus datos oficiales, **comparador**, **medio** con una publicación al día y **puerta al asesoramiento** de IA Franquicias para quien quiere ayuda antes de invertir. Quien quiere saber más de una marca concreta deja sus datos en la ficha y le contacta el portal ([formularios.md](formularios.md)).
+Compara Franquicias tiene cuatro funciones: **directorio** de marcas con sus datos oficiales, **comparador**, **diario** de la franquicia con una edición cada mañana y **puerta al asesoramiento** de IA Franquicias para quien quiere ayuda antes de invertir. Quien quiere saber más de una marca concreta deja sus datos en la ficha y le contacta el portal ([formularios.md](formularios.md)).
 
 ## Navegación principal
 
@@ -9,7 +9,7 @@ Compara Franquicias tiene cuatro funciones: **directorio** de marcas con sus dat
 | Franquicias | Directorio completo, búsqueda por inversión, por provincia, listas con criterio explicado (condiciones publicadas, sin canon, sin local, baratas, consolidadas, internacionales) |
 | Sectores | Los sectores con marcas y los tipos de negocio con página propia |
 | Comparador | Hasta tres marcas lado a lado |
-| Actualidad | Noticias, guías, reportajes, rankings, entrevistas e historias |
+| Actualidad | La portada del diario, sus secciones (Aperturas, Marcas, Inversión, Oportunidades y Mercado), «Sin confirmar», los reportajes, rankings y guías, y el archivo |
 | Guías | Guía del franquiciado, preguntas frecuentes, asistente y calculadora |
 | Asesoramiento (botón) | Página que explica el servicio de IA Franquicias y enlaza a él |
 | Lupa | Buscador general (marcas, sectores, provincias y publicaciones) |
@@ -33,11 +33,15 @@ Las direcciones no cambian con el rediseño. GitHub Pages no permite redireccion
 | `/asistente/` | Asistente que ordena las marcas según tus respuestas |
 | `/calculadora-de-rentabilidad/?franquicia={marca}` | Calculadora con los datos de una marca y valores de ejemplo marcados |
 | `/asesoramiento/` | Explicación del servicio de IA Franquicias |
-| `/actualidad/…`, `/rankings/` | Publicaciones y categorías |
+| `/actualidad/` | Portada del diario: artículo principal, breves, lo último, lo que está sin confirmar y una columna por sección |
+| `/actualidad/{seccion}/` | Una sección. «Mercado» conserva la dirección `/actualidad/noticias/` |
+| `/actualidad/sin-confirmar/`, `/actualidad/archivo/` | Lo que está sin confirmar y en qué quedó lo anterior; todas las publicaciones por mes |
+| `/actualidad/{articulo}/` | Un artículo. Lo que no llega a confirmarse en 60 días pasa a `noindex` |
+| `/rankings/` | Rankings calculados con los datos del directorio |
 | `/guia-del-franquiciado/`, `/preguntas-frecuentes/` | Guías |
 | `/buscar/` | Resultados del buscador general (`noindex`) |
 | `/anunciate/`, `/registra-tu-franquicia/`, `/contacto/` | Franquiciadores y contacto |
-| `/quienes-somos/`, `/aviso-legal/`, `/politica-de-privacidad/`, `/politica-de-cookies/` | Institucional y legal |
+| `/quienes-somos/`, `/politica-editorial/`, `/aviso-legal/`, `/politica-de-privacidad/`, `/politica-de-cookies/` | Institucional y legal |
 
 ## Estado en la URL
 
@@ -69,6 +73,7 @@ Google descarta las páginas casi iguales, así que cada una tiene que aportar a
 ## Datos
 
 - `datos/franquicias.json`: 1.291 marcas. Cada una guarda sus enlaces de comprobación en `fuentes` y la fecha en `consultado`. Lo que falta queda en `null` y se muestra como «Sin datos». La web no dice de dónde salen los datos: solo muestra la fecha de revisión.
+- `/datos/actualidad.json`: lo que necesita la redacción automática (lo publicado, las páginas que se pueden enlazar y los próximos análisis). Lo genera `build.py` ([para qué sirve](redaccion-automatica.md#la-pauta-datosactualidadjson)).
 - `datos/tipos.json`: 53 tipos de negocio, que cubren 845 marcas. Un subsector solo puede estar en uno: si se repite, la construcción se para.
 - `datos/provincias.json`: 52 provincias, con su párrafo y 390 municipios con la población redondeada.
 - `alta`: fecha en que la marca entró en el directorio. Ordena «Más recientes» y no cambia cuando se vuelve a consultar la web.

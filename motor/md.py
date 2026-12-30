@@ -6,6 +6,7 @@ cursiva, código en línea, enlaces y bloques especiales en una línea: {{nombre
 """
 from __future__ import annotations
 
+import json
 import re
 
 from .base import esc, slug
@@ -15,6 +16,8 @@ _NUM = re.compile(r"^[\s\d.,€%+\-−×÷]+$")
 
 
 def front_matter(texto: str):
+    """Datos de cabecera («clave: valor», uno por línea) y cuerpo. Una lista va entre corchetes; si es JSON
+    (["uno, con coma", "dos"] o [{"titulo": "…"}]) se lee como tal."""
     texto = texto.lstrip("﻿")
     m = _FM.match(texto)
     if not m:
@@ -26,7 +29,10 @@ def front_matter(texto: str):
         clave, _, valor = linea.partition(":")
         valor = valor.strip()
         if valor.startswith("[") and valor.endswith("]"):
-            valor = [v.strip().strip("'\"") for v in valor[1:-1].split(",") if v.strip()]
+            try:
+                valor = json.loads(valor)
+            except ValueError:
+                valor = [v.strip().strip("'\"") for v in valor[1:-1].split(",") if v.strip()]
         elif len(valor) >= 2 and valor[0] == valor[-1] and valor[0] in "'\"":
             valor = valor[1:-1]
         meta[clave.strip()] = valor

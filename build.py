@@ -21,8 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from motor import imagenes, paginas, pictos, seo, ui  # noqa: E402
-from motor.base import RAIZ, escribir, fecha_larga  # noqa: E402
+from motor import diario, imagenes, paginas, pauta, pictos, seo, ui  # noqa: E402
+from motor.base import RAIZ, escribir  # noqa: E402
 from motor.sitio import Sitio  # noqa: E402
 
 
@@ -74,28 +74,24 @@ def main() -> int:
 
     indexables = sorted(((pg["ruta"], pg["lastmod"]) for pg in lista if pg["indexable"]), key=lambda x: x[0])
     escribir(salida / "sitemap.xml", seo.sitemap(S, indexables))
+    escribir(salida / "sitemap-noticias.xml", seo.sitemap_noticias(S))
     escribir(salida / "robots.txt", seo.robots(S))
     escribir(salida / "rss.xml", seo.rss(S, S.publicadas, S.contenidos))
     escribir(salida / "manifest.webmanifest", seo.manifest(S))
     escribir(salida / "llms.txt", seo.llms(S))
     escribir(salida / "datos" / "buscador.json", paginas.json_buscador(S))
+    escribir(salida / "datos" / "actualidad.json", diario.json_actualidad(S, pauta.pauta(S)))
     clave = S.cfg.get("publicacion", {}).get("indexnow_clave", "")
     if clave:
         escribir(salida / f"{clave}.txt", clave)
 
     # Informe
     print(f"OK  {len(lista)} páginas generadas en {salida.relative_to(RAIZ)}/ en {time.time() - inicio:.1f} s (día {S.hoy.isoformat()})")
-    print(f"    Publicaciones: {len(S.publicadas)} publicadas, {len(S.programadas)} programadas")
+    print(f"    Publicaciones: {len(S.publicadas)} publicadas, {len(S.programadas)} programadas, {len(S.rumores)} sin confirmar")
     if S.programadas:
-        p = S.programadas[0]
-        print(f"    Próxima: {p['fecha'].isoformat()} · {p['titulo']}")
-        ultimo = S.programadas[-1]["fecha"]
-        dias = (ultimo - S.hoy).days
-        print(f"    Contenido programado hasta el {fecha_larga(ultimo)} ({dias} días)")
-        if dias < S.cfg.get("publicacion", {}).get("aviso_cola_dias", 7):
-            print("AVISO  Quedan pocos días programados: crea más con  python nueva_publicacion.py \"Título\"")
-    else:
-        print("AVISO  No hay noticias programadas: a partir de mañana la sección no tendrá novedades.")
+        print(f"    Próxima programada: {S.programadas[0]['fecha'].isoformat()} · {S.programadas[0]['titulo']}")
+    de_hoy = [p["titulo"] for p in S.publicadas if p["fecha"] == S.hoy]
+    print("    Edición de hoy: " + (" · ".join(de_hoy) if de_hoy else "todavía no ha salido (la publica n8n: docs/redaccion-automatica.md)"))
     if creadas:
         print("    Imágenes creadas:", ", ".join(creadas))
     for aviso in S.avisos:

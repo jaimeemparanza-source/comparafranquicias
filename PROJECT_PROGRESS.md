@@ -1,6 +1,6 @@
 # Estado del proyecto: rediseño de Compara Franquicias
 
-Última actualización: 27 de diciembre de 2026.
+Última actualización: 30 de diciembre de 2026.
 
 ## Objetivo
 
@@ -8,7 +8,7 @@ Convertir Compara Franquicias en una plataforma propia para elegir franquicia. T
 
 - directorio con fichas homogéneas de cada marca;
 - comparador;
-- medio con una publicación diaria;
+- diario de la franquicia, con una edición cada mañana;
 - puerta al asesoramiento para inversores de IA Franquicias.
 
 Todo con datos verificables y sin inventar nada, con un diseño propio (azul noche, azul técnico, grises) y sin copiar a otros directorios.
@@ -51,8 +51,14 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - **Ocho fichas ampliadas:** Dia, Rodilla, Charter, Suma, Ginos, Telepizza, Starbucks y TIPSA. En Dia se quitan dos cifras (el aval de 12.000 a 25.000 € y los 1.000 €/m²) que ya no se pueden confirmar, y la inversión de Ginos pasa de 432.000 a 485.000 €.
   - Comprobado frente a la versión publicada: no desaparece ninguna página, los formularios de las fichas y los enlaces al asesoramiento son los mismos y no hay enlaces rotos ni títulos repetidos. Después de publicar, las 1.501 páginas y los 1.289 logotipos de la web pública son iguales que los revisados.
 - **Aviso de cookies más rápido, publicado el 27 de diciembre de 2026** con autorización del titular (commits `c9b50f2` y `3e73b35`). La versión anterior es el commit `4baf6db`. El aviso salía al final de la carga y, como suele ser el texto más grande de la pantalla, Google lo tomaba como contenido principal: la ficha de Dia tardaba 2,7 s y la portada pasó de 1,8 a 3,1 s cuando el texto creció una línea con las mejoras. Ahora sale con el primer pintado, dice lo mismo en menos espacio y en móvil los tres botones caben en una fila. Además, el título de la portada cabe en dos líneas en los móviles de menos de 375 px y ya no salta al cargar.
+- **Actualidad se convierte en un periódico diario, publicado el 30 de diciembre de 2026** con autorización del titular, a petición suya. La versión anterior es el commit `63514ef`. La publicación automática desde n8n todavía no está activada.
+  - **En la web:** portada de diario con artículo principal, breves y columnas por sección; cinco secciones (Aperturas, Marcas, Inversión, Oportunidades y Mercado); «Sin confirmar», con el seguimiento de cada información hasta que se aclara; archivo por meses; cubiertas con el logotipo de la marca; política editorial; y seis artículos nuevos con noticias comprobadas.
+  - **Aviso de inteligencia artificial** en cada artículo automático (decisión 15).
+  - **En n8n:** tres flujos que investigan, escriben, comprueban y publican a las 07:59, y otro que comprueba los accesos ([cómo funcionan](docs/redaccion-automatica.md)). Están apagados y en modo de simulación.
+  - **Si un día falla:** siete artículos de reserva, que publica GitHub.
+  - Comprobado: 1.518 páginas sin enlaces rotos, títulos repetidos ni palabras vetadas; no desaparece ninguna página de las publicadas. Los flujos se han probado por todos sus caminos con datos simulados, y tres artículos escritos con el formato que sale de n8n se han montado en una copia de la web.
 - **Logotipos oficiales, a petición del titular:** 1.289 de las 1.291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
-- **Construcción:** 1.502 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
+- **Construcción:** 1.518 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
 
@@ -60,7 +66,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
 | Datos | 1.291 marcas: 325 con inversión conocida y 802 sin ningún dato económico; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
-| Enlaces internos | 1.502 páginas, 0 enlaces rotos, 0 restos de plantilla (27 de diciembre, con las mejoras para Google) |
+| Enlaces internos | 1.518 páginas, 0 enlaces rotos, 0 restos de plantilla (30 de diciembre, con el diario) |
 | SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 20 títulos de más de 70 caracteres: 13 de artículos y las fichas de Viajes Eroski, Alquicoche, Escuela Infantil Trastes, La Ventana Natural, La Boutique Trattoria Viajera, Ramen San y Perfect Visions, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
 | Analítica | GA4 con consentimiento (desde el 21 de diciembre) más los eventos de uso del rediseño, sin datos personales ([docs/analitica.md](docs/analitica.md)) |
@@ -83,6 +89,9 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 11. **Logotipo oficial de cada marca** (pedido del titular el 24 de diciembre de 2026). Cada marca muestra el logotipo o icono que publica en su propia web (o en la de su grupo), sin retocar el dibujo, sobre una placa blanca o sobre su color si el logotipo es blanco. Si no lo tenemos, lleva el pictograma de su actividad. Los sectores y las publicaciones siguen con sus pictogramas propios ([sistema de diseño](docs/sistema-de-diseno.md#logotipos-de-las-marcas)). El aviso legal y el pie indican que las marcas y los logotipos pertenecen a sus titulares. Si una marca pide que se retire el suyo, se borra su entrada de `datos/logos.json` y su archivo de `estaticos/logos/`.
 12. **Los enlaces a IA Franquicias se marcan como comerciales** (`rel="sponsored noopener"`), como pide Google. Lo aprobó el titular el 26 de diciembre de 2026. La web sigue sin decir que compartan dueño (decisión 4).
 13. **Cada página aporta algo que las demás no tienen.** Las que solo cambiaban el nombre (provincias, «Franquicias baratas») se rehicieron. Un tipo de negocio nuevo necesita su texto, sus consejos y sus preguntas en `datos/tipos.json` ([criterio](docs/arquitectura-de-informacion.md#páginas-que-no-se-repiten)).
+14. **El diario se publica sin aprobación manual** (pedido del titular, 30 de diciembre de 2026). A cambio, cada texto pasa controles automáticos y una segunda lectura que abre las páginas de origen, y los días sin noticia sale un análisis con los datos del directorio: nunca se inventa una noticia ([criterios](docs/redaccion-automatica.md)). Un artículo al día con su página, más breves, para no caer en lo que Google considera contenido masivo.
+15. **Los textos automáticos avisan de que los ha escrito una inteligencia artificial.** Lo exige el artículo 50.4 del Reglamento europeo de inteligencia artificial, en vigor para esto desde el 2 de agosto de 2026, cuando nadie revisa el texto antes de publicarlo.
+16. **Lo que no está confirmado se publica separado y etiquetado** (pedido del titular), sin tratar de insolvencias, impagos, despidos, delitos ni personas. Los artículos guardan de dónde sale la noticia, pero la web no lo muestra (decisión 10). El titular tiene pendiente decidir si se nombra al medio en lo que está sin confirmar: `publicacion.mostrar_fuentes` en `config.json`.
 
 ## Cambios por archivo
 
@@ -96,6 +105,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `motor/seo.py`, `motor/imagenes.py` | Datos estructurados de colección y servicio, colores del manifiesto y de las imágenes |
 | `motor/pictos.py` | Nuevo: 65 pictogramas propios, color por sector, tono por marca y el sprite del comparador. Pictograma para las actividades de las marcas nuevas. `logo()` y `marca()` pintan el logotipo oficial y, si falta, el emblema |
 | `datos/logos.json`, `estaticos/logos/` | Nuevos: el logotipo de cada marca, con la URL de la que se tomó y la fecha |
+| `motor/diario.py`, `motor/pauta.py` | Nuevos: secciones del diario, lectura y control de cada artículo, seguimiento de lo que está sin confirmar y datos que necesita la redacción automática |
 | `motor/base.py` | `euros()` y `porcentaje()` con espacio de no separación; `unir_unidades()` |
 | `datos/franquicias.json` | Campo `alta`. 200 marcas nuevas el 24 de diciembre, 400 más el 25 y 600 más el 26 |
 | `datos/sectores.json` | Subsectores nuevos para las marcas nuevas (barberías, autoescuelas, pilates, kebabs…); el 25 de diciembre, 12 más (empanadas, movilidad eléctrica, ferreterías, servicio doméstico…) y otros 19 con el cuarto lote (pádel, escape rooms, gasolineras, psicología, floristerías…); 13 más con el quinto (carnicerías, ortopedias, escalada, centros de negocios…) |
@@ -105,7 +115,9 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `datos/faqs.json` | «Te escribiremos» en lugar de «te llamaremos» |
 | `contenido/paginas/politica-de-privacidad.md` | Sin newsletter ni formularios que ya no existen; explica la derivación a IA Franquicias y lo que se guarda en el navegador. Con el formulario de las fichas, también qué datos recoge y quién hace el envío |
 | `integraciones/google-apps-script/`, `docs/formularios.md` | Nuevos: el programa que manda por correo lo que llega de los formularios y cómo se instala |
-| `contenido/paginas/quienes-somos.md` | Resumen sin la palabra «independiente» |
+| `contenido/paginas/quienes-somos.md` | Resumen sin la palabra «independiente». Explica que el diario se elabora con inteligencia artificial |
+| `contenido/paginas/politica-editorial.md`, `contenido/reserva/` | Nuevos: qué se publica y con qué reglas, y los artículos para los días en que falle la edición |
+| `reserva.py`, `.github/workflows/publicar-cada-dia.yml` | Nuevo programa que publica un artículo de reserva y la tarea que lo llama |
 | `estaticos/img/*` | Favicon e iconos con la nueva paleta. `og-por-defecto.png` sale del repositorio y la genera la tarea automática |
 | `README.md`, `docs/*`, `PROJECT_PROGRESS.md` | Documentación nueva o actualizada |
 
@@ -141,6 +153,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - Al retirar el consentimiento se borran las cookies `_ga*` y se recarga la página.
 - **Enlaces a IA Franquicias:** unos 11.400 enlaces, todos en otra pestaña. El de cada ficha es idéntico al que estaba publicado. En el comparador y en la página de asesoramiento, el enlace lleva las marcas elegidas.
 - **Buscadores:** lo escrito pasa a la URL al dejar de escribir y nunca si parece un email o un teléfono.
+- **Actualidad:** portada, secciones, «Sin confirmar», archivo, artículo y menú, en ordenador y en móvil. Lo que está sin confirmar cambia a «Confirmado» cuando sale el artículo que lo aclara y a «No se confirmó», con `noindex`, a los 60 días.
 
 ### Implementado, sin prueba completa
 
@@ -148,6 +161,9 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 - Llegada real de los eventos a GA4: se comprueba en el informe «Tiempo real» con la web publicada.
 - Envío real de los formularios de registro y anunciantes: usan el mismo programa que los de las fichas y contacto, pero solo se han probado con el servidor que imita a Google.
 - Estilos de impresión y movimiento reducido.
+- Redacción automática con Claude: el recorrido completo está probado con respuestas simuladas. Falta una prueba con llamadas reales, que cuesta en torno a un dólar y necesita la autorización del titular.
+- Tarea de GitHub con el artículo de reserva: `reserva.py` está probado en una copia; la tarea solo se puede probar en GitHub.
+- Imagen para compartir con el logotipo de la marca: se genera en GitHub, donde está Pillow.
 
 ### Parcialmente implementado
 
@@ -173,6 +189,8 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 | --- | --- |
 | Alojar Inter y Manrope en la propia web | Autorización para descargar las fuentes |
 | En GA4: marcar `click_advisory` como evento clave y decidir si se desactivan las vistas de página por cambios del historial | Acceso del titular a GA4 ([docs/analitica.md](docs/analitica.md)) |
+| Activar los flujos de n8n que escriben el diario | Autorización del titular, después de una prueba real |
+| Primera prueba real de la redacción automática | Una clave de Claude que funcione y un acceso a GitHub con permiso de escritura, que crea el titular en n8n ([qué necesitan](docs/redaccion-automatica.md#accesos)) |
 | Newsletter | Contratar un servicio |
 | Validación de parámetros y evento `generate_lead` en la landing de IA Franquicias | Cambios en su web, que este proyecto no toca |
 | Instalar Pillow en local | Autorización para descargar |
@@ -181,6 +199,8 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 ## Siguiente paso exacto
 
-1. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
-2. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
-3. Decidir la calculadora (punto 1 de «Pendiente»).
+1. El titular crea en n8n los dos accesos que faltan ([qué necesitan](docs/redaccion-automatica.md#accesos)). El último artículo escrito de antemano es el del 31 de diciembre de 2026: desde el 1 de enero, y hasta que se activen los flujos, GitHub publica un artículo de reserva al día (hay siete).
+2. Con los accesos creados: comprobarlos con el flujo «Actualidad · 0 Comprobar los accesos», hacer una prueba real en simulación, activar los flujos 3, 2 y 1, y poner `modo` en `publicar`.
+3. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
+4. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
+5. Decidir la calculadora (punto 1 de «Pendiente»).

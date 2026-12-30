@@ -56,6 +56,9 @@ Contraste (WCAG AA pide 4,5:1 para texto normal), calculado el 23 de diciembre d
 | Municipios | `.ranking--municipios` | Tabla en ordenador; en móvil, dos líneas por municipio |
 | Datos de cabecera | `.pcab-datos` | Cajas en ordenador; por debajo de 560px, una fila por dato |
 | Comparador | `.comparativa`, `.comp-cab`, `.mejor`, `.mejor-tag`, `.interruptor` | En móvil cada fila pasa a columnas por marca con su nombre encima de cada valor |
+| Diario | `.diario-portada`, `.diario-principal`, `.diario-breves`, `.diario-columnas`, `.titular`, `.diario-rumores`, `.archivo` | Portada con un artículo grande y las breves al lado; debajo, tarjetas y columnas solo de texto. En móvil todo pasa a una columna |
+| Etiquetas de una publicación | `.etq--rumor`, `.etq--analisis`, `.etq--si`, `.etq--no`, `.etq--ia` | El ámbar se reserva a lo que está sin confirmar. Lo confirmado no lleva etiqueta |
+| Artículo | `.claves`, `.aviso-estado`, `.aviso-ia`, `.correccion`, `.diario-breves--ancho` | El aviso de inteligencia artificial va bajo la fecha y no se oculta en móvil |
 | Asesoramiento | `.asesoria`, `.asesoria--compacta`, `.pcab--asesoria`, `.caja-asesoria` (final de la ficha), `.reparto`, `.ley` | Siempre dice quién presta el servicio |
 | Bandeja | `.bandeja` | Selección de marcas para comparar, fija abajo. Ajusta `--bandeja-h` |
 | Avisos | `.toast`, `.modal`, `.cookies` | El aviso de cookies solo existe si hay analítica configurada. Se ve desde el primer pintado (clase `pide-cookies` en `<html>`), para que no retrase la medida de velocidad |
@@ -68,7 +71,7 @@ Los sectores y las publicaciones llevan pictogramas propios. Las marcas llevan s
 - **Qué pictograma lleva cada cosa:**
   - cada sector tiene el suyo (`SECTOR`);
   - cada marca, el de su actividad (`ACTIVIDAD`, por subsector) o, si no hay, el de su sector;
-  - cada publicación, el de su categoría como marca de agua y el de su sector en la esquina.
+  - cada publicación, el de su categoría como marca de agua y, en la esquina, los logotipos de las marcas de las que trata (hasta dos) o, si no trata de ninguna, el pictograma de su sector.
 - **Color:** cada sector tiene uno (`COLOR`), con contraste AA frente al blanco. Cada marca varía el de su sector según su slug, hasta 10° de tono y un 4 % de luz, para que las marcas de un mismo sector no sean idénticas. La variación también respeta el contraste.
 - **Clases:** `.picto` (48 px), `.picto--mini` (22 px, menú y chips), `.picto--xs` (28 px, tablas), `.picto.sector-cod` (46 px) y `.sector-cod--grande` (68 px) para los sectores, y `.picto--xl` (92 px, 64 px en móvil) en la cabecera de la ficha. El color llega en `--em`.
 - **En el comparador:** el JavaScript pinta los emblemas con `<use>` sobre `assets/img/pictos.svg`. `build.py` genera ese archivo y le añade un `?v=` con su huella.
@@ -76,7 +79,7 @@ Los sectores y las publicaciones llevan pictogramas propios. Las marcas llevan s
 
 ## Logotipos de las marcas
 
-Desde el 24 de diciembre de 2026, a petición del titular, cada marca muestra su logotipo o icono oficial antes de abrir la ficha (tarjetas), en la cabecera de la ficha, en la tabla de la portada y en el comparador.
+Desde el 24 de diciembre de 2026, a petición del titular, cada marca muestra su logotipo o icono oficial antes de abrir la ficha (tarjetas), en la cabecera de la ficha, en la tabla de la portada y en el comparador. Las cubiertas de Actualidad llevan el de las marcas de las que trata cada noticia.
 
 - **Origen:** la web oficial de la marca o la de su grupo, nunca un directorio. `datos/logos.json` guarda, por slug, el archivo, su tamaño, la URL de la que se tomó (`fuente`) y la fecha (`consultado`). La web no muestra la fuente.
 - **Archivos:** `estaticos/logos/<slug>.<ext>` (PNG, JPEG, WebP o SVG), que se publican en `/assets/logos/` con `?v=` y su huella. Los SVG no llevan scripts, eventos ni referencias externas. A los SVG solo se les ajusta el tamaño declarado para que llenen la placa, y los PNG muy grandes se reducen sin deformarlos. Si un PNG trae mucho margen vacío y sale diminuto en la tarjeta, se recorta solo ese margen.

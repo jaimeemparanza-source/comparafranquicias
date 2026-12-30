@@ -10,6 +10,7 @@ import struct
 import zlib
 from pathlib import Path
 
+from . import diario
 from .base import escribir
 from .sitio import CATEGORIAS
 from .ui import PULSOS, _xy
@@ -21,6 +22,7 @@ BLANCO = (255, 255, 255)
 FONDO_1 = (8, 20, 43)
 FONDO_2 = (20, 46, 92)
 PIE = (203, 213, 225)
+AMBAR = (251, 191, 36)
 # El mapa de la imagen social ocupa la derecha (el recuadro de Canarias empieza hacia x = 665):
 # el texto del pie no pasa de aquí
 PIE_LIMITE = 620
@@ -237,7 +239,34 @@ def _lineas(draw, texto, fuente, ancho):
     return lineas
 
 
-def _texto_pil(L: Lienzo, etiqueta: str, pie: str, titulo: str, tam=58, pie_x=72) -> bytes:
+def _pega_logotipos(img, S, marcas) -> None:
+    """Pone sobre el mapa el logotipo oficial de una o dos marcas, en una placa del color que lleva en su ficha.
+    Pillow no lee SVG: esas marcas se quedan sin logotipo en la imagen para compartir."""
+    from PIL import Image, ImageDraw
+    placas = []
+    for f in marcas:
+        info = S.logos.get(f["slug"]) or {}
+        ruta = S.raiz / "estaticos" / "logos" / info.get("archivo", "")
+        if ruta.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".gif") or not ruta.exists():
+            continue
+        logo = Image.open(ruta).convert("RGBA")
+        k = min(230 / logo.width, 120 / logo.height)
+        logo = logo.resize((max(1, round(logo.width * k)), max(1, round(logo.height * k))), Image.LANCZOS)
+        ancho, alto = max(logo.width + 60, 190), logo.height + 60
+        placa = Image.new("RGBA", (ancho * 2, alto * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(placa).rounded_rectangle((0, 0, ancho * 2 - 1, alto * 2 - 1), radius=56, fill=info.get("fondo") or "#ffffff")
+        placa = placa.resize((ancho, alto), Image.LANCZOS)
+        placa.alpha_composite(logo, ((ancho - logo.width) // 2, (alto - logo.height) // 2))
+        placas.append(placa)
+    alto = sum(p.height for p in placas) + 24 * (len(placas) - 1)
+    y = max(40, (img.height - alto) // 2)
+    for placa in placas[:2]:
+        img.paste(placa, (930 - placa.width // 2, y), placa)
+        y += placa.height + 24
+
+
+def _texto_pil(L: Lienzo, etiqueta: str, pie: str, titulo: str, tam=58, pie_x=72, aviso="", pinta=None) -> bytes:
+    """Texto sobre el fondo. aviso va en ámbar detrás de la etiqueta; pinta(img) añade algo más antes de guardar."""
     import io
 
     from PIL import Image, ImageDraw, ImageFont
@@ -246,6 +275,10 @@ def _texto_pil(L: Lienzo, etiqueta: str, pie: str, titulo: str, tam=58, pie_x=72
     d = ImageDraw.Draw(img)
     f_et = ImageFont.truetype(ruta, 28)
     d.text((72, 64), etiqueta, font=f_et, fill=SENAL)
+    if aviso:
+        d.text((72 + d.textlength(etiqueta + "  ·  ", font=f_et), 64), aviso, font=f_et, fill=AMBAR)
+    if pinta:
+        pinta(img)
     for t in (tam, tam - 6, tam - 12, tam - 18, tam - 24):
         f_t = ImageFont.truetype(ruta, t)
         lineas = _lineas(d, titulo, f_t, 560)
@@ -281,7 +314,14 @@ def imagenes_publicaciones(S, carpeta: Path) -> dict:
         L.px = bytearray(base.px)
         marca(L, 72, 516, 52)
         etiqueta = CATEGORIAS[p["categoria"]]["singular"].upper()
-        datos = _texto_pil(L, etiqueta, S.nombre, p["titulo"], pie_x=140)
+        # Lo no confirmado lo dice también en la imagen con la que se comparte
+        aviso = diario.etiqueta(p)[1].upper() if p["estado"] == "sin-confirmar" else ""
+        try:
+            datos = _texto_pil(L, etiqueta, S.nombre, p["titulo"], pie_x=140, aviso=aviso,
+                               pinta=(lambda img, m=p["marcas"][:2]: _pega_logotipos(img, S, m)) if p["marcas"] else None)
+        except Exception as e:  # un logotipo raro no puede dejar sin publicar la web
+            print(f"AVISO  Imagen de {p['slug']} sin logotipo: {e}")
+            datos = _texto_pil(L, etiqueta, S.nombre, p["titulo"], pie_x=140, aviso=aviso)
         escribir(carpeta / f"{p['slug']}.png", datos)
         rutas[p["slug"]] = f"/og/{p['slug']}.png"
     return rutas

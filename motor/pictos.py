@@ -172,7 +172,8 @@ ACTIVIDAD = {
     "maquinas expendedoras": "vending",
 }
 
-CATEGORIA = {"noticias": "periodico", "entrevistas": "microfono", "reportajes": "grafica", "historias": "comillas",
+CATEGORIA = {"aperturas": "tienda", "marcas": "etiqueta", "inversion": "monedas", "oportunidades": "maletin",
+             "noticias": "periodico", "entrevistas": "microfono", "reportajes": "grafica", "historias": "comillas",
              "rankings": "trofeo", "guias": "brujula"}
 
 # Color de cada sector. Los que tienen marcas usan el mismo que sus fichas; todos dejan el blanco a más de 4,5:1.

@@ -2,8 +2,8 @@
 """Avisa a Bing y otros buscadores compatibles (IndexNow) de las páginas publicadas.
 
 Solo actúa si config.json tiene publicacion.indexnow_clave y la web no está en modo de prueba.
-La tarea diaria lo ejecuta después de publicar y avisa de la portada, la actualidad y las
-noticias del día. Para avisar de todas las páginas del mapa del sitio (por ejemplo, al
+La tarea diaria lo ejecuta después de publicar y avisa de la portada, el diario, las noticias
+del día y sus secciones. Para avisar de todas las páginas del mapa del sitio (por ejemplo, al
 estrenar la web): python avisar_buscadores.py --todas
 """
 from __future__ import annotations
@@ -33,8 +33,13 @@ def main() -> int:
         sitemap = (RAIZ / "public" / "sitemap.xml").read_text(encoding="utf-8")
         urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
     else:
-        urls = [S.absoluta("/"), S.absoluta("/actualidad/"), S.absoluta("/rss.xml")]
-        urls += [S.absoluta(p["url"]) for p in S.publicadas if p["fecha"] == S.hoy]
+        de_hoy = [p for p in S.publicadas if p["fecha"] == S.hoy]
+        rutas = ["/", "/actualidad/", "/rss.xml"] + [p["url"] for p in de_hoy] + [f"/actualidad/{p['categoria']}/" for p in de_hoy]
+        # Lo que hoy se confirma o se desmiente cambia también la página de la noticia anterior
+        rutas += [p["url"] for p in S.publicadas if p["desenlace_post"] in de_hoy]
+        if any(p["estado"] == "sin-confirmar" or p["resuelve"] for p in de_hoy):
+            rutas.append("/actualidad/sin-confirmar/")
+        urls = [S.absoluta(r) for r in dict.fromkeys(rutas)]
     cuerpo = json.dumps({
         "host": S.dominio.split("://", 1)[-1],
         "key": clave,

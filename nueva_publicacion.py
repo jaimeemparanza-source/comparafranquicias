@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Crea el borrador de la siguiente publicación diaria.
+"""Crea el borrador de una publicación escrita a mano para Actualidad Franquicias.
+
+La edición diaria la escribe y la publica n8n (docs/redaccion-automatica.md). El día que ya hay una
+publicación con esa fecha, n8n no escribe otra: solo la publica a su hora.
 
 Uso:
     python nueva_publicacion.py "Título de la publicación" --categoria guias --sector hosteleria
     python nueva_publicacion.py "Título" --fecha 2026-12-15
 
-Sin --fecha busca el primer día libre a partir de mañana, para no dejar huecos en la racha.
-Crea contenido/actualidad/AAAA-MM-DD-titulo.md con los hashtags sugeridos según categoría y sector.
+Sin --fecha busca el primer día libre a partir de mañana.
+Crea contenido/actualidad/AAAA-MM-DD-titulo.md. Los campos que admite están en el README.
 """
 from __future__ import annotations
 

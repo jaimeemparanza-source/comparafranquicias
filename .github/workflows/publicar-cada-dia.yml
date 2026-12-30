@@ -1,31 +1,72 @@
-# Genera y publica la web cada mañana, así la noticia programada para ese día aparece sola.
-# También se ejecuta al subir cambios a la rama main y a mano desde la pestaña Actions.
-name: Publicar cada mañana
+# Genera y publica la web con cada cambio en la rama main.
+# La edición diaria la sube n8n a las 07:58 de Madrid (docs/redaccion-automatica.md), así que sale sola a su hora.
+# Si n8n no puede escribirla, lanza esta tarea a mano con «reserva» y se publica un artículo de contenido/reserva.
+# La hora programada de GitHub no es puntual (puede retrasarse horas): solo es la última red de seguridad.
+name: Publicar la web
 
 on:
-  schedule:
-    - cron: "5 6 * * *"   # 07:05 en Madrid en invierno (08:05 en verano)
   push:
     branches: [main]
+  schedule:
+    - cron: "10 6 * * *"   # 08:10 en Madrid en verano (en invierno son las 07:10 y no hace nada)
+    - cron: "10 7 * * *"   # 08:10 en Madrid en invierno
   workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+    inputs:
+      reserva:
+        description: "Publicar un artículo de reserva si hoy no ha salido la edición"
+        type: boolean
+        default: false
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  reserva:
+    if: github.event_name == 'schedule' || inputs.reserva
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar las zonas horarias
+        run: pip install tzdata
+
+      - name: Publicar un artículo de reserva si hoy no ha salido la edición
+        run: python reserva.py ${{ inputs.reserva && '--ahora' || '' }}
+
+      - name: Guardar el cambio
+        run: |
+          git add -A contenido
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publica el artículo de reserva de hoy"
+          git push origin HEAD:main
+
+  publicar:
+    needs: reserva
+    # Se publica también cuando el paso anterior no hace falta o falla
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:

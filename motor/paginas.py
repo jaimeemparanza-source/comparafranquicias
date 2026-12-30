@@ -7,8 +7,9 @@ import json
 import re
 from urllib.parse import quote
 
-from . import pictos, seo, ui
-from .base import DIAS, esc, euros, fecha_corta, fecha_larga, frase_inversion, miles, minuscula, normalizar, porcentaje, tiempo_lectura
+from . import diario, pictos, seo, ui
+from .base import DIAS, MESES, MESES_CORTOS, esc, euros, fecha_corta, fecha_larga, frase_inversion, miles, minuscula, normalizar, porcentaje, tiempo_lectura
+from .diario import DIARIO
 from .md import markdown
 from .sitio import CATEGORIAS, COLECCIONES, PASOS_UNIRSE, PERFILES, RANGOS, SINONIMOS, mediana, sinonimos_sub
 from .ui import dato, icono
@@ -238,11 +239,15 @@ def pasos_unirse() -> str:
     return f'<ol class="pasos">{items}</ol>'
 
 
-def posts_relacionados(S, sector=None, excluir=None, n=3) -> list:
-    lista = [p for p in S.publicadas if p["slug"] != excluir]
-    del_sector = [p for p in lista if sector and p["sector"] == sector]
-    resto = [p for p in lista if p not in del_sector]
-    return (del_sector + resto)[:n]
+def posts_relacionados(S, sector=None, excluir=None, n=3, marcas=(), categoria=None) -> list:
+    """Lecturas para acompañar una página: primero las de la misma marca, luego las de su sector y las de su sección.
+    Lo no confirmado se queda en su sección: no acompaña a fichas, sectores ni otros artículos."""
+    lista = [p for p in S.publicadas if p["slug"] != excluir and p["estado"] != "sin-confirmar"]
+
+    def cercania(p):
+        return (not any(f in p["marcas"] for f in marcas), not (sector and p["sector"] == sector),
+                not (categoria in DIARIO and p["categoria"] == categoria))
+    return sorted(lista, key=cercania)[:n]
 
 
 def _seccion(contenido: str, clase: str = "") -> str:
@@ -414,7 +419,7 @@ def inicio(S):
   </div>
 </section>'''
 
-    recientes = S.publicadas[:4]
+    recientes = [p for p in S.publicadas if p["estado"] != "sin-confirmar"][:4]
     cats = "".join(f'<li><a class="chip" href="{S.url("/actualidad/" + k + "/")}">{v["nombre"]}</a></li>'
                    for k, v in CATEGORIAS.items() if any(p["categoria"] == k for p in S.publicadas))
     if recientes:
@@ -425,7 +430,7 @@ def inicio(S):
         actualidad = '<p class="nota">Muy pronto publicaremos las primeras noticias.</p>'
     sec_actualidad = f'''<section class="seccion seccion--alt">
   <div class="contenedor">
-    {ui.seccion_cab("Noticias y guías de franquicias, cada día", f"Una publicación nueva cada mañana: noticias, guías, análisis de sectores y rankings con datos. Actualizado el {fecha_larga(S.hoy)}.", ("Toda la actualidad", S.url("/actualidad/")))}
+    {ui.seccion_cab("Actualidad Franquicias", "El diario del sector: marcas, aperturas, inversión y oportunidades en España, cada mañana.", ("Leer el diario", S.url("/actualidad/")))}
     {actualidad}
     <ul class="chips chips--enlaces chips--centro">{cats}</ul>
   </div>
@@ -1328,7 +1333,7 @@ def ficha_pagina(S, f):
     if _presencia(S, f):
         zonas_html += f'<p class="ficha-presencia">{_presencia(S, f)}</p>'
 
-    noticias = posts_relacionados(S, f["sector"], n=2)
+    noticias = posts_relacionados(S, f["sector"], n=2, marcas=(f,))
     noticias_html = "".join(ui.tarjeta_post(S, p) for p in noticias)
     faqs = _faqs_ficha(S, f)
     faqs_html = "".join(f'<details class="faq"><summary>{esc(x["p"])}</summary><p>{esc(x["r"])}</p></details>' for x in faqs)
@@ -1622,39 +1627,134 @@ def asesoramiento_pagina(S):
     return _pg(S, ruta, html)
 
 
-# ── Actualidad ───────────────────────────────────────────────────────────
+# ── Actualidad Franquicias ───────────────────────────────────────────────
 
-def _proxima(S) -> str:
-    if not S.programadas:
+def _con_posts(S, clave) -> bool:
+    return any(p["categoria"] == clave for p in S.publicadas)
+
+
+def _barra_diario(S, actual: str) -> str:
+    """Secciones del diario: primero las de noticias, luego lo no confirmado y al final lo que no depende del día."""
+    items = [("portada", "Portada", "/actualidad/")]
+    items += [(k, CATEGORIAS[k]["nombre"], f"/actualidad/{k}/") for k in DIARIO if _con_posts(S, k)]
+    if S.rumores:
+        items.append(("sin-confirmar", "Sin confirmar", "/actualidad/sin-confirmar/"))
+    items += [(k, v["nombre"], f"/actualidad/{k}/") for k, v in CATEGORIAS.items() if k not in DIARIO and _con_posts(S, k)]
+    items.append(("archivo", "Archivo", "/actualidad/archivo/"))
+    lis = "".join(f'<li><a href="{S.url(r)}"{" aria-current=" + chr(34) + "page" + chr(34) if k == actual else ""}>{t}</a></li>' for k, t, r in items)
+    return f'<nav class="diario-barra" aria-label="Secciones de Actualidad Franquicias"><ul>{lis}</ul></nav>'
+
+
+def _edicion(S) -> str:
+    """Fecha y hora de la última edición. Es la de lo último publicado, no la del día en que se genera la web."""
+    if not S.publicadas:
         return ""
-    p = S.programadas[0]
-    cuando = "Mañana" if p["fecha"] == S.hoy + dt.timedelta(days=1) else f"El {DIAS[p['fecha'].weekday()]} {p['fecha'].day}"
-    return (f'<div class="proxima"><p class="eyebrow">{cuando} en {esc(S.nombre)}</p><p class="proxima-t">{esc(p["titulo"])}</p>'
-            f'<p>Publicamos cada mañana. Síguenos por <a href="{S.url("/rss.xml")}">RSS</a> para no perderte ninguna.</p></div>')
+    p = S.publicadas[0]
+    return (f'<p class="diario-fecha"><time datetime="{seo.momento(p).isoformat()}">{DIAS[p["fecha"].weekday()].capitalize()}, '
+            f'{fecha_larga(p["fecha"])}</time><span>Edición de las {p["hora"]}</span></p>')
+
+
+def _aviso_ia(S, texto: str) -> str:
+    return (f'<p class="aviso-ia"><span class="etq etq--ia" aria-hidden="true">IA</span><span>{texto} '
+            f'<a href="{S.url("/politica-editorial/#inteligencia-artificial")}">Cómo trabajamos</a></span></p>')
+
+
+def _cab_seccion(S, m, *, titulo, intro, actual, ia=False) -> str:
+    """Cabecera de las páginas interiores del diario: rótulo, secciones y título."""
+    aviso = _aviso_ia(S, "Los textos con esta etiqueta están elaborados con inteligencia artificial, sin revisión humana previa.") if ia else ""
+    return (f'<section class="diario-cab"><div class="contenedor">{ui.migas(S, m)}'
+            f'<p class="diario-nombre diario-nombre--sec"><a href="{S.url("/actualidad/")}">Actualidad <span>Franquicias</span></a></p>'
+            f'{_barra_diario(S, actual)}<h1 class="diario-titulo">{titulo}</h1><p class="diario-lema">{intro}</p>{aviso}</div></section>')
+
+
+def _breve(S, p, b, nivel=3) -> str:
+    """Noticia corta. Enlaza la edición en la que salió y, si la hay, la ficha de su marca."""
+    rumor = '<span class="etq etq--rumor">Sin confirmar</span>' if b["estado"] == "sin-confirmar" else ""
+    fecha = "" if p["fecha"] == S.hoy else f'<time datetime="{p["fecha"].isoformat()}">{fecha_corta(p["fecha"])}</time>'
+    meta = f'<p class="post-meta">{fecha}{rumor}</p>' if fecha or rumor else ""
+    ficha = f' <a href="{S.url(b["marca"]["_url"])}">Ver la ficha<span class="sr"> de {esc(b["marca"]["nombre"])}</span></a>' if b["marca"] else ""
+    return (f'<li class="breve">{meta}<h{nivel} class="breve-t">{esc(b["titulo"])}</h{nivel}><p>{esc(b["texto"])}{ficha}</p></li>')
+
+
+def _breves_recientes(S, dias=7, tope=6, sin_confirmar=False) -> list:
+    """(edición, breve) de los últimos días. Con sin_confirmar, solo los que no están confirmados, sin límite de días."""
+    lista = [(p, b) for p in S.publicadas for b in p["breves"]
+             if (b["estado"] == "sin-confirmar" if sin_confirmar else (S.hoy - p["fecha"]).days <= dias)]
+    return lista[:tope]
+
+
+def _lo_ultimo(S, excluir, tope: int = 4) -> str:
+    """Titulares del resto del diario, para las secciones que todavía tienen pocas noticias."""
+    lista = [p for p in S.publicadas if p not in excluir and not p["caducado"]][:tope]
+    if not lista:
+        return ""
+    return _seccion(f'{ui.seccion_cab("Lo último del diario", "", ("Ir a la portada", S.url("/actualidad/")))}'
+                    f'<div class="diario-columnas">{"".join(ui.titular(S, p, resumen=True) for p in lista)}</div>', "seccion--alt")
 
 
 def actualidad_indice(S):
+    """Portada del diario."""
     ruta = "/actualidad/"
     m = [("Inicio", "/"), ("Actualidad", ruta)]
-    tabs = "".join(f'<li><a class="chip" href="{S.url("/actualidad/" + k + "/")}">{v["nombre"]} <span>{n}</span></a></li>'
-                   for k, v, n in ((k, v, sum(1 for p in S.publicadas if p["categoria"] == k)) for k, v in CATEGORIAS.items()) if n)
     pubs = S.publicadas
-    principal = ui.tarjeta_post(S, pubs[0], grande=True, nivel=2) if pubs else ""
-    resto = "".join(ui.tarjeta_post(S, p, nivel=2) for p in pubs[1:])
-    cuerpo = f'''{ui.cabecera_pagina(S, titulo="Noticias y actualidad de la franquicia", eyebrow=f"Actualizado el {fecha_larga(S.hoy)}", ruta_migas=m,
-                                  intro="Una publicación nueva cada mañana: noticias del sector, guías, reportajes y rankings con datos para elegir mejor tu franquicia.",
-                                  extra=f'<ul class="chips chips--enlaces chips--claro">{tabs}</ul>')}
-<section class="seccion"><div class="contenedor actualidad-pagina">
-  <div class="actualidad-feed">{principal}<div class="rejilla-posts">{resto}</div></div>
-  <aside class="actualidad-lateral">{_proxima(S)}
-    <div class="lateral-caja"><h2>¿Buscas franquicia?</h2><p>El asistente te propone marcas según tu inversión, tu provincia y tu perfil.</p><a class="btn btn-senal btn-sm" href="{S.url('/asistente/')}">Probar el asistente</a></div>
-    <div class="lateral-caja"><h2>Guías prácticas</h2><p>Canon, royalty, contrato, local y financiación, explicados paso a paso.</p><a class="enlace-flecha" href="{S.url('/actualidad/guias/')}">Ver las guías {icono('flecha')}</a></div>
-    <div class="lateral-caja"><h2>No te pierdas ninguna</h2><p><a href="{S.url('/rss.xml')}">{icono('rss')} Suscríbete por RSS</a></p></div></aside>
+    titulo = "Noticias de franquicias en España hoy"
+    desc = "El diario de la franquicia en España: aperturas, marcas, inversión y oportunidades, con una edición nueva cada mañana a las 07:59."
+    aviso = _aviso_ia(S, "Los textos con esta etiqueta están elaborados con inteligencia artificial, sin revisión humana previa.") if any(p["ia"] for p in pubs) else ""
+    cab = f'''<section class="diario-cab diario-cab--portada"><div class="contenedor">
+  {ui.migas(S, m)}
+  <h1 class="diario-nombre">Actualidad <span>Franquicias</span><small>Noticias de franquicias en España: marcas, aperturas, inversión y oportunidades</small></h1>
+  {_edicion(S)}
+  {_barra_diario(S, "portada")}
+  {aviso}
 </div></section>'''
-    html = _doc(S, ruta=ruta, titulo="Actualidad de la franquicia",
-                descripcion="Noticias, guías, reportajes y rankings sobre franquicias en España. Una publicación nueva cada día.",
-                cuerpo=cuerpo, jsonld=[seo.migas(S, m)])
-    return _pg(S, ruta, html, lastmod=pubs[0]["fecha"] if pubs else S.hoy)
+    if not pubs:
+        cuerpo = cab + _seccion('<p class="nota">Muy pronto publicaremos las primeras noticias.</p>')
+        return _pg(S, ruta, _doc(S, ruta=ruta, titulo=titulo, descripcion=desc, cuerpo=cuerpo, jsonld=[seo.migas(S, m)]))
+
+    principal, segundas = pubs[0], pubs[1:4]
+    vistas = [principal, *segundas]
+    claves = "".join(f"<li>{esc(c)}</li>" for c in principal["claves"][:3])
+    claves = f'<ul class="diario-claves">{claves}</ul>' if claves else ""
+    abre = f'<div class="diario-principal">{ui.tarjeta_post(S, principal, grande=True, nivel=2)}{claves}</div>'
+    breves = _breves_recientes(S)
+    if breves:
+        lado = (f'<section class="diario-breves" aria-labelledby="breves-t"><h2 id="breves-t">Breves</h2>'
+                f'<ul>{"".join(_breve(S, p, b) for p, b in breves)}</ul></section>')
+        debajo = f'<div class="rejilla-posts rejilla-posts--tres diario-segundas">{"".join(ui.tarjeta_post(S, p, nivel=2) for p in segundas)}</div>'
+    else:
+        lado = f'<div class="actualidad-lista">{"".join(ui.tarjeta_post(S, p, nivel=2) for p in segundas)}</div>'
+        debajo = ""
+    primera = f'<section class="seccion seccion--diario"><div class="contenedor"><div class="diario-portada">{abre}{lado}</div>{debajo}</div></section>'
+
+    rumores = S.rumores[:3]
+    banda = ""
+    if rumores:
+        banda = (f'<section class="diario-rumores" aria-labelledby="rumores-t"><div class="contenedor">'
+                 f'<div class="seccion-cab"><div><h2 id="rumores-t">Sin confirmar</h2><p>De lo que se habla en el sector y todavía no es oficial. No lo des por hecho.</p></div>'
+                 f'<a class="enlace-flecha" href="{S.url("/actualidad/sin-confirmar/")}">Ver todo {icono("flecha")}</a></div>'
+                 f'<div class="diario-columnas">{"".join(ui.titular(S, p, resumen=True) for p in rumores)}</div></div></section>')
+
+    columnas = ""
+    for k in DIARIO:
+        lista = [p for p in pubs if p["categoria"] == k]
+        # Lo que ya está arriba no se repite, salvo que la sección no tenga nada más
+        lista = ([p for p in lista if p not in vistas] or lista)[:4]
+        if lista:
+            columnas += (f'<section class="diario-seccion"><h3 class="diario-seccion-t"><a href="{S.url(f"/actualidad/{k}/")}">{CATEGORIAS[k]["nombre"]} {icono("flecha")}</a></h3>'
+                         + "".join(ui.titular(S, p, nivel=4, seccion=False) for p in lista) + "</section>")
+    secciones = _seccion(f'{ui.seccion_cab("Por secciones", "", ("Archivo completo", S.url("/actualidad/archivo/")))}<div class="diario-columnas diario-columnas--secciones">{columnas}</div>', "seccion--alt") if columnas else ""
+
+    fondo = [p for p in pubs if p["categoria"] not in DIARIO and p not in vistas][:6]
+    utiles = _seccion(f'{ui.seccion_cab("Guías y análisis", "Lo que conviene saber antes de elegir una franquicia.", ("Ver las guías", S.url("/actualidad/guias/")))}'
+                      f'<div class="rejilla-posts rejilla-posts--tres">{"".join(ui.tarjeta_post(S, p) for p in fondo)}</div>') if fondo else ""
+    pie = f'''<section class="seccion seccion--alt"><div class="contenedor diario-pie">
+  <div class="lateral-caja"><h2>¿Tienes una noticia?</h2><p>Si trabajas en una marca, cuéntanos aperturas, cambios o novedades. También para corregir o aclarar algo que hemos publicado.</p><a class="enlace-flecha" href="{S.url('/contacto/')}">Escribir a la redacción {icono('flecha')}</a></div>
+  <div class="lateral-caja"><h2>¿Buscas franquicia?</h2><p>El asistente te propone marcas según tu inversión, tu provincia y tu perfil.</p><a class="btn btn-senal btn-sm" href="{S.url('/asistente/')}">Probar el asistente</a></div>
+  <div class="lateral-caja"><h2>Cada mañana, a las 07:59</h2><p>Sigue el diario con tu lector de noticias por <a href="{S.url('/rss.xml')}">RSS</a>. Y si quieres saber qué publicamos y cómo, lee nuestra <a href="{S.url('/politica-editorial/')}">política editorial</a>.</p></div>
+</div></section>'''
+    html = _doc(S, ruta=ruta, titulo=titulo, descripcion=desc, cuerpo=cab + primera + banda + secciones + utiles + pie, clase="pagina-diario",
+                jsonld=[seo.migas(S, m), seo.coleccion(S, "Actualidad Franquicias", ruta, desc, [(p["titulo"], p["url"]) for p in pubs[:20]])])
+    return _pg(S, ruta, html, lastmod=principal["fecha"])
 
 
 def categoria_pagina(S, clave):
@@ -1663,78 +1763,183 @@ def categoria_pagina(S, clave):
     m = [("Inicio", "/"), ("Actualidad", "/actualidad/"), (cat["nombre"], ruta)]
     lista = [p for p in S.publicadas if p["categoria"] == clave]
     if lista:
-        contenido = f'<div class="rejilla-posts rejilla-posts--tres">{"".join(ui.tarjeta_post(S, p, nivel=2) for p in lista)}</div>'
+        contenido = f'<div class="rejilla-posts rejilla-posts--tres">{"".join(ui.tarjeta_post(S, p, nivel=2) for p in lista[:30])}</div>'
+        if len(lista) > 30:
+            contenido += f'<p class="mt"><a class="enlace-flecha" href="{S.url("/actualidad/archivo/")}">Ver las anteriores en el archivo {icono("flecha")}</a></p>'
     else:
-        contenido = (f'<div class="vacio vacio--visible"><p class="vacio-t">Pronto publicaremos las primeras {cat["nombre"].lower()}</p>'
-                     f'<p>Mientras tanto, lee las últimas publicaciones o, si eres franquiciador y quieres contarnos tu historia, escríbenos.</p>'
+        que = "noticia" if clave in DIARIO else cat["singular"].lower()
+        contenido = (f'<div class="vacio vacio--visible"><p class="vacio-t">Todavía no hemos publicado nada en esta sección</p>'
+                     f'<p>Mientras tanto, lee las últimas publicaciones o, si eres franquiciador y quieres contarnos algo, escríbenos.</p>'
                      f'<div class="vacio-acciones"><a class="btn btn-marca btn-sm" href="{S.url("/actualidad/")}">Ver toda la actualidad</a>'
-                     f'<a class="btn btn-linea btn-sm" href="{S.url("/contacto/")}">Proponer una {cat["singular"].lower()}</a></div></div>')
-    otras = "".join(f'<li><a class="chip" href="{S.url("/actualidad/" + k + "/")}">{v["nombre"]}</a></li>' for k, v in CATEGORIAS.items()
-                    if k != clave and any(p["categoria"] == k for p in S.publicadas))
-    cuerpo = (ui.cabecera_pagina(S, titulo=cat["nombre"], eyebrow="Actualidad", intro=cat["desc"], ruta_migas=m,
-                                 extra=f'<ul class="chips chips--enlaces chips--claro">{otras}</ul>')
-              + f'<section class="seccion"><div class="contenedor">{contenido}</div></section>')
-    # «Rankings de franquicias» ya es el título de /rankings/: la categoría de artículos lleva otro
-    titulo_cat = "Artículos con rankings de franquicias" if clave == "rankings" else f"{cat['nombre']} de franquicias"
-    html = _doc(S, ruta=ruta, titulo=titulo_cat, descripcion=f"{cat['desc']} {S.nombre}.",
-                cuerpo=cuerpo, jsonld=[seo.migas(S, m)], noindex=not lista)
+                     f'<a class="btn btn-linea btn-sm" href="{S.url("/contacto/")}">Proponer una {que}</a></div></div>')
+    cuerpo = (_cab_seccion(S, m, titulo=cat["nombre"], intro=cat["desc"], actual=clave, ia=any(p["ia"] for p in lista[:30]))
+              + f'<section class="seccion seccion--diario"><div class="contenedor">{contenido}</div></section>'
+              + (_lo_ultimo(S, lista) if len(lista) < 4 else ""))
+    html = _doc(S, ruta=ruta, titulo=cat["titulo"], descripcion=f"{cat['desc']} Actualidad de la franquicia en España.",
+                cuerpo=cuerpo, clase="pagina-diario", jsonld=[seo.migas(S, m)], noindex=not lista)
     return _pg(S, ruta, html, lastmod=lista[0]["fecha"] if lista else S.hoy, indexable=bool(lista))
+
+
+def sin_confirmar_pagina(S):
+    """Lo que se ha publicado sin confirmar y en qué quedó lo anterior."""
+    ruta = "/actualidad/sin-confirmar/"
+    m = [("Inicio", "/"), ("Actualidad", "/actualidad/"), ("Sin confirmar", ruta)]
+    cortos = _breves_recientes(S, tope=20, sin_confirmar=True)
+    cerrados = [p for p in S.publicadas if p["estado"] == "sin-confirmar" and p not in S.rumores][:12]
+    bloques = ""
+    if S.rumores or cortos:
+        bloques += f'<div class="rejilla-posts rejilla-posts--tres">{"".join(ui.tarjeta_post(S, p, nivel=2) for p in S.rumores)}</div>' if S.rumores else ""
+        bloques += (f'<div class="diario-breves diario-breves--ancho mt"><h2>En pocas palabras</h2><ul>{"".join(_breve(S, p, b) for p, b in cortos)}</ul></div>' if cortos else "")
+    else:
+        bloques = ('<div class="vacio vacio--visible"><p class="vacio-t">Ahora mismo no hay nada sin confirmar</p>'
+                   '<p>Aquí aparecen las aperturas, los cierres, los movimientos y las inversiones de los que se habla y que todavía no son oficiales.</p>'
+                   f'<div class="vacio-acciones"><a class="btn btn-marca btn-sm" href="{S.url("/actualidad/")}">Ver la portada</a></div></div>')
+    cierre = _seccion(f'{ui.seccion_cab("En qué quedó", "Lo que publicamos sin confirmar y ya se ha resuelto, o lleva 60 días sin novedades.")}'
+                      f'<div class="diario-columnas">{"".join(ui.titular(S, p) for p in cerrados)}</div>', "seccion--alt") if cerrados else ""
+    intro = "Aperturas, cierres, movimientos e inversiones de los que se habla en el sector y que todavía no son oficiales. No los des por hechos: los seguimos y contamos en qué quedan."
+    con = bool(S.rumores or cortos or cerrados)
+    cuerpo = (_cab_seccion(S, m, titulo="Sin confirmar", intro=intro, actual="sin-confirmar", ia=any(p["ia"] for p in S.rumores))
+              + f'<section class="seccion seccion--diario"><div class="contenedor">{bloques}</div></section>{cierre}'
+              + (_lo_ultimo(S, S.rumores + cerrados) if len(S.rumores) < 4 else ""))
+    html = _doc(S, ruta=ruta, titulo="Rumores de franquicias sin confirmar", cuerpo=cuerpo, clase="pagina-diario",
+                descripcion="Aperturas, cierres, movimientos e inversiones de franquicias en España de los que se habla y que todavía no son oficiales.",
+                jsonld=[seo.migas(S, m)], noindex=not con)
+    return _pg(S, ruta, html, lastmod=S.rumores[0]["fecha"] if S.rumores else S.hoy, indexable=con)
+
+
+def archivo_pagina(S):
+    """Todo lo publicado, mes a mes."""
+    ruta = "/actualidad/archivo/"
+    m = [("Inicio", "/"), ("Actualidad", "/actualidad/"), ("Archivo", ruta)]
+    meses = {}
+    for p in S.publicadas:
+        meses.setdefault((p["fecha"].year, p["fecha"].month), []).append(p)
+
+    def fila(p):
+        etq = ui.etiquetas_post(p)
+        return (f'<li><time datetime="{p["fecha"].isoformat()}">{p["fecha"].day} {MESES_CORTOS[p["fecha"].month - 1]}</time>'
+                f'<span class="archivo-t"><a href="{S.url(p["url"])}">{esc(p["titulo"])}</a>{etq}</span>'
+                f'<span class="archivo-cat">{CATEGORIAS[p["categoria"]]["nombre"]}</span></li>')
+
+    bloques = "".join(f'<section class="archivo-mes"><h2 id="{a}-{mes:02d}">{MESES[mes - 1].capitalize()} de {a}</h2><ul>{"".join(fila(p) for p in lista)}</ul></section>'
+                      for (a, mes), lista in meses.items())
+    cuerpo = (_cab_seccion(S, m, titulo="Archivo", intro=f"Todo lo publicado en Actualidad Franquicias, mes a mes: {miles(len(S.publicadas))} publicaciones.", actual="archivo",
+                           ia=any(p["ia"] for p in S.publicadas))
+              + f'<section class="seccion seccion--diario"><div class="contenedor archivo">{bloques}</div></section>')
+    html = _doc(S, ruta=ruta, titulo="Archivo de noticias de franquicias", cuerpo=cuerpo, clase="pagina-diario",
+                descripcion="Todas las noticias, guías, reportajes y rankings de Actualidad Franquicias, ordenados por mes.",
+                jsonld=[seo.migas(S, m)], noindex=not S.publicadas)
+    return _pg(S, ruta, html, lastmod=S.publicadas[0]["fecha"] if S.publicadas else S.hoy, indexable=bool(S.publicadas))
+
+
+def _aviso_estado(S, p) -> str:
+    """Recuadro que explica que una noticia no está confirmada o en qué quedó."""
+    if p["estado"] != "sin-confirmar":
+        return ""
+    q = p["desenlace_post"]
+    if q:
+        clase, texto = diario.etiqueta(p)
+        return (f'<div class="aviso-estado aviso-estado--{clase}"><p class="aviso-estado-t">{texto} el {fecha_larga(q["fecha"])}</p>'
+                f'<p>Lo publicamos sin confirmar el {fecha_larga(p["fecha"])}. Así quedó: <a href="{S.url(q["url"])}">{esc(q["titulo"])}</a>.</p></div>')
+    if p["caducado"]:
+        return (f'<div class="aviso-estado aviso-estado--no"><p class="aviso-estado-t">No se confirmó</p>'
+                f'<p>Lo publicamos sin confirmar el {fecha_larga(p["fecha"])} y, {diario.DIAS_RUMOR} días después, no nos consta que haya ocurrido.</p></div>')
+    return ('<div class="aviso-estado aviso-estado--rumor"><p class="aviso-estado-t">Sin confirmar</p>'
+            '<p>Es una información que circula y que no nos consta confirmada. No la des por hecha: puede cambiar o no llegar a ocurrir. Si se aclara, lo contaremos aquí.</p></div>')
+
+
+def _fuentes(S, p) -> str:
+    """Quién lo publicó antes. Solo si config.json lo permite: publicacion.mostrar_fuentes («nunca», «rumores» o «siempre»)."""
+    modo = S.cfg.get("publicacion", {}).get("mostrar_fuentes", "nunca")
+    if not p["fuentes"] or not (modo == "siempre" or (modo == "rumores" and p["estado"] == "sin-confirmar")):
+        return ""
+    enlaces = ", ".join(f'<a href="{esc(x["url"])}" target="_blank" rel="nofollow noopener">{esc(x.get("nombre") or "enlace")}</a>' for x in p["fuentes"][:4])
+    return f'<p class="nota">Publicado antes en: {enlaces}.</p>'
 
 
 def post_pagina(S, p):
     cat = CATEGORIAS[p["categoria"]]
     ruta = p["url"]
     m = [("Inicio", "/"), ("Actualidad", "/actualidad/"), (cat["nombre"], f"/actualidad/{p['categoria']}/"), (p["titulo"], ruta)]
-    html_cuerpo, indice = _md(S, p["cuerpo"])
-    S.contenidos[p["slug"]] = html_cuerpo
+    html_cuerpo, indice = _md(S, diario.con_enlaces(p))
+    estado = _aviso_estado(S, p)
+    breves = ""
+    if p["breves"]:
+        breves = (f'<section class="diario-breves diario-breves--ancho" id="breves" aria-labelledby="breves-t"><h2 id="breves-t">Breves del día</h2>'
+                  f'<ul>{"".join(_breve(S, dict(p, fecha=S.hoy), b) for b in p["breves"])}</ul></section>')
+    texto_ia = "Texto elaborado con inteligencia artificial y publicado sin revisión humana previa."
+    S.contenidos[p["slug"]] = (f"<p><em>{texto_ia}</em></p>" if p["ia"] else "") + estado + html_cuerpo + breves
     imagen = S.og.get(p["slug"], "/assets/img/og-por-defecto.png")
     share = ui.compartir(S, ruta, p["titulo"])
     toc = ""
-    if len(indice) >= 3:
+    if len(indice) >= 3 and not p["claves"]:
         toc = '<nav class="indice" aria-label="En este artículo"><p class="indice-t">En este artículo</p><ol>' + "".join(
             f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in indice) + "</ol></nav>"
-    sector = S.sector[p["sector"]] if p["sector"] else None
-    if sector and sector["marcas"]:
+    claves = ""
+    if p["claves"]:
+        claves = ('<section class="claves" aria-labelledby="claves-t"><h2 class="claves-t" id="claves-t">Las claves</h2><ul>'
+                  + "".join(f"<li>{esc(c)}</li>" for c in p["claves"]) + "</ul></section>")
+    sector = S.sector[p["sector"]] if p["sector"] else (p["marcas"][0]["_sector"] if p["marcas"] else None)
+    if p["marcas"]:
+        marcas = p["marcas"][:3]
+        if len(marcas) == 1:
+            marcas = marcas + [f for f in sector["marcas"] if f not in marcas][:2]
+            titulo_marcas = f"{esc(marcas[0]['nombre'])} y otras franquicias de {sector['corto'].lower()}"
+        else:
+            titulo_marcas = "Las marcas de esta noticia"
+    elif sector and sector["marcas"]:
         marcas = sector["marcas"][:3]
         titulo_marcas = f"Franquicias de {sector['corto'].lower()} en el directorio"
     else:
         marcas = S.coleccion("condiciones")[:3]
         titulo_marcas = "Marcas con las condiciones a la vista"
-    otros = posts_relacionados(S, p["sector"], excluir=p["slug"], n=3)
+    otros = posts_relacionados(S, p["sector"], excluir=p["slug"], n=3, marcas=p["marcas"], categoria=p["categoria"])
     patro = '<p class="aviso-patrocinado">Contenido patrocinado</p>' if p["patrocinado"] else ""
+    clase, texto = diario.etiqueta(p)
+    etq = f' <span class="etq etq--{clase}">{texto}</span>' if texto else ""
+    ia = _aviso_ia(S, texto_ia) if p["ia"] else ""
+    correccion = f'<p class="correccion"><strong>Corrección.</strong> {esc(p["correccion"])}</p>' if p["correccion"] else ""
     if sector and sector["marcas"]:
         t_ases = f"¿Estás valorando una franquicia de {esc(sector['corto'].lower())}?"
     else:
         t_ases = "¿Estás valorando una franquicia?"
     asesoria = ui.bloque_asesoria(S, origen="articulo", sector=p["sector"] or None, areas=False, clase="asesoria--compacta",
                                   titulo=t_ases, texto=f"{_consultora(S)}, consultora de franquicias, te ayuda a analizar la marca que te interesa antes de firmar.")
+    # Si esta noticia aclara algo que se publicó sin confirmar, lo dice y enlaza
+    anterior = next((x for x in S.publicadas if x["desenlace_post"] is p), None)
+    viene_de = (f'<p class="nota">Lo publicamos sin confirmar el {fecha_larga(anterior["fecha"])}: <a href="{S.url(anterior["url"])}">{esc(anterior["titulo"])}</a>.</p>'
+                if anterior else "")
     cuerpo = f'''<article class="articulo">
   <header class="articulo-cab"><div class="contenedor contenedor--texto">
     {ui.migas(S, m)}
-    <p class="eyebrow"><a href="{S.url('/actualidad/' + p['categoria'] + '/')}">{cat['nombre']}</a></p>
+    <p class="eyebrow"><a href="{S.url('/actualidad/' + p['categoria'] + '/')}">{cat['nombre']}</a>{etq}</p>
     {patro}
     <h1 class="articulo-titulo">{esc(p['titulo'])}</h1>
     <p class="articulo-entradilla">{esc(p['resumen'])}</p>
-    <div class="articulo-meta"><span>{esc(p['autor'])}</span><time datetime="{p['fecha'].isoformat()}">{fecha_larga(p['fecha'])}</time><span>{tiempo_lectura(p['cuerpo'])} min de lectura</span></div>
+    <div class="articulo-meta"><span>{esc(p['autor'])}</span><time datetime="{seo.momento(p).isoformat()}">{fecha_larga(p['fecha'])}{f", {p['hora']}" if p["categoria"] in DIARIO or p["ia"] else ""}</time><span>{tiempo_lectura(p['cuerpo'])} min de lectura</span></div>
+    {ia}
     {share}
   </div></header>
   <div class="contenedor contenedor--texto">
-    <div class="articulo-portada">{ui.cubierta(S, p)}</div>
-    {toc}
+    {estado}{correccion}
+    <div class="articulo-portada">{ui.cubierta(S, p, diferida=False)}</div>
+    {claves}{toc}
     <div class="prosa">{html_cuerpo}</div>
-    <div class="articulo-pie"><p class="nota">¿Te ha resultado útil? Compártelo con quien esté pensando en emprender.</p>{share}</div>
+    {viene_de}{_fuentes(S, p)}
+    {breves}
+    <div class="articulo-pie"><p class="nota">¿Has visto un error o quieres aclarar algo? <a href="{S.url('/contacto/')}">Escríbenos</a>.</p>{share}</div>
     <aside class="articulo-cta"><div><p class="articulo-cta-t">¿Buscas franquicia?</p><p>El asistente te propone marcas según tu inversión, tu provincia y tu perfil.</p></div><a class="btn btn-senal" href="{S.url('/asistente/')}">Probar el asistente</a></aside>
   </div>
 </article>
 <section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab(titulo_marcas)}{ui.rejilla(S, marcas)}</div></section>
 {_seccion(asesoria)}
 <section class="seccion seccion--alt"><div class="contenedor">{ui.seccion_cab("Sigue leyendo", "", ("Toda la actualidad", S.url("/actualidad/")))}<div class="rejilla-posts rejilla-posts--tres">{"".join(ui.tarjeta_post(S, x) for x in otros)}</div></div></section>'''
-    publicado = seo.fecha_hora_madrid(p["fecha"], S.cfg.get("publicacion", {}).get("hora", "08:00")).isoformat()
-    html = _doc(S, ruta=ruta, titulo=p["titulo"], descripcion=p["resumen"], cuerpo=cuerpo, imagen=imagen,
-                tipo_og="article", publicado=publicado, clase="pagina-articulo",
-                datos_pagina={"tipo": "articulo", "categoria": p["categoria"]},
+    # Lo que no llegó a confirmarse se puede visitar, pero sale de los buscadores
+    html = _doc(S, ruta=ruta, titulo=p["titulo"], titulo_seo=p["titulo_seo"] or None, descripcion=p["resumen"], cuerpo=cuerpo, imagen=imagen,
+                tipo_og="article", publicado=seo.momento(p).isoformat(), modificado=seo.cambio(p).isoformat(), clase="pagina-articulo",
+                datos_pagina={"tipo": "articulo", "categoria": p["categoria"]}, noindex=p["caducado"],
                 jsonld=[seo.migas(S, m), seo.articulo(S, p, imagen)])
-    return _pg(S, ruta, html, lastmod=p["fecha"])
+    return _pg(S, ruta, html, lastmod=seo.cambio(p).date(), indexable=not p["caducado"])
 
 
 def rankings_pagina(S):
@@ -1949,7 +2154,7 @@ def anunciate_pagina(S):
     valor = [
         ("usuario", "Inversores que comparan", "Quien llega a tu ficha está comparando marcas y condiciones: ve tus datos junto a los de tu sector."),
         ("columnas", "Fichas que generan confianza", "Datos homogéneos y comparables: quien te contacta ya sabe lo que cuesta tu franquicia."),
-        ("documento", "Contenido cada día", "Publicamos a diario guías, rankings y análisis que atraen a quien está decidiendo dónde invertir."),
+        ("documento", "Un diario del sector", "Cada mañana publicamos noticias, guías y análisis que atraen a quien está decidiendo dónde invertir."),
         ("subida", "Resultados medibles", "Informe mensual con las visitas a tu ficha, de dónde llegan y los clics a tu web oficial."),
     ]
     valor_html = "".join(f'<div class="valor">{icono(i, "ico valor-ico")}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in valor)
@@ -2186,7 +2391,8 @@ def json_buscador(S) -> str:
                       "d": p["comunidad"], "k": p["comunidad"]})
     for p in S.publicadas:
         items.append({"t": "Publicación", "n": p["titulo"], "u": S.url(p["url"]),
-                      "d": f"{CATEGORIAS[p['categoria']]['singular']} · {fecha_corta(p['fecha'])}", "k": p["resumen"]})
+                      "d": " · ".join(x for x in (CATEGORIAS[p["categoria"]]["singular"], fecha_corta(p["fecha"]), diario.etiqueta(p)[1]) if x),
+                      "k": p["resumen"]})
     for t, r, k in (("Guía del franquiciado", "/guia-del-franquiciado/", "como elegir financiar abrir"),
                     ("Preguntas frecuentes", "/preguntas-frecuentes/", "dudas canon royalty"),
                     ("Calculadora de rentabilidad", "/calculadora-de-rentabilidad/", "beneficio rentabilidad recuperar inversion"),
@@ -2211,10 +2417,12 @@ def todas(S) -> list:
     paginas += [provincias_indice(S)] + [provincia_pagina(S, p) for p in S.provincias]
     paginas += [post_pagina(S, p) for p in S.publicadas]
     paginas += [actualidad_indice(S)] + [categoria_pagina(S, k) for k in CATEGORIAS]
+    paginas += [sin_confirmar_pagina(S), archivo_pagina(S)]
     paginas += [rankings_pagina(S), guia_pagina(S), faq_pagina(S), asistente_pagina(S), comparador_pagina(S),
                 calculadora_pagina(S), asesoramiento_pagina(S), anunciate_pagina(S), registra_pagina(S), contacto_pagina(S),
                 buscar_pagina(S), pagina_404(S)]
     paginas += [pagina_md(S, "quienes-somos", "/quienes-somos/"),
+                pagina_md(S, "politica-editorial", "/politica-editorial/"),
                 pagina_md(S, "aviso-legal", "/aviso-legal/", indexable=False),
                 pagina_md(S, "politica-de-privacidad", "/politica-de-privacidad/", indexable=False),
                 pagina_md(S, "politica-de-cookies", "/politica-de-cookies/", indexable=False)]

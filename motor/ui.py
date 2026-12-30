@@ -6,7 +6,7 @@ import json
 from urllib.parse import quote
 
 from .base import esc, euros, fecha_corta, miles
-from . import pictos
+from . import diario, pictos
 from .sitio import CATEGORIAS, COLECCIONES, RANGOS
 
 
@@ -282,28 +282,56 @@ def rejilla(S, lista, extra_clase="", notas=None) -> str:
             f'{"".join(tarjeta(S, f, nota=notas.get(f["slug"])) for f in lista)}</div>')
 
 
-def cubierta(S, p) -> str:
+def etiquetas_post(p) -> str:
+    """Estado (lo confirmado no lleva etiqueta), patrocinio y aviso de inteligencia artificial de una publicación."""
+    clase, texto = diario.etiqueta(p)
+    partes = [f'<span class="etq etq--{clase}">{texto}</span>'] if texto else []
+    if p["patrocinado"]:
+        partes.append('<span class="post-patro">Patrocinado</span>')
+    if p["ia"]:
+        partes.append('<span class="etq etq--ia"><span aria-hidden="true">IA</span>'
+                      '<span class="sr">Elaborado con inteligencia artificial</span></span>')
+    return "".join(partes)
+
+
+def cubierta(S, p, *, diferida=True) -> str:
+    """Cubierta dibujada de una publicación: su sección, el dato que destaca y el logotipo de las marcas de las que
+    trata (hasta dos) o, si no trata de ninguna, el pictograma del sector."""
     cat = CATEGORIAS[p["categoria"]]
     sec = S.sector[p["sector"]] if p["sector"] else None
-    cod = f'<span class="cubierta-cod">{pictos.svg(sec["_picto"])}</span>' if sec else ""
+    logos = [f for f in p["marcas"] if f.get("_logo")][:2]
+    if logos:
+        cod = '<span class="cubierta-logos">' + "".join(pictos.logo(f, " marca-logo--cubierta", diferida) for f in logos) + "</span>"
+    else:
+        cod = f'<span class="cubierta-cod">{pictos.svg(sec["_picto"])}</span>' if sec else ""
     fondo = pictos.svg(pictos.CATEGORIA.get(p["categoria"], "periodico"), "ico cubierta-picto")
-    return (f'<span class="cubierta cubierta--{p["categoria"]}" aria-hidden="true">{fondo}'
+    con_marca = " cubierta--marca" if logos else ""
+    return (f'<span class="cubierta cubierta--{p["categoria"]}{con_marca}" aria-hidden="true">{fondo}'
             f'<span class="cubierta-cat">{cat["singular"]}</span>{cod}'
             f'<span class="cubierta-dest">{esc(p["destacado"])}</span>'
             f'<span class="cubierta-fecha">{fecha_corta(p["fecha"])}</span></span>')
 
 
+def _meta_post(S, p, seccion=True) -> str:
+    hoy = '<span class="post-hoy">Hoy</span>' if p["fecha"] == S.hoy else ""
+    cat = f'<a class="post-cat" href="{S.url("/actualidad/" + p["categoria"] + "/")}">{CATEGORIAS[p["categoria"]]["nombre"]}</a>' if seccion else ""
+    return (f'<p class="post-meta">{cat}<time datetime="{p["fecha"].isoformat()}">{fecha_corta(p["fecha"])}</time>{hoy}{etiquetas_post(p)}</p>')
+
+
+def titular(S, p, *, nivel=3, resumen=False, seccion=True) -> str:
+    """Una publicación solo con texto, para las columnas del diario."""
+    texto = f'<p class="post-resumen">{esc(p["resumen"])}</p>' if resumen else ""
+    return (f'<article class="titular">{_meta_post(S, p, seccion)}'
+            f'<h{nivel} class="post-titulo"><a href="{S.url(p["url"])}">{esc(p["titulo"])}</a></h{nivel}>{texto}</article>')
+
+
 def tarjeta_post(S, p, *, grande=False, nivel=3) -> str:
-    cat = CATEGORIAS[p["categoria"]]
     url = S.url(p["url"])
     clase = "post post--grande" if grande else "post"
-    pat = '<span class="post-patro">Patrocinado</span>' if p.get("patrocinado") else ""
-    if p["fecha"] == S.hoy:
-        pat = '<span class="post-hoy">Hoy</span>' + pat
     return f'''<article class="{clase}">
-  <a class="post-img" href="{url}" tabindex="-1" aria-hidden="true">{cubierta(S, p)}</a>
+  <a class="post-img" href="{url}" tabindex="-1" aria-hidden="true">{cubierta(S, p, diferida=not grande)}</a>
   <div class="post-cuerpo">
-    <p class="post-meta"><a class="post-cat" href="{S.url('/actualidad/' + p['categoria'] + '/')}">{cat['nombre']}</a><time datetime="{p['fecha'].isoformat()}">{fecha_corta(p['fecha'])}</time>{pat}</p>
+    {_meta_post(S, p)}
     <h{nivel} class="post-titulo"><a href="{url}">{esc(p['titulo'])}</a></h{nivel}>
     <p class="post-resumen">{esc(p['resumen'])}</p>
   </div>
@@ -514,9 +542,12 @@ def _menu(S) -> str:
                 f'<div class="mega-lado"><p class="mega-titulo">Tipos de negocio con más marcas</p><ul class="mega-rangos">{tipos}'
                 f'<li><a href="{S.url("/sectores/#tipos-de-negocio")}"><strong>Los {len(S.tipos)} tipos de negocio</strong></a></li></ul>'
                 f'<a class="btn btn-marca btn-sm" href="{S.url("/sectores/")}">Todos los sectores</a></div></div>')
-    cats = [(k, v) for k, v in CATEGORIAS.items() if any(p["categoria"] == k for p in S.publicadas)]
-    actualidad = (f'<ul class="panel-lista"><li><a href="{S.url("/actualidad/")}"><strong>Toda la actualidad</strong></a></li>'
-                  + "".join(f'<li><a href="{S.url("/actualidad/" + k + "/")}">{v["nombre"]}</a></li>' for k, v in cats)
+    cats = [(f"/actualidad/{k}/", v["nombre"]) for k, v in CATEGORIAS.items() if any(p["categoria"] == k for p in S.publicadas)]
+    if S.rumores:
+        cats.append(("/actualidad/sin-confirmar/", "Sin confirmar"))
+    cats.append(("/actualidad/archivo/", "Archivo"))
+    actualidad = (f'<ul class="panel-lista panel-lista--diario"><li><a href="{S.url("/actualidad/")}"><strong>Portada del diario</strong></a></li>'
+                  + "".join(f'<li><a href="{S.url(r)}">{t}</a></li>' for r, t in cats)
                   + "</ul>")
     guias = [("/guia-del-franquiciado/", "documento", "Guía del franquiciado", "Cómo elegir, financiar y abrir una franquicia"),
              ("/actualidad/guias/", "lista", "Guías prácticas", "Canon, royalty, contrato, local y financiación"),
@@ -535,7 +566,7 @@ def _menu(S) -> str:
             + item("franquicias", "Franquicias", franq, "nav-panel--mega")
             + item("sectores", "Sectores", sectores, "nav-panel--mega")
             + f'<li class="nav-item"><a class="nav-enlace" href="{S.url("/comparador/")}">Comparador</a></li>'
-            + item("actualidad", "Actualidad", actualidad)
+            + item("actualidad", "Actualidad", actualidad, "nav-panel--medio")
             + item("guias", "Guías", guias_html, "nav-panel--medio")
             + f'<li class="nav-item nav-item--movil"><a class="btn btn-senal btn-bloque" href="{S.url("/asesoramiento/")}">Asesoramiento para invertir</a></li>'
             + "</ul>")
@@ -577,9 +608,9 @@ def pie(S) -> str:
              + [(x["titulo"], x["ruta"]) for x in COLECCIONES] + [("Por provincias", "/franquicias-por-provincias/")])
     sect = ([(s["corto"], s["url"]) for s in S.sectores_activos[:8]]
             + [("Todos los sectores", "/sectores/"), ("Tipos de negocio", "/sectores/#tipos-de-negocio")])
-    actual = [("Toda la actualidad", "/actualidad/"), ("Guías prácticas", "/actualidad/guias/"),
+    actual = [("Noticias de hoy", "/actualidad/"), ("Archivo de noticias", "/actualidad/archivo/"), ("Guías prácticas", "/actualidad/guias/"),
               ("Guía del franquiciado", "/guia-del-franquiciado/"), ("Preguntas frecuentes", "/preguntas-frecuentes/"),
-              ("Rankings", "/rankings/")]
+              ("Rankings", "/rankings/"), ("Política editorial", "/politica-editorial/")]
     herr = [("Comparador", "/comparador/"), ("Asistente", "/asistente/"), ("Calculadora de rentabilidad", "/calculadora-de-rentabilidad/"),
             ("Buscador", "/buscar/"), ("Asesoramiento", "/asesoramiento/")]
     marcas = [("Anuncia tu franquicia", "/anunciate/"), ("Registra tu franquicia", "/registra-tu-franquicia/"),
@@ -591,7 +622,7 @@ def pie(S) -> str:
   <div class="contenedor pie-in">
     <div class="pie-marca">
       {logo(S, "logo logo--pie")}
-      <p>Directorio y comparador de franquicias en España. Publicamos una novedad cada día.</p>
+      <p>Directorio y comparador de franquicias en España, con un diario de noticias del sector cada mañana.</p>
       <ul class="pie-contacto">
         {linea_contacto('correo', c.get('email'), 'li')}{linea_contacto('telefono', c.get('telefono'), 'li')}{linea_contacto('pin', c.get('direccion'), 'li')}
       </ul>
@@ -676,7 +707,7 @@ def json_seguro(datos) -> str:
 
 
 def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(), imagen=None,
-              tipo_og="website", noindex=False, clase="", publicado=None, extra="", version_css="", version_js="",
+              tipo_og="website", noindex=False, clase="", publicado=None, modificado=None, extra="", version_css="", version_js="",
               datos_pagina=None) -> str:
     # El nombre del portal solo se añade si el título sigue cabiendo en los resultados de búsqueda
     tseo = titulo_seo or (f"{titulo} | {S.nombre}" if len(titulo) + len(S.nombre) + 3 <= 65 else titulo)
@@ -695,7 +726,7 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
     articulo = ""
     if publicado:
         articulo = (f'<meta property="article:published_time" content="{publicado}">\n'
-                    f'<meta property="article:modified_time" content="{publicado}">\n')
+                    f'<meta property="article:modified_time" content="{modificado or publicado}">\n')
     # En modo de prueba (datos legales sin rellenar) ninguna página se indexa
     robots = ('<meta name="robots" content="noindex, follow">\n' if noindex or S.demo
               else '<meta name="robots" content="index, follow, max-image-preview:large">\n')
@@ -730,7 +761,7 @@ def documento(S, *, ruta, titulo, descripcion, cuerpo, titulo_seo=None, jsonld=(
 {verif}<link rel="icon" href="{S.url('/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{S.url('/assets/img/apple-touch-icon.png')}">
 <link rel="manifest" href="{S.url('/manifest.webmanifest')}">
-<link rel="alternate" type="application/rss+xml" title="{esc(S.nombre)}" href="{S.url('/rss.xml')}">
+<link rel="alternate" type="application/rss+xml" title="Actualidad Franquicias" href="{S.url('/rss.xml')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
