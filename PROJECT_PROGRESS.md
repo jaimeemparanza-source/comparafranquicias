@@ -58,9 +58,10 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - **Si un día falla:** siete artículos de reserva, que publica GitHub.
   - Comprobado: 1.518 páginas sin enlaces rotos, títulos repetidos ni palabras vetadas; no desaparece ninguna página de las publicadas. Los flujos se han probado por todos sus caminos con datos simulados, y tres artículos escritos con el formato que sale de n8n se han montado en una copia de la web. Después de publicar, todas las páginas de la web pública son iguales que las revisadas, salvo la imagen para compartir de los 44 artículos, que se crea en GitHub; el flujo 1 lee bien los datos publicados, y la tarea del artículo de reserva funciona en GitHub.
 - **Edición diaria sin coste por uso, publicada el 31 de diciembre de 2026** con autorización del titular, a petición suya. La versión anterior es el commit `0af0869`. Escribir con los flujos de n8n costaba alrededor de un dólar al día.
-  - **Quién escribe:** una tarea programada en la nube de Claude, incluida en el plan. Entrega el artículo y sus notas en una rama, y GitHub los comprueba, los guarda en `main` a las 07:58 y publica ([cómo funciona](docs/redaccion-automatica.md)).
+  - **Quién escribe:** una tarea programada en la nube de Claude, incluida en el plan y creada el 31 de diciembre. Entrega el artículo y sus notas en una rama, y GitHub los comprueba, los guarda en `main` a las 07:58 y publica ([cómo funciona](docs/redaccion-automatica.md)).
+  - **Ensayo en la nube, el 31 de diciembre:** la tarea abrió las webs, eligió una noticia, escribió el artículo, lo hizo verificar y lo subió a una rama de prueba en menos de cuatro minutos, sin publicar nada. Sus datos se contrastaron después con las páginas originales y coincidían. De ahí salieron cuatro retoques en sus instrucciones.
   - **Si falla:** segundo intento a las 07:20 y repaso de GitHub a las 08:20, que publica un artículo de reserva.
-  - **n8n** se queda solo con el correo diario (flujo «Actualidad · Aviso de la mañana»). Los cuatro flujos anteriores siguen allí, apagados.
+  - **n8n** se queda solo con el correo diario (flujo «Actualidad · Aviso de la mañana», encendido el 31 de diciembre). Los cuatro flujos anteriores siguen allí, apagados.
   - **Edición del 1 de enero de 2027**, escrita siguiendo las mismas instrucciones que tendrá la tarea. La verificación encontró un titular que exageraba y un dato que se había quedado viejo, y se corrigieron.
   - Además, una cifra ya no se separa de su unidad al cambiar de línea («250.000 €»), ni en el texto y las tablas de los artículos ni en la imagen para compartir.
 - **Logotipos oficiales, a petición del titular:** 1.289 de las 1.291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
@@ -169,8 +170,8 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 - Llegada real de los eventos a GA4: se comprueba en el informe «Tiempo real» con la web publicada.
 - Envío real de los formularios de registro y anunciantes: usan el mismo programa que los de las fichas y contacto, pero solo se han probado con el servidor que imita a Google.
 - Estilos de impresión y movimiento reducido.
-- Edición diaria en la nube de Claude: la entrega, la recepción y el repaso están probados en local, con un repositorio de prueba y el reloj simulado (once situaciones), y las reglas fijas detectan los 23 errores puestos a propósito. Falta verla en la nube de Claude y en GitHub.
-- Tarea de GitHub con el artículo de reserva: el 31 de diciembre se ejecutó en GitHub con la edición ya publicada y, como debe, no cambió nada. Falta verla publicar uno: será el 1 de enero, si los flujos siguen apagados.
+- Edición diaria en la nube de Claude: la entrega, la recepción y el repaso están probados en local, con un repositorio de prueba y el reloj simulado (once situaciones), y las reglas fijas detectan los 23 errores puestos a propósito. Falta ver una entrega real en GitHub, con la espera hasta las 07:58: el 1 de enero, con un artículo ya escrito, y el 2 de enero, con el primero que escriba la tarea.
+- Tarea de GitHub con el artículo de reserva: el 31 de diciembre se ejecutó en GitHub con la edición ya publicada y, como debe, no cambió nada. Falta verla publicar uno: será el primer día que no llegue la edición.
 
 ### Parcialmente implementado
 
@@ -196,7 +197,6 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 | --- | --- |
 | Alojar Inter y Manrope en la propia web | Autorización para descargar las fuentes |
 | En GA4: marcar `click_advisory` como evento clave y decidir si se desactivan las vistas de página por cambios del historial | Acceso del titular a GA4 ([docs/analitica.md](docs/analitica.md)) |
-| Que la tarea pueda leer noticias y entregar | Solo puede hacerlo el titular: conectar GitHub con Claude y dar acceso completo a internet al entorno ([qué necesita](docs/redaccion-automatica.md#qué-necesita-la-tarea-de-claude)) |
 | Newsletter | Contratar un servicio |
 | Validación de parámetros y evento `generate_lead` en la landing de IA Franquicias | Cambios en su web, que este proyecto no toca |
 | Instalar Pillow en local | Autorización para descargar |
@@ -205,8 +205,8 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 ## Siguiente paso exacto
 
-1. Autorizado por el titular el 31 de diciembre: él conecta GitHub con Claude y da acceso completo a internet al entorno ([qué necesita](docs/redaccion-automatica.md#qué-necesita-la-tarea-de-claude)); después, un ensayo completo sin publicar, para ver que abre las webs, que puede subir la rama y cuánto uso del plan gasta.
-2. Crear la tarea diaria y encender el correo de n8n. Hasta entonces, los días sin edición GitHub publica un artículo de reserva (hay siete).
+1. Mirar el 1 de enero que el artículo ya escrito sale a las 07:59 y que llega el correo de las 08:12.
+2. Leer el 2 de enero la primera edición escrita por la tarea y, si algo no convence, ajustar sus instrucciones.
 3. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
 4. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
 5. Decidir la calculadora (punto 1 de «Pendiente»).

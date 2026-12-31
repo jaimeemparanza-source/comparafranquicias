@@ -67,8 +67,8 @@ Lo que está sin confirmar sigue estas reglas:
 
 | Qué | Para qué |
 | --- | --- |
-| GitHub conectado a Claude, con permiso en este repositorio | Leerlo y subir la rama del día |
-| Un entorno con acceso completo a internet (*Network access: Full*) | Abrir las webs donde se leen las noticias. El acceso limitado solo deja entrar en GitHub y en repositorios de programas |
+| GitHub conectado a Claude y [la aplicación de Claude](https://github.com/apps/claude/installations/new) instalada solo en este repositorio | Leerlo y subir la rama del día |
+| El entorno «Actualidad», que solo usa esta tarea, con acceso completo a internet. Se cambia en [claude.ai/code](https://claude.ai/code): botón del entorno, debajo del cuadro de mensaje, «Entornos» y la rueda de «Actualidad» | Abrir las webs donde se leen las noticias. El acceso limitado solo deja entrar en GitHub y en repositorios de programas |
 | Ninguna otra cuenta conectada | Si una página trajera órdenes escondidas, no podrían llegar al correo ni a otros servicios |
 
 Cada edición gasta parte del uso incluido en el plan. Si a esa hora está agotado, la tarea no arranca, no se cobra nada y sale un artículo de reserva.
@@ -111,7 +111,7 @@ Una línea por campo. Las listas van en JSON.
 - **Aclarar a mano algo que estaba sin confirmar:** escribe el artículo nuevo con `resuelve` y `desenlace`.
 - **Añadir artículos de reserva:** en `contenido/reserva/`, con un número delante para el orden y sin `fecha`. Si quedan menos de tres, lo dice el correo de la mañana.
 - **Ver la web de otro día:** `python build.py --fecha 2027-01-01` y `python servidor.py`.
-- **Ensayar una edición:** `python edicion.py contexto --fecha 2027-01-15` da lo que recibe la tarea y `python edicion.py comprobar ARCHIVO --fecha 2027-01-15` pasa las reglas. `python edicion.py` explica todas las órdenes.
+- **Ensayar una edición:** `python edicion.py contexto --fecha 2027-01-15` da lo que recibe la tarea y `python edicion.py comprobar ARCHIVO --fecha 2027-01-15` pasa las reglas. `python edicion.py` explica todas las órdenes. Lo que se suba a una rama que no empiece por `claude/edicion-` no se publica.
 - **Parar el diario:** pausa la tarea en [claude.ai/code/routines](https://claude.ai/code/routines). GitHub seguirá sacando un artículo de reserva al día hasta que se acaben: para pararlo también, quita el bloque `schedule` de los dos archivos de `.github/workflows/`.
 
 ## Si algo falla
