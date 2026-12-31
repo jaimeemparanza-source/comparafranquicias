@@ -91,7 +91,7 @@ def main() -> int:
     if S.programadas:
         print(f"    Próxima programada: {S.programadas[0]['fecha'].isoformat()} · {S.programadas[0]['titulo']}")
     de_hoy = [p["titulo"] for p in S.publicadas if p["fecha"] == S.hoy]
-    print("    Edición de hoy: " + (" · ".join(de_hoy) if de_hoy else "todavía no ha salido (la publica n8n: docs/redaccion-automatica.md)"))
+    print("    Edición de hoy: " + (" · ".join(de_hoy) if de_hoy else "todavía no ha salido (docs/redaccion-automatica.md)"))
     if creadas:
         print("    Imágenes creadas:", ", ".join(creadas))
     for aviso in S.avisos:

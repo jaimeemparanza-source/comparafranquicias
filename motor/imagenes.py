@@ -11,7 +11,7 @@ import zlib
 from pathlib import Path
 
 from . import diario
-from .base import escribir
+from .base import escribir, unir_unidades
 from .sitio import CATEGORIAS
 from .ui import PULSOS, _xy
 
@@ -225,7 +225,8 @@ def _dominio(S) -> str:
 
 
 def _lineas(draw, texto, fuente, ancho):
-    palabras, lineas, actual = texto.split(), [], ""
+    """Reparte el texto en líneas sin separar una cifra de su unidad («250.000 €», «11 %»)."""
+    palabras, lineas, actual = [p for p in unir_unidades(texto).split(" ") if p], [], ""
     for p in palabras:
         prueba = f"{actual} {p}".strip()
         if draw.textlength(prueba, font=fuente) <= ancho:
@@ -236,7 +237,7 @@ def _lineas(draw, texto, fuente, ancho):
             actual = p
     if actual:
         lineas.append(actual)
-    return lineas
+    return [linea.replace("\u00a0", " ") for linea in lineas]
 
 
 def _pega_logotipos(img, S, marcas) -> None:

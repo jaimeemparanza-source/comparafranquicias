@@ -2,19 +2,21 @@
 
 «Actualidad Franquicias» es el diario de la web (`/actualidad/`). Sale cada día a las 07:59, hora de Madrid, sin que nadie lo apruebe antes.
 
-- **n8n** investiga, elige, escribe, comprueba y sube un solo archivo a `main`.
-- **GitHub** genera la web con ese archivo y la publica.
-- **La web** le da hecho a n8n lo que no conviene que improvise: qué se ha publicado ya, a qué páginas puede enlazar y qué análisis tocan, con las cifras contadas.
+- **Una tarea programada en la nube de Claude** investiga, elige, escribe y entrega el artículo en una rama. Va incluida en el plan de Claude: no tiene coste por uso.
+- **GitHub** vuelve a comprobarlo, lo guarda en `main` a su hora, genera la web y la publica.
+- **n8n** solo mira si ha salido y manda un correo.
 
 ## Un día normal
 
 | Hora de Madrid | Qué pasa |
 | --- | --- |
-| 06:30 | n8n lee lo publicado y el directorio, busca noticias de los últimos días, elige una, escribe el artículo y lo comprueba |
-| 07:58 | Sube `contenido/actualidad/AAAA-MM-DD-direccion.md` a `main` |
-| 07:59 | GitHub regenera la web en menos de un minuto y avisa a los buscadores. n8n mira hasta diez veces que el artículo se abra y manda un correo con el resultado |
-| 08:20 | Repaso: si no hay edición de hoy, n8n pide a GitHub un artículo de reserva |
-| A lo largo de la mañana | La tarea programada de GitHub hace la misma comprobación, por si n8n estuviera caído. No es puntual: puede retrasarse horas |
+| 06:20 | La tarea pide el contexto del día, busca noticias de los últimos días, elige una, escribe el artículo, encarga a otro Claude que lo verifique con las páginas delante y lo entrega en la rama `claude/edicion-AAAA-MM-DD` |
+| Al llegar | GitHub comprueba la entrega y espera |
+| 07:20 | Segundo intento, por si el primero no pudo. Si la edición ya está entregada, termina al momento |
+| 07:58 | GitHub guarda el artículo en `main` y borra la rama |
+| 07:59 | Regenera la web en uno o dos minutos y avisa a los buscadores |
+| 08:12 | n8n mira la web y manda un correo con lo publicado. Si aún no está, mira otra vez a las 08:47 y dice qué hacer |
+| 08:20 | Repaso de GitHub: si no hay edición, publica la que esté entregada o un artículo de reserva |
 
 ## Qué se publica
 
@@ -43,54 +45,37 @@ Lo que está sin confirmar sigue estas reglas:
 
 ### Controles antes de publicar
 
-1. Claude busca y anota hechos sueltos, cada uno con la página de la que sale. Unas reglas fijas descartan lo repetido, lo antiguo y lo que no tiene página detrás.
-2. Otra llamada escribe el artículo solo con esos hechos.
-3. Unas reglas fijas revisan el texto: longitudes, apartados, enlaces solo a páginas de esta web, ninguna cifra que no estuviera en los hechos y ninguna palabra vetada (de dónde sale la información, rentabilidad o beneficios, frases de publicidad, otros directorios).
-4. Una tercera llamada, que no ha visto cómo se escribió, abre las páginas de origen y busca errores.
-5. Si algo falla, el texto se corrige, hasta tres rondas. Si no lo pasa, se prueba con la siguiente opción del día, hasta tres. Si ninguna sirve, sale un artículo de reserva.
+1. Claude anota hechos sueltos en `edicion/notas.json`, cada uno con la página donde lo ha leído. El artículo solo puede usar esos hechos y los datos del directorio.
+2. `python edicion.py comprobar` pasa unas reglas fijas (`motor/control.py`): longitudes, apartados, enlaces solo a páginas de esta web, ninguna cifra que no esté en las notas, ningún tema repetido y ninguna palabra vetada (de dónde sale la información, rentabilidad o beneficios, frases de publicidad). En lo que está sin confirmar, además, el condicional y los asuntos que no se tocan.
+3. Otro Claude, que no ha visto cómo se escribió, abre las páginas de origen y busca errores, exageraciones y datos que se hayan quedado viejos. Sin su visto bueno no se puede entregar.
+4. GitHub repite las reglas fijas con el programa que hay en `main`. De la rama solo coge el artículo de hoy: cualquier otro cambio que traiga se ignora.
+5. Si algo falla, se corrige o se prueba con otra noticia o con un análisis. Si no sirve ninguna, sale un artículo de reserva.
 6. Al generar la web, `motor/diario.py` vuelve a mirar el archivo. Si es demasiado corto, no tiene resumen, lleva HTML o cita direcciones de otras webs, no se publica y lo demás sale igual.
 
-## Los flujos de n8n
+## Las piezas
 
-Están en la carpeta «Compara Franquicias · Actualidad». Las instrucciones que recibe Claude y el código de los nodos se guardan allí y no aquí, porque este repositorio es público.
+| Pieza | Dónde está | Qué hace |
+| --- | --- | --- |
+| Tarea «Actualidad Franquicias · edición diaria» | [claude.ai/code/routines](https://claude.ai/code/routines) | Escribe la edición. Sus instrucciones se guardan allí y no aquí, porque este repositorio es público |
+| `edicion.py` y `motor/control.py` | Aquí | Contexto del día, reglas fijas, entrega, recepción y repaso |
+| `.github/workflows/recibir-edicion.yml` | Aquí | Recibe la entrega y hace el repaso de las 08:20 |
+| `.github/workflows/publicar-cada-dia.yml` | Aquí | Genera y publica la web con cada cambio en `main` |
+| Flujo «Actualidad · Aviso de la mañana» | n8n | El correo diario |
+| Flujos «Actualidad · 0», «1», «2» y «3» | n8n, apagados | La primera versión: hace lo mismo, pero paga a Claude por cada uso. Se conserva como alternativa |
 
-| Flujo | Qué hace |
+### Qué necesita la tarea de Claude
+
+| Qué | Para qué |
 | --- | --- |
-| Actualidad · 1 Edición diaria | El que manda: horarios, elección, publicación, reserva, registro y correo |
-| Actualidad · 2 Redacción y control | Escribe un artículo y lo comprueba |
-| Actualidad · 3 Llamada a Claude | Única puerta a Claude: reintentos, errores explicados y cuenta del gasto |
-| Actualidad · 0 Comprobar los accesos | A mano. Dice si valen la clave de Claude y el acceso a GitHub, sin gastar ni cambiar nada |
+| GitHub conectado a Claude, con permiso en este repositorio | Leerlo y subir la rama del día |
+| Un entorno con acceso completo a internet (*Network access: Full*) | Abrir las webs donde se leen las noticias. El acceso limitado solo deja entrar en GitHub y en repositorios de programas |
+| Ninguna otra cuenta conectada | Si una página trajera órdenes escondidas, no podrían llegar al correo ni a otros servicios |
 
-Cada día queda apuntado en la tabla «Actualidad · Registro»: fecha, resultado, titular, fuentes y gasto.
-
-### Accesos
-
-Los crea el titular en n8n. Nunca se escriben en este repositorio ni en un chat.
-
-| Acceso | Qué necesita |
-| --- | --- |
-| Claude | Una clave de la consola de Claude, con saldo. La búsqueda web viene activada, salvo que alguien la haya quitado en la consola |
-| GitHub | Un acceso limitado a este repositorio, con permiso de lectura y escritura en *Contents* y en *Actions*. Caduca: el flujo avisa desde 15 días antes |
-| Gmail | La cuenta que manda los avisos |
-
-### Ajustes
-
-En el nodo «Ajustes» del flujo 1:
-
-| Ajuste | Para qué sirve |
-| --- | --- |
-| `modo` | `simulacion` escribe el artículo y lo manda por correo sin publicarlo; `publicar` lo publica |
-| `fecha` | Vacío: hoy. Con una fecha, sirve para probar otro día en simulación |
-| `hora_salida`, `hora_publicacion` | Cuándo se sube (07:58) y qué hora lleva el artículo (07:59) |
-| `modelo`, `esfuerzo_*` | Modelo de Claude y cuánto se detiene a investigar, escribir y verificar |
-| `max_busquedas`, `max_paginas` | Tope de búsquedas y de páginas abiertas al investigar |
-| `tope_gasto` | Dólares al día. Al llegar, deja de intentarlo y sale un artículo de reserva |
-| `avisar` | `siempre`, un correo al día; `problemas`, solo cuando algo no ha ido bien |
-| `dominios_excluidos` | Webs que no se consultan: otros directorios de franquicias y las propias |
+Cada edición gasta parte del uso incluido en el plan. Si a esa hora está agotado, la tarea no arranca, no se cobra nada y sale un artículo de reserva.
 
 ## La pauta: `/datos/actualidad.json`
 
-`build.py` lo genera cada vez con `motor/pauta.py` y `motor/diario.py`. Contiene lo publicado (para no repetir temas y seguir lo que está sin confirmar), los sectores y tipos de negocio, las páginas que se pueden enlazar y los próximos análisis.
+`build.py` lo genera cada vez con `motor/pauta.py` y `motor/diario.py`. Contiene lo publicado, los sectores y tipos de negocio, las páginas que se pueden enlazar, los próximos análisis y cuántos artículos de reserva quedan. Lo lee n8n; la tarea de Claude recibe lo mismo con `edicion.py contexto`.
 
 Un análisis responde a una pregunta sobre un sector: cuánto cuesta abrir, qué marcas no cobran canon, cuáles caben en un local pequeño, cuánto se paga cada mes o cuánto dura el contrato. Solo se propone si hay al menos seis marcas con el dato, trae la tabla ya hecha y no se repite hasta pasados 180 días.
 
@@ -120,23 +105,28 @@ Una línea por campo. Las listas van en JSON.
 
 ## Tareas habituales
 
-- **Escribir el artículo de un día a mano:** `python nueva_publicacion.py "Título" --categoria guias --fecha 2027-01-15`. Ese día n8n no escribe otro: solo pide a GitHub que lo publique a su hora.
+- **Escribir el artículo de un día a mano:** `python nueva_publicacion.py "Título" --categoria guias --fecha 2027-01-15`. Ese día no se escribe otro: el tuyo sale a su hora.
 - **Corregir:** edita el archivo en `contenido/actualidad/` y añade `correccion`. El correo diario trae el enlace directo.
 - **Retirar un artículo:** borra su archivo. La página deja de existir en unos minutos.
 - **Aclarar a mano algo que estaba sin confirmar:** escribe el artículo nuevo con `resuelve` y `desenlace`.
-- **Añadir artículos de reserva:** en `contenido/reserva/`, con un número delante para el orden y sin `fecha`. Si quedan menos de tres, llega un aviso.
+- **Añadir artículos de reserva:** en `contenido/reserva/`, con un número delante para el orden y sin `fecha`. Si quedan menos de tres, lo dice el correo de la mañana.
 - **Ver la web de otro día:** `python build.py --fecha 2027-01-01` y `python servidor.py`.
-- **Parar el diario:** desactiva el flujo 1 en n8n. La tarea programada de GitHub seguirá sacando un artículo de reserva al día hasta que se acaben: para pararla también, quita el bloque `schedule` de `.github/workflows/publicar-cada-dia.yml`.
+- **Ensayar una edición:** `python edicion.py contexto --fecha 2027-01-15` da lo que recibe la tarea y `python edicion.py comprobar ARCHIVO --fecha 2027-01-15` pasa las reglas. `python edicion.py` explica todas las órdenes.
+- **Parar el diario:** pausa la tarea en [claude.ai/code/routines](https://claude.ai/code/routines). GitHub seguirá sacando un artículo de reserva al día hasta que se acaben: para pararlo también, quita el bloque `schedule` de los dos archivos de `.github/workflows/`.
 
 ## Si algo falla
 
 | Qué ocurre | Qué pasa |
 | --- | --- |
-| Claude no responde, la clave no vale o no hay saldo | Sale un artículo de reserva y llega un correo con el motivo |
-| Ningún texto pasa los controles | Lo mismo, con la lista de lo que se descartó y por qué |
-| GitHub rechaza el archivo | Llega un correo con el artículo entero para poder subirlo a mano. Lo más probable es que haya caducado el acceso |
-| El artículo se sube pero no se ve | n8n mira durante unos cinco minutos y avisa |
-| n8n está caído | La tarea programada de GitHub publica un artículo de reserva, con retraso |
+| El plan de Claude se ha quedado sin uso a esa hora, o Claude no responde | Hay un segundo intento a las 07:20. Si tampoco puede, sale un artículo de reserva |
+| Ningún texto pasa los controles | Sale un artículo de reserva. La tarea deja escrito qué descartó y por qué |
+| GitHub rechaza la entrega al comprobarla | Borra la rama, para que se pueda entregar otra. El motivo queda en la pestaña *Actions*, en «Recibir la edición del día» |
+| GitHub no arranca al recibir la rama | La recoge el repaso de las 08:20 |
+| La edición llega tarde | Se publica igual, con su hora real, aunque ya haya salido la de reserva |
+| Caduca la conexión de Claude con GitHub | La tarea no puede arrancar y, a los tres días, se apaga sola. Mientras tanto sale la reserva y el correo lo dice |
+| El repaso de GitHub se retrasa | Sus horas programadas no son puntuales, así que se piden varias a lo largo de la noche. Si ninguna cae antes de las 08:20, la reserva sale más tarde |
+| n8n está caído | El diario sale igual. Solo falta el correo |
+| GitHub tiene una avería | El artículo sale solo cuando la resuelven, así que ese día no sale a las 07:59. Llega un correo diciendo que todavía no se ve. Las averías se anuncian en [githubstatus.com](https://www.githubstatus.com/) |
 
 ## El aviso de inteligencia artificial
 

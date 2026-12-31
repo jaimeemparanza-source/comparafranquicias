@@ -1,5 +1,6 @@
 public/
 __pycache__/
+edicion/
 *.pyc
 
 # Imagen social por defecto: se genera al compilar (con Pillow en GitHub Actions lleva el texto)

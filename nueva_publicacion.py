@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Crea el borrador de una publicación escrita a mano para Actualidad Franquicias.
 
-La edición diaria la escribe y la publica n8n (docs/redaccion-automatica.md). El día que ya hay una
-publicación con esa fecha, n8n no escribe otra: solo la publica a su hora.
+La edición diaria la escribe una tarea de Claude (docs/redaccion-automatica.md). El día que ya hay una
+publicación con esa fecha no escribe otra: solo pide que salga a su hora.
 
 Uso:
     python nueva_publicacion.py "Título de la publicación" --categoria guias --sector hosteleria

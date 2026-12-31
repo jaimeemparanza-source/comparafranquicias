@@ -1,0 +1,64 @@
+# Recibe la edición diaria de Actualidad Franquicias y la publica a las 07:59 de Madrid (docs/redaccion-automatica.md).
+# Quien la escribe la sube a la rama claude/edicion-AAAA-MM-DD. De esa rama solo se coge el artículo de hoy, y siempre
+# lo comprueba el programa que hay en main, no el que traiga la rama.
+name: Recibir la edición del día
+
+on:
+  push:
+    branches: ["claude/edicion-*"]
+  schedule:
+    # Red de seguridad para las 08:20 de Madrid. GitHub lanza las horas programadas con mucho retraso (a veces, diez horas),
+    # así que se piden varias a lo largo de la noche: la que cae cerca espera y las demás terminan al momento.
+    - cron: "40 21-23 * * *"
+    - cron: "40 0-6 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  edicion:
+    if: github.event_name == 'push' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency:
+      group: edicion
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Comprobar la edición, esperar a las 07:58 y guardarla en main
+        id: edicion
+        run: python3 edicion.py recibir "$RAMA"
+        env:
+          RAMA: ${{ github.ref_name }}
+
+      - name: Publicar la web
+        if: steps.edicion.outputs.publicar == 'si'
+        run: gh workflow run publicar-cada-dia.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  red:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    concurrency:
+      group: edicion-red
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Si a las 08:20 no hay edición, publicar la entregada o una de reserva
+        id: red
+        run: python3 edicion.py red
+
+      - name: Publicar la web
+        if: steps.red.outputs.publicar == 'si'
+        run: gh workflow run publicar-cada-dia.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,6 +1,6 @@
 # Estado del proyecto: rediseño de Compara Franquicias
 
-Última actualización: 30 de diciembre de 2026.
+Última actualización: 31 de diciembre de 2026.
 
 ## Objetivo
 
@@ -51,14 +51,20 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - **Ocho fichas ampliadas:** Dia, Rodilla, Charter, Suma, Ginos, Telepizza, Starbucks y TIPSA. En Dia se quitan dos cifras (el aval de 12.000 a 25.000 € y los 1.000 €/m²) que ya no se pueden confirmar, y la inversión de Ginos pasa de 432.000 a 485.000 €.
   - Comprobado frente a la versión publicada: no desaparece ninguna página, los formularios de las fichas y los enlaces al asesoramiento son los mismos y no hay enlaces rotos ni títulos repetidos. Después de publicar, las 1.501 páginas y los 1.289 logotipos de la web pública son iguales que los revisados.
 - **Aviso de cookies más rápido, publicado el 27 de diciembre de 2026** con autorización del titular (commits `c9b50f2` y `3e73b35`). La versión anterior es el commit `4baf6db`. El aviso salía al final de la carga y, como suele ser el texto más grande de la pantalla, Google lo tomaba como contenido principal: la ficha de Dia tardaba 2,7 s y la portada pasó de 1,8 a 3,1 s cuando el texto creció una línea con las mejoras. Ahora sale con el primer pintado, dice lo mismo en menos espacio y en móvil los tres botones caben en una fila. Además, el título de la portada cabe en dos líneas en los móviles de menos de 375 px y ya no salta al cargar.
-- **Actualidad se convierte en un periódico diario, publicado el 30 de diciembre de 2026** con autorización del titular, a petición suya. La versión anterior es el commit `63514ef`. La publicación automática desde n8n todavía no está activada.
+- **Actualidad se convierte en un periódico diario, publicado el 31 de diciembre de 2026 a las 00:47** con autorización del titular, a petición suya (commit `0af0869`). La versión anterior es el commit `63514ef`. Se subió el 30 a las 23:38 y una avería de GitHub retrasó la publicación más de una hora. La escritura automática desde n8n no llegó a activarse: la sustituye la del punto siguiente.
   - **En la web:** portada de diario con artículo principal, breves y columnas por sección; cinco secciones (Aperturas, Marcas, Inversión, Oportunidades y Mercado); «Sin confirmar», con el seguimiento de cada información hasta que se aclara; archivo por meses; cubiertas con el logotipo de la marca; política editorial; y seis artículos nuevos con noticias comprobadas.
   - **Aviso de inteligencia artificial** en cada artículo automático (decisión 15).
   - **En n8n:** tres flujos que investigan, escriben, comprueban y publican a las 07:59, y otro que comprueba los accesos ([cómo funcionan](docs/redaccion-automatica.md)). Están apagados y en modo de simulación.
   - **Si un día falla:** siete artículos de reserva, que publica GitHub.
-  - Comprobado: 1.518 páginas sin enlaces rotos, títulos repetidos ni palabras vetadas; no desaparece ninguna página de las publicadas. Los flujos se han probado por todos sus caminos con datos simulados, y tres artículos escritos con el formato que sale de n8n se han montado en una copia de la web.
+  - Comprobado: 1.518 páginas sin enlaces rotos, títulos repetidos ni palabras vetadas; no desaparece ninguna página de las publicadas. Los flujos se han probado por todos sus caminos con datos simulados, y tres artículos escritos con el formato que sale de n8n se han montado en una copia de la web. Después de publicar, todas las páginas de la web pública son iguales que las revisadas, salvo la imagen para compartir de los 44 artículos, que se crea en GitHub; el flujo 1 lee bien los datos publicados, y la tarea del artículo de reserva funciona en GitHub.
+- **Edición diaria sin coste por uso, publicada el 31 de diciembre de 2026** con autorización del titular, a petición suya. La versión anterior es el commit `0af0869`. Escribir con los flujos de n8n costaba alrededor de un dólar al día.
+  - **Quién escribe:** una tarea programada en la nube de Claude, incluida en el plan. Entrega el artículo y sus notas en una rama, y GitHub los comprueba, los guarda en `main` a las 07:58 y publica ([cómo funciona](docs/redaccion-automatica.md)).
+  - **Si falla:** segundo intento a las 07:20 y repaso de GitHub a las 08:20, que publica un artículo de reserva.
+  - **n8n** se queda solo con el correo diario (flujo «Actualidad · Aviso de la mañana»). Los cuatro flujos anteriores siguen allí, apagados.
+  - **Edición del 1 de enero de 2027**, escrita siguiendo las mismas instrucciones que tendrá la tarea. La verificación encontró un titular que exageraba y un dato que se había quedado viejo, y se corrigieron.
+  - Además, una cifra ya no se separa de su unidad al cambiar de línea («250.000 €»), ni en el texto y las tablas de los artículos ni en la imagen para compartir.
 - **Logotipos oficiales, a petición del titular:** 1.289 de las 1.291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
-- **Construcción:** 1.518 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
+- **Construcción:** 1.519 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 
 ## Auditorías hechas
 
@@ -92,6 +98,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 14. **El diario se publica sin aprobación manual** (pedido del titular, 30 de diciembre de 2026). A cambio, cada texto pasa controles automáticos y una segunda lectura que abre las páginas de origen, y los días sin noticia sale un análisis con los datos del directorio: nunca se inventa una noticia ([criterios](docs/redaccion-automatica.md)). Un artículo al día con su página, más breves, para no caer en lo que Google considera contenido masivo.
 15. **Los textos automáticos avisan de que los ha escrito una inteligencia artificial.** Lo exige el artículo 50.4 del Reglamento europeo de inteligencia artificial, en vigor para esto desde el 2 de agosto de 2026, cuando nadie revisa el texto antes de publicarlo.
 16. **Lo que no está confirmado se publica separado y etiquetado** (pedido del titular), sin tratar de insolvencias, impagos, despidos, delitos ni personas. Los artículos guardan de dónde sale la noticia, pero la web no lo muestra (decisión 10). El titular tiene pendiente decidir si se nombra al medio en lo que está sin confirmar: `publicacion.mostrar_fuentes` en `config.json`.
+17. **La edición diaria no puede generar gastos** (pedido del titular, 31 de diciembre de 2026). La escribe una tarea de la nube de Claude incluida en su plan, sin compra de uso adicional: si el límite se agota, sale un artículo de reserva. Quien escribe entrega en una rama; lo que llega a `main` lo decide el programa de `main`, que vuelve a pasar las reglas y no acepta nada más que el artículo del día.
 
 ## Cambios por archivo
 
@@ -118,6 +125,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 | `contenido/paginas/quienes-somos.md` | Resumen sin la palabra «independiente». Explica que el diario se elabora con inteligencia artificial |
 | `contenido/paginas/politica-editorial.md`, `contenido/reserva/` | Nuevos: qué se publica y con qué reglas, y los artículos para los días en que falle la edición |
 | `reserva.py`, `.github/workflows/publicar-cada-dia.yml` | Nuevo programa que publica un artículo de reserva y la tarea que lo llama |
+| `edicion.py`, `motor/control.py`, `.github/workflows/recibir-edicion.yml` | Nuevos: contexto del día y reglas fijas para quien escribe la edición, entrega en una rama, recepción a su hora y repaso de las 08:20 |
 | `estaticos/img/*` | Favicon e iconos con la nueva paleta. `og-por-defecto.png` sale del repositorio y la genera la tarea automática |
 | `README.md`, `docs/*`, `PROJECT_PROGRESS.md` | Documentación nueva o actualizada |
 
@@ -161,9 +169,8 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 - Llegada real de los eventos a GA4: se comprueba en el informe «Tiempo real» con la web publicada.
 - Envío real de los formularios de registro y anunciantes: usan el mismo programa que los de las fichas y contacto, pero solo se han probado con el servidor que imita a Google.
 - Estilos de impresión y movimiento reducido.
-- Redacción automática con Claude: el recorrido completo está probado con respuestas simuladas. Falta una prueba con llamadas reales, que cuesta en torno a un dólar y necesita la autorización del titular.
-- Tarea de GitHub con el artículo de reserva: `reserva.py` está probado en una copia; la tarea solo se puede probar en GitHub.
-- Imagen para compartir con el logotipo de la marca: se genera en GitHub, donde está Pillow.
+- Edición diaria en la nube de Claude: la entrega, la recepción y el repaso están probados en local, con un repositorio de prueba y el reloj simulado (once situaciones), y las reglas fijas detectan los 23 errores puestos a propósito. Falta verla en la nube de Claude y en GitHub.
+- Tarea de GitHub con el artículo de reserva: el 31 de diciembre se ejecutó en GitHub con la edición ya publicada y, como debe, no cambió nada. Falta verla publicar uno: será el 1 de enero, si los flujos siguen apagados.
 
 ### Parcialmente implementado
 
@@ -171,7 +178,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
   - sin librerías, pero CSS (104 KB) y JS (88 KB) sin minificar;
   - con 1.291 marcas, el directorio pesa 259 KB de HTML (44 KB comprimido, que es como lo sirve GitHub Pages) y cada página de provincia, unos 150 KB (25 KB). Antes de cargar las marcas a demanda eran 2,3 MB por página con 691 marcas. Los datos de todas las marcas (206 KB comprimidos) solo se descargan al bajar, filtrar u ordenar;
   - `content-visibility` en las tarjetas de los listados, para que el navegador solo maquete las que están a la vista. No se ha medido en un móvil real;
-  - medido con PageSpeed Insights en móvil. El 26 de diciembre de 2026: portada 98, Kumon 96, Rodilla 95 y Dia 78, por el salto de la cabecera. El 27, con las mejoras para Google publicadas: Dia 96 (el salto baja de 0,353 a 0), Cafeterías 99 y portada 93, por el aviso de cookies; ese mismo día, con el aviso ya corregido, portada 98 y Dia 99, las dos sin saltos. La nota de SEO pasa de 92 a 100.
+  - medido con PageSpeed Insights en móvil. El 26 de diciembre de 2026: portada 98, Kumon 96, Rodilla 95 y Dia 78, por el salto de la cabecera. El 27, con las mejoras para Google publicadas: Dia 96 (el salto baja de 0,353 a 0), Cafeterías 99 y portada 93, por el aviso de cookies; ese mismo día, con el aviso ya corregido, portada 98 y Dia 99, las dos sin saltos. La nota de SEO pasa de 92 a 100. El 31, con el diario publicado: portada 98 y Actualidad 99.
 - **Accesibilidad:** revisión automática y de teclado. Falta una prueba con lector de pantalla.
 
 ## Pendiente
@@ -189,8 +196,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 | --- | --- |
 | Alojar Inter y Manrope en la propia web | Autorización para descargar las fuentes |
 | En GA4: marcar `click_advisory` como evento clave y decidir si se desactivan las vistas de página por cambios del historial | Acceso del titular a GA4 ([docs/analitica.md](docs/analitica.md)) |
-| Activar los flujos de n8n que escriben el diario | Autorización del titular, después de una prueba real |
-| Primera prueba real de la redacción automática | Una clave de Claude que funcione y un acceso a GitHub con permiso de escritura, que crea el titular en n8n ([qué necesitan](docs/redaccion-automatica.md#accesos)) |
+| Que la tarea pueda leer noticias y entregar | Solo puede hacerlo el titular: conectar GitHub con Claude y dar acceso completo a internet al entorno ([qué necesita](docs/redaccion-automatica.md#qué-necesita-la-tarea-de-claude)) |
 | Newsletter | Contratar un servicio |
 | Validación de parámetros y evento `generate_lead` en la landing de IA Franquicias | Cambios en su web, que este proyecto no toca |
 | Instalar Pillow en local | Autorización para descargar |
@@ -199,8 +205,8 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 ## Siguiente paso exacto
 
-1. El titular crea en n8n los dos accesos que faltan ([qué necesitan](docs/redaccion-automatica.md#accesos)). El último artículo escrito de antemano es el del 31 de diciembre de 2026: desde el 1 de enero, y hasta que se activen los flujos, GitHub publica un artículo de reserva al día (hay siete).
-2. Con los accesos creados: comprobarlos con el flujo «Actualidad · 0 Comprobar los accesos», hacer una prueba real en simulación, activar los flujos 3, 2 y 1, y poner `modo` en `publicar`.
+1. Autorizado por el titular el 31 de diciembre: él conecta GitHub con Claude y da acceso completo a internet al entorno ([qué necesita](docs/redaccion-automatica.md#qué-necesita-la-tarea-de-claude)); después, un ensayo completo sin publicar, para ver que abre las webs, que puede subir la rama y cuánto uso del plan gasta.
+2. Crear la tarea diaria y encender el correo de n8n. Hasta entonces, los días sin edición GitHub publica un artículo de reserva (hay siete).
 3. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
 4. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
 5. Decidir la calculadora (punto 1 de «Pendiente»).

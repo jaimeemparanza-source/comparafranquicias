@@ -1,6 +1,6 @@
 # Genera y publica la web con cada cambio en la rama main.
-# La edición diaria la sube n8n a las 07:58 de Madrid (docs/redaccion-automatica.md), así que sale sola a su hora.
-# Si n8n no puede escribirla, lanza esta tarea a mano con «reserva» y se publica un artículo de contenido/reserva.
+# La edición diaria la guarda en main «Recibir la edición del día» a las 07:58 de Madrid y después lanza esta tarea.
+# Si un día no sale, lánzala a mano con «reserva» y se publica un artículo de contenido/reserva (docs/redaccion-automatica.md).
 # La hora programada de GitHub no es puntual (puede retrasarse horas): solo es la última red de seguridad.
 name: Publicar la web
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import re
 
-from .base import euros, porcentaje, slug
+from .base import RAIZ, euros, porcentaje, slug
 from .sitio import mediana
 
 # Marcas con el dato que necesita un análisis para que comparar tenga sentido, y las que caben en su tabla
@@ -189,4 +189,5 @@ def pauta(S) -> dict:
                    "sub": [f"{a}/{slug(b)}" for a, b in t["incluye"]]} for t in S.tipos],
         "paginas": [{"url": u, "para": p} for u, p in PAGINAS],
         "analisis": analisis(S),
+        "reserva": len(list((RAIZ / "contenido" / "reserva").glob("*.md"))),
     }

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Publica un artículo de reserva si hoy no ha salido la edición del diario.
 
-La edición la escribe y la publica n8n cada mañana (docs/redaccion-automatica.md). Si un día falla, este programa
+La edición la escribe una tarea de Claude cada mañana (docs/redaccion-automatica.md). Si un día falla, este programa
 pasa el primer artículo de contenido/reserva a contenido/actualidad con la fecha de hoy, para que el diario salga.
-Lo ejecuta la tarea «Publicar la web» de GitHub:
+Lo ejecutan las tareas «Recibir la edición del día» y «Publicar la web» de GitHub:
     python reserva.py           a partir de las 08:00 de Madrid (red de seguridad de la tarea programada)
-    python reserva.py --ahora   sin mirar la hora (cuando lo pide n8n)
+    python reserva.py --ahora   sin mirar la hora (en el repaso de las 08:20 o a mano)
 """
 from __future__ import annotations
 

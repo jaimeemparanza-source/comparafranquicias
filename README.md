@@ -29,9 +29,9 @@ Pillow (`pip install pillow`) es opcional en local: sin él no se generan las im
 
 ## Actualidad: el diario
 
-«Actualidad Franquicias» sale cada día a las 07:59, hora de Madrid. La edición la escribe y la publica n8n sin que nadie la apruebe: sube un archivo a `contenido/actualidad/` y GitHub regenera la web en menos de un minuto. Cómo elige las noticias, qué controles pasa cada texto, cómo se corrige o se para y qué ocurre si falla está en [docs/redaccion-automatica.md](docs/redaccion-automatica.md).
+«Actualidad Franquicias» sale cada día a las 07:59, hora de Madrid. La edición la escribe una tarea programada de Claude sin que nadie la apruebe: la entrega en una rama, y GitHub la comprueba, la guarda en `contenido/actualidad/` y regenera la web. Cómo elige las noticias, qué controles pasa cada texto, cómo se corrige o se para y qué ocurre si falla está en [docs/redaccion-automatica.md](docs/redaccion-automatica.md).
 
-La tarea `.github/workflows/publicar-cada-dia.yml` publica la web con cada cambio en `main`. Además, cada mañana comprueba si ha salido la edición y, si no, publica un artículo de `contenido/reserva/`.
+La tarea `.github/workflows/publicar-cada-dia.yml` publica la web con cada cambio en `main`, y `.github/workflows/recibir-edicion.yml` recibe la edición del día. Las dos comprueban cada mañana si ha salido y, si no, publican un artículo de `contenido/reserva/`.
 
 ### Escribir una publicación a mano
 
@@ -39,7 +39,7 @@ La tarea `.github/workflows/publicar-cada-dia.yml` publica la web con cada cambi
 python nueva_publicacion.py "Título de la publicación" --categoria guias --sector hosteleria
 ```
 
-Crea un borrador para el primer día libre. Ese día n8n no escribe otro artículo: solo publica el tuyo a su hora. Las publicaciones con fecha futura quedan programadas.
+Crea un borrador para el primer día libre. Ese día no se escribe otro artículo: el tuyo sale a su hora. Las publicaciones con fecha futura quedan programadas.
 
 - **Secciones del diario:** `aperturas`, `marcas`, `inversion`, `oportunidades` y `noticias` (en la web se llama «Mercado»).
 - **Contenido que no depende del día:** `guias`, `reportajes`, `rankings`, `entrevistas` e `historias`.

@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import re
 
-from .base import esc, slug
+from .base import esc, slug, unir_unidades
 
 _FM = re.compile(r"^---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", re.S)
 _NUM = re.compile(r"^[\s\d.,€%+\-−×÷]+$")
@@ -41,7 +41,7 @@ def front_matter(texto: str):
 
 def inline(texto: str, url=None) -> str:
     url = url or (lambda h: h)
-    t = esc(texto)
+    t = esc(unir_unidades(texto))
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
 
     def enlace(m):
