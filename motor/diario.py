@@ -43,6 +43,9 @@ ESTADOS = {"confirmada": "", "sin-confirmar": "Sin confirmar", "analisis": "Aná
 DESENLACES = {"confirmado": "Confirmado", "desmentido": "Desmentido"}
 # Días que lo no confirmado sigue en la sección si no hay novedades
 DIAS_RUMOR = 60
+AVISO_IA = "Texto elaborado con inteligencia artificial y publicado sin revisión humana previa."
+# Caracteres, entre todos sus párrafos, del resumen para LinkedIn
+LARGO_LINKEDIN = (180, 750)
 
 # Direcciones dentro de /actualidad/ que no puede usar una publicación
 RESERVADOS = set(CATEGORIAS) | {"sin-confirmar", "archivo"}
@@ -70,6 +73,21 @@ def _breves(valor, marcas: dict) -> list:
         salida.append({"titulo": unir_unidades(str(b["titulo"]).strip()), "texto": unir_unidades(str(b["texto"]).strip()),
                        "estado": estado, "marca": marcas.get(str(b.get("marca") or ""))})
     return salida
+
+
+def _linkedin(valor) -> tuple:
+    """Resumen para LinkedIn: (párrafos, por qué no vale). Lo que lo acompaña lo pone texto_linkedin."""
+    parrafos = [unir_unidades(" ".join(str(x).split())) for x in (valor if isinstance(valor, list) else [valor or ""]) if str(x).strip()]
+    largo, (minimo, maximo) = sum(map(len, parrafos)), LARGO_LINKEDIN
+    if not parrafos:
+        return [], ""
+    if len(parrafos) > 3 or not minimo <= largo <= maximo:
+        return [], f"tiene {len(parrafos)} párrafos y {largo} caracteres, y debe tener hasta tres párrafos y de {minimo} a {maximo} caracteres"
+    if any(re.search(r"<\s*/?\s*[a-z][^>]*>|https?://|www\.|\]\(|\*\*|(?:^|\s)#\w", x, re.I) for x in parrafos):
+        return [], "lleva código, enlaces, negritas o hashtags"
+    if any(not re.match(r"[«¿¡]*[A-ZÁÉÍÓÚÜÑ\d]", x) or not re.search(r"[.?!]»?$", x) for x in parrafos):
+        return [], "cada párrafo debe llevar frases completas, de mayúscula a punto"
+    return parrafos, ""
 
 
 def _defecto(p) -> str:
@@ -120,6 +138,9 @@ def leer(ruta: Path, sectores: dict, marcas: dict, avisos: list) -> dict | None:
         elif s not in marcas:
             avisos.append(f"{ruta.name}: la marca '{s}' no está en el directorio.")
     claves = meta.get("claves") or []
+    linkedin, motivo = _linkedin(meta.get("linkedin"))
+    if motivo:
+        avisos.append(f"{ruta.name}: el resumen para LinkedIn no vale: {motivo}.")
     hora = str(meta.get("hora") or "")
     ident = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", ruta.stem)
     p = {
@@ -136,6 +157,7 @@ def leer(ruta: Path, sectores: dict, marcas: dict, avisos: list) -> dict | None:
         "gancho": meta.get("gancho") or meta.get("resumen", ""),
         "destacado": meta.get("destacado") or CATEGORIAS[categoria]["singular"],
         "claves": [unir_unidades(str(x).strip()) for x in (claves if isinstance(claves, list) else [claves]) if str(x).strip()],
+        "linkedin": linkedin,
         "breves": _breves(meta.get("breves"), marcas),
         "marcas": fichas,
         "ambito": meta.get("ambito") or "espana",
@@ -209,12 +231,24 @@ def con_enlaces(p) -> str:
     return "\n".join(lineas)
 
 
+def texto_linkedin(S, p) -> str:
+    """La publicación de LinkedIn, lista para enviar: titular, resumen, dirección de la noticia y avisos.
+    Si no hay un resumen escrito para LinkedIn, lleva el de la web y las claves."""
+    titulo = f"{ESTADOS['sin-confirmar']}: {p['titulo']}" if p["estado"] == "sin-confirmar" else p["titulo"]
+    resumen = p["linkedin"] or [p["resumen"], "\n".join(f"• {c}" for c in p["claves"])]
+    que = "Análisis completo" if p["estado"] == "analisis" else "Noticia completa" if p["categoria"] in DIARIO else "Artículo completo"
+    avisos = ["Contenido patrocinado." if p["patrocinado"] else "", AVISO_IA if p["ia"] else ""]
+    return "\n\n".join(x for x in (titulo, *resumen, f"{que}: {S.absoluta(p['url'])}", *avisos) if x)
+
+
 def json_actualidad(S, pauta: dict) -> str:
     """Lo publicado en los últimos meses, para que la redacción automática no se repita y siga lo no confirmado, y la
-    pauta que le prepara la web (motor/pauta.py)."""
+    pauta que le prepara la web (motor/pauta.py). Lo de los últimos días lleva además lo que se publica en LinkedIn."""
     items = [{"slug": p["slug"], "titulo": p["titulo"], "fecha": p["fecha"].isoformat(), "seccion": p["categoria"],
               "estado": p["estado"], "abierto": p in S.rumores, "sector": p["sector"] or "", "tema": p["tema"],
               "marcas": [f["slug"] for f in p["marcas"]], "resumen": p["resumen"], "url": S.absoluta(p["url"]),
-              "breves": [b["titulo"] for b in p["breves"]]}
+              "breves": [b["titulo"] for b in p["breves"]],
+              **({"linkedin": texto_linkedin(S, p), "imagen": S.absoluta(S.og.get(p["slug"], "/assets/img/og-por-defecto.png"))}
+                 if (S.hoy - p["fecha"]).days < 3 else {})}
              for p in S.publicadas[:120]]
     return json.dumps({"hoy": S.hoy.isoformat(), "publicaciones": items, **pauta}, ensure_ascii=False, separators=(",", ":"))

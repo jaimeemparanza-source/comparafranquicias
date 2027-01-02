@@ -54,6 +54,7 @@ marcas: ["…"]             (identificadores del directorio; se puede quitar)
 resuelve: …               (solo si aclara un artículo nuestro sin confirmar: su dirección, y «desenlace: confirmado» o «desenlace: desmentido»)
 ia: si
 claves: ["…", "…", "…"]
+linkedin: ["…", "…"]      (resumen para LinkedIn: dos o tres párrafos, 300 a 600 caracteres en total)
 breves: [{{"titulo": "…", "texto": "…", "estado": "confirmada", "marca": "…"}}]
 fuentes: [{{"nombre": "…", "url": "https://…"}}]
 ---

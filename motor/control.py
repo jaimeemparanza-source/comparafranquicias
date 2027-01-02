@@ -179,6 +179,9 @@ def revisar(S, ruta: Path, notas: dict) -> tuple:
         malos.append("Las claves deben ser tres.")
     if any(len(c) > 150 for c in p["claves"]):
         leves.append("Alguna clave pasa de 110 caracteres.")
+    linkedin = " ".join(p["linkedin"])
+    if not linkedin and not avisos:
+        leves.append("Falta «linkedin», el resumen que se publica en LinkedIn.")
     if not p["tema"]:
         malos.append("Falta «tema».")
 
@@ -251,7 +254,8 @@ def revisar(S, ruta: Path, notas: dict) -> tuple:
         leves.append("Falta un enlace a una página de la lista.")
     breves = "\n".join(f"{b['titulo']}. {b['texto']}" for b in p["breves"])
     propio = diario.CATEGORIAS[p["categoria"]]["singular"]
-    todo = "\n".join([p["titulo"], p["titulo_seo"], p["resumen"], p["destacado"] if p["destacado"] != propio else "", *p["claves"], prosa, breves])
+    todo = "\n".join([p["titulo"], p["titulo_seo"], p["resumen"], p["destacado"] if p["destacado"] != propio else "", *p["claves"], linkedin,
+                      prosa, breves])
     examen = re.sub(r"calculadora de rentabilidad", "calculadora", todo, flags=re.I)
     for patron, motivo in VETADO:
         m = re.search(patron, examen, re.I)
@@ -290,9 +294,11 @@ def revisar(S, ruta: Path, notas: dict) -> tuple:
             malos.append("«titulo_seo» cuenta como un hecho algo sin confirmar.")
         if not SIN_CONFIRMAR.search(entrada):
             malos.append("El primer párrafo debe decir que las empresas no lo han confirmado.")
+        if linkedin and not (TANTEO.search(linkedin) and SIN_CONFIRMAR.search(linkedin)):
+            malos.append("«linkedin» debe ir en condicional y decir que las empresas no lo han confirmado.")
         if not re.search(r"(?m)^## Qué se ha publicado", cuerpo) or not re.search(r"(?m)^## Qué falta por saber", cuerpo):
             malos.append("Faltan los apartados «Qué se ha publicado» y «Qué falta por saber».")
-        m = DELICADO.search(f"{p['titulo']} {p['resumen']} {prosa}")
+        m = DELICADO.search(f"{p['titulo']} {p['resumen']} {linkedin} {prosa}")
         if m:
             malos.append(f"Si está sin confirmar no se habla de deudas, despidos ni delitos: «{m.group(0)}».")
 

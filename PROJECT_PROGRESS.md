@@ -67,6 +67,8 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 - **Logotipos oficiales, a petición del titular:** 1.289 de las 1.291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
 - **Construcción:** 1.519 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
 - **Correo propio en la web, publicado el 2 de enero de 2027** a petición del titular: las páginas muestran el correo de Compara Franquicias (`contacto` en `config.json`). Ese mismo día los formularios pasaron a llegar también ahí, con una versión nueva del programa de envío ([formularios](docs/formularios.md)). La política de privacidad ya no dice a qué dirección llegan. La versión anterior es el commit `73b31fe`.
+- **Resumen diario para LinkedIn, preparado el 2 de enero de 2027** a petición del titular, sin publicar todavía. Cada artículo puede llevar su propio resumen (`linkedin`) y la web deja en `/datos/actualidad.json` el texto listo para enviar: titular, resumen, enlace a la noticia y aviso de inteligencia artificial. Las páginas no cambian. El flujo de n8n que lo publica una vez al día está montado y apagado ([cómo funciona](docs/redaccion-automatica.md)).
+  - Comprobado: respecto a la web publicada solo cambia ese archivo de datos; las reglas detectan los 15 textos mal escritos a propósito, avisan si falta el resumen y aceptan los 3 buenos; y el flujo se ha probado con respuestas simuladas (publicada, repetida, rechazada, sin respuesta, sin noticia). Falta probarlo con la página conectada.
 
 ## Auditorías hechas
 
@@ -101,6 +103,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
 15. **Los textos automáticos avisan de que los ha escrito una inteligencia artificial.** Lo exige el artículo 50.4 del Reglamento europeo de inteligencia artificial, en vigor para esto desde el 2 de agosto de 2026, cuando nadie revisa el texto antes de publicarlo.
 16. **Lo que no está confirmado se publica separado y etiquetado** (pedido del titular), sin tratar de insolvencias, impagos, despidos, delitos ni personas. Los artículos guardan de dónde sale la noticia, pero la web no lo muestra (decisión 10). El titular tiene pendiente decidir si se nombra al medio en lo que está sin confirmar: `publicacion.mostrar_fuentes` en `config.json`.
 17. **La edición diaria no puede generar gastos** (pedido del titular, 31 de diciembre de 2026). La escribe una tarea de la nube de Claude incluida en su plan, sin compra de uso adicional: si el límite se agota, sale un artículo de reserva. Quien escribe entrega en una rama; lo que llega a `main` lo decide el programa de `main`, que vuelve a pasar las reglas y no acepta nada más que el artículo del día.
+18. **El diario sale también en LinkedIn** (pedido del titular, 2 de enero de 2027): una publicación al día con el resumen y el enlace a la noticia completa, sin hashtags y solo en la página de Compara Franquicias.
 
 ## Cambios por archivo
 
@@ -196,6 +199,7 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 
 | Tarea | Qué hace falta |
 | --- | --- |
+| Publicar el resumen diario en LinkedIn | La página de LinkedIn de Compara Franquicias y su conexión, que solo puede hacer el titular |
 | Alojar Inter y Manrope en la propia web | Autorización para descargar las fuentes |
 | En GA4: marcar `click_advisory` como evento clave y decidir si se desactivan las vistas de página por cambios del historial | Acceso del titular a GA4 ([docs/analitica.md](docs/analitica.md)) |
 | Newsletter | Contratar un servicio |

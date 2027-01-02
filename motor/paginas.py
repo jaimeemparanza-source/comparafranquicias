@@ -1867,7 +1867,7 @@ def post_pagina(S, p):
     if p["breves"]:
         breves = (f'<section class="diario-breves diario-breves--ancho" id="breves" aria-labelledby="breves-t"><h2 id="breves-t">Breves del día</h2>'
                   f'<ul>{"".join(_breve(S, dict(p, fecha=S.hoy), b) for b in p["breves"])}</ul></section>')
-    texto_ia = "Texto elaborado con inteligencia artificial y publicado sin revisión humana previa."
+    texto_ia = diario.AVISO_IA
     S.contenidos[p["slug"]] = (f"<p><em>{texto_ia}</em></p>" if p["ia"] else "") + estado + html_cuerpo + breves
     imagen = S.og.get(p["slug"], "/assets/img/og-por-defecto.png")
     share = ui.compartir(S, ruta, p["titulo"])
