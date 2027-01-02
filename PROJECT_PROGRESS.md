@@ -75,7 +75,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - «El asesoramiento lo presta IA Franquicias, no la marca» desaparece de las fichas y de los demás bloques de asesoramiento, que siguen nombrando a IA Franquicias en su texto.
   - En las 1.282 fichas de las que no conocemos las zonas, «Zonas de expansión» invita a preguntar por la exclusividad de la zona y lleva al formulario de la ficha.
   - Comprobado: respecto a la web publicada solo cambian esas frases y un margen del bloque de asesoramiento.
-- **Datos que faltaban en las fichas, preparado el 2 de enero de 2027 y pendiente de autorización para publicar**, a petición del titular. La versión anterior es el commit `5872edb`.
+- **Datos que faltaban en las fichas, publicados el 2 de enero de 2027** con autorización del titular, a petición suya. La versión anterior es el commit `5872edb`.
   - **1.309 datos nuevos en 987 fichas:** si la marca necesita local (785), exclusividad de zona (254) y 270 cifras o condiciones de 174 marcas: red, canon de entrada, royalty, duración, publicidad, inversión, superficie y población. Salen de la web o del dossier de cada marca, o de lo que su ficha ya contaba en el texto. En 345 fichas, «¿Necesita local?» se responde por el tipo de negocio (una cafetería, un gimnasio o una tienda lo necesitan).
   - Las marcas con inversión conocida pasan de 325 a 344 y las que no tienen ningún dato económico, de 802 a 762. La lista «Franquicias sin local» pasa de 91 a 100.
   - Quedan 1.272 fichas con dos o más datos vacíos (antes, 1.282): la mayoría de las marcas no enseña sus condiciones.
