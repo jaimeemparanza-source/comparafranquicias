@@ -66,7 +66,7 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - Además, una cifra ya no se separa de su unidad al cambiar de línea («250.000 €»), ni en el texto y las tablas de los artículos ni en la imagen para compartir.
 - **Logotipos oficiales, a petición del titular:** 1.289 de las 1.291 marcas muestran su logotipo o icono oficial en las tarjetas, en la cabecera de la ficha, en la portada y en el comparador. El mismo 24 de diciembre de 2026 se publicaron 284 (commit `757d9e6`). Después se añadieron 5 (Charter, Tim Hortons, Carlos Conde, Oh My Cut! y Perito Urgente), se corrigieron los fondos puestos a ojo, se recortó el margen vacío de los que salían diminutos y se ajustaron la tabla de la portada y el comparador, donde los logotipos cortaban la tercera marca o quedaban tapados por la cruz. Estas correcciones se publicaron la noche del 24 de diciembre de 2026 con autorización del titular (commit `42fe023`); la versión anterior es el commit `757d9e6`. Folder y Viajes Eroski siguen con su pictograma: la web de Folder pide una verificación anti-robots y la de Viajes Eroski rechaza la conexión.
 - **Construcción:** 1.519 páginas en unos 20 segundos, sin dependencias. Pillow solo hace falta para las imágenes sociales, y la tarea automática ya lo instala.
-- **Correo propio en la web, publicado el 2 de enero de 2027** a petición del titular: las páginas muestran el correo de Compara Franquicias (`contacto` en `config.json`). Los formularios siguen llegando al buzón de siempre, el de `DESTINO` en el programa de envío, y por eso la política de privacidad ya no dice a qué dirección llegan ([formularios](docs/formularios.md)). La versión anterior es el commit `73b31fe`.
+- **Correo propio en la web, publicado el 2 de enero de 2027** a petición del titular: las páginas muestran el correo de Compara Franquicias (`contacto` en `config.json`). Ese mismo día los formularios pasaron a llegar también ahí, con una versión nueva del programa de envío ([formularios](docs/formularios.md)). La política de privacidad ya no dice a qué dirección llegan. La versión anterior es el commit `73b31fe`.
 
 ## Auditorías hechas
 
@@ -207,7 +207,6 @@ Probado en el navegador a 1280×860 (tema claro y oscuro) y a 375×812, sin erro
 ## Siguiente paso exacto
 
 1. Leer las primeras ediciones escritas por la tarea (la primera salió el 2 de enero de 2027) y, si algo no convence, ajustar sus instrucciones.
-2. Decidir si los formularios pasan también al correo de la web: hay que cambiar `DESTINO` y copiar el programa en el editor de Google ([cómo](docs/formularios.md)).
-3. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
-4. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
-5. Decidir la calculadora (punto 1 de «Pendiente»).
+2. Comprobar en GA4 (informe «Tiempo real») que llegan `view_franchise`, `click_advisory` y los eventos `cf_*` de la web publicada.
+3. Marcar `click_advisory` como evento clave en cuanto aparezca en Administrar > Eventos.
+4. Decidir la calculadora (punto 1 de «Pendiente»).

@@ -5,7 +5,7 @@
  * Se ejecuta en la cuenta de Google del titular de la web. Cómo se instala: docs/formularios.md
  * No guarda nada: lo único que queda es el correo en el buzón.
  */
-var DESTINO = "jaimeemparanza@gmail.com";
+var DESTINO = "comparafranquicias@gmail.com";   // el mismo que contacto.email en config.json
 var WEB = "https://www.comparafranquicias.es/";
 var TOPE_POR_HORA = 40;   // Gmail deja mandar 100 correos al día: así un robot no puede gastarlos todos de golpe
 
@@ -76,8 +76,8 @@ function asunto(tipo, d) {
   return t.slice(0, 180);
 }
 
-// El correo sale de la misma cuenta que lo recibe y, en ese caso, Gmail no respeta la dirección de respuesta:
-// al pulsar «Responder» se escribiría a sí mismo. Por eso el mensaje lleva sus propios botones.
+// El correo sale de la cuenta donde está instalado el programa, que no es la que lo recibe: así «Responder» escribe a la persona.
+// Si algún día fueran la misma, Gmail no respetaría la dirección de respuesta. Los botones funcionan en los dos casos.
 function correo(d, filas) {
   var escribir = "mailto:" + encodeURIComponent(d.email).replace("%40", "@") +
     "?subject=" + encodeURIComponent(d.franquicia ? "Información sobre la franquicia " + d.franquicia : "Tu mensaje a Compara Franquicias");
@@ -90,7 +90,7 @@ function correo(d, filas) {
       if (f[0] === "Enviado desde") v = '<a href="' + v + '" style="word-break:break-all">' + v + "</a>";
       return '<tr><td style="padding:5px 18px 5px 0;color:#5b6b82;vertical-align:top">' + f[0] + '</td><td style="padding:5px 0">' + v + "</td></tr>";
     }).join("") + '</table><p style="margin:20px 0">' + boton(escribir, "Escribir a " + d.nombre) + (telefono ? boton("tel:" + telefono, "Llamar") : "") +
-    '</p><p style="font-size:14px;color:#5b6b82">Para contestar, usa el botón: si pulsas «Responder», el mensaje puede volverte a ti. Ha aceptado la política de privacidad.</p></div>';
+    '</p><p style="font-size:14px;color:#5b6b82">Para contestar, usa el botón o pulsa «Responder»: los dos escriben a esta persona. Ha aceptado la política de privacidad.</p></div>';
 }
 
 function boton(destino, texto) {
