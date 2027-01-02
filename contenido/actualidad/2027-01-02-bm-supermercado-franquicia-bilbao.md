@@ -6,6 +6,7 @@ categoria: aperturas
 estado: confirmada
 sector: alimentacion
 resumen: La tienda funciona desde el 31 de diciembre en Alameda Recalde con siete empleados. Qué pide la cadena a quien quiere abrir una franquicia.
+linkedin: ["Está en Alameda Recalde, funciona desde el 31 de diciembre y la atienden siete personas. Trabaja en libre servicio, con la carne y el pescado ya envasados.", "La cadena no cobra canon de entrada. El royalty es del 1 % y la inversión ronda los 1.300 € por metro cuadrado, una cifra orientativa que depende del local.", "Antes de firmar, conviene preguntar qué incluye esa cifra y a qué distancia puede abrir otra tienda de la misma cadena."]
 destacado: 170 m²
 ambito: espana
 tema: bm-aperturas
