@@ -214,12 +214,12 @@ def llms(S) -> str:
     lineas += ["", "## Cómo leer los datos",
                f"- Cada ficha indica la fecha de la última revisión de sus datos.",
                "- «Sin datos» significa que no tenemos ese dato: no es un cero ni una estimación.",
-               "- Son datos orientativos que las marcas no han validado, y no son una previsión de rentabilidad.",
+               "- Son datos orientativos y no son una previsión de rentabilidad.",
                f"- Datos en bruto: {S.absoluta('/datos/franquicias.json')}"]
     if S.asesoria.get("url"):
         lineas += ["", "## Asesoramiento",
                    f"- [Asesoramiento para invertir]({S.absoluta('/asesoramiento/')}): los botones de asesoramiento llevan al servicio "
-                   f"para inversores de {S.asesoria.get('nombre', '')}, que no presta este portal ni las marcas."]
+                   f"para inversores de {S.asesoria.get('nombre', '')}."]
     lineas += ["", "## Publicaciones recientes"]
     lineas += [f"- [{p['titulo']}]({S.absoluta(p['url'])}){f' ({etiqueta(p)[1].lower()})' if etiqueta(p)[1] else ''}: {p['resumen']}"
                for p in S.publicadas[:25]]

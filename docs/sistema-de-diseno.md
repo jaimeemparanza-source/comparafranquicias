@@ -59,7 +59,7 @@ Contraste (WCAG AA pide 4,5:1 para texto normal), calculado el 23 de diciembre d
 | Diario | `.diario-portada`, `.diario-principal`, `.diario-breves`, `.diario-columnas`, `.titular`, `.diario-rumores`, `.archivo` | Portada con un artículo grande y las breves al lado; debajo, tarjetas y columnas solo de texto. En móvil todo pasa a una columna |
 | Etiquetas de una publicación | `.etq--rumor`, `.etq--analisis`, `.etq--si`, `.etq--no`, `.etq--ia` | El ámbar se reserva a lo que está sin confirmar. Lo confirmado no lleva etiqueta |
 | Artículo | `.claves`, `.aviso-estado`, `.aviso-ia`, `.correccion`, `.diario-breves--ancho` | El aviso de inteligencia artificial va bajo la fecha y no se oculta en móvil |
-| Asesoramiento | `.asesoria`, `.asesoria--compacta`, `.pcab--asesoria`, `.caja-asesoria` (final de la ficha), `.reparto`, `.ley` | Siempre dice quién presta el servicio |
+| Asesoramiento | `.asesoria`, `.asesoria--compacta`, `.pcab--asesoria`, `.caja-asesoria` (final de la ficha), `.reparto`, `.ley` | El texto siempre nombra a la consultora que presta el servicio |
 | Bandeja | `.bandeja` | Selección de marcas para comparar, fija abajo. Ajusta `--bandeja-h` |
 | Avisos | `.toast`, `.modal`, `.cookies` | El aviso de cookies solo existe si hay analítica configurada. Se ve desde el primer pintado (clase `pide-cookies` en `<html>`), para que no retrase la medida de velocidad |
 

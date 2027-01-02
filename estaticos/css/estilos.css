@@ -783,8 +783,7 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .asesoria::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--noche-800), var(--azul-500) 55%, var(--celeste)); }
 .asesoria-titulo { font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem); margin-bottom: 0.6rem; }
 .asesoria-texto > p { color: var(--texto-2); }
-.asesoria-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 1.25rem 0 0.75rem; }
-.asesoria .nota { margin: 0; }
+.asesoria-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 1.25rem 0 0; }
 .asesoria-areas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; counter-reset: area; }
 .asesoria-areas li { counter-increment: area; display: grid; grid-template-columns: 2rem 1fr; column-gap: 0.75rem; padding: 0.7rem 0.85rem; border-radius: var(--radio); background: var(--superficie-2); border: 1px solid var(--borde); }
 .asesoria-areas li::before { content: counter(area); grid-row: 1 / span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--radio-sm); background: var(--btn-marca); color: #fff; font: 800 0.85rem/1 var(--fuente-titulos); }

@@ -207,7 +207,6 @@ def bloque_asesoria(S, *, origen: str, titulo: str, texto: str, ubicacion: str =
                              franquicias=franquicias, sector=sector, provincia=provincia, extra_attr=extra_attr)
     if not enlace:
         return ""
-    consultora = esc(S.asesoria.get("nombre") or "")
     info = (f'<a class="enlace-flecha" href="{S.url("/asesoramiento/")}">Cómo funciona {icono("flecha")}</a>'
             if como_funciona else "")
     areas_html = ""
@@ -220,7 +219,6 @@ def bloque_asesoria(S, *, origen: str, titulo: str, texto: str, ubicacion: str =
     <h{nivel} class="asesoria-titulo">{titulo}</h{nivel}>
     <p>{texto}</p>
     <div class="asesoria-acciones">{enlace}{info}</div>
-    <p class="nota">El asesoramiento lo presta {consultora}, no las marcas del directorio ni {esc(S.nombre)}. Se abre en su web.</p>
   </div>
   {areas_html}
 </div>'''

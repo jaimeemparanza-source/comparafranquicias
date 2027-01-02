@@ -1094,10 +1094,13 @@ def _lista_humana(nombres) -> str:
     return ", ".join(nombres[:-1]) + f" {y} " + nombres[-1]
 
 
+# Lo que dice la ficha cuando no conocemos las provincias en las que la marca busca franquiciados
+PREGUNTA_ZONA = "Pregúntanos sobre la exclusividad de tu zona"
+
+
 def _zonas_txt(S, f) -> str:
+    """Provincias en las que la marca busca franquiciados. Solo si las conocemos (f["zonas"] no es None)."""
     zonas = f["zonas"]
-    if zonas is None:
-        return "No conocemos las provincias en las que busca franquiciados. Pregunta a la marca si hay zona disponible en la tuya."
     if "*" in zonas:
         return "Busca franquiciados en toda España."
     fuera = {p["id"] for p in S.provincias} - set(zonas)
@@ -1208,10 +1211,13 @@ def _faqs_ficha(S, f) -> list:
              else "No tenemos el dato de la superficie mínima del local.")
     if f["poblacion"]:
         local += f" Población mínima: {minuscula(f['poblacion'])}."
+    if f["zonas"] is None:
+        p_zona, zona = f"¿Puedo abrir una franquicia {n} en mi zona?", f"{PREGUNTA_ZONA} con el formulario de esta ficha."
+    else:
+        p_zona, zona = f"¿Dónde busca franquiciados {n}?", _zonas_txt(S, f)
     faqs = [{"p": f"¿Cuánto cuesta abrir una franquicia {n}?", "r": f"{inv} {canon} {royalty}"},
             {"p": f"¿Qué local necesita una franquicia {n}?", "r": local},
-            {"p": f"¿Dónde busca franquiciados {n}?",
-             "r": " ".join(x for x in (_zonas_txt(S, f), re.sub(r"<[^>]+>", "", _presencia(S, f))) if x)}]
+            {"p": p_zona, "r": " ".join(x for x in (zona, re.sub(r"<[^>]+>", "", _presencia(S, f))) if x)}]
     if f["destaca"]:
         faqs.append({"p": f"¿Qué ofrece {n} a sus franquiciados?",
                      "r": "Lo más destacado: " + "; ".join(minuscula(x) for x in f["destaca"]) + "."})
@@ -1223,8 +1229,7 @@ def _faqs_ficha(S, f) -> list:
     faqs += f.get("preguntas") or []  # las propias de la marca, en datos/franquicias.json
     revision = f"Los revisamos el {fecha_larga(f['_consultado'])}." if f["_consultado"] else "Los revisamos de forma periódica."
     faqs.append({"p": "¿Están actualizados los datos de esta ficha?",
-                 "r": f"{revision} Son cifras orientativas y {n} "
-                      "no las ha validado: confírmalas en la información precontractual antes de decidir."})
+                 "r": f"{revision} Son cifras orientativas."})
     return faqs
 
 
@@ -1294,10 +1299,9 @@ def ficha_pagina(S, f):
                   ("Otros costes", f.get("otros_costes"), None)]
     nota_inv = esc(f["inversion_nota"]) + " " if f["inversion_nota"] else ""
     revisadas = f", revisadas el {consulta}" if consulta else ""
-    ultima = f" Última revisión: {consulta}." if consulta else ""
     sec_eco = f'''<section class="bloque" id="datos-economicos"><h2>¿Cuánto cuesta abrir una franquicia {nombre}?</h2>
       <dl class="tabla-datos">{_tabla_datos(economicos)}</dl>
-      <p class="nota">{nota_inv}Cifras orientativas{revisadas}. {nombre} no las ha validado: confírmalas en la información precontractual.</p>
+      <p class="nota">{nota_inv}Cifras orientativas{revisadas}.</p>
       <a class="enlace-flecha" href="{calc}" data-interes="calculadora">Calcula tu rentabilidad con estos datos {icono('flecha')}</a>
     </section>'''
 
@@ -1323,13 +1327,12 @@ def ficha_pagina(S, f):
     tabla_emp = "".join(f'<div><dt>{a}</dt><dd>{esc(b)}</dd></div>' for a, b in empresa)
     sec_empresa = f'<section class="bloque" id="empresa"><h2>Datos de la empresa</h2><dl class="tabla-datos">{tabla_emp}</dl></section>' if empresa else ""
 
-    zonas_txt = _zonas_txt(S, f)
     if f["zonas"] is None:
-        zonas_html = f'<p class="vacio-linea">{esc(zonas_txt)}</p>'
+        zonas_html = f'<p class="vacio-linea"><a href="#informacion">{PREGUNTA_ZONA}</a></p>'
     else:
         activas = {p["id"] for p in S.provincias} if f["_zonas_todas"] else set(f["zonas"])
         mapa = ui.mapa(S, modo="zonas", activas=activas, etiqueta="Provincias donde " + f["nombre"] + " busca franquiciados")
-        zonas_html = f'<div class="zonas"><figure class="mapa-caja mapa-caja--mini">{mapa}</figure><p>{esc(zonas_txt)}</p></div>'
+        zonas_html = f'<div class="zonas"><figure class="mapa-caja mapa-caja--mini">{mapa}</figure><p>{esc(_zonas_txt(S, f))}</p></div>'
     if _presencia(S, f):
         zonas_html += f'<p class="ficha-presencia">{_presencia(S, f)}</p>'
 
@@ -1362,7 +1365,7 @@ def ficha_pagina(S, f):
                                          ubicacion="lateral", f=f, sr=f" para invertir en {f['nombre']}", extra_attr=interes)
         caja_lead = (f'<h2 class="caja-lead-titulo">Analízala antes de invertir</h2>'
                      f'<p class="caja-lead-sub">{consultora}, consultora de franquicias, revisa contigo la marca, los números, '
-                     f'la red, el contrato y tu zona antes de que firmes. El asesoramiento lo presta {consultora}, no {nombre}.</p>'
+                     f'la red, el contrato y tu zona antes de que firmes.</p>'
                      f'{lateral_btn}')
         if lineas:
             caja_lead += f'<p class="caja-lead-sub">¿Prefieres escribir a la marca? Su contacto para candidatos:</p>{contacto_html}'
@@ -1412,7 +1415,7 @@ def ficha_pagina(S, f):
     secciones += [("revisar", "Antes de decidir"), ("zonas", "Zonas")]
     if sec_empresa:
         secciones.append(("empresa", "Empresa"))
-    secciones += [("preguntas", "Preguntas"), ("sobre-los-datos", "Sobre los datos")]
+    secciones.append(("preguntas", "Preguntas"))
     nav = ('<nav class="ficha-nav" aria-label="Secciones de la ficha" data-ficha-nav><ul>'
            + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in secciones) + "</ul></nav>")
 
@@ -1462,9 +1465,6 @@ def ficha_pagina(S, f):
     <section class="bloque" id="zonas"><h2>Zonas de expansión</h2>{zonas_html}</section>
     {sec_empresa}
     <section class="bloque" id="preguntas"><h2>Preguntas frecuentes sobre {nombre}</h2><div class="faqs">{faqs_html}</div></section>
-    <section class="bloque" id="sobre-los-datos"><h2>Sobre estos datos</h2>
-      <p>Las cifras son orientativas y {nombre} no las ha validado: confírmalas en la información precontractual. Si no tenemos un dato, lo marcamos como «Sin datos» en lugar de estimarlo.{ultima} Si detectas un error o un dato desactualizado, <a href="{S.url('/contacto/')}">escríbenos</a>.</p>
-    </section>
     {lecturas}
     {caja_asesoria}
     <div class="caja-marca">
@@ -1602,7 +1602,7 @@ def asesoramiento_pagina(S):
 </div></section>'''
     nombre_c = a.get("nombre") or ""
     faqs = [{"p": "¿Quién presta el asesoramiento?",
-             "r": f"{nombre_c}, una consultora de franquicias. No lo prestan las marcas del directorio ni {S.nombre}."},
+             "r": f"{nombre_c}, una consultora de franquicias."},
             {"p": f"¿{S.nombre} recibe mis datos?",
              "r": f"Al pedir asesoramiento, no: el formulario está en la web de {nombre_c}, que trata tus datos según su política de "
                   "privacidad. El enlace solo indica desde qué página llegas y qué marcas mirabas, sin datos personales. "
@@ -1971,7 +1971,7 @@ def rankings_pagina(S):
                                  intro=f"Con los datos de las {miles(len(F))} marcas del directorio, revisados {_consulta(S)}. Cada lista incluye solo las marcas de las que tenemos ese dato.",
                                  extra=f'<ul class="chips chips--enlaces chips--claro">{nav}</ul>')
               + f'<section class="seccion"><div class="contenedor rankings">{secciones}'
-              + '<p class="nota">Cifras orientativas que las marcas no han validado. Pide siempre la información precontractual antes de decidir.</p></div></section>'
+              + '<p class="nota">Cifras orientativas. Pide siempre la información precontractual antes de decidir.</p></div></section>'
               + art_html)
     html = _doc(S, ruta=ruta, titulo="Rankings de franquicias",
                 descripcion="Rankings de franquicias en España: redes con más locales, menor inversión, menor canon y menor royalty.",
