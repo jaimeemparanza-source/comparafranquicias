@@ -1,6 +1,6 @@
 # Formularios
 
-La web tiene cuatro formularios. Todos llegan al correo de `contacto.email` de `config.json`.
+La web tiene cuatro formularios. Todos llegan al buzón de `DESTINO`, en [Codigo.gs](../integraciones/google-apps-script/Codigo.gs). El correo que se ve en la web es otro dato, `contacto` en `config.json`, y desde el 2 de enero de 2027 no es el mismo buzón.
 
 | Formulario | Dónde está | `tipo` |
 | --- | --- | --- |

@@ -2286,7 +2286,8 @@ def _rellenar_legales(S, texto: str) -> str:
                  "Ahora no usamos cookies analíticas. Si las activamos, te pediremos permiso antes")
     form, email = S.cfg.get("formularios", {}), valores["%EMAIL%"][1]
     if form.get("endpoint"):
-        envio = (f"Al pulsar el botón de envío de un formulario, lo que has escrito nos llega por correo electrónico a {email}. "
+        # Sin la dirección: los formularios van al buzón fijado en el programa de envío, que puede no ser el que se ve en la web
+        envio = ("Al pulsar el botón de envío de un formulario, lo que has escrito nos llega por correo electrónico. "
                  f"Del envío se encarga {form.get('proveedor') or 'nuestro proveedor de correo'}. La web no guarda ninguna copia.")
         medios = ("En el envío de los mensajes interviene Google, que puede tratar datos en Estados Unidos con las garantías "
                   "del Marco de Privacidad de Datos UE-EE. UU."
