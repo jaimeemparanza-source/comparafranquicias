@@ -1189,6 +1189,25 @@ def _presencia(S, f) -> str:
     return otras[0].upper() + otras[1:] + "." if f["locales_en"] else ""
 
 
+def _respuesta_local(f) -> str:
+    """Qué local pide la marca: los metros y, si no los sabemos, si hace falta local o vale otra fórmula."""
+    if f["superficie"]:
+        return f"Superficie del local: {minuscula(f['superficie'])}."
+    if not f["_local_txt"]:
+        return "No tenemos el dato de la superficie mínima del local."
+    if f["_local_txt"] == "Sí, con local":
+        return "Necesita un local, pero no tenemos el dato de la superficie mínima."
+    if f["_sin_local"]:
+        return f"{f['_local_txt']}."
+    return f"Local: {minuscula(f['_local_txt'])}. No tenemos el dato de la superficie mínima."
+
+
+def _respuesta_duracion(texto: str) -> str:
+    """«El contrato dura 5 años.», pero «Duración del contrato: sin permanencia.»"""
+    d = minuscula(texto)
+    return f"El contrato dura {d}." if re.match(r"(de )?\d", d) else f"Duración del contrato: {d}."
+
+
 def _faqs_ficha(S, f) -> list:
     n = f["nombre"]
     inv = (f"Inversión: {minuscula(f['_inv_txt'])}." if f["_inv_txt"]
@@ -1207,8 +1226,7 @@ def _faqs_ficha(S, f) -> list:
         royalty = f"Royalty: {minuscula(f['royalty'])}."
     else:
         royalty = "No tenemos el dato del royalty."
-    local = (f"Superficie del local: {minuscula(f['superficie'])}." if f["superficie"]
-             else "No tenemos el dato de la superficie mínima del local.")
+    local = _respuesta_local(f)
     if f["poblacion"]:
         local += f" Población mínima: {minuscula(f['poblacion'])}."
     if f["zonas"] is None:
@@ -1224,7 +1242,7 @@ def _faqs_ficha(S, f) -> list:
     if f["perfil"]:
         faqs.append({"p": f"¿Qué perfil de franquiciado busca {n}?", "r": f["perfil"]})
     faqs.append({"p": f"¿Cuánto dura el contrato de franquicia de {n}?",
-                 "r": f"El contrato dura {f['duracion']}." if f["duracion"]
+                 "r": _respuesta_duracion(f["duracion"]) if f["duracion"]
                  else "No tenemos el dato de la duración del contrato."})
     faqs += f.get("preguntas") or []  # las propias de la marca, en datos/franquicias.json
     revision = f"Los revisamos el {fecha_larga(f['_consultado'])}." if f["_consultado"] else "Los revisamos de forma periódica."

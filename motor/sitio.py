@@ -344,7 +344,8 @@ class Sitio:
             f["_canon_txt"] = f.get("canon_txt") or f["_canon_corto"]
             f["_inv_txt"] = f["inversion_txt"] or (f"Desde {euros(inv)}" if inv else None)
             f["_sin_royalty"] = normalizar(f["royalty"] or "").startswith("no hay")
-            f["_sin_publicidad"] = normalizar(f["publicidad"] or "").startswith("no hay")
+            # Tampoco se paga aparte si va dentro del royalty: la calculadora no debe sumarla
+            f["_sin_publicidad"] = normalizar(f["publicidad"] or "").startswith(("no hay", "incluid"))
             # Si además del porcentaje hay una cuota fija, el porcentaje solo no vale para comparar ni para ordenar
             mixto = f.get("royalty_pct") is not None and f.get("royalty_fijo")
             f["_royalty_num"] = 0 if f["_sin_royalty"] else None if mixto else f.get("royalty_pct")

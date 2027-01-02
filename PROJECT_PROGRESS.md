@@ -75,13 +75,20 @@ Todo con datos verificables y sin inventar nada, con un diseño propio (azul noc
   - «El asesoramiento lo presta IA Franquicias, no la marca» desaparece de las fichas y de los demás bloques de asesoramiento, que siguen nombrando a IA Franquicias en su texto.
   - En las 1.282 fichas de las que no conocemos las zonas, «Zonas de expansión» invita a preguntar por la exclusividad de la zona y lleva al formulario de la ficha.
   - Comprobado: respecto a la web publicada solo cambian esas frases y un margen del bloque de asesoramiento.
+- **Datos que faltaban en las fichas, preparado el 2 de enero de 2027 y pendiente de autorización para publicar**, a petición del titular. La versión anterior es el commit `5872edb`.
+  - **1.309 datos nuevos en 987 fichas:** si la marca necesita local (785), exclusividad de zona (254) y 270 cifras o condiciones de 174 marcas: red, canon de entrada, royalty, duración, publicidad, inversión, superficie y población. Salen de la web o del dossier de cada marca, o de lo que su ficha ya contaba en el texto. En 345 fichas, «¿Necesita local?» se responde por el tipo de negocio (una cafetería, un gimnasio o una tienda lo necesitan).
+  - Las marcas con inversión conocida pasan de 325 a 344 y las que no tienen ningún dato económico, de 802 a 762. La lista «Franquicias sin local» pasa de 91 a 100.
+  - Quedan 1.272 fichas con dos o más datos vacíos (antes, 1.282): la mayoría de las marcas no enseña sus condiciones.
+  - Se corrigen 20 avisos que decían que faltaba un dato que sí está, y el texto de La Vitoriana, que solo contaba una de sus formas de abrir.
+  - Las preguntas frecuentes dicen qué local hace falta aunque no se conozcan los metros. La calculadora coge a la vez la cuota fija y el porcentaje, y no suma la publicidad si va dentro del royalty.
+  - Comprobado: no aparece ni desaparece ninguna página; sin enlaces rotos, títulos repetidos ni palabras vetadas; los formularios son los mismos, y ningún dato que ya estaba se ha perdido.
 
 ## Auditorías hechas
 
 | Auditoría | Resultado |
 | --- | --- |
 | Competencia (Tormo, Mundo Franquicia) | [docs/investigacion-competencia.md](docs/investigacion-competencia.md). Ninguna ofrece comparador, búsqueda por texto ni la inversión en las tarjetas |
-| Datos | 1.291 marcas: 325 con inversión conocida y 802 sin ningún dato económico; los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
+| Datos | 1.291 marcas: 344 con inversión conocida y 762 sin ningún dato económico (2 de enero de 2027); los 35 sectores tienen marcas, así que ya no queda ninguno con `noindex` |
 | Enlaces internos | 1.518 páginas, 0 enlaces rotos, 0 restos de plantilla (30 de diciembre, con el diario) |
 | SEO técnico | Títulos y descripciones únicos, canónicas, JSON-LD válido, preguntas de FAQPage iguales a las visibles, encabezados sin saltos. Quedan 20 títulos de más de 70 caracteres: 13 de artículos y las fichas de Viajes Eroski, Alquicoche, Escuela Infantil Trastes, La Ventana Natural, La Boutique Trattoria Viajera, Ramen San y Perfect Visions, que se dejan así |
 | Accesibilidad automática | Sin campos sin etiqueta, sin imágenes sin `alt` y sin ids duplicados. Contraste AA calculado para los pares principales |
