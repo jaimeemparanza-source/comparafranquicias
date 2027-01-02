@@ -1449,8 +1449,10 @@ a.chip:hover, button.chip:hover { border-color: var(--senal); color: var(--enlac
 .logo--pie .logo-fondo { fill: var(--azul-500); }
 .pie-contacto { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
 .pie-contacto li { display: flex; align-items: center; gap: 0.5rem; overflow-wrap: anywhere; }
-.pie-redes { display: flex; gap: 0.4rem; list-style: none; padding: 0; margin: 1rem 0 0; }
-.pie-redes .icono-boton { background: transparent; border-color: rgb(255 255 255 / 0.18); color: #cbd5e1; }
+.pie-redes { display: flex; gap: 0.25rem; list-style: none; padding: 0; margin: 0.6rem 0 0 -9px; }
+.pie-redes .icono-boton { background: transparent; border-color: transparent; color: #cbd5e1; }
+.pie-redes .icono-boton:hover { color: #fff; }
+.pie-redes .ico { width: 24px; height: 24px; vertical-align: 0; }
 .pie-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
 .pie-titulo { font: 700 0.75rem/1.3 var(--fuente); letter-spacing: 0.1em; text-transform: uppercase; color: #fff; margin: 0 0 0.85rem; }
 .pie-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }

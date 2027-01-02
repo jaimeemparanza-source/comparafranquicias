@@ -52,6 +52,9 @@ ICONOS = {
     "sol": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
     "luna": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-3.5a2 2 0 0 1 4 0v3.5M12 10.5v6"/>',
+    "linkedin-marca": ('<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414'
+                       'v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z'
+                       'M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>'),
     "instagram": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/>',
     "x": '<path d="M4 4l16 16M20 4 4 20"/>',
     "facebook": '<path d="M14.5 21v-7.5h2.6l.4-3.2h-3V8.4c0-.9.3-1.6 1.6-1.6h1.6V4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.3H8.6v3.2h2.7V21"/>',
@@ -595,8 +598,11 @@ def cabecera(S) -> str:
 
 def pie(S) -> str:
     c = S.cfg["contacto"]
+    escritas = {"linkedin": "LinkedIn", "youtube": "YouTube"}
     redes = "".join(
-        f'<li><a class="icono-boton" href="{esc(u)}" target="_blank" rel="noopener" aria-label="{n.capitalize()}">{icono(n)}</a></li>'
+        f'<li><a class="icono-boton" href="{esc(u)}" target="_blank" rel="noopener" '
+        f'aria-label="{esc(S.nombre)} en {escritas.get(n, n.capitalize())} (se abre en otra pestaña)">'
+        f'{icono(f"{n}-marca" if f"{n}-marca" in ICONOS else n)}</a></li>'
         for n, u in S.cfg.get("redes", {}).items() if u and n in ICONOS)
     redes_html = f'<ul class="pie-redes">{redes}</ul>' if redes else ""
 
