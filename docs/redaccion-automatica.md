@@ -131,6 +131,7 @@ Una línea por campo. Las listas van en JSON.
 | Caduca la conexión de Claude con GitHub | La tarea no puede arrancar y, a los tres días, se apaga sola. Mientras tanto sale la reserva y el correo lo dice |
 | El repaso de GitHub se retrasa | Sus horas programadas no son puntuales, así que se piden varias a lo largo de la noche. Si ninguna cae antes de las 08:20, la reserva sale más tarde |
 | LinkedIn o Buffer no aceptan la publicación | Se intenta otra vez, sin la imagen, a las 08:35 y a las 10:05. Si tampoco sale, llega un correo con el motivo y el texto listo para pegarlo a mano |
+| Caduca la clave de Buffer | Duran un año como mucho. La publicación deja de salir y el correo lo dice: hay que crear otra en Buffer y cambiarla en n8n |
 | No se sabe si ha salido en LinkedIn | No se repite, para que no salga dos veces. Llega un correo para que alguien lo mire en la página |
 | n8n está caído | El diario sale igual. Solo faltan el correo y la publicación en LinkedIn |
 | GitHub tiene una avería | El artículo sale solo cuando la resuelven, así que ese día no sale a las 07:59. Llega un correo diciendo que todavía no se ve. Las averías se anuncian en [githubstatus.com](https://www.githubstatus.com/) |
